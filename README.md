@@ -439,6 +439,8 @@ Zusätzlich im Browser, für den Atlas und jede Seite unter `components/`:
 
 ## Stand und Historie
 
+5.4 nimmt sieben Lücken der App als Tokens ins Paket (Chris Beyeler 04.12.2026): `--gemeinsam` für «gemeinsam» in Paar-Ansichten, die Werte des Hauptknopfs unter eigenem Namen (`--button-fill`, `--button-fill-hover`, `--button-shadow`, `--button-shadow-pressed`), die Mulde der Segmentleiste und der Reiter (`--segmented-inset`, `--radius-segmented`), die Kennzahl (`--type-metric`), Monospace (`--mono-font`) und die Farbe der Etiketten (`--label-color`). Kein neuer Baustein, im Atlas sieht nichts anders aus. Einzelheiten und die Namen der App in `DESIGN-NOTES.md`, „Lücken der App als Tokens (5.4)“.
+
 5.3 nimmt die Anordnung von «Dein Tag» mit Tagesbogen ins Paket (Chris Beyeler 24.11.2026, App soulresonance.ch Runde 5 B7): `.day`, `.day__top`, `.day__intro`, `.day__phase`, `.day__arc` und der Container `.heute-main` stehen jetzt in `app.css`. Werte und Aussehen bleiben gleich. Einzelheiten in `DESIGN-NOTES.md`, „Tagesbogen in «Dein Tag» (5.3)“.
 
 5.2.1 zieht den Wortlaut des Screens «Astrologie» nach (Chris Beyeler 24.11.2026, Founder der App 23.11.2026): Einleitung «Hier steht, was dich antreibt, was du brauchst und wie du auf andere wirkst.», Kopf «Ganzer Text», Hinweis am Rad «Tippe ein Zeichen an oder öffne «Alle Stellungen».». Ein geöffneter Eintrag bleibt offen, auch nach dem Neuladen. Alle Sätze in `DESIGN-NOTES.md`, „Wortlaut (5.2.1)“.

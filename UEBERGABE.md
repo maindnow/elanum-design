@@ -12,6 +12,8 @@ Stand 16. November 2026. Auf `main` steht **Atlas 4.13** (PR #22 «Feinschliff»
 
 **Nachtrag 27. November 2026:** Der Entwurfs-PR «Statusform ohne Balken» bringt **5.3.1** (Patch): `.status` in `base.css` verliert den 4-px-Balken am linken Rand und die ungleichen Radien, die Fläche trägt rundum `--radius-button`. Zeichen im Kreis, Label und Hauchfläche der Rolle bleiben und tragen die Bedeutung. Entscheid Chris Beyeler, 27.11.2026: keine einseitigen Balken, an keiner Stelle. Im Paket war `.status` die einzige Stelle (gemessen mit `grep` über alle CSS-Dateien). Die App zieht in soulresonance.ch PR 128 nach und hebt dort den Entscheid vom 12.11.2026 auf, der den Balken als Ausnahme erlaubte.
 
+**Nachtrag 4. Dezember 2026:** Der Tag `v5.3.1` steht. Der Entwurfs-PR «Lücken der App als Tokens» bringt **5.4.0** (Minor, nur neue Tokens): `--gemeinsam` (L1, L2), `--button-fill`, `--button-fill-hover`, `--button-shadow`, `--button-shadow-pressed` (L11), `--segmented-inset`, `--radius-segmented` (L62), `--type-metric` (L63), `--mono-font` (L68), `--label-color` (L75). Anlass: Entscheid Chris Beyeler 04.12.2026, Punkt 6A («Lücken ins Design-Repo»). Dazu die Abbildung der App-Namen auf die Paket-Namen. Nach dem Merge der Tag `v5.4.0`. Alles in `DESIGN-NOTES.md`, „Lücken der App als Tokens (5.4)“.
+
 ## In zwei Minuten
 
 - **Was:** der interaktive Gestaltungsatlas der App ELANUM (Stil Soft 3D Relief). Er ist die einzige Designquelle der App: Tokens, Bausteine, Zeichen, Glossar und acht App-Screens.
@@ -61,7 +63,7 @@ git log --oneline -1
 7. **Namen in der App noch ohne Freigabe im Glossar:** Entdecken, Likes, Chats, Profil, Aktivitäten, Events, Meine, Menü, dazu App-Rahmen, Leiste, Schiene, Seitenleiste, Sheet, Hauptfläche, Tagesbogen, „Eine Frage für heute“, „Resonanz zeigen“. Liste in `DESIGN-NOTES.md`, „Offene Freigaben“.
 8. **Kapitel Haltung im Atlas:** Bei Datingkosmos und Erlebniskosmos steht unter „Darin“ noch „folgt“, obwohl es seit 4.10 die Screens Entdecken, Chats und Aktivitäten gibt. Beim nächsten Atlas-Stand nachführen.
 9. **Alter Branch `codex/elanum-styleguide-2026-09-18`:** zwei Commits vom 18. September, älter als Stand 4.4 und durch alles Spätere ersetzt. Kann gelöscht werden. PR #20 (Übergabe: App-Seite) ist in PR #18 enthalten, alle anderen `claude/*`-Branches sind in `main`.
-10. **Rosa als Token (Lücke L1/L2 der App):** Die App nutzt für „gemeinsam“ (Paar-Ansichten, Personenfarben) den Wert `#B5387F` (4,86:1 auf Papier). Das Paket hat dafür kein Token (gemessen am 4. November 2026: kein Treffer in `tokens.css`). Vorschlag: als Token ins Paket (Minor), danach in der App ersetzen. Entscheid Chris.
+10. **Rosa als Token (Lücke L1/L2 der App):** Die App nutzt für „gemeinsam“ (Paar-Ansichten, Personenfarben) den Wert `#B5387F` (4,86:1 auf Papier). Das Paket hat dafür kein Token (gemessen am 4. November 2026: kein Treffer in `tokens.css`). Vorschlag: als Token ins Paket (Minor), danach in der App ersetzen. Entscheid Chris. **Stand 4. Dezember 2026:** als `--gemeinsam` im Entwurfs-PR 5.4.0 (Entscheid Chris 04.12.2026, Punkt 6A).
 
 ## In der App (`maindnow/soulresonance.ch`)
 

@@ -330,15 +330,17 @@ filterGlossar();
 
 /* ---------- 16 Tokens: der Block liest die Werte aus tokens.css ---------- */
 const TOKEN_GROUPS = [
-  ['Fläche und Schrift', ['--canvas', '--paper', '--paper-light', '--sand', '--sand-deep', '--ink', '--ink-2', '--ink-soft', '--on-dark', '--line', '--line-control', '--white', '--black']],
+  ['Fläche und Schrift', ['--canvas', '--paper', '--paper-light', '--sand', '--sand-deep', '--ink', '--ink-2', '--ink-soft', '--on-dark', '--line', '--line-control', '--white', '--black', '--label-color']],
   ['Bereiche: tief · Fläche · Hauch, offen', ['--sterne-tief', '--sterne-flaeche', '--sterne-hauch', '--ich-tief', '--ich-flaeche', '--ich-hauch', '--bezug-tief', '--bezug-flaeche', '--bezug-hauch', '--offen']],
+  ['Gemeinsam: zwei Menschen zusammen', ['--gemeinsam']],
   ['Status', ['--info', '--info-bg', '--hint', '--hint-bg', '--error', '--error-bg', '--success', '--success-bg']],
   ['Typografie: Grösse und Zeilenhöhe je Stufe, in rem', ['--size-display', '--leading-display', '--size-title', '--leading-title', '--size-heading', '--leading-heading', '--size-body', '--leading-body', '--size-label', '--leading-label']],
   ['Typografie: die fünf Stufen als Ganzes', ['--type-display', '--type-title', '--type-heading', '--type-body', '--type-label']],
+  ['Typografie: Kennzahl und Monospace', ['--type-metric', '--mono-font']],
   ['Markenspektrum, einzelne Stopps', ['--violet', '--blue', '--orchid', '--rose', '--pink']],
   ['Raum und Form', ['--gutter', '--section', '--content', '--measure', '--radius-control', '--radius-button', '--radius-surface', '--radius-round']],
   ['Abstände im 4er-Raster', ['--space-1', '--space-2', '--space-3', '--space-4', '--space-5', '--space-6', '--space-8', '--space-10', '--space-12', '--space-16']],
-  ['Bedienung und Ebenen', ['--target', '--button-height', '--focus-width', '--focus-offset', '--focus-color', '--focus-color-dark', '--layer-float', '--layer-head', '--layer-nav', '--layer-toast', '--layer-skip']],
+  ['Bedienung und Ebenen', ['--target', '--button-height', '--button-fill', '--button-fill-hover', '--button-shadow', '--button-shadow-pressed', '--segmented-inset', '--radius-segmented', '--focus-width', '--focus-offset', '--focus-color', '--focus-color-dark', '--layer-float', '--layer-head', '--layer-nav', '--layer-toast', '--layer-skip']],
   ['Relief', ['--raised', '--raised-sm', '--pressed', '--paper-shadow', '--lifted', '--lifted-deep', '--sheen', '--sheet-shadow', '--float-shadow', '--bar-shadow']],
   ['Glühen', ['--glow', '--glow-line', '--glow-rose', '--glow-now', '--glow-dot']],
   ['Linien und Bewegung', ['--trace', '--bridge', '--ease-out', '--ease-in-out', '--motion-press', '--motion-ui', '--motion-enter', '--motion-move', '--motion-reveal', '--motion-stagger', '--motion-breath']]

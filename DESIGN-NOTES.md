@@ -18,6 +18,49 @@
 
 4.5 beruhigt den Atlas: weniger Schriftwechsel, mehr Raum, mehr Kontrast. Die Farben folgen jetzt den drei Bereichen des Resonanzrads. Das Rad, das Umfeld, der Beziehungsraum und der Weg sind echte Bausteine mit eigenen Seiten. Die neun Teile des Resonanzrads heissen Elemente. Die Bewegung erklärt, wie etwas funktioniert, statt nur einzublenden. Eine Quelle für alle Werte ist `tokens.css`.
 
+## Lücken der App als Tokens (5.4)
+
+Anlass ist der Entscheid von Chris Beyeler vom 04.12.2026 (soulresonance.ch, `.planning/bausteine/harness-2026-12-04/ENTSCHEIDE-CHRIS-2026-12-04-DESIGN.md`, Punkt 6A): Fehlende Tokens kommen als Entwurf ins Paket, die Lückenliste der App (`docs/elanum-migration.md`) auf den richtigen Stand. Die App führt diese Werte heute selbst. Neu sind nur Tokens, kein neuer Baustein und keine neue Form. Im Atlas sieht nichts anders aus.
+
+| Lücke | Neu in `tokens.css` | Wert | Woher in der App |
+|---|---|---|---|
+| L1, L2 | `--gemeinsam` | `#B5387F`: 4,9:1 auf Papier, 4,6:1 auf Canvas, weisse Schrift darauf 5,5:1 | `--color-together`, `src/lib/styles/global.css:3637` |
+| L11 | `--button-fill`, `--button-fill-hover`, `--button-shadow`, `--button-shadow-pressed` | Ink-Verlauf aus `--ink` und `--ink-soft`; beim Zeigen 14 % Licht darüber; `--raised-button`, gedrückt `--pressed-ink` | `--button-primary-background`, `-hover-background`, `-active-background`, `-shadow` in `global.css:3716` bis `3722` |
+| L62 | `--segmented-inset`, `--radius-segmented` | 6 px, Radius der Kontrolle plus 6 px | Mulde der Reiter: `src/routes/admin/(v2)/_components/verwaltungRahmen.css:78, 81` (Verwaltung), `src/lib/components/coach/CoachPortalShell.svelte:1116, 1123` (Portal) |
+| L63 | `--type-metric` | Stufe Titel (Yrsa 400), Zeilenhöhe 1 | `.kpi-value` in `src/routes/hr/+page.svelte:395` (`--fs-2xl`, unter ELANUM die Stufe Titel, `line-height: 1`) |
+| L68 | `--mono-font` | `ui-monospace,monospace` | `src/routes/admin/(v2)/users/_components/KontoZugang.svelte:346` |
+| L75 | `--label-color` | `--ink-2`: 7,2:1 auf Canvas, 7,5:1 auf Papier, mit mehr Kontrast Ink | Etiketten auf `--fs-micro`, unter ELANUM 15 px (`global.css:3682`) |
+
+**Hauptknopf (L11).** `.button` in `base.css` trug Verlauf und Schatten schon aus Tokens (`--ink`, `--ink-soft`, `--raised-button`, `--pressed-ink`). Neu stehen sie unter dem Namen ihrer Aufgabe, und `.button` nutzt diese Namen. Die App kann die Ebene mit Licht über dem Knopf nicht übernehmen, weil ihre Vorlagen den Hintergrund tauschen. Dafür gibt es `--button-fill-hover`: dieselben Farben mit 14 % Weiss gemischt, so wie die Ebene sie zeigt. Die App setzt heute im Verlauf `#34565A` statt `--ink-soft` (`#2E4B50`), beim Zeigen `#506E71` nach `#375256`. `#375256` ist genau Ink mit 14 % Licht, nur der helle Ton des Verlaufs weicht leicht ab. Mit den Tokens gilt der Wert des Pakets (Entscheid 1B vom 04.12.2026: bei Widerspruch gewinnt das Design-Repo).
+
+**Reiter (L62) und Kennzahl (L63).** Die Lückenliste nennt beide «kein Muster». Gebaut sind nur Tokens. Die Reiter der App sind schon die Mulde der Segmentleiste, `.segmented` nutzt jetzt `--segmented-inset` und `--radius-segmented`. Was bei mehr als vier Zielen gilt (Umbruch, Wischen, Einrasten), ist eine Frage der Form. Die Kennzahl berührt die Regel «keine Zähler, keine Scores» (Abschnitt Feinschliff): Sie gilt im Portal und in der Verwaltung, nie auf Seiten für Menschen, die sich selbst erkunden. Beide Formen gehen Chris als Frage mit Bild zu, bevor sie ins Paket kommen.
+
+**Etikett (L75).** Das Paket kennt keine Schrift unter 15 px, darum gibt es das Mikro-Etikett mit 3,6:1 hier nicht. `--label-color` benennt die Farbe der Etiketten; `.app-kicker` und `.app-card__kicker` nutzen weiter `--ink-2`, mit demselben Wert.
+
+### Namen in App und Paket
+
+Die App führt für dieselben Aufgaben eigene Namen. Sie bilden so ab (gelesen in `src/lib/styles/global.css`, Grundwerte ab Zeile 291, ELANUM-Block ab Zeile 3579). Die App-Dateien bleiben unverändert; wer eine Stelle anfasst, nimmt den Namen des Pakets.
+
+| App | Paket | Hinweis |
+|---|---|---|
+| `--sp-xs` bis `--sp-3xl` | `--space-1` bis `--space-16` | 4er-Raster in rem, die Zahl mal 4 ergibt Pixel |
+| `--fs-micro`, `--fs-xs`, `--fs-sm` | `--size-label` | 15 px, nichts ist kleiner |
+| `--fs-base` | `--size-body` | |
+| `--fs-lg` | `--size-heading` | |
+| `--fs-xl`, `--fs-2xl` | `--size-title` | |
+| `--z-nav`, `--z-sticky`, `--z-toast` | `--layer-nav`, `--layer-float` oder `--layer-head`, `--layer-toast` | Sheet, Dialog und ihr Hintergrund (`--z-sheet`, `--z-modal`, `--z-backdrop`) brauchen keine Ebene, sie liegen als `dialog` zuoberst |
+| `--control-size-min` | `--target` | 44 px |
+| `--radius-pill` | `--radius-round` | |
+| `--color-together` | `--gemeinsam` | neu in 5.4 |
+| `--button-primary-background`, `-hover-background`, `-active-background`, `-shadow` | `--button-fill`, `--button-fill-hover`, `--button-fill`, `--button-shadow` und `--button-shadow-pressed` | neu in 5.4 |
+| `--focus-width` | `--focus-width` | gleicher Name, in der App 2 px, das Theme setzt 3 px |
+| `--rose` | `--rose` | gleicher Name, anderer Wert: in der App unter ELANUM `--sterne-tief`, im Paket der Stopp `#D85BA9` des Spektrums |
+
+### Offen nach 5.4
+
+- Form der Reiter mit mehr als vier Zielen und der Kennzahl-Kachel: Frage an Chris mit Bild.
+- Die App ersetzt ihre Werte durch die neuen Tokens, sobald der Tag `v5.4.0` steht (Lücken L1, L2, L11, L62, L63, L68, L75 in `docs/elanum-migration.md`).
+
 ## Tagesbogen in «Dein Tag» (5.3)
 
 Anlass ist der Bau des Tagesbogens in der App (soulresonance.ch, Freigabe-Artefakt Runde 5, Chris Beyeler 24.11.2026, Punkt B7). Zeichner (`ElanumApp.dayArc`) und Aussehen des Bogens (`.day-arc*`) lagen schon im Paket, die Anordnung der Hauptfläche nur in `screens.css`. Die App hätte sie nachbauen müssen.

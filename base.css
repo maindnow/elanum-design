@@ -48,14 +48,14 @@ p,li,dd,figcaption{text-wrap:pretty}
 .button{
   position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:10px;
   min-height:var(--button-height);padding:14px 24px;border:0;border-radius:var(--radius-button);
-  background:var(--ink) linear-gradient(135deg,var(--ink-soft),var(--ink));color:var(--white);
+  background:var(--button-fill);color:var(--white);
   font:var(--type-label);font-weight:600;text-decoration:none;
-  box-shadow:var(--raised-button);
+  box-shadow:var(--button-shadow);
   transition:transform var(--motion-ui) var(--ease-out),box-shadow var(--motion-ui) var(--ease-out);
 }
 .button::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--white);opacity:0;transition:opacity var(--motion-ui) var(--ease-out)}
 /* Drücken antwortet sofort (90 ms), Loslassen läuft ruhig aus (180 ms). */
-.button:active{transform:translateY(1px) scale(.98);box-shadow:var(--pressed-ink);transition-duration:var(--motion-press)}
+.button:active{transform:translateY(1px) scale(.98);box-shadow:var(--button-shadow-pressed);transition-duration:var(--motion-press)}
 .button--secondary{background:var(--canvas);color:var(--ink);box-shadow:var(--raised-sm)}
 .button--secondary::before{background:var(--ink)}
 .button--secondary:active{box-shadow:var(--pressed)}
@@ -87,14 +87,14 @@ body[data-motion=off] .button__sign--busy,body[data-motion=off] .button__sign--d
   body:not([data-motion=off]) .button:not([aria-disabled=true]):hover{transform:translateY(-2px);box-shadow:var(--glow)}
   body:not([data-motion=off]) :is(.button--secondary,.button--danger):not([aria-disabled=true]):hover{box-shadow:var(--raised-sm),var(--glow)}
   /* Drücken schlägt Zeigen: dieselbe Stärke wie die Hover-Regeln, danach gesetzt. */
-  body:not([data-motion=off]) .button:not([aria-disabled=true]):active{transform:translateY(1px) scale(.98);box-shadow:var(--pressed-ink)}
+  body:not([data-motion=off]) .button:not([aria-disabled=true]):active{transform:translateY(1px) scale(.98);box-shadow:var(--button-shadow-pressed)}
   body:not([data-motion=off]) :is(.button--secondary,.button--danger):not([aria-disabled=true]):active{box-shadow:var(--pressed)}
   .segmented button:not([aria-pressed=true]):not([aria-selected=true]):hover{background:color-mix(in srgb,var(--white) 55%,transparent);color:var(--ink);box-shadow:var(--raised-sm)}
   .back-link:hover,.brand:hover{color:var(--sterne-tief)}
   .back-link:hover{background:var(--paper);text-decoration-thickness:2px}
 }
 
-.segmented{display:inline-flex;flex-wrap:wrap;gap:6px;padding:6px;border-radius:calc(var(--radius-control) + 6px);background:var(--canvas);box-shadow:var(--pressed)}
+.segmented{display:inline-flex;flex-wrap:wrap;gap:var(--segmented-inset);padding:var(--segmented-inset);border-radius:var(--radius-segmented);background:var(--canvas);box-shadow:var(--pressed)}
 .segmented button{min-height:var(--target);padding:10px 16px;border:0;border-radius:var(--radius-control);background:transparent;font:var(--type-label);color:var(--ink-2);transition:background var(--motion-ui) var(--ease-out),box-shadow var(--motion-ui) var(--ease-out),color var(--motion-ui) var(--ease-out)}
 .segmented button[aria-pressed=true],.segmented button[aria-selected=true]{background:var(--paper);color:var(--ink);font-weight:600;box-shadow:var(--raised-sm)}
 .segmented button:not([aria-pressed=true]):not([aria-selected=true]):active{box-shadow:var(--pressed);transition-duration:var(--motion-press)}
