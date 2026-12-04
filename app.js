@@ -220,6 +220,40 @@ $$('[data-status-pick]').forEach(button => button.addEventListener('click', () =
   document.dispatchEvent(new CustomEvent('elanum:status', { detail: { element: demo } }));
 }));
 
+/* Reiter der Verwaltung (.segmented--wischbar): sechs Ziele, ein Bereich darunter. Die Kennzahlen öffnen ihren Reiter.
+   Den aktiven Reiter im Blick hält assets/segmented.js. */
+const REITER_TEXT = {
+  'reiter-uebersicht': 'Alles, was heute Aufmerksamkeit braucht, auf einen Blick.',
+  'reiter-konten': '1’284 Konten sind aktiv, sechs davon seit dieser Woche.',
+  'reiter-onboarding': 'Drei Menschen warten auf den Start. Der älteste Eintrag ist vier Tage alt.',
+  'reiter-coaches': 'Zwölf Coaches sind diese Woche erreichbar.',
+  'reiter-zahlungen': 'Eine Rechnung ist seit 30 Tagen offen.',
+  'reiter-meldungen': 'Zwei Meldungen sind noch ohne Antwort.'
+};
+const reiter = $$('[role=tab][aria-controls=reiterPanel]');
+function waehleReiter(tab) {
+  reiter.forEach(item => { const aktiv = item === tab; item.setAttribute('aria-selected', String(aktiv)); item.tabIndex = aktiv ? 0 : -1; });
+  const panel = $('#reiterPanel');
+  panel.setAttribute('aria-labelledby', tab.id); panel.textContent = REITER_TEXT[tab.id];
+}
+reiter.forEach((tab, index) => {
+  tab.addEventListener('click', () => waehleReiter(tab));
+  tab.addEventListener('keydown', event => {
+    let next;
+    if (event.key === 'ArrowRight') next = (index + 1) % reiter.length;
+    else if (event.key === 'ArrowLeft') next = (index + reiter.length - 1) % reiter.length;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = reiter.length - 1;
+    else return;
+    event.preventDefault(); reiter[next].focus(); waehleReiter(reiter[next]);
+  });
+});
+$$('.kennzahl[data-reiter]').forEach(link => link.addEventListener('click', event => {
+  const tab = $('#' + link.dataset.reiter);
+  if (!tab) return;
+  event.preventDefault(); waehleReiter(tab); tab.focus();
+}));
+
 /* ---------- 09 Produkt ---------- */
 window.ElanumUmfeld.mount($('[data-umfeld]'), { link: 'components/beziehungsraum/', heading: 'h3' });
 const tabs = $$('.product-tab');

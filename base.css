@@ -98,6 +98,33 @@ body[data-motion=off] .button__sign--busy,body[data-motion=off] .button__sign--d
 .segmented button{min-height:var(--target);padding:10px 16px;border:0;border-radius:var(--radius-control);background:transparent;font:var(--type-label);color:var(--ink-2);transition:background var(--motion-ui) var(--ease-out),box-shadow var(--motion-ui) var(--ease-out),color var(--motion-ui) var(--ease-out)}
 .segmented button[aria-pressed=true],.segmented button[aria-selected=true]{background:var(--paper);color:var(--ink);font-weight:600;box-shadow:var(--raised-sm)}
 .segmented button:not([aria-pressed=true]):not([aria-selected=true]):active{box-shadow:var(--pressed);transition-duration:var(--motion-press)}
+/* Wischbar: Reiter mit mehr als vier Zielen (Lücke L62, App-Frage 249 a vom 19.10.2026). Eine Zeile in der Mulde,
+   waagrecht wischbar, rastet am Anfang eines Reiters ein, bricht nie um. Passt alles hinein, steht sie wie .segmented,
+   denn sie ist nur so breit wie ihr Inhalt. assets/segmented.js holt den aktiven Reiter beim Laden in den Blick und setzt
+   --fade-l und --fade-r: ein weicher Rand auf der Seite, wo es weitergeht. Der Innenabstand von 6 px lässt dem Fokusring
+   (3 px plus 2 px Abstand) Platz, scroll-padding hält den eingerasteten Reiter aus dem weichen Rand. */
+.segmented--wischbar{display:inline-flex;flex-wrap:nowrap;justify-self:start;max-width:100%;min-width:0;box-sizing:border-box;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--space-8);scrollbar-width:none;
+  --fade-l:0px;--fade-r:0px;-webkit-mask-image:linear-gradient(90deg,transparent 0,var(--ink) var(--fade-l),var(--ink) calc(100% - var(--fade-r)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,var(--ink) var(--fade-l),var(--ink) calc(100% - var(--fade-r)),transparent 100%)}
+.segmented--wischbar::-webkit-scrollbar{display:none}
+.segmented--wischbar button{flex:0 0 auto;min-width:var(--target);white-space:nowrap;scroll-snap-align:start}
+.segmented--wischbar button:focus-visible{outline-offset:2px}
+
+/* ---------- Kennzahl ----------
+   Nur im Portal (Coach, HR) und in der Verwaltung, nie auf Seiten für Menschen, die sich selbst erkunden: dort gilt
+   «keine Zähler, keine Scores». Etikett, Zahl, Satz. Alle Kacheln sehen gleich aus, die wichtigste steht zuerst
+   (Entscheid Chris Beyeler 04.12.2026, «A A», Lücke L63). Als Link ist die ganze Karte antippbar und hebt sich wie
+   die Karten der App. .kennzahlen ordnet mehrere Kacheln im Raster, jede mindestens 13 rem breit. */
+.kennzahlen{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:var(--space-4);margin:0;padding:0;list-style:none}
+.kennzahl{position:relative;display:grid;gap:var(--space-2);align-content:start;min-width:0;height:100%;box-sizing:border-box;padding:var(--space-6);border-radius:var(--radius-surface);background:var(--paper);box-shadow:var(--raised-sm);color:var(--ink);text-decoration:none}
+.kennzahl__etikett{font:var(--type-label);color:var(--label-color)}
+.kennzahl__zahl{font:var(--type-metric);font-variant-numeric:tabular-nums;color:var(--ink)}
+.kennzahl__satz{font:var(--type-body);color:var(--ink-2);text-wrap:pretty}
+a.kennzahl{transition:transform var(--motion-ui) var(--ease-out),box-shadow var(--motion-ui) var(--ease-out)}
+a.kennzahl:active{transform:scale(.985);transition-duration:var(--motion-press)}
+@media(hover:hover) and (pointer:fine){
+  a.kennzahl:hover{box-shadow:var(--raised-sm),var(--glow)}
+  body:not([data-motion=off]) a.kennzahl:hover{transform:translateY(-3px)}
+}
 
 /* ---------- Status ----------
    Kräftige Rollenfarbe, Balken, gefülltes Zeichen und Text. */
@@ -237,7 +264,8 @@ input[type=range]:focus-visible::-moz-range-thumb{box-shadow:var(--glow-thumb)}
   .button{border:1px solid ButtonText}
   .button:disabled{border-color:GrayText;color:GrayText;opacity:1}
   .button::before,.button::after,.glow-edge::after{display:none}
-  :where(.segmented,.field,.status,.element-chip){outline:1px solid CanvasText;outline-offset:-1px}
+  :where(.segmented,.field,.status,.element-chip,.kennzahl){outline:1px solid CanvasText;outline-offset:-1px}
+  .segmented--wischbar{-webkit-mask-image:none;mask-image:none}
   .field:has([aria-invalid=true]){outline-width:3px}
   .field:focus-within{outline:3px solid Highlight;outline-offset:2px}
   .segmented button:is([aria-pressed=true],[aria-selected=true]){forced-color-adjust:none;background:Highlight;color:HighlightText;box-shadow:none}

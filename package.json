@@ -27,6 +27,7 @@
     "assets/fonts/",
     "assets/boot.js",
     "assets/button.js",
+    "assets/segmented.js",
     "assets/motion.js",
     "assets/glossar.js",
     "assets/vendor/gsap/",
