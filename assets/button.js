@@ -1,5 +1,5 @@
 /* ============================================================
-   ELANUM Button 4.13 · Antwort am Ort der Handlung
+   ELANUM Button 5.4 · Antwort am Ort der Handlung
    Wer etwas speichert oder sendet, sieht drei Zustände am selben
    Knopf: Ruhe, läuft, bestätigt. Darstellung in base.css.
 

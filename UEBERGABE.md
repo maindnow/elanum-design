@@ -1,6 +1,6 @@
 # Übergabe: ELANUM Gestaltungsatlas
 
-Stand 16. November 2026. Auf `main` steht **Atlas 4.13** (PR #22 «Feinschliff» und PR #23 sind gemergt, Paket `@elanum/design` 4.13.0). Mit PR #24 kommt **Atlas 5.0** (Paket 5.0.0): Beziehungsraum und Umfeld sind neu gefasst, das ist eine Hauptversion, und die App muss ihre zwei Bausteine nachbauen (Abschnitt «Atlas 5.0 in die App holen»). Die Tags `v4.11.0`, `v4.11.1` und `v4.13.0` fehlen noch, der letzte Tag ist `v4.10.0`; `v4.12.0` gibt es als eigenen Stand auf `main` nicht. Die App nutzt `v4.10.0`. Mergen darf nur Tris (`CLAUDE.md`, «Mergen»). Diese Datei fasst alles zusammen, was es zum Weiterarbeiten braucht, auch Entscheide, die bisher nur in Gesprächen mit Claude standen.
+Stand 5. Dezember 2026. Auf `main` steht **Atlas 5.4** (Paket `@elanum/design` 5.4.0, PR #32 gemergt). Atlas 5.0 ist die Hauptversion mit neuem Beziehungsraum und Umfeld; die App hat ihre zwei Bausteine nachzubauen (Abschnitt «Atlas 5.0 in die App holen»). Auf GitHub fehlen die Tags `v4.11.0`, `v4.11.1`, `v4.13.0` und `v5.4.0`; der Push aus der Claude-Session wurde mit HTTP 403 abgelehnt. Vorhanden sind die Tags bis `v5.3.1`. Laut Stand 16.11.2026 nutzt die App `v4.10.0`. Mergen darf nur Tris (`CLAUDE.md`, «Mergen»). Diese Datei fasst alles zusammen, was es zum Weiterarbeiten braucht, auch Entscheide, die bisher nur in Gesprächen mit Claude standen.
 
 **Nachtrag 21. November 2026:** Atlas 5.0 ist auf `main`, der Tag `v5.0.0` steht, die App zeigt in soulresonance.ch PR #81 darauf. Der Entwurfs-PR «Resonanzrad, zweite Runde» bringt **Atlas 5.1** (Paket 5.1.0): Kernsatz am Telefon, «Mehr lesen», zugeklappte Liste, Blatt in zwei Stufen, kleinere Mitte, Tablet hochkant. Nach dem Merge der Tag `v5.1.0`. Offen dazu: `DESIGN-NOTES.md`, „Offen nach 5.1“.
 
@@ -12,7 +12,7 @@ Stand 16. November 2026. Auf `main` steht **Atlas 4.13** (PR #22 «Feinschliff»
 
 **Nachtrag 27. November 2026:** Der Entwurfs-PR «Statusform ohne Balken» bringt **5.3.1** (Patch): `.status` in `base.css` verliert den 4-px-Balken am linken Rand und die ungleichen Radien, die Fläche trägt rundum `--radius-button`. Zeichen im Kreis, Label und Hauchfläche der Rolle bleiben und tragen die Bedeutung. Entscheid Chris Beyeler, 27.11.2026: keine einseitigen Balken, an keiner Stelle. Im Paket war `.status` die einzige Stelle (gemessen mit `grep` über alle CSS-Dateien). Die App zieht in soulresonance.ch PR 128 nach und hebt dort den Entscheid vom 12.11.2026 auf, der den Balken als Ausnahme erlaubte.
 
-**Nachtrag 4. Dezember 2026:** Der Tag `v5.3.1` steht. Der Entwurfs-PR «Lücken der App als Tokens» bringt **5.4.0** (Minor, nur neue Tokens): `--gemeinsam` (L1, L2), `--button-fill`, `--button-fill-hover`, `--button-shadow`, `--button-shadow-pressed` (L11), `--segmented-inset`, `--radius-segmented` (L62), `--type-metric` (L63), `--mono-font` (L68), `--label-color` (L75). Anlass: Entscheid Chris Beyeler 04.12.2026, Punkt 6A («Lücken ins Design-Repo»). Dazu die Abbildung der App-Namen auf die Paket-Namen. Im selben PR zwei Muster in `base.css`, deren Form Chris am 04.12.2026 entschieden hat: `.segmented--wischbar` mit `assets/segmented.js` für Reiter mit mehr als vier Zielen (L62, App-Frage 249 a vom 19.10.2026) und die Kennzahl-Kachel `.kennzahl` im Raster `.kennzahlen` (L63, Antwort «A A»: Etikett, Zahl, Satz; alle Kacheln gleich, die wichtigste zuerst; nur Portal und Verwaltung). Nach dem Merge der Tag `v5.4.0`. Alles in `DESIGN-NOTES.md`, „Lücken der App als Tokens (5.4)“.
+**Nachtrag 4. Dezember 2026:** Der Tag `v5.3.1` steht. PR #32 «Lücken der App als Tokens» ist gemergt und bringt **5.4.0** (Minor, nur neue Tokens): `--gemeinsam` (L1, L2), `--button-fill`, `--button-fill-hover`, `--button-shadow`, `--button-shadow-pressed` (L11), `--segmented-inset`, `--radius-segmented` (L62), `--type-metric` (L63), `--mono-font` (L68), `--label-color` (L75). Anlass: Entscheid Chris Beyeler 04.12.2026, Punkt 6A («Lücken ins Design-Repo»). Dazu die Abbildung der App-Namen auf die Paket-Namen. Im selben PR zwei Muster in `base.css`, deren Form Chris am 04.12.2026 entschieden hat: `.segmented--wischbar` mit `assets/segmented.js` für Reiter mit mehr als vier Zielen (L62, App-Frage 249 a vom 19.10.2026) und die Kennzahl-Kachel `.kennzahl` im Raster `.kennzahlen` (L63, Antwort «A A»: Etikett, Zahl, Satz; alle Kacheln gleich, die wichtigste zuerst; nur Portal und Verwaltung). Tag `v5.4.0` auf den Merge `72e8aec` noch offen. Alles in `DESIGN-NOTES.md`, „Lücken der App als Tokens (5.4)“.
 
 ## In zwei Minuten
 
@@ -42,7 +42,7 @@ git log --oneline -1
 
 ## Offen
 
-1. **Tags setzen:** `v4.11.0` auf den Merge von PR #18 (`2f6776f`), `v4.11.1` auf den Merge von PR #21 (`b2e2114`), `v4.13.0` nach dem Merge des PR «Feinschliff», je mit der Vorlage in `CLAUDE.md`. Danach die App auf den neuesten Tag anheben (Abschnitt „In der App“).
+1. **Tags setzen (offen):** `v4.11.0` auf `2f6776f` (PR #18), `v4.11.1` auf `b2e2114` (PR #21), `v4.13.0` auf `ab6a914` (PR #22 «Feinschliff»), `v5.4.0` auf `72e8aec` (PR #32). Die Tags sind geprüft: die `package.json` an diesen Commits trägt die passende Version. Setzen mit der Vorlage in `CLAUDE.md` oder per `git tag` und `git push origin <tag>`. Die Claude-Session bekam beim Push HTTP 403. Danach die App auf den neuesten Tag anheben (Abschnitt „In der App“).
 1b. **Reife 4.13, offene Entscheide:** Abstände der Bausteine ins 4er-Raster (170 Stellen), Lesespalte 62ch oder 56ch, Karte «Wo es schwingt» hell wie in der App (L36), Sheet am Computer in der Mitte wie in der App (L52). Liste in `DESIGN-NOTES.md`, „Reife (4.13)“.
 1a. **Feinschliff 4.12, offene Punkte:** grösste Schrift noch mehrfach auf Ich und Aktivitäten, feste Farben in den Skripten der Bausteine, Wörter am Button ohne Glossar-Freigabe. Liste in `DESIGN-NOTES.md`, „Feinschliff (4.12)“.
 1. **PR #24 (Atlas 5.0):** Tris prüft und mergt, danach der Tag `v5.0.0` mit der Vorlage in `CLAUDE.md`. Die App springt von `v4.10.0` direkt auf `v5.0.0`, sofern sie 4.13 nicht vorher einzeln holt.
@@ -115,11 +115,16 @@ Gelesen im App-Repo am 16. November 2026 (`main`, Commit `4f9662fc`). Die App ba
 | 4.8 | „Sterne & Ursprung“ statt „Grundtöne“ (Code `sterne`), Resonanz ohne „Das Leitthema:“, Server ohne Cache. Paket 4.8.0, Tag `v4.8.0` |
 | 4.9 | Das Zeichen bewegt sich, seine Form steht: Zeichenaufbau und Lichtlauf, Baustein `components/zeichen/`. Tag `v4.9.0` |
 | 4.10 | ELANUM als App, mobile zuerst: App-Rahmen `components/app/`, acht Screens, Kapitel „In der App“. Tag `v4.10.0` |
-| 4.11 | Fliesstext: Aussagen mit ihrer Quelle, Quellenkarte „Woher kommt diese Aussage?“, Baustein `components/fliesstext/`, im Atlas und auf Heute. PR #18 gemergt, Tag `v4.11.0` fehlt noch |
-| 4.11.1 | Das Resonanzrad steht still. PR #21 gemergt, Tag `v4.11.1` fehlt noch |
+| 4.11 | Fliesstext: Aussagen mit ihrer Quelle, Quellenkarte „Woher kommt diese Aussage?“, Baustein `components/fliesstext/`, im Atlas und auf Heute. PR #18 gemergt, Tag `v4.11.0` offen |
+| 4.11.1 | Das Resonanzrad steht still. PR #21 gemergt, Tag `v4.11.1` offen |
 | 4.12 | Feinschliff: zwei Kurven und fünf Dauern als Tokens, ein Ort im Atemtakt je Screen, Schliessen mit Übergang, Button mit «läuft» und «bestätigt», jeder Wert mit Namen, `tools/token-check.js`. Kein eigener Tag, geht in 4.13 auf |
-| 4.13 | Reife: Schrift in rem, Abstände, Trefferfläche, Fokus und Ebenen als Tokens, Kante der Felder, ausgeglichener Umbruch, Antwort auf Druck überall, Kontrastmodus des Systems, `.button--compact`, `.button--danger`, `tokens.json`, `tools/regel-messung.js`. Schliesst die Lücken L7, L8, L9, L11, L35, L41, L53, L55 der App. Tag `v4.13.0` nach dem Merge |
-| 5.0 | Beziehungsraum und Umfeld neu, ohne Regler lesbar: Abstand, Platz um jeden, Feld um beide; Umfeld in Gruppen nach Art, Linien um den Kreis, Karte mit Pfeilen, Filter auf dem Telefon. Enthält 4.11.2 (Seitentitel bei 320 px). PR #24, Tag `v5.0.0` nach dem Merge |
+| 4.13 | Reife: Schrift in rem, Abstände, Trefferfläche, Fokus und Ebenen als Tokens, Kante der Felder, ausgeglichener Umbruch, Antwort auf Druck überall, Kontrastmodus des Systems, `.button--compact`, `.button--danger`, `tokens.json`, `tools/regel-messung.js`. Schliesst die Lücken L7, L8, L9, L11, L35, L41, L53, L55 der App. Tag `v4.13.0` offen (Merge `ab6a914`) |
+| 5.0 | Beziehungsraum und Umfeld neu, ohne Regler lesbar: Abstand, Platz um jeden, Feld um beide; Umfeld in Gruppen nach Art, Linien um den Kreis, Karte mit Pfeilen, Filter auf dem Telefon. Enthält 4.11.2 (Seitentitel bei 320 px). PR #24, Tag `v5.0.0` gesetzt |
+| 5.1 | Resonanzrad, zweite Runde: Kernsatz am Telefon, «Mehr lesen», Liste zugeklappt, Blatt in zwei Stufen. Tag `v5.1.0` gesetzt |
+| 5.1.1 | Heute folgt der Überarbeitung in der App: Stimme, Karte «Für deinen Tag». Tag `v5.1.1` gesetzt |
+| 5.2 / 5.2.1 | Screen Astrologie, lange Lesefläche; Wortlaut nach Entscheid Chris. Tags `v5.2.0` und `v5.2.1` gesetzt |
+| 5.3 / 5.3.1 | Anordnung «Dein Tag» mit Tagesbogen ins Paket; Statusform ohne Balken. Tags `v5.3.0` und `v5.3.1` gesetzt |
+| 5.4 | Lücken der App als Tokens, Reiter wischbar, Kennzahl-Kachel. PR #32 gemergt, Tag `v5.4.0` offen |
 
 Das Glossar trägt die Version 5.0.
 
