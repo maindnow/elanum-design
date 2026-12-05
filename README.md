@@ -1,4 +1,4 @@
-# ELANUM Gestaltungsatlas 5.1
+# ELANUM Gestaltungsatlas 5.4
 
 ![Gestaltungsatlas: Einstieg mit dem ELANUM-Zeichen im Goldenen Schnitt](docs/screenshots/atlas-desktop.png)
 
@@ -111,7 +111,7 @@ In der `package.json` der App:
 
 ```json
 "dependencies": {
-  "@elanum/design": "github:maindnow/elanum-design#v5.1.1"
+  "@elanum/design": "github:maindnow/elanum-design#v5.4.0"
 }
 ```
 

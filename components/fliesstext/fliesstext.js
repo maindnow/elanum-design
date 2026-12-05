@@ -1,5 +1,5 @@
 /* ============================================================
-   ELANUM Fliesstext 4.11
+   ELANUM Fliesstext 5.4
    Ein gesetzter Text, der zu einem Menschen spricht. Kernaussagen sind
    leise unterstrichen. Am Ende jeder Aussage steht für jedes Element,
    aus dem sie stammt, eine runde Quelle mit dessen Icon. Antippen
