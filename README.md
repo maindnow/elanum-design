@@ -85,6 +85,7 @@ Kein Paketmanager, Build oder Backend erforderlich. Schriften und SVG-Assets lie
 | [assets/boot.js](assets/boot.js) | Versteck-Guard, Schriften unter `file://`, GSAP nach dem ersten Paint |
 | [assets/motion.js](assets/motion.js) | Alle Bewegung, deklarativ über `data-anim` |
 | [assets/button.js](assets/button.js) | Antwort am Ort der Handlung: der Button mit den Zuständen «läuft» und «bestätigt» |
+| [assets/segmented.js](assets/segmented.js) | Wischbare Segmentleiste (`.segmented--wischbar`): aktiver Reiter im Blick, weicher Rand, wo es weitergeht |
 | [assets/vendor/gsap/](assets/vendor/gsap/) | GSAP 3.15 lokal, mit Lizenzhinweis |
 | [tools/embed-fonts.py](tools/embed-fonts.py) | Erzeugt `assets/fonts/fonts-embedded.css` neu |
 | [tools/build_logo_circles.py](tools/build_logo_circles.py) | Erzeugt das ELANUM-Zeichen im Goldenen Schnitt (Ink, Spektrum, Blueprint) und die Konstruktion für den Zeichenaufbau in `components/zeichen/zeichen.js`, prüft Knicke; mit `--masks` die Relief-Maske. Nur Python-Standardbibliothek |
@@ -127,6 +128,7 @@ Ausgeliefert wird nur, was die App braucht (`files` in [package.json](package.js
 | `assets/fonts/` | Albert Sans und Yrsa mit OFL-Lizenzen, dazu die eingebetteten Schriften für `file://` |
 | `assets/boot.js`, `assets/motion.js`, `assets/vendor/gsap/` | Bewegung, GSAP mit Lizenzhinweis |
 | `assets/button.js` | Button mit den Zuständen «läuft» und «bestätigt» |
+| `assets/segmented.js` | Reiter mit mehr als vier Zielen: hält in `.segmented--wischbar` den aktiven Reiter im Blick |
 | `assets/glossar.js`, `GLOSSAR.md` | Glossar |
 
 Atlas (`index.html`, `style.css`, `app.js`), die Demoseiten der Bausteine (`index.html`, `page.css`, `page.js`, `weg.css`), die App-Screens mit ihren Daten (`components/app/*.html`, `screens.css`, `screens.js`, `vorschau.*`), frühere Fassungen des Zeichens, `docs/` und `tools/` bleiben im Repository, aber ausserhalb des Pakets.
@@ -385,6 +387,33 @@ ElanumButton.commit(button, () => fetch('/api/notiz', { method: 'POST', body }),
 
 Die Wörter stehen auch als `data-busy` und `data-done` am Knopf. «läuft» erscheint erst nach 300 ms und bleibt dann mindestens 400 ms, trägt `aria-busy` und wird angesagt. Nach 2,4 s kehrt der Knopf zur Ruhe zurück (`back: 0` lässt ihn bestätigt stehen). Solange er nicht in Ruhe ist, löst ein Klick nichts aus.
 
+**Reiter mit mehr als vier Zielen** · `.segmented--wischbar` in `base.css`, `assets/segmented.js` · `window.ElanumSegmented`
+
+Am Telefon eine Zeile in der Mulde, waagrecht wischbar, jeder Reiter rastet ein. Passt alles hinein, steht die Leiste wie jede Segmentleiste. Das Skript montiert beim Laden jede `.segmented--wischbar` von selbst, holt den aktiven Reiter (`aria-selected`, `aria-pressed` oder `aria-current`) in den Blick und setzt den weichen Rand. Für Leisten, die später erscheinen, und nach einem Wechsel ohne Klick:
+
+```html
+<div class="segmented segmented--wischbar" role="tablist" aria-label="Bereiche der Verwaltung">
+  <button role="tab" aria-selected="false" tabindex="-1">Übersicht</button>
+  …
+  <button role="tab" aria-selected="true" tabindex="0">Zahlungen</button>
+</div>
+```
+
+```js
+ElanumSegmented.mount(leiste);    // eine neue Leiste
+ElanumSegmented.zeigen(leiste);   // den aktiven Reiter neu in den Blick holen
+```
+
+**Kennzahl** · `.kennzahlen`, `.kennzahl` in `base.css` · nur Portal (Coach, HR) und Verwaltung
+
+Etikett, Zahl, Satz. Alle Kacheln sehen gleich aus, die wichtigste steht zuerst. Nie auf Seiten für Menschen, die sich selbst erkunden (keine Zähler, keine Scores).
+
+```html
+<ul class="kennzahlen">
+  <li><a class="kennzahl" href="/admin/onboarding"><span class="kennzahl__etikett">Onboarding</span><span class="kennzahl__zahl">3</span><span class="kennzahl__satz">Menschen warten auf den Start.</span></a></li>
+</ul>
+```
+
 **Bewegung** · `assets/boot.js`, `assets/motion.js` · Ereignisse auf `document`
 
 Das Markup sagt mit `data-anim`, was sich bewegt: `hero`, `title`, `reveal`, `stagger`, `ramp`, `beziehung`, `resonanzrad`, `umfeld`, `track`. Reduzierte Bewegung gilt von selbst. `motion.js` hört auf drei Ereignisse:
@@ -438,6 +467,8 @@ Zusätzlich im Browser, für den Atlas und jede Seite unter `components/`:
 - Assets: keine fehlenden Dateien oder Konsolenfehler, auch unter `file://`.
 
 ## Stand und Historie
+
+5.4 nimmt sieben Lücken der App als Tokens ins Paket (Chris Beyeler 04.12.2026): `--gemeinsam` für «gemeinsam» in Paar-Ansichten, die Werte des Hauptknopfs unter eigenem Namen (`--button-fill`, `--button-fill-hover`, `--button-shadow`, `--button-shadow-pressed`), die Mulde der Segmentleiste und der Reiter (`--segmented-inset`, `--radius-segmented`), die Kennzahl (`--type-metric`), Monospace (`--mono-font`) und die Farbe der Etiketten (`--label-color`). Dazu zwei Muster in `base.css`, entschieden von Chris am 04.12.2026: Reiter mit mehr als vier Zielen als wischbare Segmentleiste (`.segmented--wischbar`, `assets/segmented.js`) und die Kennzahl-Kachel (`.kennzahl`, `.kennzahlen`) nur für Portal und Verwaltung. Im Atlas im Kapitel Bedienung. Einzelheiten und die Namen der App in `DESIGN-NOTES.md`, „Lücken der App als Tokens (5.4)“.
 
 5.3 nimmt die Anordnung von «Dein Tag» mit Tagesbogen ins Paket (Chris Beyeler 24.11.2026, App soulresonance.ch Runde 5 B7): `.day`, `.day__top`, `.day__intro`, `.day__phase`, `.day__arc` und der Container `.heute-main` stehen jetzt in `app.css`. Werte und Aussehen bleiben gleich. Einzelheiten in `DESIGN-NOTES.md`, „Tagesbogen in «Dein Tag» (5.3)“.
 

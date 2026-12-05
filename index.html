@@ -289,6 +289,29 @@
       <div class="segmented" role="group" aria-label="Statusbeispiel wählen"><button class="glow-edge" data-status-pick="info" aria-pressed="true">Info</button><button class="glow-edge" data-status-pick="hint" aria-pressed="false">Hinweis</button><button class="glow-edge" data-status-pick="error" aria-pressed="false">Fehler</button><button class="glow-edge" data-status-pick="success" aria-pressed="false">Erfolg</button></div>
       <div class="status" id="statusDemo" data-role="info" role="status"><span class="status__sign" aria-hidden="true">i</span><div><strong class="status__title">Info</strong><p class="status__text">Deine Angaben kannst du später ergänzen.</p></div></div>
     </div>
+    <div class="component component--weit">
+      <h3>Kennzahlen im Portal</h3>
+      <ul class="kennzahlen" aria-label="Verwaltung, Stand heute">
+        <li><a class="kennzahl" href="#reiter-onboarding" data-reiter="reiter-onboarding"><span class="kennzahl__etikett">Onboarding</span><span class="kennzahl__zahl">3</span><span class="kennzahl__satz">Menschen warten auf den Start.</span></a></li>
+        <li><a class="kennzahl" href="#reiter-meldungen" data-reiter="reiter-meldungen"><span class="kennzahl__etikett">Meldungen</span><span class="kennzahl__zahl">2</span><span class="kennzahl__satz">Meldungen sind noch ohne Antwort.</span></a></li>
+        <li><a class="kennzahl" href="#reiter-zahlungen" data-reiter="reiter-zahlungen"><span class="kennzahl__etikett">Zahlungen</span><span class="kennzahl__zahl">1</span><span class="kennzahl__satz">Rechnung ist seit 30 Tagen offen.</span></a></li>
+        <li><a class="kennzahl" href="#reiter-konten" data-reiter="reiter-konten"><span class="kennzahl__etikett">Konten</span><span class="kennzahl__zahl">1’284</span><span class="kennzahl__satz">Konten sind aktiv.</span></a></li>
+      </ul>
+      <p class="secondary">Nur im Portal und in der Verwaltung, nie auf Seiten für Menschen, die sich selbst erkunden. Alle Kacheln sehen gleich aus, die wichtigste steht zuerst. Die ganze Karte öffnet ihren Bereich.</p>
+    </div>
+    <div class="component component--weit">
+      <h3>Viele Ziele, eine Zeile</h3>
+      <div class="segmented segmented--wischbar" role="tablist" aria-label="Bereiche der Verwaltung">
+        <button class="glow-edge" id="reiter-uebersicht" role="tab" aria-selected="false" aria-controls="reiterPanel" tabindex="-1">Übersicht</button>
+        <button class="glow-edge" id="reiter-konten" role="tab" aria-selected="false" aria-controls="reiterPanel" tabindex="-1">Konten</button>
+        <button class="glow-edge" id="reiter-onboarding" role="tab" aria-selected="false" aria-controls="reiterPanel" tabindex="-1">Onboarding</button>
+        <button class="glow-edge" id="reiter-coaches" role="tab" aria-selected="false" aria-controls="reiterPanel" tabindex="-1">Coaches</button>
+        <button class="glow-edge" id="reiter-zahlungen" role="tab" aria-selected="true" aria-controls="reiterPanel" tabindex="0">Zahlungen</button>
+        <button class="glow-edge" id="reiter-meldungen" role="tab" aria-selected="false" aria-controls="reiterPanel" tabindex="-1">Meldungen</button>
+      </div>
+      <p class="reiter-panel" id="reiterPanel" role="tabpanel" aria-labelledby="reiter-zahlungen">Eine Rechnung ist seit 30 Tagen offen.</p>
+      <p class="secondary">Ab fünf Zielen steht am Telefon eine Zeile in der Mulde. Sie ist waagrecht wischbar, jeder Reiter rastet ein, der aktive steht beim Laden im Blick. Passt alles hinein, steht sie wie jede Segmentleiste.</p>
+    </div>
   </div>
 </section>
 
@@ -555,6 +578,7 @@
 <script src="components/app/vorschau.js"></script>
 <script src="assets/glossar.js"></script>
 <script src="assets/button.js"></script>
+<script src="assets/segmented.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
