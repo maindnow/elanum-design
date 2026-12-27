@@ -1,5 +1,5 @@
 /* ============================================================
-   ELANUM App-Rahmen 5.4
+   ELANUM App-Rahmen 6.0
    Navigation, Kopf und Sheet für jede Seite der App. Mobile zuerst.
 
    NAVIGATION
@@ -13,7 +13,7 @@
            baut Navigation und Menü, verbindet Kopf und Sheets.
          ElanumApp.nav(el, opts)       nur die Navigation
          ElanumApp.sheet(dialog)       gibt { open(trigger), close() }
-         ElanumApp.dayArc(el, { now, stations, from, to })  Tagesbogen
+         ElanumApp.dayArc(el, { now, from, to })  Tagesbogen
          ElanumApp.kosmen, icons, iconSvg(id)
    Das ELANUM-Zeichen in Navigation und Kopf kommt aus dem Baustein
    components/zeichen (zeichen.css, zeichen.js, vor app.js laden).
@@ -210,32 +210,30 @@
 
   /* ---------- Tagesbogen ----------
      Der Tag als offener Kreis, die Öffnung unten ist die Nacht. Bis jetzt
-     führt die Verbindung im Markenspektrum, danach bleibt der Bogen offen.
-     Stationen sind Knoten, jetzt ist ein Ring, der im Atemtakt glüht.
+     liegt violetter Sand, danach bleibt der Bogen offen. Jetzt ist ein Ring.
+     Die Momente des Tages stehen in der Tageslinie, nicht auf dem Bogen.
      Auf der Hauptfläche (.app-hero), hell oder dunkel. Rein darstellend:
      die Zeiten stehen daneben als Text und in der Tageslinie. */
-  var arcCount = 0;
   function dayArc(el, opts) {
     opts = opts || {};
     var from = opts.from == null ? 6 : opts.from, to = opts.to == null ? 24 : opts.to;
     var hours = function (t) { var p = String(t).split(':'); return +p[0] + (+p[1] || 0) / 60; };
-    var C = 120, R = 92, START = 205, SPAN = 310;                       /* Öffnung unten: 155° bis 205° */
+    var C = 120, R = 92, START = 216, SPAN = 286;                       /* Öffnung unten: 142° bis 216° */
     var ang = function (t) { return START + Math.max(0, Math.min(1, (hours(t) - from) / (to - from))) * SPAN; };
     var pt = function (a) { var r = a * Math.PI / 180; return [(C + R * Math.sin(r)).toFixed(2), (C - R * Math.cos(r)).toFixed(2)]; };
     var arc = function (a0, a1) { var p0 = pt(a0), p1 = pt(a1); return 'M' + p0.join(' ') + ' A' + R + ' ' + R + ' 0 ' + (a1 - a0 > 180 ? 1 : 0) + ' 1 ' + p1.join(' '); };
-    var now = opts.now || '12:00', aNow = ang(now), pNow = pt(aNow), p0 = pt(START), id = 'day-arc-' + (++arcCount);
+    var now = opts.now || '12:00', aNow = ang(now), pNow = pt(aNow);
+    /* Ein Satz im Kreis (div.day-arc__satz) bleibt stehen und ersetzt die Zeit in der Mitte. */
+    var satz = el.querySelector('.day-arc__satz');
     el.classList.add('day-arc');
-    el.innerHTML = '<svg viewBox="0 0 240 240" aria-hidden="true" focusable="false"><defs><linearGradient id="' + id + '" gradientUnits="userSpaceOnUse" x1="' + p0[0] + '" y1="' + p0[1] + '" x2="' + pNow[0] + '" y2="' + pNow[1] + '">' +
-        '<stop stop-color="#6756D9"/><stop offset=".55" stop-color="#9466DF"/><stop offset="1" stop-color="#D85BA9"/></linearGradient></defs>' +
-      '<circle class="day-arc__disc" cx="' + C + '" cy="' + C + '" r="70"/>' +
+    el.innerHTML = '<svg viewBox="0 0 240 240" aria-hidden="true" focusable="false">' +
       '<g class="day-arc__ring">' +
         '<path class="day-arc__open" d="' + arc(aNow, START + SPAN) + '"/>' +
-        '<path class="day-arc__done" pathLength="1" stroke="url(#' + id + ')" d="' + arc(START, aNow) + '"/>' +
-        (opts.stations || []).map(function (t) { var q = pt(ang(t)); return '<circle class="day-arc__station" cx="' + q[0] + '" cy="' + q[1] + '" r="3.3"/>'; }).join('') +
-        '<circle class="day-arc__halo" cx="' + pNow[0] + '" cy="' + pNow[1] + '" r="9"/>' +
-        '<circle class="day-arc__now" cx="' + pNow[0] + '" cy="' + pNow[1] + '" r="7"/>' +
+        '<path class="day-arc__done" pathLength="1" d="' + arc(START, aNow) + '"/>' +
+        '<circle class="day-arc__now" cx="' + pNow[0] + '" cy="' + pNow[1] + '" r="6.4"/>' +
       '</g></svg>' +
-      '<span class="day-arc__time"><strong>' + esc(now) + '</strong><span>' + esc(opts.label || 'jetzt') + '</span></span>';
+      (satz ? '' : '<span class="day-arc__time"><strong>' + esc(now) + '</strong><span>' + esc(opts.label || 'jetzt') + '</span></span>');
+    if (satz) el.appendChild(satz);
   }
 
   /* <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" data-icon="uhr"></svg> bekommt seine Linien. */

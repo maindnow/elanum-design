@@ -11,18 +11,20 @@
 
    BEDEUTUNG
    - Ein Bereich, eine Farbe: Sterne & Ursprung Violett, Ich & Orientierung
-     Koralle, Beziehung & Verbindung Petrol (tokens.css), ausgeglichen in
-     Helligkeit und Sättigung.
-   - Farbe heisst ausgefüllt: Alle ausgefüllten Stücke eines Bereichs
-     tragen dieselbe Fläche. Keine Nuancen, denn Helligkeit liest sich
-     sonst als Menge.
-   - Offen ist grau, gestrichelt umrandet und trägt ein Plus in Ink:
+     Koralle, Beziehung & Verbindung Petrol (tokens.css).
+   - Farbe heisst ausgefüllt: Im Stück liegt farbiger Sand, am Rand kräftig,
+     zur Mitte läuft er aus. Alle ausgefüllten Stücke eines Bereichs sehen
+     gleich aus. Keine Nuancen, denn Helligkeit liest sich sonst als Menge.
+   - Offen ist Sand mit einer punktierten Linie:
      Hier fehlt noch etwas, hier kannst du ausfüllen.
-   - Im Rad stehen ab 500 px Name und Ergebnis (oder Plus), darunter nur
-     Icons. Das gewählte Element steht direkt unter dem Rad, Namen und
-     Ergebnisse in der Liste und im Blatt, nie kleiner als 15 px.
-   - Der Ring zeigt die drei Bereiche gleich stark; er hebt nichts hervor.
-   - Auswahl nie nur über Farbe: Bogen, Relief, Liste, Text und
+   - Feine Rillen trennen die Stücke, in der Mitte steht «Ich» leicht erhoben.
+   - Aussen läuft je Bereich ein dünner Bogen in der Bereichsfarbe, dahinter
+     steht der Name im tiefen Ton. Alle drei gleich stark, nichts hervorgehoben.
+   - Vom Rad gehen stille Sandwellen aus. Sie laufen vor dem Text aus.
+   - Im Rad steht je Stück nur das Zeichen. Das gewählte Element steht
+     unter dem Rad (am Computer daneben), Namen und Ergebnisse stehen in
+     der Liste und im Blatt, nie kleiner als 15 px.
+   - Auswahl nie nur über Farbe: Bogen, Hang, Liste, Text und
      aria-current tragen dieselbe Information.
 
    BEDIENUNG (5.1, wie in der App seit der zweiten Runde vom 16.11.2026)
@@ -38,7 +40,9 @@
    - Im Blatt zwei Stufen: zuerst Name klein, Wort gross, Kernsatz.
      «Alle Details» zeigt Fachzeile und Text im selben Blatt.
 
-   API:  ElanumResonanzrad.mount(root, { heading: 'h2'|'h3', select: id })
+   API:  ElanumResonanzrad.mount(root, { heading: 'h2'|'h3', select: id, next: id })
+                next: das offene Element, das als Nächstes wartet. Solange nichts gewählt ist, steht es unter
+                dem Rad als nächster Schritt mit Knopf. Im Rad ist dabei nichts gewählt.
          gibt { select(i), open(), close(), parts } zurück; parts dient
          motion.js. select wählt beim Start ein Element vor (sonst keines).
          ElanumResonanzrad.mini(root, { done: [ids], focus: id, label })
@@ -50,21 +54,17 @@
 
   var CFG = {
     size: 320, cx: 160, cy: 160,
-    centerRadius: 34,
-    labelRadius: 90,
-    labelRadiusCompact: 82,
-    fullFrom: 500,
-    plusFrom: 300,
-    contourRadius: 120,
-    contourInsetDeg: 5,
-    segmentRadius: 126,
-    activeRadius: 129,
-    groupInner: 133,
-    groupOuter: 157,
+    centerRadius: 34,      /* erhobene Mitte */
+    innerRadius: 37,       /* hier beginnen die Stücke */
+    iconRadius: 66, iconSize: 26,
+    contourRadius: 103, contourDeg: 14,
+    segmentRadius: 117,
+    activeRadius: 122.5,
+    bandRadius: 128,       /* Bögen der Bereiche */
+    labelOuter: 141.5,
     segmentDeg: 40,
     groupGapDeg: 4,
-    activeInsetDeg: 5,
-    hoverShift: 2
+    activeInsetDeg: 5
   };
 
   var GROUPS = [
@@ -75,36 +75,36 @@
 
   /* Inhalte der Demo. done/result zeigen den Ausfüllstatus. */
   var ITEMS = [
-    { id: 'astrology', group: 'sterne', label: 'Astrologie', lines: ['Astro-', 'logie'], done: true, result: 'Jungfrau',
+    { id: 'astrology', group: 'sterne', label: 'Astrologie', done: true, result: 'Jungfrau',
       lead: 'Die Konstellation zum Zeitpunkt deiner Geburt.',
       text: 'Sonne, Mond und Aszendent ergeben ein Bild, in dem sich viele Menschen wiedererkennen. Es ist eine Sprache für Muster, keine Vorhersage.',
       rows: [['Sonne', 'Jungfrau'], ['Mond', 'Fische'], ['Aszendent', 'Waage']] },
-    { id: 'numerology', group: 'sterne', label: 'Numerologie', lines: ['Numero-', 'logie'], done: true, result: '7',
+    { id: 'numerology', group: 'sterne', label: 'Numerologie', done: true, result: '7',
       lead: 'Zahlen als Muster deines Namens und Datums.',
       text: 'Aus Geburtsdatum und Namen entsteht ein wiederkehrendes Muster. Es zeigt Themen, die sich durch dein Leben ziehen.',
       rows: [['Lebenszahl', '7, der Suchende'], ['Namenszahl', '3, der Vermittler']] },
-    { id: 'human-design', group: 'sterne', label: 'Human Design', lines: ['Human', 'Design'], done: true, result: 'Generator',
+    { id: 'human-design', group: 'sterne', label: 'Human Design', done: true, result: 'Generator',
       lead: 'Wie du Energie aufnimmst und entscheidest.',
       text: 'Typ, Autorität und offene Zentren beschreiben, woher deine Energie kommt und woran du merkst, dass eine Entscheidung stimmig ist.',
       rows: [['Typ', 'Generator'], ['Autorität', 'Sakral'], ['Profil', '3 / 5']] },
-    { id: 'direction', group: 'ich', label: 'Lebensrichtung', lines: ['Lebens-', 'richtung'], done: false,
+    { id: 'direction', group: 'ich', label: 'Lebensrichtung', done: false,
       lead: 'Wohin du dich gerade bewegst.',
       text: 'Was dich zieht, woran du festhältst und was du gerade hinter dir lässt. Die Richtung darf sich ändern, sie ist kein Ergebnis.' },
-    { id: 'personality', group: 'ich', label: 'Persönlichkeit', lines: ['Persön-', 'lichkeit'], done: false,
+    { id: 'personality', group: 'ich', label: 'Persönlichkeit', done: false,
       lead: 'Wie du wahrnimmst, entscheidest und handelst.',
       text: 'Deine Art zu denken, zu fühlen und zu reagieren. Im Alltag, und noch deutlicher unter Druck.' },
-    { id: 'values', group: 'ich', label: 'Werte', lines: ['Werte'], done: true, result: 'Ehrlichkeit',
+    { id: 'values', group: 'ich', label: 'Werte', done: true, result: 'Ehrlichkeit',
       lead: 'Woran du misst, was zählt.',
       text: 'Die wenigen Dinge, für die du Unbequemes in Kauf nimmst. Werte zeigen sich weniger im Reden als in dem, was du wirklich wählst.',
       rows: [['Zuerst', 'Ehrlichkeit, auch wenn sie kostet'], ['Dann', 'Eigenständigkeit'], ['Dann', 'Verlässlichkeit']] },
-    { id: 'attachment', group: 'bezug', label: 'Bindungsstil', lines: ['Bindungs-', 'stil'], done: true, result: 'Sicher',
+    { id: 'attachment', group: 'bezug', label: 'Bindungsstil', done: true, result: 'Sicher',
       lead: 'Wie du Nähe und Abstand regelst.',
       text: 'Was in dir passiert, wenn jemand näher kommt, und was, wenn jemand geht. Bindung ist ein Muster, kein Urteil.',
       rows: [['Grundmuster', 'Sicher'], ['Unter Stress', 'Leicht vermeidend']] },
-    { id: 'closeness', group: 'bezug', label: 'Nähe & Zuneigung', lines: ['Nähe &', 'Zuneigung'], done: false,
+    { id: 'closeness', group: 'bezug', label: 'Nähe & Zuneigung', done: false,
       lead: 'Wie du Zuneigung zeigst und annimmst.',
       text: 'Worin du Zuwendung ausdrückst und woran du sie erkennst. Zwei Menschen meinen oft dasselbe und zeigen es völlig verschieden.' },
-    { id: 'conflict', group: 'bezug', label: 'Konfliktstil', lines: ['Konflikt-', 'stil'], done: false,
+    { id: 'conflict', group: 'bezug', label: 'Konfliktstil', done: false,
       lead: 'Was du im Streit tust.',
       text: 'Ob du zugehst, ausweichst oder zumachst. Und was dich danach wieder erreichbar macht.' }
   ];
@@ -125,7 +125,7 @@
   /* Wörter der Bedienung, im Wortlaut der App. */
   var WORTE = {
     auswahl: 'Element wählen', leer: 'Tippe auf ein Element im Rad oder in der Liste.',
-    lesen: 'Mehr lesen', ausfuellen: 'Ausfüllen', offen: 'Noch offen', schliessen: 'Schliessen', liste: 'Alle neun Elemente', alles: 'Alle Details',
+    lesen: 'Mehr lesen', ausfuellen: 'Ausfüllen', offen: 'Noch offen', schritt: 'Nächster Schritt', beginnen: 'Jetzt beginnen', schliessen: 'Schliessen', liste: 'Alle neun Elemente', alles: 'Alle Details',
     z_ausgefuellt: 'Ergebnis ansehen', z_offen: 'Noch offen, ausfüllen'
   };
 
@@ -134,10 +134,6 @@
   function pt(r, a) { return [r2(CFG.cx + r * Math.sin(a * RAD)), r2(CFG.cy - r * Math.cos(a * RAD))]; }
   function segAngle(i) { return i * CFG.segmentDeg; }
   function norm(d) { return ((d % 360) + 360) % 360; }
-  function sectorPath(a0, a1, ro) {
-    var o0 = pt(ro, a0), o1 = pt(ro, a1);
-    return 'M' + CFG.cx + ' ' + CFG.cy + ' L' + o0.join(' ') + ' A' + ro + ' ' + ro + ' 0 0 1 ' + o1.join(' ') + ' Z';
-  }
   function ringPath(a0, a1, ri, ro) {
     var o0 = pt(ro, a0), o1 = pt(ro, a1), i1 = pt(ri, a1), i0 = pt(ri, a0);
     return 'M' + o0.join(' ') + ' A' + ro + ' ' + ro + ' 0 0 1 ' + o1.join(' ') + ' L' + i1.join(' ') + ' A' + ri + ' ' + ri + ' 0 0 0 ' + i0.join(' ') + ' Z';
@@ -147,7 +143,21 @@
   function el(name, attrs) { var n = document.createElementNS(NS, name); for (var k in attrs) if (attrs[k] != null) n.setAttribute(k, attrs[k]); return n; }
   function html(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
   function tone(item, step) { return 'var(--' + item.group + '-' + step + ')'; }
-  function fill(item) { return item.done ? tone(item, 'flaeche') : 'var(--offen)'; }
+  /* Das Rad ist aus Sand. Zwei Bilder tragen es (assets/sand): rad.webp mit Rillen, Bögen und der erhobenen
+     Mitte, darüber je ausgefülltes Stück sein Keil aus rad-farbe.webp. Beide sind mit dem Zeichner des
+     Markenbuchs gerechnet, die Geometrie hier ist dieselbe. */
+  function farbeHtml(i) { return '<span class="rad__farbe" style="--i:' + i + '"></span>'; }
+  /* Nur für den Kontrastmodus des Systems: dieselben Rillen und Bögen als Linien. */
+  function linienPath() {
+    var d = '', i, a, r = CFG.innerRadius;
+    for (i = 0; i < ITEMS.length; i++) { a = segAngle(i) + CFG.segmentDeg / 2; d += 'M' + pt(r, a).join(' ') + 'L' + pt(CFG.segmentRadius, a).join(' '); }
+    d += 'M' + pt(r, 0).join(' ') + 'A' + r + ' ' + r + ' 0 1 1 ' + pt(r, 180).join(' ') + 'A' + r + ' ' + r + ' 0 1 1 ' + pt(r, 0).join(' ');
+    GROUPS.forEach(function (g, gi) { d += arcPath(CFG.bandRadius, segAngle(gi * 3) - 16, segAngle(gi * 3 + 2) + 16); });
+    return d;
+  }
+  function facePath(a) { return ringPath(a - CFG.segmentDeg / 2, a + CFG.segmentDeg / 2, CFG.innerRadius, CFG.segmentRadius); }
+  /* Das angehobene Stück liegt zwischen seinen Rillen, die runden Ecken kommen von der Kontur (4 Einheiten). */
+  function liftPath(a) { return ringPath(a - 17.6, a + 17.6, CFG.innerRadius + 5, CFG.segmentRadius - 3.5); }
   function iconSvg(id, cls) { return '<svg class="' + (cls || 'icon') + '" viewBox="0 0 24 24" aria-hidden="true">' + ICONS[id] + '</svg>'; }
 
   var count = 0;
@@ -162,12 +172,13 @@
     root.innerHTML =
       '<div class="rad__stage">' +
         '<div class="rad__wheel" data-rad-wheel>' +
-          '<div class="rad__track" aria-hidden="true"></div>' +
-          '<div class="rad__plate" aria-hidden="true"></div>' +
+          '<div class="rad__wellen" aria-hidden="true"></div>' +
+          '<div class="rad__bild" aria-hidden="true"></div>' +
+          '<svg class="rad__svg rad__svg--unten" viewBox="0 0 320 320" aria-hidden="true" focusable="false"><defs></defs><path class="rad__lift"></path></svg>' +
+          '<div class="rad__farben" aria-hidden="true"></div>' +
           '<svg class="rad__svg" viewBox="0 0 320 320" aria-hidden="true" focusable="false"><defs></defs>' +
-            '<g class="rad__rotor"><g class="rad__ring"></g><g class="rad__ring-labels"></g><g class="rad__faces"></g></g>' +
-            '<path class="rad__lift"></path>' +
-            '<g class="rad__rotor"><g class="rad__contours"></g><g class="rad__icons"></g><path data-rad-halo></path><path class="rad__active"></path></g>' +
+            '<path class="rad__linien" d="' + linienPath() + '"></path>' +
+            '<g class="rad__ring-labels"></g><g class="rad__faces"></g><g class="rad__contours"></g><g class="rad__icons"></g><path class="rad__active"></path>' +
           '</svg>' +
           '<div class="rad__center" aria-hidden="true"><span>Ich</span></div>' +
         '</div>' +
@@ -198,43 +209,35 @@
       '<p class="rad__progress t-label" data-progress></p>' +
       '<div class="rad__list"></div></details>';
 
-    var svg = root.querySelector('.rad__svg'), defs = svg.querySelector('defs');
-    var rotors = root.querySelectorAll('.rad__rotor');
-    var ring = root.querySelector('.rad__ring'), ringLabels = root.querySelector('.rad__ring-labels');
+    var svg = root.querySelector('.rad__svg:not(.rad__svg--unten)'), defs = svg.querySelector('defs');
+    var ringLabels = root.querySelector('.rad__ring-labels'), farben = root.querySelector('.rad__farben');
     var faces = root.querySelector('.rad__faces'), contours = root.querySelector('.rad__contours');
-    var icons = root.querySelector('.rad__icons'), active = root.querySelector('.rad__active'), halo = root.querySelector('[data-rad-halo]'), lift = root.querySelector('.rad__lift');
+    var icons = root.querySelector('.rad__icons'), active = root.querySelector('.rad__active'), lift = root.querySelector('.rad__lift');
     var wheel = root.querySelector('[data-rad-wheel]'), list = root.querySelector('.rad__list');
     var karte = root.querySelector('[data-rad-karte]'), blatt = root.querySelector('.rad-blatt'), detail = root.querySelector('[data-rad-detail]');
     var karteName = karte.querySelector('.rad-karte__name'), wort = karte.querySelector('.rad-karte__wort'), satz = karte.querySelector('.rad-karte__satz'), knopf = karte.querySelector('[data-rad-lesen]');
 
-    [[root.querySelector('.rad__track'), CFG.groupOuter + 6], [root.querySelector('.rad__plate'), CFG.segmentRadius], [root.querySelector('.rad__center'), CFG.centerRadius]].forEach(function (p) {
-      p[0].style.left = p[0].style.top = (CFG.cx - p[1]) / CFG.size * 100 + '%';
-      p[0].style.width = p[0].style.height = 2 * p[1] / CFG.size * 100 + '%';
-    });
-
     var filter = el('filter', { id: uid + '-lift', x: '-40%', y: '-40%', width: '180%', height: '180%', 'color-interpolation-filters': 'sRGB' });
-    filter.appendChild(el('feDropShadow', { dx: 3.6, dy: 3.6, stdDeviation: 4.2, 'flood-color': '#a39b8a', 'flood-opacity': 0.8 }));
-    filter.appendChild(el('feDropShadow', { dx: -2.6, dy: -2.6, stdDeviation: 3, 'flood-color': '#ffffff', 'flood-opacity': 0.95 }));
-    defs.appendChild(filter);
+    filter.appendChild(el('feDropShadow', { dx: 3, dy: 3.6, stdDeviation: 3.6, 'flood-color': 'var(--hang-schatten)', 'flood-opacity': 0.38 }));
+    filter.appendChild(el('feDropShadow', { dx: -3, dy: -3, stdDeviation: 3, 'flood-color': 'var(--hang-licht)', 'flood-opacity': 0.9 }));
+    root.querySelector('.rad__svg--unten defs').appendChild(filter);
     lift.setAttribute('filter', 'url(#' + uid + '-lift)');
 
-    /* ---------- Ring: drei Bereiche ---------- */
-    var rMid = (CFG.groupInner + CFG.groupOuter) / 2, tracks = [], bands = [];
+    /* ---------- Aussen: hinter jedem Bogen der Name des Bereichs ---------- */
+    var rMid = CFG.labelOuter, tracks = [];
     GROUPS.forEach(function (g, gi) {
       var a0 = segAngle(gi * 3) - half + CFG.groupGapDeg / 2, a1 = segAngle(gi * 3 + 2) + half - CFG.groupGapDeg / 2;
-      var band = el('path', { class: 'rad__band', 'data-group': g.id, d: ringPath(a0, a1, CFG.groupInner, CFG.groupOuter) });
-      band.style.setProperty('--band', 'var(--' + g.id + '-hauch)');
-      ring.appendChild(band); bands.push(band);
       defs.appendChild(el('path', { id: uid + '-t-' + g.id, d: arcPath(rMid, a0 + 2, a1 - 2) }));
       defs.appendChild(el('path', { id: uid + '-t-' + g.id + '-flip', d: arcPathRev(rMid, a1 - 2, a0 + 2) }));
       var text = el('text', { class: 'rad__ring-label', 'data-group': g.id, 'dominant-baseline': 'central' });
+      text.style.setProperty('--band', 'var(--' + g.id + '-tief)');
       var tp = el('textPath', { href: '#' + uid + '-t-' + g.id, startOffset: '50%', 'text-anchor': 'middle' });
       tp.textContent = g.label; text.appendChild(tp); ringLabels.appendChild(text);
       tracks.push({ id: g.id, center: segAngle(gi * 3 + 1), path: tp, text: text });
     });
 
     /* ---------- Neun Stücke, Konturen, Icons, Liste ---------- */
-    var upright = [], groupLists = {};
+    var groupLists = {};
     GROUPS.forEach(function (g) {
       var box = html('div', 'rad__group area'); box.setAttribute('data-area', g.id);
       var title = html('p', 'chip', g.label); box.appendChild(title);
@@ -243,37 +246,26 @@
     });
     var segs = ITEMS.map(function (item, i) {
       var a = segAngle(i);
-      var face = el('path', { class: 'rad__face' + (item.done ? ' is-done' : ''), 'data-index': i, d: sectorPath(a - half, a + half, CFG.segmentRadius) });
-      face.style.fill = fill(item);
-      face.style.setProperty('--ox', r2(CFG.hoverShift * Math.sin(a * RAD)) + 'px');
-      face.style.setProperty('--oy', r2(-CFG.hoverShift * Math.cos(a * RAD)) + 'px');
+      var face = el('path', { class: 'rad__face' + (item.done ? ' is-done' : ''), 'data-index': i, d: facePath(a) });
+      /* Wer mit der Maus auf einem Stück ruht, liest seinen Namen. */
+      var titel = el('title', {}); titel.textContent = item.label; face.appendChild(titel);
       faces.appendChild(face);
+      var farbe = null;
+      if (item.done) { farben.insertAdjacentHTML('beforeend', farbeHtml(i)); farbe = farben.lastChild; }
 
-      /* Kontur nur bei offenen Stücken: ein gestrichelter Bogen. */
+      /* Kontur nur bei offenen Stücken: ein punktierter Bogen. */
       var contour = null;
       if (!item.done) {
-        contour = el('path', { class: 'rad__contour', d: arcPath(CFG.contourRadius, a - half + CFG.contourInsetDeg, a + half - CFG.contourInsetDeg) });
+        contour = el('path', { class: 'rad__contour', d: arcPath(CFG.contourRadius, a - CFG.contourDeg, a + CFG.contourDeg) });
         contours.appendChild(contour);
       }
 
-      /* Beschriftung im Stück: Icon, Name, Ergebnis. Steht aufrecht, auch wenn das Rad dreht. */
-      var icon = el('g', { class: 'rad__icon' });
-      var glyph = el('g', { class: 'rad__glyph' });
-      glyph.innerHTML = '<rect width="24" height="24" fill="none" stroke="none"/>' + ICONS[item.id];
-      var name = el('text', { class: 'rad__name-in', 'text-anchor': 'middle' });
-      var lines = item.lines.map(function (line) { var t = el('tspan', {}); t.textContent = line; name.appendChild(t); return t; });
-      /* Ausgefüllt: das Ergebnis. Offen: ein Plus im Kreis statt eines Worts. */
-      var result;
-      if (item.done) {
-        result = el('text', { class: 'rad__result-in', 'text-anchor': 'middle' });
-        result.textContent = item.result;
-      } else {
-        result = el('g', { class: 'rad__plus' });
-        result.innerHTML = '<circle cx="0" cy="0" r="8.5"/><path d="M-4 0H4M0 -4V4"/>';
-      }
-      icon.classList.toggle('is-open', !item.done);
-      icon.appendChild(glyph); icon.appendChild(name); icon.appendChild(result); icons.appendChild(icon);
-      upright.push(icon);
+      /* Im Stück steht sein Zeichen, im tiefen Ton des Bereichs. Name und Ergebnis stehen unter dem Rad und in der Liste. */
+      var m = pt(CFG.iconRadius, a), k = CFG.iconSize / 24;
+      var icon = el('g', { class: 'rad__icon', transform: 'translate(' + r2(m[0] - CFG.iconSize / 2) + ' ' + r2(m[1] - CFG.iconSize / 2) + ') scale(' + r2(k) + ')' });
+      icon.innerHTML = ICONS[item.id];
+      icon.style.color = tone(item, 'tief');
+      icons.appendChild(icon);
 
       /* Ein Eintrag der Liste wählt das Element und öffnet sein Blatt. Der vorgelesene Name beginnt mit dem,
          was man sieht (Name, dann das eigene Wort), danach folgt unsichtbar, was der Eintrag tut. */
@@ -286,40 +278,19 @@
                    : '<span class="rad__item-state rad__fill-cta" aria-hidden="true">+ Ausfüllen</span>') +
         '<span class="visually-hidden"> ' + (item.done ? WORTE.z_ausgefuellt : WORTE.z_offen) + '</span>';
       groupLists[item.group].appendChild(tab);
-      return { face: face, contour: contour, icon: icon, glyph: glyph, name: name, lines: lines, result: result, tab: tab, angle: a };
+      return { face: face, farbe: farbe, contour: contour, icon: icon, tab: tab, angle: a };
     });
     var doneCount = ITEMS.filter(function (it) { return it.done; }).length, openCount = ITEMS.length - doneCount;
     root.querySelector('[data-progress]').innerHTML = '<span>' + doneCount + ' von ' + ITEMS.length + ' ausgefüllt' +
       (openCount ? ' · ' + openCount + (openCount === 1 ? ' wartet' : ' warten') + ' auf dich' : '') + '</span>';
 
-    /* Beschriftung im Stück, gemessen so gesetzt, dass nichts überlappt und
-       nichts über das Stück hinausragt (2 px Rand, geprüft für jede Auswahl):
-       - ab 500 px Rad: Name und darunter Ergebnis oder Plus, ohne Icon;
-       - darunter: nur das Icon, bei offenen Elementen darunter das Plus
-         (ab 300 px Rad). Name und Ergebnis stehen dann in der Zeile unter
-         dem Rad und in der Liste.
-       Schrift in echten 15 px, Plus 17 px mit 4 px Abstand in eigener Zeile. */
-    function layoutIcons() {
-      var w = wheel.getBoundingClientRect().width || 320, u = CFG.size / w, full = w >= CFG.fullFrom, withPlus = full || w >= CFG.plusFrom;
-      root.style.setProperty('--u', u);
-      root.classList.toggle('is-compact', !full);
-      root.classList.toggle('is-tiny', !withPlus);
-      var line = 18 * u, icon = full ? 0 : 22 * u, s = 22 / 24 * u, plus = 17 * u, plusGap = 4 * u;
-      var radius = full ? CFG.labelRadius : CFG.labelRadiusCompact;
-      segs.forEach(function (s0, i) {
-        var item = ITEMS[i], p = pt(radius, s0.angle);
-        var rows = full ? item.lines.length * line : 0;
-        var tail = item.done ? (full ? line : 0) : (withPlus ? plusGap + plus : 0);
-        var height = icon + rows + tail, top = p[1] - height / 2, below = top + icon + rows;
-        s0.glyph.setAttribute('transform', 'translate(' + r2(p[0] - 12 * s) + ' ' + r2(top) + ') scale(' + r2(s) + ')');
-        s0.lines.forEach(function (t, k) { t.setAttribute('x', p[0]); t.setAttribute('y', r2(top + (k + 0.78) * line)); });
-        if (item.done) { s0.result.setAttribute('x', p[0]); s0.result.setAttribute('y', r2(below + 0.78 * line)); }
-        else s0.result.setAttribute('transform', 'translate(' + r2(p[0]) + ' ' + r2(below + plusGap + plus / 2) + ') scale(' + r2(u) + ')');
-        s0.icon.style.transformOrigin = p[0] + 'px ' + p[1] + 'px';
-      });
+    /* Die Namen der Bereiche wachsen mit dem Rad, zwischen 15 und 20 px. --u ist eine Einheit des Bildes in px. */
+    function schrift() {
+      var w = wheel.getBoundingClientRect().width || 320;
+      root.style.setProperty('--rad-schrift', r2(Math.max(15, Math.min(20, 11.5 * w / CFG.size)) * CFG.size / w) + 'px');
     }
-    if (window.ResizeObserver) new ResizeObserver(layoutIcons).observe(wheel);
-    layoutIcons();
+    if (window.ResizeObserver) new ResizeObserver(schrift).observe(wheel);
+    schrift();
 
     /* ---------- Auswahl ---------- */
     /* Das Rad steht (Chris Beyeler 14.11.2026): Die Auswahl dreht nichts, sie hebt das Stück an seinem Platz. */
@@ -372,21 +343,22 @@
       var item = ITEMS[i], a = segAngle(i);
       index = i;
       active.setAttribute('d', arcPath(CFG.activeRadius, a - half + CFG.activeInsetDeg, a + half - CFG.activeInsetDeg));
-      /* Die Glüh-Ebene gibt es erst mit einer Auswahl: Vorher atmet im Rad nichts (base.css, Atemtakt). */
-      halo.setAttribute('class', 'rad__halo'); halo.setAttribute('d', active.getAttribute('d'));
-      lift.setAttribute('d', sectorPath(a - half, a + half, CFG.segmentRadius));
-      lift.style.fill = fill(item);
-      /* Auswahlbogen in der Farbe seines Bereichs, nicht im Markenspektrum */
+      /* Das gewählte Stück wächst aus dem Sand: volle Fläche, Hang nach aussen. */
+      lift.setAttribute('d', liftPath(a));
+      lift.style.setProperty('--stueck', item.done ? tone(item, 'flaeche') : 'var(--paper)');
+      /* Auswahlbogen im tiefen Ton seines Bereichs */
       root.style.setProperty('--arc', tone(item, 'tief'));
       segs.forEach(function (s, k) {
         var on = k === i;
         if (on) s.tab.setAttribute('aria-current', 'true'); else s.tab.removeAttribute('aria-current');
         s.face.classList.toggle('is-active', on);
       });
-      karte.classList.remove('rad-karte--leer');
+      karte.classList.remove('rad-karte--leer', 'rad-karte--schritt'); karteName.setAttribute('aria-hidden', 'true');
       karte.style.setProperty('--tone', tone(item, 'tief'));
       karteName.innerHTML = punktName(item.label);
-      wort.textContent = item.done ? item.result : WORTE.offen;
+      /* Für Vorleser steht der Name des Elements davor, sonst hiesse es nur «7» oder «Noch offen». */
+      wort.innerHTML = '<span class="visually-hidden"></span><span></span>';
+      wort.firstChild.textContent = item.label + ': '; wort.lastChild.textContent = item.done ? item.result : WORTE.offen;
       satz.textContent = item.lead;
       knopf.textContent = item.done ? WORTE.lesen : WORTE.ausfuellen;
       /* «Mehr lesen» ist der leise Weg, «Ausfüllen» die Handlung der Seite. */
@@ -394,9 +366,19 @@
       knopf.hidden = false;
     }
 
+    /* Nächster Schritt: steht unter dem Rad, solange nichts gewählt ist. */
+    var naechstes = opts.next == null ? -1 : ITEMS.map(function (it) { return it.id; }).indexOf(opts.next);
+    if (naechstes >= 0) {
+      karteName.textContent = WORTE.schritt; karteName.removeAttribute('aria-hidden');
+      wort.textContent = ITEMS[naechstes].label; satz.textContent = ITEMS[naechstes].lead;
+      knopf.textContent = WORTE.beginnen; knopf.hidden = false;
+      karte.classList.add('rad-karte--schritt');
+    }
+
     /* Blatt: öffnen, schliessen, Fokus zurück zum Öffner. */
     var opener = null;
     function open(from) {
+      if (index < 0 && naechstes >= 0) select(naechstes);
       if (index < 0) return;
       opener = from || document.activeElement;
       renderDetail(ITEMS[index]);
@@ -452,9 +434,9 @@
     var api = {
       select: select, open: open, close: close,
       parts: {
-        wheel: wheel, plate: root.querySelector('.rad__plate'), track: root.querySelector('.rad__track'), center: root.querySelector('.rad__center'),
-        bands: bands, ringLabels: tracks.map(function (t) { return t.text; }),
-        faces: segs.map(function (s) { return s.face; }), contours: segs.map(function (s) { return s.contour; }).filter(Boolean),
+        wheel: wheel, bild: root.querySelector('.rad__bild'), wellen: root.querySelector('.rad__wellen'), center: root.querySelector('.rad__center'),
+        ringLabels: tracks.map(function (t) { return t.text; }),
+        faces: segs.map(function (s) { return s.face; }), farben: segs.map(function (s) { return s.farbe; }).filter(Boolean), contours: segs.map(function (s) { return s.contour; }).filter(Boolean),
         icons: segs.map(function (s) { return s.icon; }), lift: lift, active: active,
         groups: GROUPS.map(function (g) { return g.id; }), items: ITEMS, list: root.querySelector('.rad__overview'), reader: karte, nav: null, sheet: blatt
       }
@@ -464,30 +446,22 @@
   }
 
   /* ---------- Kleines Rad für Karten ----------
-     Dieselbe Geometrie, nur Ring, Flächen, Fugen und offene Konturen.
-     Keine Schrift im Rad: Name und Stand stehen daneben. Ohne Drehung,
-     ohne Auswahl. opts.done: Liste der ausgefüllten Element-ids, sonst
-     gilt der Stand der Demo. opts.focus: id des Elements, das als Nächstes
-     wartet; sein Stück hebt sich ab und glüht im Atemtakt (app.css). */
+     Dieselben zwei Bilder, dazu die offenen Konturen. Keine Schrift im
+     Rad: Name und Stand stehen daneben. Ohne Auswahl. opts.done: Liste der
+     ausgefüllten Element-ids, sonst gilt der Stand der Demo. opts.focus: id
+     des Elements, das als Nächstes wartet; seine Kontur steht im tiefen Ton. */
   function mini(root, opts) {
     opts = opts || {};
-    var half = CFG.segmentDeg / 2, count = 0;
+    var count = 0, farben = '', konturen = '';
     var isDone = opts.done ? function (it) { return opts.done.indexOf(it.id) >= 0; } : function (it) { return it.done; };
-    var ring = GROUPS.map(function (g, gi) {
-      var a0 = segAngle(gi * 3) - half + CFG.groupGapDeg / 2, a1 = segAngle(gi * 3 + 2) + half - CFG.groupGapDeg / 2;
-      return '<path d="' + ringPath(a0, a1, CFG.groupInner, CFG.groupOuter) + '" fill="var(--' + g.id + '-hauch)"/>';
-    }).join('');
-    var faces = ITEMS.map(function (item, i) {
-      var a = segAngle(i), done = isDone(item);
-      if (done) count++;
-      var focus = opts.focus === item.id;
-      return '<g class="rad-mini__face' + (focus ? ' is-focus' : '') + '" style="--i:' + i + '">' +
-        '<path d="' + sectorPath(a - half, a + half, CFG.segmentRadius + (focus ? 6 : 0)) + '" fill="' + (done ? tone(item, 'flaeche') : focus ? tone(item, 'hauch') : 'var(--offen)') + '" stroke="' + (focus ? tone(item, 'tief') : 'var(--canvas)') + '" stroke-width="' + (focus ? 2.4 : 5) + '" stroke-linejoin="round"' + (focus ? ' vector-effect="non-scaling-stroke"' : '') + '/>' +
-        (done ? '' : '<path d="' + arcPath(CFG.contourRadius - 8, a - half + 7, a + half - 7) + '" fill="none" stroke="' + (focus ? tone(item, 'tief') : 'var(--ink-2)') + '" stroke-width="1.6" stroke-dasharray="3 4" stroke-linecap="round" vector-effect="non-scaling-stroke"/>') + '</g>';
-    }).join('');
+    ITEMS.forEach(function (item, i) {
+      var a = segAngle(i), focus = opts.focus === item.id;
+      if (isDone(item)) { count++; farben += farbeHtml(i); return; }
+      konturen += '<path class="rad__contour' + (focus ? ' is-focus' : '') + '"' + (focus ? ' style="--kontur:' + tone(item, 'tief') + '"' : '') + ' d="' + arcPath(CFG.contourRadius, a - CFG.contourDeg, a + CFG.contourDeg) + '"/>';
+    });
     var label = opts.label || 'Resonanzrad: ' + count + ' von ' + ITEMS.length + ' Elementen ausgefüllt';
-    root.innerHTML = '<svg class="rad-mini" viewBox="0 0 320 320" role="img" aria-label="' + label + '">' + ring + faces +
-      '<circle cx="' + CFG.cx + '" cy="' + CFG.cy + '" r="' + CFG.centerRadius + '" fill="var(--paper)"/></svg>';
+    root.innerHTML = '<div class="rad-mini" role="img" aria-label="' + label + '"><div class="rad__bild"></div>' + farben +
+      '<svg class="rad__svg" viewBox="0 0 320 320" aria-hidden="true" focusable="false"><path class="rad__linien" d="' + linienPath() + '"/>' + konturen + '</svg></div>';
     return { done: count, total: ITEMS.length };
   }
 

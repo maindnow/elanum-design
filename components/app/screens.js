@@ -47,7 +47,7 @@
   if (screen === 'heute') {
     var mini = $('[data-mini-rad]');
     if (mini && R) { var st = R.mini(mini, { focus: 'personality' }); $('[data-mini-rad-count]').textContent = st.done + ' von ' + st.total + ' ausgefüllt'; }
-    A.dayArc($('[data-day-arc]'), { now: '19:10', stations: ['07:40', '12:30'] });
+    A.dayArc($('[data-day-arc]'), { now: '19:10' });
     /* Herkunft je Aussage: der Baustein Fliesstext, leise Stufe. */
     if (window.ElanumFliesstext) {
       var tagQuellen = {
@@ -70,10 +70,10 @@
   }
 
   /* ---------- Ich ---------- */
-  if (screen === 'ich' && R) R.mount($('[data-resonanzrad]'), { heading: 'h2' });
+  if (screen === 'ich' && R) R.mount($('[data-resonanzrad]'), { heading: 'h2', next: 'personality' });
 
   /* ---------- Umfeld ---------- */
-  if (screen === 'umfeld' && window.ElanumUmfeld) window.ElanumUmfeld.mount($('[data-umfeld]'), { link: '../beziehungsraum/', heading: 'h2' });
+  if (screen === 'umfeld' && window.ElanumUmfeld) window.ElanumUmfeld.mount($('[data-umfeld]'), { link: '../beziehungsraum/', heading: 'h2', action: { label: 'Einen Menschen eintragen', href: '#eintragen' } });
 
   /* ---------- Weg: Zeitstufe ---------- */
   if (screen === 'weg') {
@@ -82,169 +82,211 @@
     });
   }
 
-  /* ---------- Entdecken: drei Menschen, erklärt statt bewertet ---------- */
+  /* ---------- Entdecken: ein Mensch je Ansicht, drei Stationen ----------
+     Aufbau und Texte wie in der App (Route /resonanz, FeedKarte.svelte): ohne Tagesgrenze, ohne Foto,
+     ohne Ort und ohne Zahl. Der Grund steht zuerst, der Rest unter «Mehr lesen».
+     resonance ist der Wert des Paars: Er zeichnet die Ringe und wählt das Wort, als Zahl steht er nirgends. */
   var PEOPLE = [
-    { id: 'noah', name: 'Noah', age: 38, city: 'Winterthur', km: 12, line: 'Ich höre lieber eine Frage zu viel als eine zu wenig.',
-      space: { proximity: 64, resonance: 76, openness: 36 }, words: 'nah · spürbare Resonanz',
+    { id: 'noah', name: 'Noah', gen: 'Noahs', age: 38, resonance: 76, line: 'Ich höre lieber eine Frage zu viel als eine zu wenig.',
       notes: [
-        { el: 'values', kind: 'Gemeinsam', text: 'Ehrlichkeit steht bei euch beiden zuerst, auch wenn sie etwas kostet.' },
-        { el: 'attachment', kind: 'Gemeinsam', text: 'Ihr seid beide sicher gebunden. Nähe und Abstand dürfen sich abwechseln.' },
-        { el: 'conflict', kind: 'Hier seid ihr unterschiedlich', diff: true, text: 'Du sprichst Dinge gleich an. Noah braucht zuerst etwas Abstand.' }
+        { el: 'values', text: 'Ehrlichkeit steht bei euch beiden zuerst, auch wenn sie etwas kostet.' },
+        { el: 'attachment', text: 'Ihr seid beide sicher gebunden. Nähe und Abstand dürfen sich abwechseln.' },
+        { el: 'conflict', diff: true, text: 'Du sprichst Dinge gleich an. Noah braucht zuerst etwas Abstand.' }
       ],
       prompts: [['Ein guter Sonntag', 'Lange frühstücken, dann irgendwohin, wo man weit sieht.'], ['Was ich gerade lerne', 'Nicht jede Frage sofort zu beantworten.']],
-      done: ['astrology', 'numerology', 'human-design', 'direction', 'values', 'attachment', 'conflict'],
-      facts: [['Sonne', 'Waage'], ['Human Design', 'Projektor'], ['Werte', 'Ehrlichkeit']] },
-    { id: 'elias', name: 'Elias', age: 41, city: 'Zürich', km: 4, line: 'Am liebsten zu Fuss, egal wohin.',
-      space: { proximity: 48, resonance: 58, openness: 52 }, words: 'nah · spürbare Resonanz',
+      facts: ['Keine Kinder', 'Raucht nicht'], interests: ['Wandern', 'Kaffee', 'Tiefe Gespräche'] },
+    { id: 'elias', name: 'Elias', gen: 'Elias’', age: 41, resonance: 58, line: 'Am liebsten zu Fuss, egal wohin.',
       notes: [
-        { el: 'direction', kind: 'Gemeinsam', text: 'Ihr seid beide gerade im Aufbruch und probiert Neues aus.' },
-        { el: 'closeness', kind: 'Gemeinsam', text: 'Zuneigung zeigt ihr beide eher mit Zeit als mit Worten.' },
-        { el: 'personality', kind: 'Hier seid ihr unterschiedlich', diff: true, text: 'Du tankst allein auf. Elias braucht dafür andere Menschen.' }
+        { el: 'direction', text: 'Ihr seid beide gerade im Aufbruch und probiert Neues aus.' },
+        { el: 'closeness', text: 'Zuneigung zeigt ihr beide eher mit Zeit als mit Worten.' },
+        { el: 'personality', diff: true, text: 'Du tankst allein auf. Elias braucht dafür andere Menschen.' }
       ],
       prompts: [['Ein perfekter Abend', 'Ein Tisch draussen, zu viel Brot, niemand muss früh weg.'], ['Woran ich glaube', 'Dass man Orte zu Fuss besser kennenlernt.']],
-      done: ['astrology', 'numerology', 'direction', 'personality', 'values', 'closeness'],
-      facts: [['Sonne', 'Schütze'], ['Lebenszahl', '3'], ['Werte', 'Freiheit']] },
-    { id: 'luca', name: 'Luca', age: 36, city: 'Bern', km: 96, line: 'Ich koche, du wählst die Musik.',
-      space: { proximity: 30, resonance: 44, openness: 64 }, words: 'weit · spürbare Resonanz',
+      facts: ['Hat Kinder', 'Raucht nicht'], interests: ['Spazieren', 'Essen gehen', 'Freunde', 'Reisen'] },
+    { id: 'luca', name: 'Luca', gen: 'Lucas', age: 36, resonance: 44, match: true, line: 'Ich koche, du wählst die Musik.',
       notes: [
-        { el: 'human-design', kind: 'Gemeinsam', text: 'Ihr entscheidet beide aus dem Bauch und merkt schnell, was stimmt.' },
-        { el: 'values', kind: 'Gemeinsam', text: 'Verlässlichkeit ist euch beiden wichtig.' },
-        { el: 'attachment', kind: 'Hier seid ihr unterschiedlich', diff: true, text: 'Luca braucht mehr Rückversicherung, du mehr eigenen Raum.' }
+        { el: 'values', text: 'Verlässlichkeit ist euch beiden wichtig.' },
+        { el: 'attachment', diff: true, text: 'Luca braucht mehr Rückversicherung, du mehr eigenen Raum.' }
       ],
       prompts: [['Ein guter Sonntag', 'Markt am Morgen, Kochen am Nachmittag, Gäste am Abend.'], ['Was mich zum Lachen bringt', 'Hunde, die sich für Menschen halten.']],
-      done: ['astrology', 'numerology', 'human-design', 'values', 'attachment', 'closeness', 'conflict', 'personality'],
-      facts: [['Sonne', 'Stier'], ['Human Design', 'Generator'], ['Werte', 'Verlässlichkeit']] }
+      facts: ['Offen für Kinder', 'Trinkt gelegentlich'], interests: ['Kochen', 'Märkte', 'Tiere'] }
   ];
 
   if (screen === 'entdecken') {
-    var at = 0, frame = null, resonated = {};
-    var host = $('[data-discover-profile]');
-    var stateOf = function (i) { return i < at ? 'done' : i === at ? 'now' : 'open'; };
-    var renderProgress = function () {
-      /* Die Auswahl als Stationen: gesehen, jetzt, noch offen. Jede Station ist ein Knopf. */
-      $('[data-discover-steps]').innerHTML = PEOPLE.map(function (p, i) {
-        var st = stateOf(i), word = st === 'done' ? (resonated[p.id] != null ? 'Resonanz gezeigt' : 'gesehen') : st === 'now' ? 'jetzt' : 'noch offen';
-        return '<li data-state="' + st + '"><button type="button" data-pick="' + i + '"' + (i === at ? ' aria-current="step"' : '') + '>' + esc(p.name) +
-          '<span class="visually-hidden">, ' + word + '</span></button></li>';
-      }).join('');
+    var artikel = $('[data-mensch]'), inhalt = $('[data-inhalt]'), zwischen = $('[data-zwischen]'), ansage = $('[data-ansage]');
+    var warten = PEOPLE.slice(), uebersprungen = [], letzte = null, station = 0, raum = null, themenGezeigt = false;
+    var tiefe = A.sheet($('#tiefeSheet')), menue = A.sheet($('#menueSheet'));
+    var schloss = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
+    var haken = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.4 12.3l2.5 2.5 4.8-5.3"/></svg>';
+    /* Fünf Wörter und dieselben Schwellen wie in der App (smc.js, srsLabel). */
+    var stufe = function (r) { return r >= 80 ? 5 : r >= 65 ? 4 : r >= 50 ? 3 : r >= 35 ? 2 : 1; };
+    var staerke = function (p) { return ['Leise', 'Wachsende', 'Spürbare', 'Klare', 'Tiefe'][stufe(p.resonance) - 1] + ' Resonanz'; };
+    var titel = function (p) { return ['Ihr zwei', 'In ' + p.gen + ' Worten', p.gen + ' Leben']; };
+    var geprueft = '<span class="mensch__geprueft">' + haken + 'Verifiziert</span>';
+    var bilder = function (p) { return '<p class="mensch__bilder">' + schloss + '<span>Eure Bilder seht ihr beide, sobald auch ' + esc(p.name) + ' dich kennenlernen möchte.</span></p>'; };
+    var liste = function (werte, klasse, name) { return '<ul class="' + klasse + '" aria-label="' + name + '">' + werte.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>'; };
+    var frage = function (q) { return '<figure class="worte"><figcaption>' + esc(q[0]) + '</figcaption><blockquote>«' + esc(q[1]) + '»</blockquote></figure>'; };
+
+    /* Zwei Menschen auf dem Sand. Abstand und Freiraum sind für alle gleich, nur die Ringe zeigen etwas. */
+    var zeichneRaum = function (host, p) {
+      if (raum && window.ElanumBeziehung) window.ElanumBeziehung.unmount(raum);
+      raum = null;
+      if (!host || !window.ElanumBeziehung) return;
+      host.innerHTML = '<div class="relationship-frame" data-beziehung role="img" aria-label="Du und ' + esc(p.name) + ', ' + staerke(p) + '."><svg viewBox="0 0 720 400" aria-hidden="true"></svg>' +
+        '<div class="relationship-label" data-person="a">Du</div><div class="relationship-label" data-person="b">' + esc(p.name) + '</div></div>';
+      raum = host.firstChild;
+      window.ElanumBeziehung.mount(raum);
+      window.ElanumBeziehung.set(raum, { proximity: 58, resonance: stufe(p.resonance) * 20, openness: 34 }, true);
     };
-    var renderProfile = function () {
-      if (at >= PEOPLE.length) {
-        host.innerHTML = '<div class="app-card app-card--quiet app-end"><ol class="app-steps" aria-hidden="true">' +
-          PEOPLE.map(function (p) { return '<li data-state="done">' + esc(p.name) + '</li>'; }).join('') + '</ol>' +
-          '<h2 class="t-title">Für heute hast du alle gesehen.</h2><p class="secondary">Morgen kommen drei neue Menschen. Bis dahin warten deine Chats.</p>' +
-          '<a class="button button--secondary glow-edge" href="chats.html">Zu den Chats</a></div>';
-        $('[data-discover-actions]').hidden = true;
-        $('[data-discover-steps]').hidden = true;
-        return;
+    /* Ein Mensch allein: sein Kreis, darum fünf Ringplätze, die erreichten in der Logofarbe. */
+    var einer = function (p) {
+      var n = stufe(p.resonance), ringe = [77, 88, 99, 110, 121].map(function (r, i) {
+        return '<circle cx="130" cy="130" r="' + r + '"' + (i < n ? ' class="ist-da" stroke="url(#einerFarbe)"' : '') + '/>';
+      }).join('');
+      return '<div class="einer" aria-hidden="true"><svg viewBox="0 0 260 260"><defs><linearGradient id="einerFarbe" gradientUnits="userSpaceOnUse" x1="10" y1="130" x2="250" y2="130">' +
+        ['violet', 'blue', 'orchid', 'rose', 'pink'].map(function (f, i) { return '<stop offset="' + [0, .28, .53, .77, 1][i] + '" style="stop-color:var(--' + f + ')"/>'; }).join('') +
+        '</linearGradient></defs>' + ringe + '</svg><span class="person person--xl">' + esc(p.name[0]) + '</span></div>';
+    };
+
+    var zeigeStation = function () {
+      var p = warten[0], t = titel(p);
+      artikel.setAttribute('data-station', String(station + 1));
+      $$('[data-striche] i').forEach(function (s, i) { s.classList.toggle('ist-da', i <= station); });
+      $('[data-station]', artikel).innerHTML = '<span aria-hidden="true">' + esc(t[station]) + '</span><span class="visually-hidden">Station ' + (station + 1) + ' von 3, ' + esc(t[station]) + '</span>';
+      $$('[data-blatt]').forEach(function (b) {
+        if (station + (+b.dataset.blatt) < 0 || station + (+b.dataset.blatt) > 2) b.setAttribute('aria-disabled', 'true'); else b.removeAttribute('aria-disabled');
+      });
+      if (station === 0) {
+        var g = p.notes[0], it = item(g.el);
+        inhalt.innerHTML =
+          '<div class="becken mensch__becken"><div class="becken__kreis" data-raum></div></div>' +
+          '<div class="mensch__text"><p class="mensch__staerke" aria-hidden="true">' + staerke(p) + '</p>' +
+          '<h2 class="mensch__name" id="menschName" tabindex="-1">' + esc(p.name) + ', ' + p.age + '</h2>' + geprueft +
+          '<p class="mensch__grund">' + esc(g.text) + ' <span class="mensch__herkunft area" data-area="' + it.group + '">' + radIcon(it.id) + '</span><span class="visually-hidden">Aus euren Antworten.</span></p></div>';
+        zeichneRaum($('[data-raum]', inhalt), p);
+      } else {
+        zeichneRaum(null);
+        inhalt.innerHTML = station === 1
+          ? '<h2 class="visually-hidden" id="menschName" tabindex="-1">' + esc(p.name) + ', ' + p.age + '</h2>' + frage(p.prompts[0])
+          : '<div class="mensch__text"><h2 class="mensch__name" id="menschName" tabindex="-1">' + esc(p.name) + ', ' + p.age + '</h2>' +
+            liste(p.facts.slice(0, 3), 'mensch__fakten', 'Lebensfakten') + liste(p.interests.slice(0, 4), 'marken', 'Interessen') + bilder(p) +
+            '<button class="button button--secondary button--compact glow-edge" type="button" data-mehr aria-haspopup="dialog">Mehr lesen</button></div>';
       }
-      var p = PEOPLE[at];
-      var notes = p.notes.map(function (n) {
-        var it = item(n.el);
-        return '<li class="note' + (n.diff ? ' note--diff' : '') + '"><span class="note__kind">' + esc(n.kind) + '</span>' +
-          '<span class="element-chip area" data-area="' + it.group + '">' + radIcon(it.id) + esc(it.label) + '</span><p>' + esc(n.text) + '</p></li>';
-      }).join('');
-      var prompts = p.prompts.map(function (q, i) {
-        var on = resonated[p.id] === i;
-        return '<figure class="prompt"><figcaption>' + esc(q[0]) + '</figcaption><blockquote>' + esc(q[1]) + '</blockquote>' +
-          '<button class="prompt__resonate glow-edge" type="button" data-prompt="' + i + '" aria-pressed="' + on + '" aria-label="Resonanz zeigen auf: ' + esc(q[0]) + '">' + icon('likes') + '</button></figure>';
-      }).join('');
-      host.innerHTML =
-        '<article class="profile" aria-labelledby="profileName">' +
-          '<header class="profile__head"><h2 class="profile__name" id="profileName">' + esc(p.name) + ', ' + p.age + '</h2>' +
-            '<p class="profile__meta"><span>' + icon('ort') + esc(p.city) + ' · ' + p.km + ' km</span><span>' + icon('profil') + 'Verifiziert</span></p></header>' +
-          '<div class="profile__media"><div class="photo" role="img" aria-label="Foto von ' + esc(p.name) + ', Platzhalter">' + esc(p.name[0]) + '</div></div>' +
-          '<div class="profile__body">' +
-            '<p class="profile__line">«' + esc(p.line) + '»</p>' +
-            '<section class="app-section" aria-labelledby="whereTitle">' +
-              '<div class="app-hero app-hero--dark space-hero"><div class="space-hero__head"><h3 class="app-card__kicker" id="whereTitle">Wo es schwingt</h3><p class="space-hero__words">Du und ' + esc(p.name) + ': ' + esc(p.words) + '</p></div><div data-space></div>' +
-              '<p class="space-hero__note">Ein Bild, keine Messung. Es zeigt Nähe, Resonanz und Freiraum zwischen euch.</p></div>' +
-              '<ul class="notes">' + notes + '</ul></section>' +
-            '<section class="app-section" aria-labelledby="askTitle"><h3 class="app-section__title" id="askTitle">Fragen an ' + esc(p.name) + '</h3>' + prompts + '</section>' +
-            '<section class="app-section" aria-labelledby="wheelTitle"><h3 class="app-section__title" id="wheelTitle">' + esc(p.name) + 's Resonanzrad</h3>' +
-              '<div class="profile__wheel"><div class="profile__mini" data-profile-mini></div><dl class="profile__facts">' +
-                p.facts.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('') + '</dl></div></section>' +
-          '</div></article>';
-      if (R) R.mini($('[data-profile-mini]'), { done: p.done, label: p.name + 's Resonanzrad: ' + p.done.length + ' von 9 Elementen ausgefüllt' });
-      /* Ein Beziehungsraum, bei jedem Menschen neu gesetzt: Du und die Person. */
-      if (window.ElanumBeziehung) {
-        if (!frame) {
-          frame = document.createElement('div');
-          frame.className = 'relationship-frame discover__space';
-          frame.setAttribute('data-beziehung', ''); frame.setAttribute('data-dark', '');
-          frame.innerHTML = '<svg viewBox="0 0 720 400" aria-hidden="true"></svg><div class="relationship-label" data-person="a">Du</div><div class="relationship-label" data-person="b"><span data-name></span></div>';
-        }
-        $('[data-space]', host).replaceWith(frame);
-        frame.setAttribute('role', 'img');
-        frame.setAttribute('aria-label', 'Du und ' + p.name + ': ' + p.words + '. Zwei eigene Kreise, um beide das Feld der Resonanz.');
-        $('[data-name]', frame).textContent = p.name;
-        window.ElanumBeziehung.mount(frame);
-        window.ElanumBeziehung.set(frame, p.space, true);
+    };
+    /* Wechsel zwischen Mensch, Moment, Themen und Ende. Die Leiste unten bleibt, nur ihre Knöpfe wechseln. */
+    var leiste = function (art) {
+      artikel.hidden = art !== 'mensch'; zwischen.hidden = art === 'mensch';
+      $$('.mensch__handlungen [data-bei]').forEach(function (b) { b.hidden = b.dataset.bei !== art; });
+      if (art === 'mensch') {
+        var z = $('[data-zurueckholen]'); z.hidden = !letzte;
+        if (letzte) z.setAttribute('aria-label', letzte.name + ' zurückholen');
       }
-      $('[data-discover-actions]').hidden = false;
-      $('[data-discover-steps]').hidden = false;
     };
-    var go = function (i, focus) {
-      at = i; renderProgress(); renderProfile();
-      if (!calm() && host.animate) host.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--motion-ui')) || 180, easing: getComputedStyle(document.documentElement).getPropertyValue('--ease-out').trim() || 'cubic-bezier(.23,1,.32,1)' });
-      if (focus) { var h = $('#profileName') || $('.app-end h2', host); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
-      scrollTo({ top: 0, behavior: calm() ? 'auto' : 'smooth' });
+    var nachOben = function () { scrollTo({ top: 0, behavior: calm() ? 'auto' : 'smooth' }); };
+    var zeigeMensch = function () {
+      if (!warten.length) {
+        if (!themenGezeigt) { themenGezeigt = true; return zeigeZwischen('themen'); }
+        return zeigeZwischen('ende');
+      }
+      station = 0; zwischen.innerHTML = ''; leiste('mensch'); zeigeStation(); nachOben();
     };
-    var sheetApi = A.sheet($('#resonateSheet')), resonateOn = 0;
-    var openResonate = function (i) {
-      var p = PEOPLE[at]; resonateOn = i;
-      $('[data-resonate-on]').innerHTML = i == null
-        ? '<p class="app-kicker">An ' + esc(p.name) + '</p><p class="t-heading">Du zeigst Resonanz auf das ganze Profil.</p>'
-        : '<p class="app-kicker">An ' + esc(p.name) + ' · ' + esc(p.prompts[i][0]) + '</p><blockquote class="resonate-quote">' + esc(p.prompts[i][1]) + '</blockquote>';
-      sheetApi.open();
+    var zeigeZwischen = function (art, p) {
+      zeichneRaum(null);
+      leiste(art);
+      var kopf = function (html) { return '<h2 class="zwischen__titel" id="zwischenTitel" tabindex="-1">' + html + '</h2>'; };
+      if (art === 'moment') zwischen.innerHTML = '<div class="becken mensch__becken"><div class="becken__kreis">' + einer(p) + '</div></div>' +
+        kopf('Jetzt ist <em class="wort">' + esc(p.name) + '</em> dran.') + '<p class="secondary">Sagt ' + esc(p.name) + ' auch Ja, öffnet sich euer Chat. Dann seht ihr beide eure Bilder.</p>';
+      if (art === 'match') {
+        zwischen.innerHTML = '<div class="becken mensch__becken"><div class="becken__kreis" data-raum></div></div>' +
+          kopf('<em class="wort">' + esc(p.name) + '</em> möchte dich auch kennenlernen.') + '<p class="secondary">Euer Chat ist offen. Ab jetzt seht ihr auch eure Bilder.</p>';
+        zeichneRaum($('[data-raum]', zwischen), p);
+        var s = $('[data-schreiben]'); s.textContent = p.name + ' schreiben'; s.href = 'chats.html#' + p.id;
+      }
+      if (art === 'themen') {
+        var offen = R ? R.items.filter(function (it) { return !it.done; }) : [];
+        zwischen.innerHTML = kopf('Mach dein <em class="wort">Bild</em> schärfer.') + '<p class="secondary">Noch ' + offen.length + ' Themen zu dir sind offen. Mit jedem steht bei mehr Menschen, warum ihr zusammenpasst.</p>';
+      }
+      if (art === 'ende') {
+        var n = uebersprungen.length;
+        zwischen.innerHTML = kopf('Du hast alle Profile <em class="wort">gesehen</em>.') + '<p class="secondary">' + (n === 1 ? 'Du hast 1 Profil übersprungen. Du kannst es dir noch einmal ansehen.' : n ? 'Du hast ' + n + ' Profile übersprungen. Du kannst sie dir noch einmal ansehen.' : 'Den aktuellen Kreis hast du durchgesehen.') + '</p>';
+      }
+      nachOben(); $('#zwischenTitel').focus({ preventScroll: true });
     };
-    host.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-prompt]'); if (b) openResonate(+b.dataset.prompt);
+    /* Führt ein Knopf im Blatt zum nächsten Menschen, steht der Fokus nach dem Schliessen auf dessen Namen. */
+    var gewechselt = false;
+    var fokusTitel = function () { var h = $(artikel.hidden ? '#zwischenTitel' : '#menschName'); if (h) h.focus({ preventScroll: true }); };
+    [['#tiefeSheet', tiefe], ['#menueSheet', menue]].forEach(function (d) {
+      $(d[0]).addEventListener('close', function () { if (gewechselt) { gewechselt = false; fokusTitel(); } });
     });
-    $('[data-discover-steps]').addEventListener('click', function (e) { var b = e.target.closest('[data-pick]'); if (b) go(+b.dataset.pick, true); });
-    $('[data-skip]').addEventListener('click', function () { go(at + 1, true); });
-    $('[data-resonate]').addEventListener('click', function () { openResonate(null); });
-    /* Resonanz zeigen ist ein Moment: zwei eigene Kreise rücken zusammen, die
-       Verbindung entsteht. Weiter geht es erst, wenn du es willst. */
-    var form = $('[data-resonate-form]'), moment = $('[data-resonate-moment]'), momentFrame = null, pending = false;
-    var finish = function () { if (!pending) return; pending = false; form.hidden = false; moment.hidden = true; go(at + 1, true); };
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      commit(form, sent, function () { var s = $('#resonateSheet'); return s.open && !s.classList.contains('is-closing'); });
+    var schliesse = function (blatt, wahl) { if ($(wahl).open) { gewechselt = true; blatt.close(); } };
+    var ausSheet = function () { schliesse(tiefe, '#tiefeSheet'); };
+    $$('[data-weiter]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        letzte = warten.shift(); uebersprungen.push(letzte); zeigeMensch(); ausSheet();
+        ansage.textContent = letzte.name + ' übersprungen.' + (warten.length ? ' Jetzt ' + warten[0].name + ', ' + warten[0].age + '.' : '');
+      });
     });
-    function sent() {
-      var p = PEOPLE[at], next = PEOPLE[at + 1];
-      resonated[p.id] = resonateOn == null ? -1 : resonateOn;
-      $('#resonateText').value = '';
-      var on = resonateOn == null ? 'dein Profil' : '«' + p.prompts[resonateOn][0] + '»';
-      moment.innerHTML =
-        '<div class="app-hero app-hero--dark resonate-moment">' +
-          '<div class="relationship-frame" data-beziehung data-dark data-skala="aus" role="img" aria-label="Du und ' + esc(p.name) + ', zwei eigene Kreise, die Resonanz entsteht."><svg viewBox="0 0 720 400" aria-hidden="true"></svg>' +
-          '<div class="relationship-label" data-person="a">Du</div><div class="relationship-label" data-person="b">' + esc(p.name) + '</div></div>' +
-          '<h2 class="app-hero__voice" id="momentTitle" tabindex="-1">Deine Resonanz ist bei ' + esc(p.name) + '.</h2>' +
-          '<p class="app-card__text">' + esc(p.name) + ' sieht, worauf du reagiert hast: ' + esc(on) + '. Wenn es auch bei ' + esc(p.name) + ' schwingt, öffnet sich ein Chat.</p>' +
-        '</div>' +
-        '<button class="button" type="button" data-moment-next>' + (next ? 'Weiter zu ' + esc(next.name) : 'Zum Abschluss für heute') + '</button>';
-      form.hidden = true; moment.hidden = false; pending = true;
-      momentFrame = $('[data-beziehung]', moment);
-      if (window.ElanumBeziehung) {
-        window.ElanumBeziehung.mount(momentFrame);
-        window.ElanumBeziehung.set(momentFrame, { proximity: 4, resonance: 0, openness: 70 }, true);
-        setTimeout(function () { window.ElanumBeziehung.set(momentFrame, { proximity: 86, resonance: 92, openness: 30 }, calm()); }, 120);
-      }
-      $('#momentTitle').focus();
-      $('[data-moment-next]', moment).addEventListener('click', function () { sheetApi.close(); });
-    }
-    /* Wie auch immer das Sheet schliesst, nach dem Senden geht es zum nächsten Menschen. */
-    $('#resonateSheet').addEventListener('close', finish);
-    go(0, false);
+    $$('[data-kennenlernen]').forEach(function (b) {
+      b.addEventListener('click', function () { var p = warten.shift(); letzte = null; zeigeZwischen(p.match ? 'match' : 'moment', p); ausSheet(); });
+    });
+    $('[data-zurueckholen]').addEventListener('click', function () {
+      warten.unshift(uebersprungen.pop()); letzte = null; zeigeMensch();
+      ansage.textContent = 'Jetzt ' + warten[0].name + ', ' + warten[0].age + '.';
+      $('#menschName').focus({ preventScroll: true });
+    });
+    $$('[data-weitere]').forEach(function (b) {
+      b.addEventListener('click', function () { zeigeMensch(); var h = $('#menschName'); if (warten.length && h) h.focus({ preventScroll: true }); });
+    });
+    $('[data-neu]').addEventListener('click', function () {
+      warten = uebersprungen.length ? uebersprungen : PEOPLE.slice(); uebersprungen = []; letzte = null; themenGezeigt = false; zeigeMensch();
+      $('#menschName').focus({ preventScroll: true });
+    });
+    $('[data-menue]').addEventListener('click', function () { menue.open(); });
+    $('[data-blockieren]').addEventListener('click', function () { var p = warten.shift(); letzte = null; zeigeMensch(); schliesse(menue, '#menueSheet'); ansage.textContent = p.name + ' blockiert.'; });
+
+    /* Blättern: Pfeile, Pfeiltasten und Wischen mit dem Finger ab 40 px. Der Wechsel steht sofort. */
+    var blaettere = function (d) { if (station + d < 0 || station + d > 2) return; station += d; zeigeStation(); };
+    $$('[data-blatt]').forEach(function (b) { b.addEventListener('click', function () { blaettere(+b.dataset.blatt); }); });
+    artikel.addEventListener('keydown', function (e) {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); blaettere(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); blaettere(-1); }
+    });
+    var zug = null;
+    artikel.addEventListener('pointerdown', function (e) { zug = e.pointerType === 'mouse' ? null : { x: e.clientX, y: e.clientY }; });
+    artikel.addEventListener('pointerup', function (e) {
+      if (!zug) return;
+      var dx = e.clientX - zug.x, dy = e.clientY - zug.y; zug = null;
+      if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) blaettere(dx < 0 ? 1 : -1);
+    });
+    artikel.addEventListener('pointercancel', function () { zug = null; });
+
+    inhalt.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-mehr]'); if (!b) return;
+      var p = warten[0];
+      $('[data-tiefe-titel]').textContent = p.name + ', ' + p.age;
+      $('[data-tiefe]').innerHTML =
+        '<p class="tiefe__stand"><span>' + staerke(p) + '</span>' + geprueft + '</p>' +
+        '<section class="app-section" aria-labelledby="tiefePerson"><h3 class="app-section__title" id="tiefePerson">Das sagt ' + esc(p.name) + ' über sich</h3>' +
+          p.prompts.map(frage).join('') +
+          '<div class="tiefe__teil"><h4 class="app-kicker">Über ' + esc(p.name) + '</h4><p>' + esc(p.line) + '</p></div>' +
+          '<div class="tiefe__teil"><h4 class="app-kicker">Lebensfakten</h4>' + liste(p.facts, 'mensch__fakten', 'Lebensfakten') + '</div>' +
+          '<div class="tiefe__teil"><h4 class="app-kicker">Interessen</h4>' + liste(p.interests, 'marken', 'Interessen') + '</div></section>' +
+        '<section class="app-section app-section--chapter" aria-labelledby="tiefeElanum"><div class="tiefe__teil"><h3 class="app-section__title" id="tiefeElanum">Das sieht ELANUM zwischen euch</h3><p class="app-kicker">Aus euren Profilen gerechnet</p></div>' +
+          '<h4 class="app-kicker">Was euch verbindet</h4><ul class="notes">' + p.notes.map(function (n) {
+            var it = item(n.el);
+            return '<li class="note' + (n.diff ? ' note--diff' : '') + '"><span class="element-chip area" data-area="' + it.group + '">' + radIcon(it.id) + esc(it.label) + '</span><p>' + esc(n.text) + '</p></li>';
+          }).join('') + '</ul></section>' + bilder(p);
+      tiefe.open(b); $('.app-sheet__body', $('#tiefeSheet')).scrollTop = 0; $('#tiefeSheet').scrollTop = 0;
+      $('[data-tiefe-titel]').focus({ preventScroll: true });
+    });
+    zeigeMensch();
   }
 
   /* ---------- Chats: Liste und Verlauf ---------- */
   var CHATS = [
-    { id: 'noah', name: 'Noah', when: 'Jetzt', isNew: true, preview: 'Hat Resonanz auf «Ein guter Sonntag» gezeigt',
+    { id: 'noah', name: 'Noah', when: 'Jetzt', isNew: true, preview: 'Möchte dich auch kennenlernen',
       element: { label: 'Ein guter Sonntag', quote: 'Lange frühstücken, dann irgendwohin, wo man weit sieht.' },
-      messages: [['them', 'Ich mag, wie du Sonntage beschreibst. Wo siehst du am liebsten weit?', '19:02']],
+      messages: [['them', 'Schön, dass du auch Ja gesagt hast. Wo siehst du am liebsten weit?', '19:02']],
       ideas: ['Am liebsten vom Hörnli aus. Und du?', 'Was gehört für dich zu einem langen Frühstück?', 'Welche Frage stellst du gern zu viel?'] },
     { id: 'elias', name: 'Elias', when: '18:20', preview: 'Dann bis Donnerstag beim Hafen?',
       messages: [['them', 'Hast du am Donnerstag Zeit für einen Spaziergang?', '17:48'], ['me', 'Gern. Nach der Arbeit, so ab halb sieben?', '18:05'], ['them', 'Dann bis Donnerstag beim Hafen?', '18:20']],
@@ -271,7 +313,7 @@
       $('[data-thread-space]').href = '../beziehungsraum/?person=' + encodeURIComponent(c.name);
       $('[data-composer-label]').textContent = 'Nachricht an ' + c.name;
       body.innerHTML = '<p class="app-thread__day">Heute</p>' +
-        (c.element ? '<div class="bubble bubble--element"><span class="bubble__resonance">' + icon('likes') + esc(c.name) + ' zeigt Resonanz auf</span><strong class="t-heading">' + esc(c.element.label) + '</strong><span>«' + esc(c.element.quote) + '»</span></div>' : '') +
+        (c.element ? '<div class="bubble bubble--element"><span class="bubble__resonance">' + icon('likes') + 'Ihr möchtet euch beide kennenlernen</span><strong class="t-heading">' + esc(c.element.label) + '</strong><span>«' + esc(c.element.quote) + '»</span></div>' : '') +
         c.messages.map(bubble).join('');
       $('[data-thread-ideas]').hidden = !c.ideas.length;
       $('[data-thread-chips]').innerHTML = c.ideas.map(function (t) { return '<button class="idea glow-edge" type="button">' + esc(t) + '</button>'; }).join('');
@@ -301,68 +343,59 @@
     if (start >= 0) open(start, false); else setView(desktop.matches ? 'detail' : 'list');
   }
 
-  /* ---------- Aktivitäten: Karten und Sheet ---------- */
+  /* ---------- Aktivitäten: Karten und Sheet ----------
+     Wie in der App (activities.*): Gruppengrösse 2 bis 8, die gastgebende Person eingeschlossen, immer ein fester Termin.
+     Wer mitkommen möchte, sendet eine Anfrage. Teilnehmende, Treffpunkt und Gespräch gibt es erst mit der Zusage. */
   var EVENTS = [
-    { kind: 'Essen', day: '16', dow: 'Do', month: 'Okt', date: 'Donnerstag, 16. Oktober', title: 'Abendessen zu sechst', time: '19:30 bis 22:30', place: 'Zürich, Kreis 4', seats: 6, people: ['Selin', 'Tim', 'Ana', 'Ruedi'],
-      text: 'Sechs Menschen, ein Tisch, drei Gänge. Den Ort erfährst du am Vortag. Am Tisch hilft eine Karte mit Fragen beim Anfangen.', host: 'Selin' },
-    { kind: 'Draussen', day: '18', dow: 'Sa', month: 'Okt', date: 'Samstag, 18. Oktober', title: 'Auf den Uetliberg, ohne Eile', time: '09:00 bis 13:00', place: 'Zürich, Triemli', seats: 12, people: ['Jonas', 'Mira', 'Pascal', 'Lou', 'Nina', 'Ben', 'Ida'],
+    { kind: 'Essen', day: '16', dow: 'Do', month: 'Okt', date: 'Do, 16.10.2025', title: 'Abendessen zu sechst', time: '19:30 bis 22:30', place: 'Zürich, Kreis 4', seats: 6, people: ['Selin', 'Tim', 'Ana', 'Ruedi'],
+      text: 'Sechs Menschen, ein Tisch, drei Gänge. Den Treffpunkt siehst du mit der Zusage. Am Tisch hilft eine Karte mit Fragen beim Anfangen.', host: 'Selin' },
+    { kind: 'Draussen', day: '18', dow: 'Sa', month: 'Okt', date: 'Sa, 18.10.2025', title: 'Auf den Uetliberg, ohne Eile', time: '09:00 bis 13:00', place: 'Zürich, Triemli', seats: 8, people: ['Jonas', 'Mira', 'Pascal', 'Lou', 'Nina', 'Ben', 'Ida'],
       text: 'Ein langsamer Aufstieg, oben ein Tee aus der Thermoskanne. Wer schneller ist, wartet. Gutes Schuhwerk genügt.', host: 'Jonas' },
-    { kind: 'Stille', day: '19', dow: 'So', month: 'Okt', date: 'Sonntag, 19. Oktober', title: 'Eine Stunde ohne Worte', time: '17:00 bis 18:00', place: 'Winterthur, Altstadt', seats: 10, people: ['Ana', 'Mira'],
+    { kind: 'Stille', day: '19', dow: 'So', month: 'Okt', date: 'So, 19.10.2025', title: 'Eine Stunde ohne Worte', time: '17:00 bis 18:00', place: 'Winterthur, Altstadt', seats: 6, people: ['Ana', 'Mira'],
       text: 'Gemeinsam schweigen, danach ein Satz pro Person. Für alle, die Ruhe lieber teilen als suchen.', host: 'Ana' },
-    { kind: 'Kochen', day: '22', dow: 'Mi', month: 'Okt', date: 'Mittwoch, 22. Oktober', title: 'Kochen mit Kürbis', time: '18:30 bis 21:30', place: 'Zürich, Wiedikon', seats: 8, people: ['Tim', 'Lou', 'Selin', 'Pascal', 'Nina', 'Ben', 'Ida', 'Ruedi'],
+    { kind: 'Kochen', day: '22', dow: 'Mi', month: 'Okt', date: 'Mi, 22.10.2025', title: 'Kochen mit Kürbis', time: '18:30 bis 21:30', place: 'Zürich, Wiedikon', seats: 8, people: ['Tim', 'Lou', 'Selin', 'Pascal', 'Nina', 'Ben'],
       text: 'Wir kochen zusammen, was der Markt gerade hat. Alle schneiden mit, alle essen mit.', host: 'Tim' }
   ];
   if (screen === 'aktivitaeten') {
-    var joined = {}, grid = $('[data-events]'), sheetEl = $('#eventSheet'), eventSheet = A.sheet(sheetEl), opened = 0;
-    var persons = function (names, max) {
-      return '<span class="persons" aria-hidden="true">' + names.slice(0, max).map(function (n) { return '<span class="person person--sm">' + esc(n[0]) + '</span>'; }).join('') + '</span>';
-    };
-    var seatsText = function (e, i) { var n = e.people.length + (joined[i] === 'dabei' ? 1 : 0); return n >= e.seats ? 'Ausgebucht' : n + ' von ' + e.seats + ' Plätzen'; };
+    var gefragt = {}, grid = $('[data-events]'), sheetEl = $('#eventSheet'), eventSheet = A.sheet(sheetEl), opened = 0;
+    var gruppe = function (e) { return 'Gruppengrösse ' + e.seats + ', ' + e.people.length + ' dabei'; };
+    var gastgeber = function (e) { return '<span class="event__host"><span class="person person--sm" aria-hidden="true">' + esc(e.host[0]) + '</span>Vorhaben von ' + esc(e.host) + '</span>'; };
     var renderEvents = function () {
       grid.innerHTML = EVENTS.map(function (e, i) {
-        var full = e.people.length >= e.seats && joined[i] !== 'dabei';
         var feature = i === 0;
-        return '<li' + (feature ? ' class="event-feature"' : '') + '><button class="' + (feature ? 'app-hero' : 'app-card') + ' event glow-edge' + (joined[i] === 'dabei' ? ' is-joined' : '') + '" type="button" data-event="' + i + '" aria-haspopup="dialog">' +
+        return '<li' + (feature ? ' class="event-feature"' : '') + '><button class="' + (feature ? 'app-hero' : 'app-card') + ' event glow-edge" type="button" data-event="' + i + '" aria-haspopup="dialog">' +
           (feature ? '<span class="event__flag">Diese Woche besonders</span>' : '') +
           '<span class="event__date" aria-hidden="true"><span class="event__day">' + e.day + '</span>' + e.dow + ' · ' + e.month + '</span>' +
           '<span class="event__head"><span class="event__kind">' + esc(e.kind) + '<span class="visually-hidden">, ' + esc(e.date) + '</span></span><span class="event__title">' + esc(e.title) + '</span></span>' +
           (feature ? '<span class="event__text">' + esc(e.text) + '</span>' : '') +
           '<span class="event__meta"><span>' + icon('uhr') + esc(e.time.split(' ')[0]) + '</span><span>' + icon('ort') + esc(e.place) + '</span></span>' +
-          '<span class="event__foot">' + persons(e.people, 4) + '<span class="event__seats">' + (joined[i] === 'dabei' ? 'Du bist dabei' : full ? 'Ausgebucht' : seatsText(e, i)) + '</span></span></button></li>';
+          '<span class="event__foot">' + gastgeber(e) + '<span class="event__seats">' + (gefragt[i] ? '<strong>Anfrage offen</strong>' : gruppe(e)) + '</span></span></button></li>';
       }).join('');
     };
     var renderSheet = function () {
-      var e = EVENTS[opened], pick = joined[opened] || '';
-      $('[data-event-kind]').textContent = e.kind + ' · ' + e.date;
+      var e = EVENTS[opened];
+      $('[data-event-kind]').textContent = e.kind;
       $('[data-event-body]').innerHTML =
         '<h2 class="t-title" id="eventTitle">' + esc(e.title) + '</h2>' +
-        '<dl class="event-facts"><div><dt>' + icon('uhr') + '<span class="visually-hidden">Zeit</span></dt><dd>' + esc(e.time) + '</dd></div>' +
-        '<div><dt>' + icon('ort') + '<span class="visually-hidden">Ort</span></dt><dd>' + esc(e.place) + '<span>Genaue Adresse am Vortag</span></dd></div></dl>' +
+        '<dl class="event-facts"><div><dt>' + icon('uhr') + '<span class="visually-hidden">Zeit</span></dt><dd>' + esc(e.date) + '<span>' + esc(e.time) + '</span></dd></div>' +
+        '<div><dt>' + icon('ort') + '<span class="visually-hidden">Ort</span></dt><dd>' + esc(e.place) + '</dd></div></dl>' +
         '<p>' + esc(e.text) + '</p>' +
-        '<section class="app-section" aria-labelledby="whoTitle"><div class="app-section__head"><h3 class="app-section__title" id="whoTitle">Wer dabei ist</h3><span class="app-kicker">' + seatsText(e, opened) + '</span></div>' +
-          '<ul class="who">' + e.people.map(function (n) { return '<li><span class="person person--sm" aria-hidden="true">' + esc(n[0]) + '</span>' + esc(n) + (n === e.host ? '<span class="secondary"> · begleitet</span>' : '') + '</li>'; }).join('') +
-          (pick === 'dabei' ? '<li><span class="person person--sm" aria-hidden="true">L</span>Du</li>' : '') + '</ul></section>' +
-        '<fieldset class="rsvp"><legend class="app-section__title">Bist du dabei?</legend><div class="segmented" role="group" aria-label="Antwort">' +
-          [['dabei', 'Dabei'], ['vielleicht', 'Vielleicht'], ['nicht', 'Nicht dabei']].map(function (o) {
-            return '<button class="glow-edge" type="button" data-rsvp="' + o[0] + '" aria-pressed="' + (pick === o[0]) + '">' + o[1] + '</button>';
-          }).join('') + '</div></fieldset>' +
-        '<div data-rsvp-state role="status">' + rsvpStatus(pick) + '</div>';
+        '<div class="who">' + gastgeber(e) + '<span class="secondary">' + gruppe(e) + '</span></div>' +
+        '<section class="rsvp" aria-labelledby="fragTitel"><h3 class="app-section__title" id="fragTitel">Möchtest du mitkommen?</h3>' +
+          (gefragt[opened] ? '' : '<p class="secondary">Erst mit der Zusage bekommst du Zugriff auf Teilnehmende, Treffpunkt und Gespräch.</p>') +
+          '<div data-anfrage-stand role="status">' + (gefragt[opened] ? '<div class="status" data-role="info"><span class="status__sign" aria-hidden="true">i</span><div><strong class="status__title">Anfrage offen</strong><p class="status__text">Deine Anfrage ist offen. Du findest sie unter Meine Aktivitäten.</p></div></div>' : '') + '</div>' +
+          '<button class="button' + (gefragt[opened] ? ' button--secondary glow-edge' : '') + '" type="button" data-anfrage>' + (gefragt[opened] ? 'Anfrage zurückziehen' : 'Anfrage senden') + '</button></section>';
     };
-    function rsvpStatus(pick) {
-      if (pick === 'dabei') return '<div class="status" data-role="success"><span class="status__sign" aria-hidden="true">✓</span><div><strong class="status__title">Du bist dabei</strong><p class="status__text">Am Vortag erfährst du den Ort. Absagen geht bis 24 Stunden vorher.</p></div></div>';
-      if (pick === 'vielleicht') return '<div class="status" data-role="info"><span class="status__sign" aria-hidden="true">i</span><div><strong class="status__title">Vorgemerkt</strong><p class="status__text">Dein Platz ist nicht reserviert. Wir erinnern dich zwei Tage vorher.</p></div></div>';
-      return '';
-    }
     grid.addEventListener('click', function (e) {
       var b = e.target.closest('[data-event]'); if (!b) return;
       opened = +b.dataset.event; sheetEl.setAttribute('data-sheet-return', '[data-event="' + opened + '"]');
       renderSheet(); eventSheet.open(b);
     });
     sheetEl.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-rsvp]'); if (!b) return;
-      joined[opened] = b.dataset.rsvp; renderSheet(); renderEvents();
-      var again = $('[data-rsvp="' + b.dataset.rsvp + '"]', sheetEl); if (again) again.focus();
-      var st = $('[data-rsvp-state] .status', sheetEl); if (st) document.dispatchEvent(new CustomEvent('elanum:status', { detail: { element: st } }));
+      if (!e.target.closest('[data-anfrage]')) return;
+      gefragt[opened] = !gefragt[opened]; renderSheet(); renderEvents();
+      $('[data-anfrage]', sheetEl).focus();
+      var st = $('[data-anfrage-stand] .status', sheetEl); if (st) document.dispatchEvent(new CustomEvent('elanum:status', { detail: { element: st } }));
     });
     $$('.erleben-when button').forEach(function (b) {
       b.addEventListener('click', function () { $$('.erleben-when button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); });
@@ -370,17 +403,136 @@
     renderEvents();
   }
 
-  /* ---------- Ankommen ---------- */
+  /* ---------- Ankommen: der Einstieg, ein Schirm und eine Frage ----------
+     Aufbau, Reihenfolge und Texte wie in der App (EinstiegGast.svelte, Registrierung, Willkommen).
+     Alle Schirme stehen im HTML, hier wird umgeschaltet. Nichts wird gespeichert oder verschickt. */
   if (screen === 'ankommen') {
-    var unknown = $('[data-time-unknown]'), time = $('#birthTime');
-    unknown.addEventListener('change', function () { time.disabled = unknown.checked; $('[data-time-hint]').hidden = !unknown.checked; });
-    $('[data-flow]').addEventListener('submit', function (e) {
-      e.preventDefault();
-      var place = $('#birthPlace'), ok = !!place.value.trim();
-      place.setAttribute('aria-invalid', String(!ok));
-      if (!ok) { $('[data-flow-note]').textContent = 'Bitte gib deinen Geburtsort an.'; place.focus(); return; }
-      $('[data-flow-note]').textContent = '';
-      commit(e.currentTarget, function () { $('[data-flow-note]').textContent = 'Gespeichert für diese Vorschau. Als Nächstes: dein Konto.'; });
+    var REIHE = ['datum', 'satz-1', 'satz-2', 'satz-3', 'email', 'code', 'vorname', 'nachname', 'geschlecht', 'ort', 'zeit', 'wohnort', 'willkommen'];
+    var schirm = 'datum';
+    var kasten = function (id) { return $('[data-schritt="' + id + '"]'); };
+    var wert = function (n) { var f = $('[name="' + n + '"]'); return f ? f.value.trim() : ''; };
+    var rad = function (name, done, label) { var h = $('[data-rad="' + name + '"]'); if (h && R) R.mini(h, { done: done, label: label }); };
+    var STERNE = ['astrology', 'numerology', 'human-design'];
+    var ganzeZeit = function () { return /^\d{1,2}$/.test(wert('stunde')) && /^\d{1,2}$/.test(wert('minute')) && +wert('stunde') < 24 && +wert('minute') < 60; };
+    var zeichneZeit = function () {
+      var ganz = ganzeZeit();
+      rad('zeit', ganz ? STERNE : ['numerology'], ganz ? 'Resonanzrad: 3 Elemente stehen, 6 Elemente füllst du mit Fragen zu dir' : 'Resonanzrad: 1 Element steht aus deinem Geburtsdatum, 2 Elemente werden mit deiner Geburtszeit genau, 6 Elemente füllst du mit Fragen zu dir');
+    };
+    rad('leer', [], 'Resonanzrad: noch leer, es beginnt mit deinem Geburtsdatum');
+    rad('spaeter', STERNE, 'Resonanzrad: 6 Elemente sind noch offen');
+    rad('willkommen', STERNE, 'Resonanzrad: 3 von 9 Elementen gefüllt');
+    zeichneZeit();
+
+    /* Jede Prüfung gibt den Satz zum Fehler und das Feld dazu zurück, oder nichts. */
+    var PRUEFE = {
+      datum: function () {
+        var t = +wert('tag'), m = +wert('monat'), j = +wert('jahr'), d = new Date(j, m - 1, t), heute = new Date();
+        if (!/^\d{4}$/.test(wert('jahr')) || d.getFullYear() !== j || d.getMonth() !== m - 1 || d.getDate() !== t) return ['Bitte gib Tag, Monat und Jahr vollständig ein.', 'tag'];
+        if (new Date(j + 18, m - 1, t) > heute) return ['ELANUM ist ab 18 Jahren. Schau gern wieder vorbei, sobald du 18 bist.', 'tag'];
+      },
+      email: function () {
+        if (!/^\S+@\S+\.\S{2,}$/.test(wert('email'))) return ['Bitte gültige E-Mail-Adresse eingeben.', 'email'];
+        if (!$('[name="agb"]').checked) return ['Bitte bestätige die AGB und die Datenschutzerklärung.', 'agb'];
+      },
+      code: function () { if (!/^\d{6}$/.test(wert('code'))) return ['Ungültiger oder abgelaufener Code. Fordere einen neuen an.', 'code']; },
+      vorname: function () { if (!wert('vorname')) return ['Bitte trag deine Vornamen laut Identitätskarte ein.', 'vorname']; },
+      geschlecht: function () { if (!$('[name="geschlecht"]:checked')) return ['Bitte wähle dein Geschlecht aus.', 'geschlecht']; },
+      ort: function () { if (!wert('ort')) return ['Bitte wähle deinen Geburtsort aus.', 'ort']; },
+      zeit: function () { if (!ganzeZeit()) return ['Bitte gib deine Geburtszeit ein oder wähle «Später ergänzen».', 'stunde']; },
+      wohnort: function () { if (!wert('wohnort')) return ['Bitte wähle deinen Wohnort aus.', 'wohnort']; }
+    };
+    var melde = function (id, fund) {
+      var k = kasten(id), box = $('[data-fehler]', k);
+      $$('[aria-invalid]', k).forEach(function (f) { f.removeAttribute('aria-invalid'); });
+      if (!box) return;
+      box.innerHTML = fund ? '<div class="status" data-role="error"><span class="status__sign" aria-hidden="true">!</span><p class="status__text">' + esc(fund[0]) + '</p></div>' : '';
+      if (fund) { var f = $('[name="' + fund[1] + '"]', k); f.setAttribute('aria-invalid', 'true'); f.focus(); }
+    };
+    var fuelle = function () {
+      var zwei = function (n) { return ('0' + wert(n)).slice(-2); };
+      $('[data-email]').textContent = wert('email') || 'lina@example.com';
+      $('[data-vorname]').textContent = wert('vorname') || 'Lina';
+      $('[data-geburt]').textContent = [zwei('tag') + '.' + zwei('monat') + '.' + wert('jahr'), ganzeZeit() ? zwei('stunde') + ':' + zwei('minute') : 'Uhrzeit offen', wert('ort').split(',')[0] || 'Ort offen'].join(', ');
+    };
+    /* Schirm zeigen: von oben, Fokus auf der Überschrift. Beim Laden bleibt der Fokus, wo er ist. */
+    var zeige = function (id, laden) {
+      if (!kasten(id)) id = 'datum';
+      melde(schirm); schirm = id; fuelle();
+      $$('[data-schritt]').forEach(function (k) { k.hidden = k.dataset.schritt !== id; });
+      scrollTo(0, 0);
+      if (!laden) $('#t-' + id).focus({ preventScroll: true });
+      if (id === 'code') {
+        var karte = $('[data-karte]');
+        karte.setAttribute('aria-pressed', 'false');
+        setTimeout(function () { if (schirm === 'code' && karte.getAttribute('aria-pressed') === 'false') karte.click(); }, calm() ? 0 : 420);
+      }
+    };
+    var geh = function (id) { history.pushState({ schirm: id }, '', '#' + id); zeige(id); };
+    addEventListener('popstate', function () { zeige(location.hash.slice(1) || 'datum'); });
+    zeige(location.hash.slice(1) || 'datum', true);
+
+    $$('[data-weiter]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var fund = PRUEFE[schirm] && PRUEFE[schirm]();
+        melde(schirm, fund);
+        if (!fund) geh(REIHE[REIHE.indexOf(schirm) + 1]);
+      });
+    });
+    /* Der Satz zum Fehler geht, sobald jemand etwas ändert. */
+    ['input', 'change'].forEach(function (art) { $('#main').addEventListener(art, function () { melde(schirm); }); });
+    $$('[data-zurueck]').forEach(function (b) { b.addEventListener('click', function () { geh(REIHE[REIHE.indexOf(schirm) - 1]); }); });
+    $$('[data-zu]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (schirm === 'nachname') $('[name="nachname"]').value = '';
+        if (schirm === 'zeit') { $('[name="stunde"]').value = ''; $('[name="minute"]').value = ''; zeichneZeit(); }
+        geh(b.dataset.zu);
+      });
+    });
+    $('[data-erneut]').addEventListener('click', function () { $('[data-ansage]').textContent = 'Wir haben dir einen Code an ' + $('[data-email]').textContent + ' geschickt.'; });
+
+    /* Datum und Uhrzeit: nur Ziffern, ein volles Segment gibt an das nächste weiter, Rücktaste im leeren geht zurück. */
+    $$('.segmente').forEach(function (g) {
+      var f = $$('input', g);
+      f.forEach(function (i, n) {
+        i.addEventListener('input', function () {
+          i.value = i.value.replace(/\D/g, '');
+          if (i.value.length >= i.maxLength && f[n + 1]) { f[n + 1].focus(); f[n + 1].select(); }
+          if (g.classList.contains('segmente--zeit')) zeichneZeit();
+        });
+        i.addEventListener('keydown', function (e) { if (e.key === 'Backspace' && !i.value && f[n - 1]) f[n - 1].focus(); });
+      });
+    });
+    /* Eingabetaste im Feld geht weiter. Auf den drei Sätzen blättern auch Pfeiltasten und Wischen. */
+    $('#main').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); $('[data-weiter]', kasten(schirm)).click(); }
+      if (!/^satz/.test(schirm) || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.key === 'ArrowRight') $('[data-weiter]', kasten(schirm)).click();
+      if (e.key === 'ArrowLeft') geh(REIHE[REIHE.indexOf(schirm) - 1]);
+    });
+    var start = null;
+    $('#main').addEventListener('pointerdown', function (e) { start = /^satz/.test(schirm) && e.pointerType !== 'mouse' ? { x: e.clientX, y: e.clientY } : null; });
+    $('#main').addEventListener('pointerup', function (e) {
+      if (!start) return;
+      var dx = e.clientX - start.x, dy = e.clientY - start.y; start = null;
+      if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) geh(REIHE[REIHE.indexOf(schirm) + (dx < 0 ? 1 : -1)]);
+    });
+
+    /* Startliste: Der Haken steht nur bei Ja, wie in der App. Danach ist das Rad an der Reihe. */
+    var satzText = $('[data-satz-text]'), frageSatz = satzText.textContent;
+    $$('[data-satz]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var w = b.dataset.satz, li = $('[data-punkt="satz"]'), z = $('.start__zeichen', li);
+        li.setAttribute('data-stand-punkt', w === 'ja' ? 'fertig' : w === 'neu' ? 'jetzt' : 'offen');
+        $('[data-punkt="rad"]').setAttribute('data-stand-punkt', w === 'neu' ? 'offen' : 'jetzt');
+        z.innerHTML = w === 'ja' ? $('[data-punkt="geburt"] .start__zeichen').innerHTML : '2';
+        satzText.textContent = w === 'ja' ? 'Abgemacht. Dein Satz kommt ab morgen früh.' : w === 'nein' ? 'Gut, dann bleibt es still. Unter Konto, Benachrichtigungen kannst du es jederzeit einschalten.' : frageSatz;
+        $('[data-satz-wahl]').hidden = w !== 'neu'; $('[data-satz="neu"]').hidden = w === 'neu';
+        $('[data-rad-knopf]').textContent = w === 'neu' ? 'Nächstes Element füllen' : 'Mehr erfahren';
+        $('[data-rad-knopf]').classList.toggle('button--secondary', w === 'neu');
+        $$('[data-start-striche] i').forEach(function (s, i) { s.classList.toggle('ist-da', i < (w === 'ja' ? 2 : 1)); });
+        $('p[data-stand]').textContent = (w === 'ja' ? 2 : 1) + ' von 3 erledigt';
+        $('#satzTitel').focus({ preventScroll: true });
+      });
     });
   }
 

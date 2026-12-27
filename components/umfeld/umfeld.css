@@ -1,59 +1,183 @@
 /* ============================================================
    ELANUM Umfeld · Darstellung
    ============================================================ */
-/* Aufbau und Masse wie .rad (Resonanzrad): Bühne mit Bild und Zeile, daneben oder darunter der Lesebereich */
-.umfeld{display:grid;gap:clamp(40px,6vw,72px);align-items:start}
-.umfeld__stage{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;justify-items:center}
-.umfeld__scene{position:relative;width:min(100%,640px)}
-.umfeld__svg{width:100%;height:auto;overflow:visible}
-.umfeld__contour{fill:none;stroke:var(--ink);stroke-width:var(--trace);stroke-linecap:round;vector-effect:non-scaling-stroke;transition:stroke-width var(--motion-ui) var(--ease-out)}
-.umfeld__contour.is-active{stroke-width:2.6}
-.umfeld__ring{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke;opacity:.8;transition:opacity var(--motion-ui) var(--ease-out)}
-.umfeld__ring.is-active{opacity:1}
-.umfeld__arc{fill:none;stroke:var(--ink);stroke-opacity:.22;stroke-width:1.2px;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.umfeld__kind{fill:var(--ink-2);font-family:var(--ui-font);font-weight:600;letter-spacing:.02em;pointer-events:none}
-.umfeld__name{position:absolute;translate:-50% -50%;font:var(--type-heading);white-space:nowrap;pointer-events:none}
-/* Menschen sind Knöpfe über dem ganzen Kreis, per left/top auf den Kreis gesetzt (kein translate: GSAP bewegt sie im Auftritt über transform). Die Trefferfläche wächst über ::after auf mindestens 44 px, ohne den Knopf zu verschieben. */
-.umfeld__pick{translate:none;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:transparent;color:inherit;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent}
-.umfeld__pick::after{content:'';position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);translate:-50% -50%;border-radius:50%}
-.umfeld__name--me{font:var(--type-title);font-size:2rem;line-height:1}
-.umfeld__name.is-active{color:var(--sterne-tief)}
-
-/* Panel: eine erhöhte Karte (Muster .app-card) mit Pfeilzeile und Lesebereich, ohne Trennstrich */
-.umfeld__panel{position:relative;display:grid;gap:14px;min-width:0;max-width:var(--measure);box-sizing:border-box;padding:24px;border-radius:var(--radius-surface);background:var(--paper);box-shadow:var(--raised-sm);color:var(--ink)}
-/* Pfeilzeile wie .rad__nav, in der Mitte nur der Name */
-.umfeld__nav{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}
-.umfeld__current{flex:1;min-width:0;margin:0;font:var(--type-heading);text-align:center;overflow-wrap:anywhere}
-.umfeld__reader{min-width:0}
-.umfeld__slides{position:relative;display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;margin:-8px}
-.umfeld__slides::-webkit-scrollbar{display:none}
-.umfeld__slide{flex:0 0 100%;box-sizing:border-box;min-width:0;padding:8px;scroll-snap-align:start;scroll-snap-stop:always;display:grid;gap:18px;justify-items:center;text-align:center;align-content:start}
-.umfeld__pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-/* Pillen: .element-chip ohne Icon. Nähe neutral, Resonanz im Hauch von Sterne wie der gewählte Name im Bild. */
-.umfeld__pill{padding:4px 14px;--tint:var(--offen)}
-.umfeld__pill.area{--tint:var(--sterne-hauch)}
-.umfeld__slides.is-dragging{scroll-snap-type:none;scroll-behavior:auto;user-select:none}
-@media(hover:hover) and (pointer:fine){.umfeld__slides{cursor:grab}.umfeld__slides.is-dragging{cursor:grabbing}}
-.umfeld__live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-/* Hochformat für schmale Schirme: Namen in echten 15 px, passend in ihren Kreis */
+/* Bühne mit Umschalter, Bild, Zoom, nächstem Schritt und Legende, darunter oder daneben das Panel des gewählten Menschen */
+.umfeld{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(32px,5vw,56px);align-items:start}
+.umfeld__stage{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-4);justify-items:center}
+/* Bis 899 px reichen die Wellen bis an den Rand der Seite (--umfeld-rand ist ihr Seitenrand) und laufen dort über ihn hinaus. */
+@media(max-width:899.98px){.umfeld__stage{margin-inline:calc(-1 * var(--umfeld-rand,20px));padding-inline:var(--umfeld-rand,20px);overflow-x:clip}}
+/* Breit richtet sich das Bild nach der Höhe des Fensters (--umfeld-seite ist sein Seitenverhältnis, das Skript setzt es). */
+.umfeld__scene{position:relative;width:min(100%,640px,max(var(--umfeld-min,0px),calc((100dvh - var(--umfeld-rest,15rem)) * var(--umfeld-seite,1))))}
 .umfeld__scene[data-layout=tall]{width:min(100%,440px)}
-.umfeld__scene[data-layout=tall] .umfeld__name{font:var(--type-label);font-weight:600}
-.umfeld__scene[data-layout=tall] .umfeld__name--me{font:var(--type-title);font-size:2rem;line-height:1}
-/* Zwei Spalten, sobald der Baustein selbst mindestens 61rem breit ist (das Skript setzt data-cols). Die Breite des Fensters sagt das nicht: Im App-Rahmen steht daneben die Seitenleiste, und mit grosser Schrift braucht die Karte mehr Platz. */
-.umfeld[data-cols="2"]{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);column-gap:clamp(48px,6vw,96px);align-items:center}
-/* Filterzeile im Hochformat: Pillen wie .segmented (base.css), immer eine Zeile und waagrecht wischbar. Passt alles hinein, steht sie mittig (die Bühne zentriert sie), sonst beginnt sie links.
-   Der Innenabstand von 6 px lässt dem Fokusrahmen (3 px plus 2 px Abstand) Platz. Ein weicher Rand (Maske, --fade-l und --fade-r setzt das Skript) zeigt, dass es weitergeht. */
+.umfeld__blatt{position:relative}
+.umfeld__svg{display:block;width:100%;height:auto;overflow:visible}
+
+/* Formen und Kreise wachsen aus dem Sand: eine Spur heller, ringsum der weiche Hang (Filter im Skript). */
+:is(.umfeld__flaechen,.umfeld__formen) path{stroke-linejoin:round;stroke-linecap:round;fill:var(--sand-hell);stroke:var(--sand-hell)}
+.umfeld__flaechen path{opacity:.26}
+.umfeld__licht{flood-color:var(--hang-licht);flood-opacity:.8}
+.umfeld__schatten{flood-color:var(--hang-schatten);flood-opacity:.3}
+/* Linien: gestrichelt ohne Rechnung, violett um den gewählten Menschen. */
+.umfeld__contour{fill:none;stroke:none;vector-effect:non-scaling-stroke}
+.umfeld__contour.is-offen{stroke:var(--ink-2);stroke-width:1.4px;stroke-dasharray:4 5}
+.umfeld__contour.is-active{stroke:var(--sterne-tief);stroke-width:2.2px}
+
+/* Der Kreis eines Menschen: aussen liegt der farbige Sand seiner Mischung, mit weichen Kanten, darin die Erhebung mit der
+   Initiale. Rand und Punkte behalten ihre Farbe auch im Kontrastmodus, sonst sagten sie nichts. */
+.umfeld__scheibe{position:relative;display:grid;place-items:center;aspect-ratio:1;border-radius:50%;pointer-events:none}
+.umfeld__pick .umfeld__scheibe{grid-area:1/1}
+.umfeld__blatt>.umfeld__scheibe{position:absolute}
+.umfeld__scheibe>*{grid-area:1/1}
+.umfeld__kern{position:relative;width:var(--kern,70%);aspect-ratio:1;border-radius:50%;background:url(../../assets/sand/koernung.png) 0 0/256px,var(--paper);box-shadow:var(--hoehe-leicht)}
+.umfeld__scene[data-view=all]:not([data-zoom]) .umfeld__kern{box-shadow:var(--hoehe-klein)}
+.umfeld__initiale{position:relative;font-weight:600;line-height:1;letter-spacing:-.02em}
+.mischung-rand{--rand-form:radial-gradient(closest-side,transparent calc(var(--rand-innen) - 3px),var(--black) calc(var(--rand-innen) - 1px),var(--black) calc(100% - 1.5px),transparent);
+  position:absolute;inset:0;border-radius:50%;background:url(../../assets/sand/koernung.png) 0 0/256px,var(--rand-verlauf);-webkit-mask-image:var(--rand-form);mask-image:var(--rand-form);pointer-events:none;forced-color-adjust:none;transition:opacity var(--motion-ui) var(--ease-out)}
+.mischung-rand.is-strich{-webkit-mask-image:var(--rand-form),repeating-conic-gradient(var(--black) 0deg 12deg,transparent 13deg 19deg,var(--black) 20deg);-webkit-mask-composite:source-in;mask-image:var(--rand-form),repeating-conic-gradient(var(--black) 0deg 12deg,transparent 13deg 19deg,var(--black) 20deg);mask-composite:intersect}
+.umfeld__punkt{flex:none;width:.875rem;aspect-ratio:1;border-radius:50%;background:url(../../assets/sand/koernung.png) 0 0/256px,var(--punkt);forced-color-adjust:none}
+/* Ein Ton ist hervorgehoben: Wer ihn nicht im Rand trägt, tritt zurück. Die Schrift bleibt lesbar. */
+.is-leise .mischung-rand,.umfeld__contour.is-offen.is-leise{opacity:.2}
+.umfeld__kind{fill:var(--ink-2);font-family:var(--ui-font);font-weight:600;letter-spacing:.01em}
+
+/* Sandwellen: gehen vom Ich aus, dieselbe Zeichnung wie um das Rad und den Tageskreis. Das Skript setzt den Ort, ihre Breite, wo das Bild oben beginnt (--wellen-oben) und --wellen-frei: Sie laufen vor Formen und Wörtern aus,
+   vor dem Text darüber und vor dem Rand der Seite. */
+.umfeld__wellen{position:absolute;z-index:-1;width:150%;aspect-ratio:1;translate:-50% -50%;pointer-events:none;background:url(../../assets/sand/sandwellen.webp) center/var(--wellen-bild,260%) auto no-repeat;
+  --wellen-rand:radial-gradient(closest-side,var(--black) 64%,transparent);--wellen-oben-maske:linear-gradient(transparent var(--wellen-oben,0%),var(--black) calc(var(--wellen-oben,0%) + 9%));--wellen-lauf:radial-gradient(closest-side,var(--black) calc(var(--lauf) * 125% - 25%),transparent calc(var(--lauf) * 125%));
+  -webkit-mask-image:var(--wellen-rand),var(--wellen-oben-maske),var(--wellen-lauf),var(--wellen-frei,linear-gradient(var(--black),var(--black)));-webkit-mask-size:100% 100%;-webkit-mask-composite:source-in;
+  mask-image:var(--wellen-rand),var(--wellen-oben-maske),var(--wellen-lauf),var(--wellen-frei,linear-gradient(var(--black),var(--black)));mask-size:100% 100%;mask-composite:intersect}
+.umfeld__scene[data-layout=tall] .umfeld__wellen{--wellen-rand:linear-gradient(var(--black),var(--black));width:195%;background:url(../../assets/sand/becken.webp) center/100% 100% no-repeat}
+@media(prefers-reduced-motion:no-preference){body:not([data-motion=off]) .umfeld:not([data-steht]) .umfeld__wellen{animation:wellen-lauf var(--motion-draw) var(--ease-out) both}}
+
+/* Ich ruht in der Mitte. Menschen sind Knöpfe über dem ganzen Kreis, per left/top gesetzt (kein translate: der Auftritt bewegt
+   sie über transform). Die Trefferfläche wächst über ::after auf mindestens 44 px. */
+.umfeld__name{position:absolute;translate:-50% -50%;font:var(--type-heading);white-space:nowrap;pointer-events:none}
+.umfeld__klein{width:7px;height:7px;border-radius:50%;background:currentColor}
+.umfeld__name--me{font:var(--type-title);line-height:1}
+.umfeld__pick{translate:none;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:transparent;color:inherit;font-weight:600;line-height:1;letter-spacing:-.02em;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent}
+.umfeld__pick::after{content:'';position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);translate:-50% -50%;border-radius:50%}
+.umfeld__pick:active{transform:scale(.97)}
+:is(.umfeld__pick,.umfeld__vorname).is-active{color:var(--sterne-tief)}
+.umfeld__pick>span:not(.umfeld__scheibe){grid-area:1/1;position:relative}
+@media(hover:hover) and (pointer:fine){.umfeld__pick:hover{color:var(--sterne-tief)}}
+/* Vorname unter dem Kreis: eine Zeile, ein langer Name endet mit Auslassungspunkten. */
+.umfeld__vorname{position:absolute;translate:-50% 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;font-weight:600;line-height:1.3;pointer-events:none}
+.umfeld__group{position:absolute;display:block;padding:0;border:0;border-radius:var(--radius-surface);background:transparent;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.umfeld__group:focus-visible{outline-offset:-3px}
+
+/* Zoom: Vergrössert ist die Szene ein Fenster, in dem das Blatt rollt. Es hat weiche Ränder, nichts endet an einer Kante. */
+.umfeld__zoom{display:flex;justify-content:flex-end;gap:8px;width:min(100%,640px)}
+.umfeld__zoom[hidden]{display:none}
+.umfeld__zoom [aria-disabled=true]{opacity:.45;cursor:default}
+.umfeld__scene[data-zoom]{aspect-ratio:var(--umfeld-seite);overflow:auto;scrollbar-width:none;touch-action:pan-x pan-y pinch-zoom;border-radius:var(--radius-surface);
+  --weich-x:linear-gradient(90deg,transparent,var(--black) 24px,var(--black) calc(100% - 24px),transparent);--weich-y:linear-gradient(transparent,var(--black) 24px,var(--black) calc(100% - 24px),transparent);
+  -webkit-mask-image:var(--weich-x),var(--weich-y);-webkit-mask-composite:source-in;mask-image:var(--weich-x),var(--weich-y);mask-composite:intersect}
+.umfeld__scene[data-zoom]::-webkit-scrollbar{display:none}
+.umfeld__scene[data-zoom]:focus-visible{outline:none;box-shadow:inset 0 0 0 var(--focus-width) var(--focus-color);-webkit-mask-image:none;mask-image:none}
+.umfeld__scene[data-zoom] .umfeld__wellen{display:none}
+
+/* Partnerschaft am Telefon: je Mensch ein Beziehungsraum, der Knopf liegt über dem ganzen Bild. */
+.umfeld__raum{position:relative;padding-bottom:var(--space-2)}
+.umfeld__raum+.umfeld__raum{margin-top:var(--space-6)}
+.umfeld__raum .relationship-frame{margin-inline:0;width:100%}
+.umfeld__raum-knopf{position:absolute;inset:0;padding:0;border:0;border-radius:var(--radius-surface);background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.umfeld__raum:has(.umfeld__raum-knopf.is-active) [data-person=b]{color:var(--sterne-tief)}
+
+/* Legende: die vier Töne als Knöpfe. Gedrückt liegt der Knopf als violetter Sand da, wie jede Auswahl. */
+.umfeld__legende{display:grid;justify-items:center;gap:var(--space-2);width:min(100%,640px);margin:var(--space-2) 0 0;text-align:center}
+.umfeld__legende[hidden],.umfeld__ansicht[hidden]{display:none}
+.umfeld__legende p{margin:0;font:var(--type-label);font-weight:400;color:var(--ink-2);text-wrap:pretty}
+.umfeld__toene{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-1) var(--space-2)}
+.umfeld__ton{display:inline-flex;align-items:center;gap:var(--space-2);min-height:var(--target);padding:0 var(--space-3);border:0;border-radius:var(--radius-control);background:transparent;font:var(--type-label);color:var(--ink);cursor:pointer;transition:background-color var(--motion-ui) var(--ease-out)}
+.umfeld__ton[aria-pressed=true]{background:url(../../assets/sand/koernung.png) 0 0/256px,var(--auswahl);color:var(--auf-auswahl);font-weight:600}
+@media(hover:hover) and (pointer:fine){.umfeld__ton:not([aria-pressed=true]):hover{background:var(--erhoben-hell)}}
+
+/* «Mischung»: In einer flachen Mulde liegt farbiger Sand, in jeder Ecke ein Ton. Zum Rand hin läuft er in den hellen Sand aus.
+   CSS kennt keinen Verlauf mit vier Ecken: zwei Zeilen, jede in OKLab gemischt, eine Maske blendet sie ineinander. */
+.umfeld__scene[data-view=feld]{width:min(100%,640px)}
+.umfeld__feld{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-3)}
+.umfeld__ecken{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--space-1) var(--space-4)}
+.umfeld__ecke{display:inline-flex;align-items:center;gap:var(--space-2);font:var(--type-label);font-weight:600}
+.umfeld__ecke:last-child{flex-direction:row-reverse;margin-inline-start:auto}
+.umfeld__sand{--kraft:66%;--saum:1.75rem;position:relative;isolation:isolate;aspect-ratio:var(--seite,1);border-radius:var(--radius-surface);background:var(--mulde);box-shadow:var(--pressed)}
+.umfeld__sand::before,.umfeld__sand::after{--maske:linear-gradient(var(--oben),var(--unten)),linear-gradient(to right,transparent,color-mix(in srgb,var(--black) 42%,transparent) calc(var(--saum) * .5),var(--black) var(--saum),var(--black) calc(100% - var(--saum)),color-mix(in srgb,var(--black) 42%,transparent) calc(100% - var(--saum) * .5),transparent),linear-gradient(transparent,color-mix(in srgb,var(--black) 42%,transparent) calc(var(--saum) * .5),var(--black) var(--saum),var(--black) calc(100% - var(--saum)),color-mix(in srgb,var(--black) 42%,transparent) calc(100% - var(--saum) * .5),transparent);content:"";position:absolute;inset:3px;z-index:-1;border-radius:var(--radius-surface);-webkit-mask-image:var(--maske);-webkit-mask-composite:source-in;mask-image:var(--maske);mask-composite:intersect;pointer-events:none}
+.umfeld__sand::before{--oben:var(--black);--unten:transparent;background:linear-gradient(to right in oklab,color-mix(in oklab,var(--ton-vertrautheit) var(--kraft),transparent),color-mix(in oklab,var(--ton-freiraum) var(--kraft),transparent))}
+.umfeld__sand::after{--oben:transparent;--unten:var(--black);background:linear-gradient(to right in oklab,color-mix(in oklab,var(--ton-ergaenzung) var(--kraft),transparent),color-mix(in oklab,var(--ton-anregung) var(--kraft),transparent))}
+/* Die Körnung liegt über der Farbe, sonst sähe das Feld aus wie Papier. */
+.umfeld__korn{position:absolute;inset:0;z-index:-1;border-radius:inherit;background:url(../../assets/sand/koernung.png) 0 0/256px;pointer-events:none}
+/* Schild eines Menschen: eine kleine Erhebung mit seinem Rand und dem Vornamen, am Telefon unter «Alle» nur der Kreis. */
+.umfeld__schild{position:absolute;translate:-50% -50%;display:flex;align-items:center;gap:.375rem;height:2.75rem;box-sizing:border-box;padding:0 .75rem 0 .3125rem;border:0;border-radius:var(--radius-round);background:url(../../assets/sand/koernung.png) 0 0/256px,var(--paper);box-shadow:var(--hoehe-klein);font:var(--type-label);font-weight:600;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity var(--motion-ui) var(--ease-out)}
+.umfeld__schild .umfeld__scheibe{flex:none;width:2rem}
+.umfeld__schild .umfeld__kern{box-shadow:none;background:none}
+.umfeld__schild--kurz{display:grid;place-items:center;height:2.875rem;padding:0}
+.umfeld__schild--kurz>*{grid-area:1/1}
+.umfeld__schild--kurz .umfeld__scheibe{width:2.75rem}
+.umfeld__schild.is-active{color:var(--sterne-tief)}
+.umfeld__schild.is-active::after{content:"";position:absolute;inset:-4px;border:2.2px solid var(--sterne-tief);border-radius:inherit;pointer-events:none}
+.umfeld__schild:focus-visible{outline:var(--focus-width) solid var(--focus-color);outline-offset:3px}
+.umfeld__schild.is-leise:not(:focus-visible,.is-active){opacity:.72}
+.umfeld__rufname{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.umfeld__saetze{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-2);margin-top:var(--space-4)}
+.umfeld__saetze p{margin:0;max-width:var(--measure);font:var(--type-label);font-weight:400;line-height:1.5;color:var(--ink-2);text-wrap:pretty}
+.umfeld__ohne{max-width:100%;overflow-wrap:anywhere;min-width:var(--target);min-height:var(--target);padding:0;border:0;border-radius:var(--radius-control);background:transparent;font:inherit;text-align:left;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;cursor:pointer}
+.umfeld__ohne.is-active{font-weight:600;color:var(--sterne-tief)}
+.umfeld__wie summary{display:inline-flex;align-items:center;gap:var(--space-2);min-height:var(--target);border-radius:var(--radius-control);list-style:none;cursor:pointer;font:var(--type-label);font-weight:600}
+.umfeld__wie summary::-webkit-details-marker{display:none}
+.umfeld__wie summary .icon{width:1.25rem;height:1.25rem;transition:transform var(--motion-ui) var(--ease-out)}
+.umfeld__wie[open] summary .icon{transform:rotate(90deg)}
+.umfeld__wie p+p{margin-top:var(--space-2)}
+
+/* Panel: der gewählte Mensch. Kopf in einer Zeile: der Name links, rechts die Pfeile und das Kreuz. Darunter ohne Karte
+   auf dem Sand, neben dem Bild eine leichte Erhebung. */
+.umfeld__panel{position:relative;scroll-margin-block:var(--space-6) 9rem;display:grid;gap:14px;justify-self:center;justify-items:start;width:min(100%,640px);min-width:0;box-sizing:border-box;color:var(--ink)}
+.umfeld__panel[hidden],.umfeld__action[hidden]{display:none}
+.umfeld__nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;width:100%;min-width:0}
+.umfeld__current{flex:1 0 auto;max-width:100%;min-width:0;margin:0;font:var(--type-title);font-size:1.75rem;letter-spacing:var(--tracking-title);overflow-wrap:anywhere}
+.umfeld__knoepfe{display:flex;flex:none;gap:8px}
+.umfeld__zu{margin-left:8px}
+.umfeld__pills{display:flex;flex-wrap:wrap;gap:8px}
+.umfeld__pill{padding:4px 14px;--tint:var(--mulde)}
+.umfeld__panel .secondary{margin:0}
+/* «Eure Mischung»: der Kreis mit seinem Rand, daneben der Titel, darunter je Ton ein Satz und ein Rat. */
+.umfeld__mischung{display:grid;gap:var(--space-3);width:100%;min-width:0}
+.umfeld__mischung[hidden]{display:none}
+.umfeld__mischung-kopf{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:var(--space-4)}
+.umfeld__mischung-kopf .umfeld__scheibe{width:4.75rem}
+.umfeld__mischung-kopf .umfeld__initiale{font-size:var(--size-heading)}
+.umfeld__etikett{margin:0;font:var(--type-label);color:var(--ink-2)}
+.umfeld__etikett--rat{margin-top:var(--space-1);font-weight:600;color:var(--ink)}
+.umfeld__mischung-titel{margin:2px 0 0;font:var(--type-title);font-size:var(--size-heading);line-height:1.25;letter-spacing:-.01em;text-wrap:balance}
+.umfeld__saetze-toene{display:grid;gap:var(--space-2);margin:0;padding:0;list-style:none}
+.umfeld__saetze-toene li{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:var(--space-3);margin:0;color:var(--ink-2)}
+.umfeld__saetze-toene .umfeld__punkt{translate:0 1px}
+.umfeld__saetze-toene strong{font-weight:600;color:var(--ink)}
+.umfeld__live{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* Am Telefon steht der gewählte Mensch gleich unter dem Bild, die Legende macht ihm Platz. Ist ein Ton hervorgehoben,
+   bleibt sie, damit man ihn wieder loslassen kann. */
+@media(max-width:599.98px){.umfeld[data-gewaehlt]:not([data-ton]) .umfeld__legende{display:none}}
+/* Zwei Spalten, sobald der Baustein selbst mindestens 54rem breit ist und jemand gewählt ist. */
+.umfeld[data-breit][data-gewaehlt]{grid-template-columns:minmax(0,1fr) minmax(17.5rem,.6fr);column-gap:clamp(32px,4vw,72px);align-items:center}
+.umfeld[data-breit] .umfeld__panel{justify-self:stretch;width:100%;padding:22px;border-radius:var(--radius-surface);background:var(--erhoben);box-shadow:var(--raised-sm)}
+
+/* Filterzeile am Telefon: Pillen wie .segmented, immer eine Zeile und waagrecht wischbar. Passt alles hinein, steht sie mittig.
+   Der Innenabstand von 6 px lässt dem Fokusrahmen Platz. Ein weicher Rand (Maske) zeigt, dass es weitergeht. */
 .umfeld__filter{position:relative;justify-content:flex-start;flex-wrap:nowrap;max-width:100%;min-width:0;box-sizing:border-box;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:6px;scrollbar-width:none;
   --fade-l:0px;--fade-r:0px;-webkit-mask-image:linear-gradient(90deg,transparent 0,var(--ink) var(--fade-l),var(--ink) calc(100% - var(--fade-r)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,var(--ink) var(--fade-l),var(--ink) calc(100% - var(--fade-r)),transparent 100%)}
 .umfeld__filter::-webkit-scrollbar{display:none}
 .umfeld__filter button{flex:0 0 auto;white-space:nowrap;scroll-snap-align:start}
 .umfeld__filter button:focus-visible{outline-offset:2px}
 .umfeld__filter[hidden]{display:none}
-/* Übersicht: Menschen sind Punkte, die gewählte hat eine kräftigere Kontur. Je Gruppe liegt ein transparenter Knopf darüber. */
-.umfeld__scene[data-view=all] .umfeld__contour.is-active:not(.umfeld__me){stroke:var(--sterne-tief);stroke-width:3.2}
-.umfeld__group{position:absolute;display:block;padding:0;border:0;border-radius:var(--radius-control);background:transparent;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.umfeld__group:focus-visible{outline-offset:-3px}
 /* Ein Wechsel des Filters blendet das neue Bild weich ein (nur Deckkraft). */
 @keyframes umfeld-fresh{from{opacity:0}to{opacity:1}}
 .umfeld__scene.is-fresh{animation:umfeld-fresh var(--motion-ui) var(--ease-out)}
 @media(prefers-reduced-motion:reduce){.umfeld__scene.is-fresh{animation:none}}
+/* Kontrastmodus des Systems: Gezeichnetes passt das System nicht an, Formen, Wörter und Linien bekommen Systemfarben. */
+@media(forced-colors:active){
+  .umfeld__svg{--ink:CanvasText;--ink-2:CanvasText;--line-control:GrayText;--sterne-tief:Highlight}
+  /* Der Umriss der Form: aussen Schrift-, innen Grundfarbe. */
+  .umfeld__formen{filter:none}.umfeld__formen path{fill:Canvas;stroke:Canvas;stroke-width:var(--innen)}.umfeld__flaechen path{opacity:1;fill:CanvasText;stroke:CanvasText}
+  .umfeld__hoehen{filter:none}.umfeld__hoehen circle{fill:Canvas;stroke:CanvasText;stroke-width:1px;vector-effect:non-scaling-stroke}
+  .umfeld__kern,.umfeld__schild{background:Canvas}
+  .umfeld__sand{background:Canvas;outline:1px solid CanvasText}.umfeld__sand::before,.umfeld__sand::after,.umfeld__korn{display:none}
+  .umfeld__schild{border:1px solid ButtonText}.umfeld__schild.is-active::after{border-color:Highlight}
+  .umfeld__ton[aria-pressed=true]{forced-color-adjust:none;background:Highlight;color:HighlightText}
+}

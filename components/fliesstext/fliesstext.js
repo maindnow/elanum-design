@@ -1,5 +1,5 @@
 /* ============================================================
-   ELANUM Fliesstext 5.4
+   ELANUM Fliesstext 6.0
    Ein gesetzter Text, der zu einem Menschen spricht. Kernaussagen sind
    leise unterstrichen. Am Ende jeder Aussage steht für jedes Element,
    aus dem sie stammt, eine runde Quelle mit dessen Icon. Antippen
@@ -7,7 +7,7 @@
    Aussage?“ mit dem Satz, dem Element und seiner Herleitung.
 
    Zwei Stufen:
-     .fliesstext            Stimme: Yrsa in der Stufe Titel, für den Moment,
+     .fliesstext            Stimme: die Stufe Titel, leicht gesetzt, für den Moment,
                             in dem ELANUM zu dir spricht (z. B. dein erstes Muster)
      .fliesstext--leise     Text: Albert Sans in der Stufe Text, in Karten
 

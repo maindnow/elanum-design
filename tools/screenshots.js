@@ -24,7 +24,9 @@ const OUT = path.join(__dirname, '..', 'docs', 'screenshots');
   const wheel = desktop.locator('#resonanzrad .rad');
   await wheel.scrollIntoViewIfNeeded();
   await desktop.waitForTimeout(400);
-  await wheel.screenshot({ path: path.join(OUT, 'atlas-resonanzrad.png') });
+  /* Mit Rand, damit die Sandwellen und der Hang der Flächen auslaufen. */
+  const rahmen = await wheel.boundingBox();
+  await desktop.screenshot({ path: path.join(OUT, 'atlas-resonanzrad.png'), clip: { x: rahmen.x - 40, y: rahmen.y - 48, width: rahmen.width + 80, height: rahmen.height + 96 } });
 
   const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
   await mobile.goto(BASE, { waitUntil: 'networkidle' });

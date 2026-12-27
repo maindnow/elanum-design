@@ -14,9 +14,11 @@ Stand 5. Dezember 2026. Auf `main` steht **Atlas 5.4** (Paket `@elanum/design` 5
 
 **Nachtrag 4. Dezember 2026:** Der Tag `v5.3.1` steht. PR #32 «Lücken der App als Tokens» ist gemergt und bringt **5.4.0** (Minor, nur neue Tokens): `--gemeinsam` (L1, L2), `--button-fill`, `--button-fill-hover`, `--button-shadow`, `--button-shadow-pressed` (L11), `--segmented-inset`, `--radius-segmented` (L62), `--type-metric` (L63), `--mono-font` (L68), `--label-color` (L75). Anlass: Entscheid Chris Beyeler 04.12.2026, Punkt 6A («Lücken ins Design-Repo»). Dazu die Abbildung der App-Namen auf die Paket-Namen. Im selben PR zwei Muster in `base.css`, deren Form Chris am 04.12.2026 entschieden hat: `.segmented--wischbar` mit `assets/segmented.js` für Reiter mit mehr als vier Zielen (L62, App-Frage 249 a vom 19.10.2026) und die Kennzahl-Kachel `.kennzahl` im Raster `.kennzahlen` (L63, Antwort «A A»: Etikett, Zahl, Satz; alle Kacheln gleich, die wichtigste zuerst; nur Portal und Verwaltung). Tag `v5.4.0` auf den Merge `72e8aec` noch offen. Alles in `DESIGN-NOTES.md`, „Lücken der App als Tokens (5.4)“.
 
+**Nachtrag 27. Dezember 2026:** Der Entwurf «Warmer Sand» bringt **Atlas 6.0** (Paket 6.0.0, Major). Grundlage ist das Brandbook, das Chris Beyeler an diesem Tag in allen 13 Kapiteln angenommen hat. Die Regeln stehen in `MARKE.md`, die Umsetzung, die Tokens und die offenen Entscheide in `DESIGN-NOTES.md`, „Warmer Sand (6.0)“. Das Glossar ist unverändert, zehn Einträge passen nicht mehr ganz und brauchen eine Freigabe von Chris. Umfeld, Entdecken, Ankommen und Aktivitäten folgen dem Stand von `tris` vom 27.12.2026. Chris hat alle Screens am selben Tag am Bild beurteilt und angenommen. Nach dem Merge der Tag `v6.0.0`. Was die App dafür braucht, steht unten in «Atlas 6.0 in die App holen».
+
 ## In zwei Minuten
 
-- **Was:** der interaktive Gestaltungsatlas der App ELANUM (Stil Soft 3D Relief). Er ist die einzige Designquelle der App: Tokens, Bausteine, Zeichen, Glossar und acht App-Screens.
+- **Was:** der interaktive Gestaltungsatlas der App ELANUM (Stil warmer Sand). Er ist die einzige Designquelle der App: Tokens, Bausteine, Zeichen, Glossar und acht App-Screens.
 - **Wo:** dieses Repository `github.com/maindnow/elanum-design`. Die App liegt in `maindnow/soulresonance.ch` und bindet den Atlas als Paket über einen Tag ein (siehe README, „In der App verwenden“).
 - **Ohne Build:** reines HTML, CSS und JavaScript. Zum Ansehen genügt `python3 tools/serve.py` im Repo-Ordner, dann http://127.0.0.1:4173.
 - **Verbindlich:** die Begriffe im Glossar (`assets/glossar.js`, daraus `GLOSSAR.md`) und die Werte in `tokens.css`. Begründungen stehen in `DESIGN-NOTES.md`, Arbeitsregeln in `CLAUDE.md`.
@@ -48,8 +50,7 @@ git log --oneline -1
 1. **PR #24 (Atlas 5.0):** Tris prüft und mergt, danach der Tag `v5.0.0` mit der Vorlage in `CLAUDE.md`. Die App springt von `v4.10.0` direkt auf `v5.0.0`, sofern sie 4.13 nicht vorher einzeln holt.
 1. **Freigaben von Chris zu 5.0, noch offen:** der Wortlaut der Glossar-Einträge Umfeld, Art, Beziehungsraum, Feld, «Nähe · Resonanz · Freiraum» und Atmung (in `assets/glossar.js` eingetragen, «Verbindung» ist gestrichen); die neuen Masse in `DESIGN-NOTES.md`, Abschnitt Bausteine.
 1. **Nähe in der App braucht einen eigenen Wert je Mensch.** Heute leitet die App die Nähe fest aus der Art ab (`NAEHE_JE_KATEGORIE` in `src/lib/components/elanum/umfeldGeometrie.js`: Partnerschaft 100, Familie 70, Freundschaft und Innerer Weg 40, Arbeit 10). Im Umfeld 5.0 sagt schon der Winkel die Art. Mit der festen Ableitung stünden alle Menschen einer Gruppe gleich weit weg, und der Abstand sagte nichts Eigenes mehr. Entscheid Chris und Tris: Woher kommt die Nähe (vom Menschen selbst gesetzt, oder aus der Rechnung)?
-1. **Freiraum in der App:** Der Beziehungsraum zeigt ihn als helle Fläche um jede Person. Die App führt den Wert nicht und setzt den Startwert 34. Entweder liefert die App einen Wert, oder sie blendet das Wort «Freiraum» aus (`data-skala="aus"` und eigene Zeile).
-1. **Muster `.person` in `components/app/app.css`:** zeichnet Menschen noch als Kreis mit Öffnung unten. Nicht Teil von 5.0, bei Gelegenheit angleichen.
+1. **Freiraum in der App:** Der Beziehungsraum zeigt ihn als helle Fläche um jede Person. Die App führt den Wert nicht und setzt den Startwert 34. Liefert sie auch künftig keinen, setzt sie `data-freiraum="aus"`.
 2. **Glossar, Namen aus dem Fliesstext (4.11):** Fliesstext, Aussage, Quelle, Quellenkarte. Noch ohne Freigabe.
 3. **Abgleich mit dem Muster M1 „Herkunft je Satz“ der App** (`src/lib/components/signatur/AbsatzMitHerkunft.svelte` in `maindnow/soulresonance.ch`, gelesen am 14.10.2026). Gleich sind das Zeichen am Satzende als Knopf, die Markierung beim Antippen, Esc und Fokus zurück. Anders sind drei Dinge:
    - Im Fliesstext ist die Aussage auch in Ruhe leise unterstrichen, in M1 erst beim Antippen.
@@ -75,6 +76,22 @@ git log --oneline -1
     2. Im Hauptrepo auf `chris-design` die Zeile `@elanum/design` in `package.json` auf den neuen Tag ändern, dann `npm install`.
     3. `tests/design/elanum-theme.test.js` prüft den Tag, die Ladereihenfolge und dass jedes genannte Token im Paket existiert. Ein entferntes oder umbenanntes Token (Major) fällt dort auf.
     4. Entwurfs-PR mit den angepassten Seiten und Screenshots.
+### Atlas 6.0 in die App holen (für Tris)
+
+Gelesen im App-Repo am 27. Dezember 2026. Die App pinnt `v5.4.0`.
+
+1. Tag in `package.json` auf `v6.0.0`, dann `npm install`. Der Ordner `assets/sand/` muss mit ausgeliefert werden, `base.css` lädt ihn relativ.
+2. `tests/design/elanum-theme.test.js` laufen lassen. Entfallen sind nur `--glow-rose`, `--glow-now` und `--glow-dot`, die App nennt sie nirgends. `--edge-stops`, `--under` und `--glow-line` bleiben bis 7.0 gültig.
+3. Yrsa ersetzen: 43 Dateien in `src`, `static` und `app-kmp` nennen die Schrift direkt, auch E-Mails, Karten zum Teilen und Druck. Bis dahin lädt das Paket sie weiter.
+4. Die Svelte-Bausteine der App (`Resonanzrad.svelte`, `Umfeld.svelte`, `Beziehungsraum.svelte`, `RadMini.svelte`) zeichnen selbst und sind nachzubauen. Vorlage sind die Skripte im Paket.
+    - **Umfeld:** Es folgt dem Stand von `tris` am 27.12.2026 mit den vier Tönen ([PR 216](https://github.com/maindnow/elanum/pull/216)). Format der Mischung, Rand, Feld, Texte und Klick-Verhalten sind gleich. Neu sind der Hang (`hang()` in `umfeld.js`), die Sandwellen mit Maske, die Tippfläche von 44 px und das Feld als farbiger Sand in einer Mulde. Drei Dinge sind anders als in der App: Schilder halten 12 statt 8 px Abstand zum Rand des Felds, die Farbe liegt mit 66 % auf Sand, und das Element heisst wie überall «Nähe & Zuneigung». Nur die App hat das Vergrössern mit zwei Fingern, mit Ctrl und Mausrad und den Knopf «Ganzes Bild», das bleibt dort.
+    - **Klassen im Umfeld:** Entfallen sind `.umfeld__arc`, `.umfeld__arcs`, `.umfeld__reader`, `.umfeld__ring`, `.umfeld__rings`, `.umfeld__platz` und die Farbklassen der Ringe. Neu sind `.mischung-rand`, `.umfeld__scheibe`, `.umfeld__kern`, `.umfeld__feld`, `.umfeld__sand`, `.umfeld__schild`, `.umfeld__toene` und `.umfeld__mischung`.
+    - **Farben der Töne:** `--ton-vertrautheit`, `--ton-freiraum`, `--ton-anregung` und `--ton-ergaenzung` stehen jetzt in `tokens.css`. Die Kopie in `global.css` der App kann danach weg.
+    - **Beziehungsraum:** fünf Ringe wie in der App, dazu Hang und Initialen. Die drei Werte als Wort erscheinen nur noch mit `data-skala="an"`.
+    - **Resonanzrad:** zwei Bilder aus `assets/sand/` statt gezeichneter Stücke. Das Licht ist im Bild festgelegt. In der App dreht sich das Rad beim Ziehen, das Licht drehte sich dann mit. Zu entscheiden: Bild stehen lassen und nur die Auswahl wandern lassen, oder das Licht über das drehende Rad legen.
+    - **Wort in der Legende:** Die App schreibt «Graue Ringe sind noch frei», hier heisst es «Ringe ohne Farbe sind noch frei», weil die Linien sandbraun sind.
+5. `assets/button.js` laden, sonst gibt der Knopf nur nach und sinkt nicht ein.
+
 ### Atlas 5.0 in die App holen (für Tris)
 
 Gelesen im App-Repo am 16. November 2026 (`main`, Commit `4f9662fc`). Die App baut Umfeld und Beziehungsraum als Svelte-Bausteine nach und übernimmt vom Paket nur das Stylesheet (Entscheid 16 in `docs/elanum-migration.md`). Darum reicht es nicht, den Tag anzuheben.
@@ -125,6 +142,7 @@ Gelesen im App-Repo am 16. November 2026 (`main`, Commit `4f9662fc`). Die App ba
 | 5.2 / 5.2.1 | Screen Astrologie, lange Lesefläche; Wortlaut nach Entscheid Chris. Tags `v5.2.0` und `v5.2.1` gesetzt |
 | 5.3 / 5.3.1 | Anordnung «Dein Tag» mit Tagesbogen ins Paket; Statusform ohne Balken. Tags `v5.3.0` und `v5.3.1` gesetzt |
 | 5.4 | Lücken der App als Tokens, Reiter wischbar, Kennzahl-Kachel. PR #32 gemergt, Tag `v5.4.0` offen |
+| 6.0 | Warmer Sand: Hang statt Schatten in fünf Höhen, Sandwellen, violetter Sand als Auswahl, Logofarbe für ein Wort je Überschrift, Albert Sans auch in Titeln, Heute, Ich und Umfeld mit gleichem Aufbau. Entwurf, Tag nach dem Merge |
 
 Das Glossar trägt die Version 5.0.
 
@@ -165,6 +183,8 @@ Die weiteren Entscheide zu Zeichen, Bewegung und App (zum Beispiel: Farbatem ver
 
 ## Was gebaut ist
 
+**6.0 Warmer Sand:** Tokens, Basis, alle Bausteine, alle App-Screens und der Atlas selbst stehen im neuen Stil. Regeln in `MARKE.md`, Einzelheiten in `DESIGN-NOTES.md`, „Warmer Sand (6.0)“. Umfeld und Beziehungsraum folgen darin dem Stand der App (Formen je Art, vier Töne im Umfeld, fünf Ringe im Beziehungsraum), der Abschnitt 5.0 unten ist überholt.
+
 **5.0 Beziehungsraum und Umfeld neu** (PR #24): Beide Bausteine sind ohne Regler lesbar, jeder Wert hat ein eigenes Zeichen.
 - Beziehungsraum (`components/beziehungsraum/`): Nähe ist der Abstand zweier Personenkreise, Freiraum die helle Fläche um jeden, Resonanz das Feld um beide (null bis drei Linien im Spektrum). Namen stehen unter den Personen, darunter die drei Werte als Wort.
 - Umfeld (`components/umfeld/`): Menschen derselben Art stehen beieinander, ein Bogen mit Wort fasst jede Gruppe. Abstand ist die Nähe, Linien um den Kreis sind die Resonanz. Kreise sind Knöpfe; ein Panel zeigt Name, Pillen (Art, Nähe, Resonanz), Notiz und «Beziehungsraum öffnen», mit Pfeilen und zum Ziehen.
@@ -174,7 +194,7 @@ Die weiteren Entscheide zu Zeichen, Bewegung und App (zum Beispiel: Farbatem ver
 **4.11 Fliesstext** (`components/fliesstext/`, PR #18): Ein Text, der zu einem Menschen spricht und bei jeder Kernaussage zeigt, woher sie kommt.
 - Aussage leise unterstrichen in der Bereichsfarbe, am Satzende ein runder Knopf je Element mit dessen Icon, Tippfläche 44 px.
 - Quellenkarte „Woher kommt diese Aussage?“ als `<dialog>`: Telefon von unten, sonst schwebend; Auswahl bei mehreren Quellen; die Seite rollt die Aussage über die Karte.
-- Zwei Stufen: Stimme (Yrsa) und leise (Albert Sans).
+- Zwei Stufen: Stimme (gross und leicht) und leise (Stufe Text).
 - Eingebunden auf der eigenen Seite („Dein erstes Muster“), im Atlas (Kapitel Sprache, Karte bei den Bausteinen) und in der App auf Heute.
 - API und Markup im [README](README.md), Abschnitt Fliesstext.
 - Der Originalentwurf liegt unter [docs/entwuerfe/2026-10-14-fliesstext-entwurf.html](docs/entwuerfe/2026-10-14-fliesstext-entwurf.html). Was beim Übersetzen geändert wurde und warum, steht in DESIGN-NOTES, Abschnitt „Fliesstext (4.11)“.
@@ -192,8 +212,8 @@ Die weiteren Entscheide zu Zeichen, Bewegung und App (zum Beispiel: Farbatem ver
 - **Das Zeichen ist nie Ink**, immer Spektrum, auch auf den Seiten der Bausteine.
 - **Das bewegte Zeichen bleibt:** Lichtlauf in Navigation und Kopf, Zeichenaufbau beim ersten Start.
 - **Auswahlen sind Segmentleisten** wie im Atlas (`.segmented`), keine eigenen Knopfreihen.
-- **Weich, aber einladend:** helle Hauptflächen in weichem Licht, Farbe der Bereiche, Glührand und sanfte Bewegung. Es soll Freude und Neugier wecken, mit mehr Führung und Feinheit.
-- **Designregeln:** fünf Schriftstufen, nichts unter 15 px, kein Kursiv, keine Versalien als Grössenersatz. Das Markenspektrum nur für Zeichen, Verbindung und Glührand, nie als Fläche. Raum statt Rahmen.
+- **Weich, warm, verbindend, geborgen** (seit 6.0): warmer Sand, weicher Hang statt Karte, ein Kreis als Mitte. Nie scharf, hart, grell oder kitschig, kein Glitzer.
+- **Designregeln:** fünf Schriftstufen, nichts unter 15 px, kein Kursiv, keine Versalien als Grössenersatz. Das Markenspektrum nur für Zeichen und Verbindung, nie als Fläche; die Logofarbe für genau ein Wort je Überschrift. Raum statt Rahmen.
 
 ## Aufträge bisher, wörtlich
 
@@ -220,10 +240,11 @@ Die weiteren Entscheide zu Zeichen, Bewegung und App (zum Beispiel: Farbatem ver
 | `index.html`, `style.css`, `app.js` | Der Atlas mit allen Kapiteln |
 | `tokens.css`, `base.css` | Alle Werte und die gemeinsamen Grundlagen |
 | `components/` | Bausteine als eigene Seiten: Resonanzrad, Umfeld, Beziehungsraum, Weg, Zeichen, Fliesstext, App (mit den acht Screens) |
-| `assets/` | Zeichen (SVG), Schriften, Bewegung (`motion.js`, GSAP), Glossar |
+| `assets/` | Zeichen (SVG), Schriften, Sand (`sand/`), Bewegung (`motion.js`, GSAP), Glossar |
 | `tools/` | Zeichen erzeugen, Schriften einbetten, Glossar erzeugen, Screenshots, lokaler Server |
 | `docs/screenshots/` | Bilder für das README |
 | `README.md` | Überblick, Aufbau, Verwendung in der App, Prüfen |
+| `MARKE.md` | Regelwerk der Marke aus dem Brandbook |
 | `DESIGN-NOTES.md` | Entscheide und Begründungen, nach Version |
 | `GLOSSAR.md` | Alle verbindlichen Begriffe und was nicht mehr verwendet wird |
 | `CLAUDE.md` | Arbeitsregeln, Befehlsvorlagen, Versionen |

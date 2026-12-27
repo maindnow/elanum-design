@@ -1,5 +1,5 @@
 /* ============================================================
-   ELANUM App-Rahmen 5.4
+   ELANUM App-Rahmen 6.0
    Der Rahmen für jede Seite der App: Navigation, Kopf, Inhalt,
    Karten, Listen, Personen, Gespräch und Sheet. Mobile zuerst,
    jede Breite dazwischen gilt. Setzt tokens.css und base.css voraus.
@@ -8,6 +8,10 @@
    - bis 599 px    Leiste unten in der Daumenzone, Kopf oben
    - 600–1023 px   Schiene links, Icon über dem Namen
    - ab 1024 px    Seitenleiste mit Namen, nach Kosmen gegliedert
+   Jeder Screen hat denselben Aufbau: Titel, Kreis, nächster Schritt, Navigation.
+   Der Kreis liegt in einer flachen Mulde (.becken), darunter steigt der Sand an und
+   trägt den nächsten Schritt, mittig und ohne Karte (.app-next). Flächen wachsen aus
+   dem Sand, nichts schwebt darüber.
    Karten und Spalten richten sich nach dem Platz im Inhalt
    (Container Queries), nicht nach dem Fenster.
    ============================================================ */
@@ -15,9 +19,9 @@
 /* Die Masse des Rahmens stehen auf :root. So gelten sie für jeden Baustein
    des Rahmens, auch wenn er ausserhalb von .app steht. */
 :root{
-  --app-bar:4.5rem;           /* Leiste unten, ohne Safe Area: 72 px, wächst mit der Schrift */
-  --app-rail:104px;           /* Schiene */
-  --app-side:272px;           /* Seitenleiste */
+  --app-bar:5.75rem;          /* Leiste unten, ohne Safe Area: 92 px mit Rand, wächst mit der Schrift */
+  --app-rail:120px;           /* Schiene */
+  --app-side:288px;           /* Seitenleiste */
   --app-head:64px;            /* Kopf, ohne Safe Area */
   --app-pad:20px;             /* Seitenrand des Inhalts */
   --app-max:1180px;           /* breitester Inhalt */
@@ -30,37 +34,41 @@
 @media(min-width:1024px){:root{--app-pad:48px}.app{padding-left:var(--app-side)}}
 
 /* ---------- Navigation ---------- */
-.app-nav{position:fixed;z-index:var(--layer-nav);left:0;right:0;bottom:0;padding:6px max(6px,env(safe-area-inset-right)) calc(6px + var(--safe-bottom)) max(6px,env(safe-area-inset-left));
-  background:color-mix(in srgb,var(--canvas) 86%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.15);backdrop-filter:blur(18px) saturate(1.15);
-  box-shadow:0 -1px 0 color-mix(in srgb,var(--line) 70%,transparent),var(--bar-shadow)}
+/* Die Navigation ist eine leicht erhobene Fläche im Sand, die flachste Stufe (Hauch). Am Telefon rollt der
+   Inhalt darunter durch: ::before legt deckenden Sand darüber, der nach oben weich ausläuft. */
+.app-nav{position:fixed;z-index:var(--layer-nav);left:0;right:0;bottom:0;padding:4px max(16px,env(safe-area-inset-right)) calc(12px + var(--safe-bottom)) max(16px,env(safe-area-inset-left))}
+.app-nav::before{content:"";position:absolute;inset:-28px 0 0;z-index:-1;pointer-events:none;background:url(../../assets/sand/koernung.png) 0 0/256px,var(--canvas);-webkit-mask-image:linear-gradient(transparent,var(--black) 40px);mask-image:linear-gradient(transparent,var(--black) 40px)}
 .app-nav__brand,.app-nav__foot,.app-nav__kosmos{display:none}
-.app-nav__list{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(max-content,1fr);gap:2px;max-width:560px;margin:0 auto}
+.app-nav__list{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(max-content,1fr);gap:2px;max-width:560px;margin:0 auto;padding:6px;border-radius:var(--radius-surface);background:var(--erhoben);box-shadow:var(--hoehe-hauch)}
 .app-nav__item{display:grid;justify-items:center;align-content:center;gap:3px;width:100%;min-height:60px;padding:4px 2px;border:0;border-radius:var(--radius-button);background:transparent;color:var(--ink-2);font:var(--type-label);text-decoration:none;transition:color var(--motion-ui) var(--ease-out),background var(--motion-ui) var(--ease-out),box-shadow var(--motion-ui) var(--ease-out)}
-.app-nav__icon{position:relative;display:grid;place-items:center;width:56px;height:32px;border-radius:var(--radius-round);transition:background var(--motion-ui) var(--ease-out),box-shadow var(--motion-ui) var(--ease-out)}
+.app-nav__icon{position:relative;display:grid;place-items:center;width:50px;height:32px;border-radius:var(--radius-control);transition:background-color var(--motion-ui) var(--ease-out),color var(--motion-ui) var(--ease-out)}
 .app-nav__label{white-space:nowrap}
 .app-nav__item[aria-current=page]{color:var(--ink);font-weight:600}
-.app-nav__item[aria-current=page] .app-nav__icon{background:var(--paper);box-shadow:var(--raised-sm)}
+@media(max-width:340px){.app-nav{padding-left:4px;padding-right:4px}.app-nav .app-nav__list{gap:3px;padding-left:2px;padding-right:2px}.app-nav .app-nav__item{padding-inline:1px}}
+/* Wo du bist, liegt violetter Sand. Das Wort darunter steht kräftiger. */
+.app-nav__item[aria-current=page] .app-nav__icon{background:url(../../assets/sand/koernung.png) 0 0/256px,var(--auswahl);color:var(--auf-auswahl)}
 .app-nav__item[aria-current=page] .icon{stroke-width:1.9}
 /* Neu: ein Punkt, nie eine Zahl. Text dazu steht im Namen (visually-hidden). */
 .app-dot{position:absolute;top:3px;right:12px;width:10px;height:10px;border-radius:50%;background:var(--sterne-tief);box-shadow:0 0 0 2.5px var(--canvas)}
 @media(hover:hover) and (pointer:fine){
   .app-nav__item:hover{color:var(--ink)}
-  .app-nav__item:not([aria-current=page]):hover .app-nav__icon{background:var(--sterne-hauch)}
+  .app-nav__item:not([aria-current=page]):hover .app-nav__icon{background-color:var(--erhoben-hell)}
 }
 
 @media(min-width:600px){
-  .app-nav{top:0;right:auto;width:var(--app-rail);display:flex;flex-direction:column;align-items:center;gap:28px;overflow:auto;
-    padding:20px 10px calc(20px + var(--safe-bottom)) max(10px,env(safe-area-inset-left));background:var(--canvas);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:1px 0 0 var(--line)}
+  .app-nav{top:12px;right:auto;bottom:12px;left:max(12px,env(safe-area-inset-left));width:calc(var(--app-rail) - 24px);display:flex;flex-direction:column;align-items:center;gap:28px;overflow:auto;
+    padding:16px 6px calc(16px + var(--safe-bottom));border-radius:var(--radius-surface);background:var(--erhoben);box-shadow:var(--hoehe-hauch)}
+  .app-nav::before{display:none}
   .app-nav__brand{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;text-decoration:none}
   .app-nav__brand img,.app-nav__brand .zeichen{width:36px;height:36px}
   .app-nav__brand span{display:none}
-  .app-nav__list{grid-auto-flow:row;grid-auto-columns:auto;gap:10px;width:100%;margin:0}
+  .app-nav__list{grid-auto-flow:row;grid-auto-columns:auto;gap:10px;width:100%;margin:0;padding:0;border-radius:0;background:none;box-shadow:none}
   .app-nav__item{min-height:68px}
   .app-nav__foot{display:grid;justify-items:center;margin-top:auto}
 }
 @media(min-width:1024px){
-  .app-nav{width:var(--app-side);align-items:stretch;gap:32px;padding:28px 20px calc(24px + var(--safe-bottom))}
-  .app-nav__brand{display:flex;align-items:center;gap:12px;width:auto;height:48px;padding:0 8px;border-radius:var(--radius-control);font:var(--type-label);font-weight:600;letter-spacing:.18em}
+  .app-nav{top:16px;bottom:16px;left:16px;width:calc(var(--app-side) - 32px);align-items:stretch;gap:32px;padding:24px 14px calc(20px + var(--safe-bottom))}
+  .app-nav__brand{display:flex;flex:none;align-items:center;gap:12px;width:auto;height:48px;padding:0 8px;border-radius:var(--radius-control);font:var(--type-label);font-weight:600;letter-spacing:.18em}
   .app-nav__brand img,.app-nav__brand .zeichen{width:32px;height:32px;flex:none}
   .app-nav__brand span{display:inline}
   .app-nav__list{gap:2px}
@@ -68,8 +76,8 @@
   .app-nav__kosmos:first-child{margin-top:0}
   .app-nav__item{grid-template-columns:auto minmax(0,1fr);justify-items:start;align-items:center;gap:12px;min-height:52px;padding:4px 14px 4px 4px;border-radius:var(--radius-button)}
   .app-nav__icon{width:48px;height:40px;border-radius:var(--radius-control)}
-  .app-nav__item[aria-current=page]{background:var(--paper);box-shadow:var(--raised-sm)}
-  .app-nav__item[aria-current=page] .app-nav__icon{background:transparent;box-shadow:none}
+  .app-nav__item[aria-current=page]{background:url(../../assets/sand/koernung.png) 0 0/256px,var(--auswahl);color:var(--auf-auswahl)}
+  .app-nav__item[aria-current=page] .app-nav__icon{background:none}
   .app-nav__foot{justify-items:stretch}
 }
 
@@ -83,7 +91,7 @@
 .app-switch{display:grid;gap:2px;padding:12px 14px;border-radius:var(--radius-button);font:var(--type-label);color:var(--ink);text-decoration:none;transition:background var(--motion-ui) var(--ease-out)}
 .app-switch strong{font-weight:600}
 .app-switch span{color:var(--ink-2)}
-@media(hover:hover) and (pointer:fine){.app-switch:hover{background:var(--paper)}}
+@media(hover:hover) and (pointer:fine){.app-switch:hover{background:var(--erhoben-hell)}}
 
 /* Person in der Navigation: zu Konto und Einstellungen */
 .app-me{display:flex;align-items:center;justify-content:center;gap:12px;min-height:60px;padding:8px;border-radius:var(--radius-button);text-decoration:none;font:var(--type-label);font-weight:600;color:var(--ink);transition:background var(--motion-ui) var(--ease-out)}
@@ -94,7 +102,7 @@
   .app-me{justify-content:flex-start;padding:8px 14px 8px 10px}
   .app-me__name{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal;display:grid}
 }
-@media(hover:hover) and (pointer:fine){.app-me:hover{background:var(--paper)}}
+@media(hover:hover) and (pointer:fine){.app-me:hover{background:var(--erhoben-hell)}}
 /* Sehr schmal (unter 360 px): Leiste rückt zusammen, Namen bleiben 15 px */
 @media(max-width:359.98px){.app-nav__list{gap:0}.app-nav__icon{width:44px}}
 
@@ -102,9 +110,9 @@
    Telefon: Zeichen links, Aktionen rechts. Der kleine Titel erscheint erst,
    wenn der grosse Titel aus dem Bild ist (app.js, .is-titled). */
 .app-head{position:sticky;top:0;z-index:var(--layer-head);display:flex;align-items:center;gap:8px;min-height:calc(var(--app-head) + var(--safe-top));
-  padding:var(--safe-top) max(calc(var(--app-pad) - 8px),env(safe-area-inset-right)) 0 max(calc(var(--app-pad) - 8px),env(safe-area-inset-left));
-  background:color-mix(in srgb,var(--canvas) 86%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.15);backdrop-filter:blur(18px) saturate(1.15);transition:box-shadow var(--motion-ui) var(--ease-out)}
-.app-head.is-scrolled{box-shadow:0 1px 0 var(--line)}
+  padding:var(--safe-top) max(calc(var(--app-pad) - 8px),env(safe-area-inset-right)) 0 max(calc(var(--app-pad) - 8px),env(safe-area-inset-left));}
+/* Der Inhalt rollt unter deckenden Sand, der nach unten weich ausläuft. */
+.app-head::before{content:"";position:absolute;inset:0 0 -20px;z-index:-1;opacity:0;transition:opacity var(--motion-ui) var(--ease-out);pointer-events:none;background:url(../../assets/sand/koernung.png) 0 0/256px,var(--canvas);-webkit-mask-image:linear-gradient(var(--black) calc(100% - 28px),transparent);mask-image:linear-gradient(var(--black) calc(100% - 28px),transparent)}
 .app-head__brand{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:50%}
 .app-head__brand img,.app-head__brand .zeichen{width:32px;height:32px}
 .app-head__title{flex:1;min-width:0;font:var(--type-heading);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transform:translateY(6px);transition:opacity var(--motion-ui) var(--ease-out),transform var(--motion-ui) var(--ease-out)}
@@ -114,15 +122,17 @@
 
 .app-icon-button{position:relative;display:grid;place-items:center;flex:none;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--ink);text-decoration:none;transition:background var(--motion-ui) var(--ease-out),transform var(--motion-ui) var(--ease-out)}
 .app-icon-button .app-dot{top:9px;right:9px}
-@media(hover:hover) and (pointer:fine){.app-icon-button:hover{background:var(--paper)}}
+@media(hover:hover) and (pointer:fine){.app-icon-button:hover{background:var(--erhoben-hell)}}
+
+.app-head.is-scrolled::before{opacity:1}
 
 /* ---------- Inhalt ---------- */
 .app-main{container:app-main/inline-size;width:100%;max-width:calc(var(--app-max) + 2 * var(--app-pad));margin:0 auto;padding:0 var(--app-pad) calc(var(--app-bottom) + 48px)}
 .app-main:focus{outline:none}
-.app-pagehead{display:grid;gap:10px;padding:12px 0 32px}
+.app-pagehead{position:relative;z-index:1;display:grid;gap:10px;justify-items:start;padding:12px 0 24px}
 .app-kicker{font:var(--type-label);color:var(--ink-2)}
-/* Der Seitentitel steht in der Stufe Überschrift. Die grösste Schrift gehört dem einen Moment des Screens. */
-.app-title{font:var(--type-heading);text-wrap:balance}
+/* Der Seitentitel steht in der Stufe Titel, leicht gesetzt, und trägt genau ein Wort in der Logofarbe (.wort). */
+.app-title{font:var(--type-title);letter-spacing:var(--tracking-title);text-wrap:balance}
 .app-lead{max-width:var(--measure);color:var(--ink-2)}
 @media(min-width:600px){.app-pagehead{padding:24px 0 40px}}
 /* Titel im Kopf (data-kopf-titel-sofort am Seitenkopf): Am Telefon steht der Seitentitel sofort oben neben dem
@@ -133,12 +143,41 @@
   body:has(.app-pagehead[data-kopf-titel-sofort]) .app-head__title{opacity:1;transform:none}
 }
 
+/* ---------- Kreis und nächster Schritt ----------
+   Der Kreis eines Screens liegt in einer flachen Mulde: Links und rechts laufen Sandwellen aus, unten steigt
+   der Sand weich an. Darauf, unter der hellen Rampe, steht der nächste Schritt, mittig und ohne Karte.
+   Aufbau: section.becken > (div.becken__kreis + div.app-next). Der Kreis ist ein Tagesbogen, ein Rad oder das
+   Umfeld. --becken ist die Breite des Kreises, eine Länge. Das Bild (becken.webp) ist mit dem Zeichner des
+   Markenbuchs gerechnet; --becken-bild ist seine Breite im Verhältnis zum Kreis, --becken-luft der Platz, den
+   die Rampe unter dem Kreis braucht. */
+.becken{--becken:min(100cqi,22rem);--becken-bild:2.24;--becken-luft:.19;position:relative;isolation:isolate;display:grid;justify-items:center;gap:calc(var(--becken) * var(--becken-luft));margin:0 calc(-1 * var(--app-pad)) 72px;padding:0 var(--app-pad);overflow-x:clip}
+.becken__kreis{position:relative;width:var(--becken)}
+.becken__kreis::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:calc(var(--becken) * var(--becken-bild));aspect-ratio:1;translate:-50% -50%;pointer-events:none;background:url(../../assets/sand/becken.webp) center/100% 100% no-repeat;
+  --wellen-lauf:radial-gradient(closest-side,var(--black) calc(var(--lauf) * 125% - 25%),transparent calc(var(--lauf) * 125%));--wellen-oben:linear-gradient(transparent 21%,var(--black) 38%);
+  -webkit-mask-image:var(--wellen-oben),var(--wellen-lauf);-webkit-mask-composite:source-in;mask-image:var(--wellen-oben),var(--wellen-lauf);mask-composite:intersect}
+.app-next{display:grid;justify-items:center;gap:8px;max-width:30rem;text-align:center}
+.app-next__kicker{font:var(--type-label);font-weight:600;color:var(--ink)}
+.app-next__title{font:var(--type-title);font-size:1.75rem;line-height:1.15;letter-spacing:var(--tracking-title);text-wrap:balance}
+.app-next__text{color:var(--ink-2)}
+.app-next__actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 20px;margin-top:12px}
+.app-next__actions .app-more{margin:0}
+/* Am Telefon richtet sich der Kreis nach der Höhe des Fensters: Der Knopf des nächsten Schritts steht ohne
+   Scrollen über der Navigation. Auf niedrigen Telefonen rücken Titel, Kreis und Schritt zusammen. */
+@media(max-width:599.98px){.becken{--becken:clamp(15rem,calc((100dvh - 27.5rem) / 1.19),min(100cqi,22rem))}}
+@media(max-width:599.98px) and (max-height:700px){
+  .app-pagehead{gap:4px;padding:0 0 12px}
+  .becken{--becken:clamp(14rem,calc((100dvh - 23.75rem) / 1.1),min(100cqi,22rem));--becken-bild:1.95;--becken-luft:.1}
+  .app-next{gap:4px}
+  .app-next__title{font-size:1.5rem}
+  .app-next__actions{margin-top:4px}
+}
+
 .app-stack{display:grid;gap:var(--gap,40px);align-content:start}
 .app-section{display:grid;gap:18px;align-content:start}
 .app-section__head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px}
 .app-section__title{font:var(--type-heading);text-wrap:balance}
-.app-more{display:inline-flex;align-items:center;gap:6px;min-height:var(--target);margin-right:-10px;padding:0 10px;border-radius:var(--radius-control);font:var(--type-label);font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
-@media(hover:hover) and (pointer:fine){.app-more:hover{color:var(--sterne-tief);background:var(--paper);text-decoration-thickness:2px}}
+.app-more{border:0;background:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:var(--target);margin-right:-10px;padding:0 10px;border-radius:var(--radius-control);font:var(--type-label);font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+@media(hover:hover) and (pointer:fine){.app-more:hover{color:var(--sterne-tief);background:var(--erhoben-hell);text-decoration-thickness:2px}}
 
 /* ---------- Lange Lesefläche (5.2): Kapitel, Eintrag, Aufklapper, Tabelle ----------
    Für Seiten mit vielen Einträgen, etwa das Profil eines Elements. Aussage zuerst:
@@ -150,7 +189,7 @@
              Überschrift. Zu beim Laden, der Pfeil dreht beim Öffnen.
    Tabelle   Werte zum Nachschlagen. Der Zeilenkopf ist der Weg zum Eintrag. */
 .app-section--chapter{gap:var(--space-4);padding-top:var(--space-10);border-top:1px solid var(--line)}
-.app-section--chapter>.app-section__title{margin-bottom:var(--space-2);font:var(--type-title);letter-spacing:-.015em}
+.app-section--chapter>.app-section__title{margin-bottom:var(--space-2);font:var(--type-title);letter-spacing:var(--tracking-title)}
 /* Rand und Polster der Markierung liegen im Seitenrand. Bei grosser Schrift ist der Seitenrand die Grenze. */
 .app-entry{--entry-out:min(var(--space-4),calc(var(--app-pad) - 1px));display:grid;gap:var(--space-2);justify-items:start;max-width:calc(var(--measure) + 2 * var(--entry-out) + 2px);margin:0 calc(-1 * var(--entry-out) - 1px);padding:var(--space-3) var(--entry-out);border:1px solid transparent;border-radius:var(--radius-control);transition:background-color var(--motion-ui) var(--ease-out),border-color var(--motion-ui) var(--ease-out)}
 .app-entry>*{min-width:0;max-width:100%}
@@ -202,38 +241,36 @@ body[data-motion=off] :is(.app-fold__head .icon,.app-entry){transition:none}
   .app-split [data-back]{display:none}
 }
 
-/* ---------- Karten ---------- */
-.app-card{position:relative;display:grid;gap:16px;align-content:start;min-width:0;padding:24px;border-radius:var(--radius-surface);background:var(--paper);box-shadow:var(--raised-sm);color:var(--ink);text-decoration:none}
-.app-card--quiet{background:var(--canvas);box-shadow:var(--pressed)}
+/* ---------- Karten ----------
+   Eine Karte ist eine leicht erhobene Stelle im Sand. Der Sand läuft durch, der Bereich steht in der Schrift
+   und im Zeichen, nicht in der Fläche. */
+.app-card{position:relative;display:grid;gap:16px;align-content:start;min-width:0;padding:24px;border-radius:var(--radius-surface);background:var(--erhoben);box-shadow:var(--raised-sm);color:var(--ink);text-decoration:none}
+.app-card--quiet{background:var(--mulde);box-shadow:var(--pressed)}
 .app-card--area{background:var(--tint)}
 .app-card__kicker{font:var(--type-label);color:var(--ink-2)}
 .app-card__title{font:var(--type-heading);text-wrap:balance}
-.app-card__title--voice{font:var(--type-title);letter-spacing:-.015em}
+.app-card__title--voice{font:var(--type-title);letter-spacing:var(--tracking-title)}
 .app-card__text{color:var(--ink-2)}
 .app-card__foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
-a.app-card,button.app-card{border:0;text-align:left;font:inherit;cursor:pointer;transition:transform var(--motion-ui) var(--ease-out),box-shadow var(--motion-ui) var(--ease-out)}
+a.app-card,button.app-card{border:0;text-align:left;font:inherit;cursor:pointer;transition:transform var(--motion-ui) var(--ease-out),background-color var(--motion-ui) var(--ease-out)}
 @media(hover:hover) and (pointer:fine){
-  a.app-card:hover,button.app-card:hover{box-shadow:var(--raised-sm),var(--glow)}
-  body:not([data-motion=off]) a.app-card:hover,body:not([data-motion=off]) button.app-card:hover{transform:translateY(-3px)}
+  a.app-card:hover,button.app-card:hover{background-color:var(--erhoben-hell)}
 }
 
 /* Element-Chip (.element-chip, .element-chips) liegt in base.css. */
 
-/* ---------- Personen: eigene, offene Kreise ----------
-   Wie im Umfeld: ein Kreis mit Öffnung unten. Mit Foto liegt das Bild
-   im Kreis, die Kontur bleibt. Initiale nie unter 15 px. */
+/* ---------- Personen: eigene Kreise ----------
+   Wie im Umfeld: eine kleine Erhebung im Sand, ohne Linie. Der farbige Rand zeigt eure Mischung, er steht nur im Umfeld.
+   Menschen sind ein Kreis mit Namen oder Initiale. Initiale nie unter 15 px. */
 .person{--size:48px;position:relative;display:grid;place-items:center;flex:none;width:var(--size);height:var(--size);border-radius:50%;
-  background:linear-gradient(135deg,var(--paper-light),var(--offen));box-shadow:var(--raised-sm);
+  background:url(../../assets/sand/koernung.png) 0 0/256px,var(--paper);box-shadow:var(--hoehe-leicht);
   font:600 max(var(--size-label),calc(var(--size) * .38))/1 var(--ui-font);color:var(--ink)}
-.person::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:var(--trace) solid var(--ink);
-  -webkit-mask:conic-gradient(from 155deg,transparent 0 50deg,var(--black) 0);mask:conic-gradient(from 155deg,transparent 0 50deg,var(--black) 0);pointer-events:none}
 .person img{width:100%;height:100%;border-radius:50%;object-fit:cover}
 .person--lg{--size:88px}
-.person--xl{--size:132px;font-family:var(--display-font);font-weight:400}
+.person--xl{--size:132px;font-family:var(--display-font);font-weight:var(--weight-display)}
 .person--sm{--size:40px}
 .persons{display:flex;align-items:center;padding-left:10px}
-.persons .person{margin-left:-10px;box-shadow:0 0 0 3px var(--paper)}
-.persons .person::after{display:none}
+.persons .person{margin-left:-8px;box-shadow:0 0 0 1px var(--line),var(--hoehe-hauch)}
 .persons__more{margin-left:14px;font:var(--type-label);color:var(--ink-2)}
 
 /* ---------- Listen ---------- */
@@ -245,16 +282,17 @@ a.app-card,button.app-card{border:0;text-align:left;font:inherit;cursor:pointer;
 .app-row__meta{align-self:start;padding-top:6px;color:var(--ink-2);white-space:nowrap}
 .app-row.is-new .app-row__text{color:var(--ink);font-weight:600}
 .app-row.is-new .app-row__meta{color:var(--sterne-tief);font-weight:600}
-.app-row.is-new .app-row__meta::after{content:"";display:block;width:10px;height:10px;margin:8px 0 0 auto;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--rose));box-shadow:var(--glow-dot)}
-.app-row[aria-current=true]{background:var(--paper);box-shadow:var(--raised-sm)}
-@media(hover:hover) and (pointer:fine){.app-row:hover{background:var(--paper)}}
+.app-row.is-new .app-row__meta::after{content:"";display:block;width:10px;height:10px;margin:8px 0 0 auto;border-radius:50%;background:var(--sterne-tief)}
+.app-row[aria-current=true]{background:url(../../assets/sand/koernung.png) 0 0/256px,var(--auswahl);color:var(--auf-auswahl)}
+.app-row[aria-current=true] :is(.app-row__text,.app-row__meta){color:inherit}
+@media(hover:hover) and (pointer:fine){.app-row:hover{background:var(--erhoben-hell)}}
 
 /* Menü: Kosmen als Karten, darunter kurze Zeilen */
 .app-kosmen{display:grid;gap:10px}
-.app-kosmos{display:grid;gap:4px;padding:18px 20px;border-radius:var(--radius-button);background:var(--paper);box-shadow:var(--raised-sm);color:var(--ink);text-decoration:none;font:var(--type-label)}
+.app-kosmos{display:grid;gap:4px;padding:18px 20px;border-radius:var(--radius-button);background:var(--erhoben);box-shadow:var(--raised-sm);color:var(--ink);text-decoration:none;font:var(--type-label)}
 .app-kosmos strong{font:var(--type-heading);text-wrap:balance}
 .app-kosmos span{color:var(--ink-2)}
-.app-kosmos[aria-current=true]{background:var(--canvas);box-shadow:var(--pressed)}
+.app-kosmos[aria-current=true]{background:var(--mulde);box-shadow:var(--pressed)}
 .app-kosmos .app-kosmos__here{margin-top:4px;color:var(--sterne-tief);font-weight:600}
 .app-row--compact{min-height:60px}
 /* Auflösen, Blockieren, Löschen: die Zeile in der Fehlerfarbe, vom Rest abgesetzt. */
@@ -262,38 +300,39 @@ a.app-card,button.app-card{border:0;text-align:left;font:inherit;cursor:pointer;
 .app-row--compact>.icon:last-child{color:var(--ink-2)}
 
 /* ---------- Handlungen in der Daumenzone ----------
-   Telefon: über der Leiste schwebend, immer erreichbar. Breiter: im Fluss. */
-.app-actions{position:sticky;z-index:var(--layer-float);bottom:calc(var(--app-bottom) + 12px);display:flex;gap:12px;padding:10px;border-radius:var(--radius-surface);
-  background:color-mix(in srgb,var(--canvas) 88%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:var(--raised)}
+   Telefon: über der Navigation, immer erreichbar. Breiter: im Fluss, unten im Bild. */
+.app-actions{position:sticky;z-index:var(--layer-float);bottom:calc(var(--app-bottom) + 8px);display:flex;gap:12px;padding:8px 0}
+/* Der Inhalt läuft unter deckenden Sand, der nach oben weich ausläuft. Kein Kasten, nichts schwebt. */
+:is(.app-actions,.app-composer)::before{content:"";position:absolute;inset:-28px calc(-1 * var(--app-pad)) -24px;z-index:-1;pointer-events:none;background:url(../../assets/sand/koernung.png) 0 0/256px,var(--canvas);-webkit-mask-image:linear-gradient(transparent,var(--black) 36px);mask-image:linear-gradient(transparent,var(--black) 36px)}
 .app-actions>.button{flex:1;padding-left:16px;padding-right:16px}
-@media(min-width:600px){.app-actions{bottom:24px}}
+@media(min-width:600px){.app-actions{bottom:0;padding-bottom:28px}
+  .app-actions::before{bottom:0;--weich:linear-gradient(transparent,var(--black) 36px),linear-gradient(90deg,transparent,var(--black) var(--app-pad),var(--black) calc(100% - var(--app-pad)),transparent);-webkit-mask-image:var(--weich);-webkit-mask-composite:source-in;mask-image:var(--weich);mask-composite:intersect}}
 
 /* ---------- Gespräch ---------- */
 .app-thread{display:grid;gap:10px;align-content:start}
 .app-thread__day{justify-self:center;margin:12px 0 4px;font:var(--type-label);color:var(--ink-2)}
-.bubble{justify-self:start;max-width:min(80%,520px);padding:12px 16px;border-radius:var(--radius-surface) var(--radius-surface) var(--radius-surface) calc(var(--radius-control) / 1.5);background:var(--paper);box-shadow:var(--raised-sm);font:var(--type-body)}
+.bubble{justify-self:start;max-width:min(80%,520px);padding:12px 16px;border-radius:var(--radius-surface) var(--radius-surface) var(--radius-surface) calc(var(--radius-control) / 1.5);background:var(--erhoben);box-shadow:var(--raised-sm);font:var(--type-body)}
 .bubble--me{justify-self:end;border-radius:var(--radius-surface) var(--radius-surface) calc(var(--radius-control) / 1.5) var(--radius-surface);background:var(--ink);color:var(--white);box-shadow:var(--cast)}
 .bubble__time{display:block;margin-top:4px;font:var(--type-label);color:var(--ink-2)}
 .bubble--me .bubble__time{color:var(--on-dark)}
-.bubble--element{display:grid;gap:10px;background:var(--tint)}
-.app-composer{position:sticky;z-index:var(--layer-float);bottom:calc(var(--app-bottom) + 12px);display:flex;align-items:end;gap:10px;padding:8px;border-radius:var(--radius-surface);
-  background:color-mix(in srgb,var(--canvas) 90%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:var(--raised)}
+.bubble--element{display:grid;gap:10px}
+.app-composer{position:sticky;z-index:var(--layer-float);bottom:calc(var(--app-bottom) + 8px);display:flex;align-items:end;gap:10px;padding:8px 0}
 .app-composer .field{flex:1}
 .app-composer textarea{min-height:52px;max-height:160px;resize:none;field-sizing:content}
-@media(min-width:600px){.app-composer{bottom:24px}}
+@media(min-width:600px){.app-composer{bottom:0;padding-bottom:20px}.app-composer::before{bottom:0}}
 
 /* ---------- Sheet ----------
    Telefon: von unten, mit Griff. Tablet: Dialog in der Mitte.
    Desktop: Panel von rechts. Immer mit Schliessen-Knopf und Esc. */
 .app-sheet{position:fixed;inset:auto 0 0 0;width:100%;max-width:none;max-height:calc(100dvh - var(--safe-top) - 24px);margin:0;padding:0 0 var(--safe-bottom);border:0;
-  border-radius:var(--radius-surface) var(--radius-surface) 0 0;background:var(--canvas);color:var(--ink);box-shadow:var(--sheet-shadow);overflow:auto;overscroll-behavior:contain}
+  border-radius:var(--radius-surface) var(--radius-surface) 0 0;background:url(../../assets/sand/koernung.png) 0 0/256px,var(--canvas);color:var(--ink);box-shadow:var(--sheet-shadow);overflow:auto;overscroll-behavior:contain}
 .app-sheet::backdrop{background:color-mix(in srgb,var(--ink) 32%,transparent)}
 .app-sheet[open]{animation:sheet-up var(--motion-enter) var(--ease-out)}
 .app-sheet[open]::backdrop{animation:sheet-fade var(--motion-enter) var(--ease-out)}
 @keyframes sheet-up{from{transform:translateY(40px);opacity:0}}
 @keyframes sheet-fade{from{opacity:0}}
 .app-sheet__grip{display:block;width:44px;height:5px;margin:10px auto 0;border-radius:var(--radius-round);background:var(--line)}
-.app-sheet__head{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px 8px 24px;background:var(--canvas)}
+.app-sheet__head{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px 8px 24px;background:url(../../assets/sand/koernung.png) 0 0/256px,var(--canvas)}
 .app-sheet__head .app-kicker{flex:1}
 .app-sheet__body{display:grid;gap:24px;padding:4px 24px 32px}
 @media(min-width:600px){
@@ -330,14 +369,13 @@ body[data-motion=off] .app-sheet[open],body[data-motion=off] .app-sheet[open]::b
    Muster aus den Kosmen
    ============================================================ */
 
-/* ---------- Foto ----------
-   Hochformat 4:5, Radius einer Fläche. Ohne Bild: warme Reliefschale mit
-   Initiale in Yrsa, nie ein Platzhalter-Gesicht. */
-.photo{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:4/5;overflow:hidden;border-radius:var(--radius-surface);
-  background:radial-gradient(80% 60% at 26% 16%,var(--paper-light) 0 14%,transparent 58%),radial-gradient(90% 75% at 92% 96%,color-mix(in srgb,var(--ich-tief) 30%,var(--sand)) 0,transparent 64%),radial-gradient(75% 65% at 4% 100%,color-mix(in srgb,var(--bezug-tief) 22%,var(--bezug-flaeche)) 0,transparent 60%),radial-gradient(60% 50% at 70% 40%,color-mix(in srgb,var(--sand) 50%,transparent),transparent 70%),linear-gradient(165deg,var(--sand),var(--sand-deep));
-  box-shadow:var(--sheen),var(--lifted);font:400 clamp(4.5rem,24cqi,9.375rem)/1 var(--display-font);color:color-mix(in srgb,var(--white) 90%,transparent);text-shadow:var(--text-lift);container-type:inline-size}
+/* ---------- Bildplatz ----------
+   Hochformat 4:5, Radius einer Fläche. ELANUM zeigt keine Fotos von Menschen: Hier steht ein Kreis im Sand
+   mit der Initiale. Die Klasse kann ein Bild tragen, das ein Mensch selbst hochlädt. */
+.photo{position:relative;isolation:isolate;display:grid;place-items:center;width:100%;aspect-ratio:4/5;overflow:hidden;border-radius:var(--radius-surface);background:var(--mulde);box-shadow:var(--hoehe-vertieft);
+  font:var(--weight-display) clamp(4.5rem,24cqi,9.375rem)/1 var(--display-font);color:var(--ink);container-type:inline-size}
+.photo::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:58%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:url(../../assets/sand/koernung.png) 0 0/256px,var(--paper);box-shadow:var(--hoehe-sanft)}
 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.photo::after{content:"";position:absolute;inset:auto 0 0;height:40%;background:linear-gradient(transparent,color-mix(in srgb,var(--ink) 8%,transparent));pointer-events:none}
 
 /* ---------- Profil im Datingkosmos ----------
    Erklärt statt bewertet: keine Prozente, kein Score. Beobachtungen
@@ -348,25 +386,27 @@ body[data-motion=off] .app-sheet[open],body[data-motion=off] .app-sheet[open]::b
 .profile__body{grid-area:body;display:grid;gap:40px;align-content:start;min-width:0}
 .profile__meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;font:var(--type-label);color:var(--ink-2)}
 .profile__meta span{display:inline-flex;align-items:center;gap:6px}
-.profile__line{font:var(--type-title);letter-spacing:-.015em;text-wrap:balance}
-.profile__name{font:var(--type-title);letter-spacing:-.015em;text-wrap:balance}
+.profile__line{font:var(--type-title);letter-spacing:var(--tracking-title);text-wrap:balance}
+.profile__name{font:var(--type-title);letter-spacing:var(--tracking-title);text-wrap:balance}
 @container app-main (min-width:760px){
   .profile{grid-template-columns:minmax(260px,.8fr) minmax(0,1.2fr);grid-template-areas:"media head" "media body";grid-template-rows:auto 1fr;column-gap:48px;row-gap:36px;align-items:start}
   .profile__media{position:sticky;top:calc(var(--app-head) + 16px)}
+  /* Breit stehen die Handlungen unter dem Bild, in derselben Spalte. So läuft kein Inhalt unter ihnen durch. */
+  .profile__media .photo{max-height:max(16rem,calc(100dvh - 28.5rem))}
 }
 
 /* Beobachtungen: Element-Chip, darunter ein Satz. Unterschied ist kein Fehler. */
 .notes{display:grid;gap:12px}
-.note{display:grid;gap:10px;justify-items:start;padding:18px 20px;border-radius:var(--radius-button);background:var(--paper);box-shadow:var(--raised-sm)}
+.note{display:grid;gap:10px;justify-items:start;padding:18px 20px;border-radius:var(--radius-button);background:var(--erhoben);box-shadow:var(--raised-sm)}
 .note p{font:var(--type-body)}
-.note--diff{background:var(--canvas);box-shadow:var(--pressed)}
+.note--diff{background:var(--mulde);box-shadow:var(--pressed)}
 .note__kind{font:var(--type-label);color:var(--ink-2)}
 
 /* Frage und Antwort. Resonanz gilt einer Antwort, nicht einem ganzen Menschen. */
-.prompt{position:relative;display:grid;gap:10px;padding:22px 72px 22px 22px;border-radius:var(--radius-surface);background:var(--paper);box-shadow:var(--raised-sm)}
+.prompt{position:relative;display:grid;gap:10px;padding:22px 72px 22px 22px;border-radius:var(--radius-surface);background:var(--erhoben);box-shadow:var(--raised-sm)}
 .prompt figcaption{font:var(--type-label);color:var(--ink-2)}
-.prompt blockquote{font:var(--type-title);font-size:clamp(1.625rem,2.4vw,2rem);line-height:1.15;letter-spacing:-.01em}
-.prompt__resonate{position:absolute;right:12px;bottom:12px;display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:50%;background:var(--canvas);color:var(--ink);box-shadow:var(--raised-sm);transition:transform var(--motion-ui) var(--ease-out)}
+.prompt blockquote{font:var(--type-title);font-size:clamp(1.625rem,2.4vw,2rem);line-height:1.15;letter-spacing:var(--tracking-title)}
+.prompt__resonate{position:absolute;right:12px;bottom:12px;display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:50%;background:var(--erhoben);color:var(--ink);box-shadow:var(--raised-sm);transition:transform var(--motion-ui) var(--ease-out)}
 .prompt__resonate[aria-pressed=true]{background:var(--ink);color:var(--white);box-shadow:none}
 .prompt__resonate:active{transform:scale(.94)}
 
@@ -379,8 +419,8 @@ body[data-motion=off] .app-sheet[open],body[data-motion=off] .app-sheet[open]::b
   .event__date{grid-column:1/-1;justify-self:center}
   .event__head{grid-column:1/-1}
 }
-.event__date{display:grid;place-items:center;align-content:center;width:5rem;height:5rem;border-radius:50%;background:var(--canvas);box-shadow:var(--raised-sm);font:var(--type-label);color:var(--ink-2);text-align:center;line-height:1.1}
-.event__day{display:block;font:400 2rem/1 var(--display-font);color:var(--ink)}
+.event__date{display:grid;place-items:center;align-content:center;width:5rem;height:5rem;border-radius:50%;background:var(--erhoben);box-shadow:var(--hoehe-sanft);font:var(--type-label);color:var(--ink-2);text-align:center;line-height:1.1}
+.event__day{display:block;font:var(--weight-display) 2rem/1 var(--display-font);color:var(--ink)}
 .event__head{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;min-width:0}
 .event__kind{font:var(--type-label);color:var(--ink-2)}
 .event__title{font:var(--type-heading);color:var(--ink);text-wrap:balance}
@@ -391,17 +431,16 @@ body[data-motion=off] .app-sheet[open],body[data-motion=off] .app-sheet[open]::b
 .event.is-joined .event__seats{color:var(--success);font-weight:600}
 
 /* ---------- Schritte eines Ablaufs ----------
-   Dieselben Stationen wie Weg und Tageslinie, waagrecht und kompakt. */
+   Dieselbe Rille wie Weg und Tageslinie, waagrecht und kompakt. */
 .app-steps{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);counter-reset:none}
 .app-steps li{position:relative;display:grid;justify-items:center;gap:8px;font:var(--type-label);color:var(--ink-2);text-align:center}
 .app-steps li::before{content:"";position:relative;z-index:1;width:14px;height:14px;border-radius:50%}
-.app-steps li:not(:last-child)::after{content:"";position:absolute;top:6.2px;left:calc(50% + 14px);right:calc(-50% + 14px);height:var(--trace);background:repeating-linear-gradient(90deg,var(--ink-2) 0 6px,transparent 6px 12px)}
-.app-steps [data-state=done]::before{background:var(--ink);transform:scale(.72)}
-.app-steps [data-state=done]:not(:last-child)::after{background:var(--ink)}
-.app-steps [data-state=done]:has(+ [data-state=now])::after{height:var(--bridge);top:5.6px;background:linear-gradient(90deg,var(--violet),var(--rose))}
+.app-steps li:not(:last-child)::after{content:"";position:absolute;top:4px;left:50%;right:-50%;height:6px;background:var(--mulde);box-shadow:var(--rille-schatten)}
+.app-steps [data-state=done]::before{background:radial-gradient(circle,var(--paper-light) 0 3px,var(--sterne-sand) 3.6px 6px,transparent 6.6px)}
+.app-steps [data-state=done]:not(:last-child)::after{background:url(../../assets/sand/koernung.png) 0 0/256px,var(--sterne-sand)}
 .app-steps [data-state=now]{color:var(--ink);font-weight:600}
-.app-steps [data-state=now]::before{background:var(--canvas);box-shadow:0 0 0 var(--trace) var(--sterne-tief),0 0 0 6px var(--sterne-hauch)}
-.app-steps [data-state=open]::before{border:var(--trace) solid var(--ink-2);-webkit-mask:conic-gradient(from 155deg,transparent 0 50deg,var(--black) 0);mask:conic-gradient(from 155deg,transparent 0 50deg,var(--black) 0)}
+.app-steps [data-state=now]::before{background:var(--paper-light);box-shadow:0 0 0 3px var(--sterne-tief)}
+.app-steps [data-state=open]::before{background:radial-gradient(circle,var(--line-control) 0 3px,transparent 3.6px)}
 
 /* ---------- Formular ---------- */
 .app-form{display:grid;gap:24px}
@@ -412,45 +451,26 @@ body[data-motion=off] .app-sheet[open],body[data-motion=off] .app-sheet[open]::b
 @container app-main (min-width:560px){.app-fields--2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .app-check{display:flex;align-items:center;gap:14px;min-height:48px;width:fit-content;padding:8px 16px 8px 12px;margin-left:-12px;border-radius:var(--radius-control);font:var(--type-label);cursor:pointer;transition:background var(--motion-ui) var(--ease-out)}
 .app-check input{width:22px;height:22px;margin:0;accent-color:var(--ink);flex:none}
-.app-check:has(input:checked){background:var(--paper)}
-@media(hover:hover) and (pointer:fine){.app-check:hover{background:color-mix(in srgb,var(--white) 55%,transparent)}}
+.app-check:has(input:checked){background:var(--erhoben-hell)}
+@media(hover:hover) and (pointer:fine){.app-check:hover{background:var(--erhoben-hell)}}
 .field>input[type=date],.field>input[type=time]{min-height:56px;-webkit-appearance:none;appearance:none}
 
 /* Stationen als Auswahl: jede Station ein Knopf */
 .app-steps button{min-height:var(--target);padding:0 8px;border:0;border-radius:var(--radius-control);background:transparent;font:inherit;color:inherit;cursor:pointer}
-@media(hover:hover) and (pointer:fine){.app-steps button:hover{background:var(--paper);color:var(--ink)}}
+@media(hover:hover) and (pointer:fine){.app-steps button:hover{background:var(--erhoben-hell);color:var(--ink)}}
 .app-steps li:has(>button)::before{margin-bottom:-4px}
 
 /* ============================================================
    Führung und Feinheit
    ============================================================ */
 
-/* Licht von links oben, auch auf der Grundfläche: eine warme Aufhellung,
-   unten rechts ein Hauch Schatten. Kein Muster, keine Farbe. */
-body.app{background:
-  radial-gradient(1100px 760px at -8% -12%,color-mix(in srgb,var(--white) 70%,transparent),transparent 62%),
-  radial-gradient(900px 700px at 110% 115%,color-mix(in srgb,var(--offen) 60%,transparent),transparent 60%),
-  var(--canvas);background-attachment:fixed}
-
-/* Wo du bist, glüht: Glührand im Markenspektrum um den aktiven Ort, auf dem
-   Desktop um die ganze Zeile. Der Rand steht. Die Glüh-Ebene atmet nur, wenn
-   der Screen keinen eigenen Ort im Atemtakt hat (base.css, Atemtakt). */
-.app-nav__item[aria-current=page] .app-nav__icon::before,.app-nav__item[aria-current=page]::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:var(--glow);opacity:.7;pointer-events:none}
-.app-nav__item[aria-current=page] .app-nav__icon::after,.app-nav__item[aria-current=page]::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.6px;pointer-events:none;
-  background:conic-gradient(from var(--edge-angle),var(--edge-stops));
-  -webkit-mask:linear-gradient(var(--black) 0 0) content-box,linear-gradient(var(--black) 0 0);-webkit-mask-composite:xor;mask:linear-gradient(var(--black) 0 0) content-box exclude,linear-gradient(var(--black) 0 0);
-  opacity:1;animation:edge-turn 6s linear infinite paused}
-.app-nav__item[aria-current=page]::before,.app-nav__item[aria-current=page]::after{display:none}
-.app-nav__item[aria-current=page]:focus-visible .app-nav__icon::after,.app-nav__item[aria-current=page]:focus-visible::after{animation-play-state:running}
-@media(hover:hover) and (pointer:fine){.app-nav__item[aria-current=page]:hover .app-nav__icon::after,.app-nav__item[aria-current=page]:hover::after{animation-play-state:running}}
-@media(min-width:1024px){
-  .app-nav__item[aria-current=page] .app-nav__icon::before,.app-nav__item[aria-current=page] .app-nav__icon::after{display:none}
-  .app-nav__item[aria-current=page]::before,.app-nav__item[aria-current=page]::after{display:block}
-}
-body[data-motion=off] .app-nav__item,body[data-motion=off] .app-nav__item *,body[data-motion=off] .app-nav__item::after,body[data-motion=off] .app-nav__icon::after{animation-play-state:paused!important}
+/* Licht von links oben, auch auf der Grundfläche: oben links heller Sand, unten rechts ein Hauch tiefer. */
+/* Das Licht liegt auf dem ersten Bildschirm, darunter ist der Grund gleichmässig: So passt der Sand unter
+   Leisten, die am Rand stehen, an jeder Stelle zum Grund. */
+body.app{background:url(../../assets/sand/koernung.png) 0 0/256px,radial-gradient(120% 90% at 26% 0%,var(--sand-hell),transparent 60%) 0 0/100% 130vh no-repeat,var(--canvas)}
 
 /* Wechsel zwischen Screens: Navigation und Kopf bleiben stehen. Der alte Inhalt
-   blendet in 180 ms aus, der neue in 360 ms ein, der aktive Ort gleitet zum neuen
+   blendet in 200 ms aus, der neue in 360 ms ein, der aktive Ort gleitet zum neuen
    Ziel. Nichts fährt seitlich, nichts rollt: Die neue Seite steht oben
    (base.css, data-seitenwechsel). Der getippte Ort ist sofort markiert. Die App
    übernimmt diese Regeln und setzt keine eigenen daneben. */
@@ -473,7 +493,7 @@ body[data-motion=off] .app-nav__item,body[data-motion=off] .app-nav__item *,body
 a.app-card:active,button.app-card:active,.app-row:active,.app-kosmos:active,.idea:active,.app-flip:active,button.app-hero:active{transform:scale(.985);transition-duration:var(--motion-press)}
 .app-nav__item:active .app-nav__icon{transform:scale(.92);transition:transform var(--motion-press) var(--ease-out)}
 /* Auch unter der Maus unterscheidet sich Drücken vom Zeigen: Die Fläche gibt leicht nach. */
-:is(.app-icon-button,.app-more,.app-switch,.app-me,.app-check,.app-steps button):active{background:var(--paper);transform:scale(.98);transition-duration:var(--motion-press)}
+:is(.app-icon-button,.app-more,.app-switch,.app-me,.app-check,.app-steps button):active{background:var(--erhoben-hell);transform:scale(.98);transition-duration:var(--motion-press)}
 .app-icon-button:active{transform:scale(.94)}
 .app-hero--dark .app-more:active{background:color-mix(in srgb,var(--white) 8%,transparent)}
 .app-head__brand:active,.app-nav__brand:active{opacity:.72}
@@ -481,37 +501,22 @@ a.app-card:active,button.app-card:active,.app-row:active,.app-kosmos:active,.ide
 /* Zahlen und Zeiten stehen ruhig untereinander */
 .app-row__meta,.bubble__time,.event__date,.event__meta,.event__seats,.app-thread__day{font-variant-numeric:tabular-nums}
 
-/* Weniger Durchsicht, wenn das System es verlangt: Leisten ohne Schleier. */
-@media(prefers-reduced-transparency:reduce){
-  .app-nav,.app-head,.app-actions,.app-composer{background:var(--canvas);-webkit-backdrop-filter:none;backdrop-filter:none}
-}
-
 /* ---------- Hauptfläche ----------
-   Ein Moment pro Screen, in weichem Licht: hell, mit dem Schleier der
-   Farbe seines Bereichs (data-area) und einem Glühen in derselben Farbe.
-   Ohne Bereich ein warmer, neutraler Schleier.
-   Ink auf Fläche und Hauch mindestens 8,4:1, Tief als Kicker mindestens
-   4,9:1. Dunkel ist nur das Dazwischen (.app-hero--dark), der Beziehungsraum,
-   wie im Atlas. */
-.app-hero{--tone:var(--ink-2);--wash:var(--sand);--mist:var(--paper);
-  position:relative;isolation:isolate;overflow:hidden;display:grid;gap:18px;align-content:start;min-width:0;padding:26px 24px 24px;border-radius:var(--radius-surface);color:var(--ink);
-  background:
-    radial-gradient(120% 95% at 100% 0%,var(--wash) 0,color-mix(in srgb,var(--wash) 40%,transparent) 38%,transparent 66%),
-    radial-gradient(110% 85% at 0% 100%,color-mix(in srgb,var(--wash) 55%,var(--mist)) 0,transparent 70%),
-    linear-gradient(160deg,var(--paper-light),var(--paper));
-  box-shadow:var(--sheen),var(--lifted),var(--under-far) color-mix(in srgb,var(--tone) 85%,transparent)}
-.app-hero[data-area=sterne]{--tone:var(--sterne-tief);--wash:var(--sterne-flaeche);--mist:var(--sterne-hauch)}
-.app-hero[data-area=ich]{--tone:var(--ich-tief);--wash:var(--ich-flaeche);--mist:var(--ich-hauch)}
-.app-hero[data-area=bezug]{--tone:var(--bezug-tief);--wash:var(--bezug-flaeche);--mist:var(--bezug-hauch)}
+   Ein Moment pro Screen, etwas höher als eine Karte (Sanft). Die Fläche ist Sand, der Bereich
+   (data-area) steht in der Schrift. Dunkel ist nur das Dazwischen (.app-hero--dark), der
+   Beziehungsraum, wie im Atlas. */
+.app-hero{--tone:var(--ink-2);
+  position:relative;isolation:isolate;display:grid;gap:18px;align-content:start;min-width:0;padding:26px 24px 24px;border-radius:var(--radius-surface);color:var(--ink);background:var(--erhoben);box-shadow:var(--hoehe-sanft)}
+.app-hero[data-area=sterne]{--tone:var(--sterne-tief)}
+.app-hero[data-area=ich]{--tone:var(--ich-tief)}
+.app-hero[data-area=bezug]{--tone:var(--bezug-tief)}
 .app-hero .app-card__kicker,.app-hero .app-kicker{color:var(--tone);font-weight:600}
-.app-hero__voice{font:var(--type-title);letter-spacing:-.015em;text-wrap:balance}
+.app-hero__voice{font:var(--type-title);letter-spacing:var(--tracking-title);text-wrap:balance}
 .app-hero .app-card__text{color:var(--ink-2)}
-.app-hero .element-chip{background:color-mix(in srgb,var(--white) 72%,transparent);box-shadow:inset 0 0 0 1px var(--white)}
 @media(min-width:600px){.app-hero{padding:32px}}
 
 .app-hero--dark{--ink-2:var(--on-dark);--line:color-mix(in srgb,var(--on-dark) 35%,var(--ink));color:var(--paper);
-  background:radial-gradient(120% 100% at 0% 0%,color-mix(in srgb,var(--ink-soft) 94%,var(--white)) 0,transparent 58%),linear-gradient(145deg,var(--ink-soft),var(--ink) 72%);
-  box-shadow:var(--lifted-deep)}
+  background:url(../../assets/sand/koernung.png) 0 0/256px,linear-gradient(145deg,var(--ink-soft),var(--ink) 72%);background-blend-mode:soft-light;box-shadow:var(--cast)}
 .app-hero--dark :focus-visible{outline-color:var(--focus-color-dark)}
 .app-hero--dark .app-card__kicker,.app-hero--dark .app-kicker{color:var(--on-dark);font-weight:500}
 .app-hero--dark .app-hero__voice{color:var(--white)}
@@ -521,31 +526,33 @@ a.app-card:active,button.app-card:active,.app-row:active,.app-kosmos:active,.ide
 .app-hero--dark .element-chip[data-area=ich]>.icon{color:var(--ich-flaeche)}
 .app-hero--dark .element-chip[data-area=bezug]>.icon{color:var(--bezug-flaeche)}
 .app-hero--dark .app-more{color:var(--white)}
-.app-hero--dark .button{background:var(--paper) linear-gradient(135deg,var(--white),var(--offen));color:var(--ink);box-shadow:var(--lifted-dark)}
+.app-hero--dark .button{--button-shadow:var(--lifted-dark);--button-shadow-pressed:var(--pressed-button);background:url(../../assets/sand/koernung.png) 0 0/256px,var(--canvas);background-blend-mode:normal;color:var(--ink)}
 .app-hero--dark .button::before{background:var(--white)}
 @media(hover:hover) and (pointer:fine){.app-hero--dark .app-more:hover{color:var(--white);background:color-mix(in srgb,var(--white) 8%,transparent)}}
 
 /* ---------- Tagesbogen (ElanumApp.dayArc) ----------
-   Eine Scheibe im Relief, darum der Tag als offener Kreis. Kreis bleibt
-   Kreis, er atmet höchstens 3 %. Hell auf der Hauptfläche, dunkel auf
-   .app-hero--dark. */
-.day-arc{position:relative;display:block;width:100%;aspect-ratio:1}
+   Der Tag als offener Kreis auf einer sanften Erhebung: violetter Sand bis jetzt, danach eine punktierte
+   Linie. «Jetzt» ist ein Knopf auf der Linie. In der Mitte steht die Zeit oder, gross im Becken, der Satz
+   des Tages (.day-arc__satz). Der Boden des Kreises ist derselbe Sand wie rundum, keine Scheibe. Hell auf Sand, dunkel auf .app-hero--dark. */
+.day-arc{container-type:inline-size;position:relative;isolation:isolate;display:block;width:100%;aspect-ratio:1}
 .day-arc svg{display:block;width:100%;height:100%;overflow:visible}
+/* Der Hang beginnt am Bogen: Ring 92 von 120 Einheiten, also 11,7 % vom Rand. */
+.day-arc::before{content:"";position:absolute;z-index:-1;inset:10.6%;border-radius:50%;box-shadow:var(--hoehe-sanft)}
+/* Die Körnung läuft auch durch die Farbe des Bogens. */
+.day-arc::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background:url(../../assets/sand/koernung.png) 0 0/256px;-webkit-mask-image:radial-gradient(closest-side,transparent 74%,var(--black) 74.6%,var(--black) 78.8%,transparent 79.4%);mask-image:radial-gradient(closest-side,transparent 74%,var(--black) 74.6%,var(--black) 78.8%,transparent 79.4%)}
 .day-arc__ring{transform-box:view-box;transform-origin:120px 120px}
-.day-arc__disc{fill:var(--paper-light);filter:var(--relief-disc)}
-.day-arc__open{fill:none;stroke:color-mix(in srgb,var(--ink-2) 60%,transparent);stroke-width:1.6;stroke-dasharray:2 6;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.day-arc__done{fill:none;stroke-width:4;stroke-linecap:round;stroke-dasharray:1;filter:var(--glow-line)}
-.day-arc__station{fill:var(--ink)}
-.day-arc__now{fill:var(--paper-light);stroke:color-mix(in srgb,var(--rose) 85%,var(--ink));stroke-width:2;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:center}
-/* Glühen von «jetzt»: eine eigene Ebene hinter dem Ring. Im Atemtakt bewegt sich nur ihre Deckkraft (base.css, Atemtakt). */
-.day-arc__halo{fill:var(--rose);filter:blur(5px);opacity:.6;pointer-events:none}
+.day-arc__open{fill:none;stroke:var(--ink-2);stroke-width:1.9;stroke-dasharray:0 6;stroke-linecap:round}
+.day-arc__done{fill:none;stroke:var(--sterne-sand);stroke-width:5.5;stroke-linecap:round;stroke-dasharray:1}
+.day-arc__now{fill:var(--paper-light);stroke:var(--sterne-tief);stroke-width:2.2;transform-box:fill-box;transform-origin:center}
+.day-arc__satz{position:absolute;inset:16%;display:grid;align-content:center;justify-items:center;gap:8px;text-align:center}
+.day-arc__satz .app-kicker{color:var(--sterne-tief);font-weight:600}
+.day-arc__satz .app-hero__voice{font-size:clamp(1.75rem,10cqi,2rem);line-height:1.12}
 .day-arc__time{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;pointer-events:none}
 .day-arc__time strong{font:var(--type-heading);font-variant-numeric:tabular-nums;color:var(--ink)}
 .day-arc__time span{font:var(--type-label);color:var(--ink-2)}
-.app-hero--dark .day-arc__disc{fill:color-mix(in srgb,var(--white) 5%,transparent);filter:none}
-.app-hero--dark .day-arc__open{stroke:color-mix(in srgb,var(--white) 36%,transparent)}
-.app-hero--dark .day-arc__station{fill:var(--paper)}
-.app-hero--dark .day-arc__now{fill:var(--ink);stroke:color-mix(in srgb,var(--rose) 35%,var(--white))}
+.app-hero--dark .day-arc::before{box-shadow:none;background:color-mix(in srgb,var(--white) 5%,transparent)}
+.app-hero--dark .day-arc__open{stroke:var(--on-dark)}
+.app-hero--dark .day-arc__now{fill:var(--ink);stroke:var(--auswahl)}
 .app-hero--dark .day-arc__time strong{color:var(--white)}
 .app-hero--dark .day-arc__time span{color:var(--on-dark)}
 /* «Dein Tag» mit Bogen (5.3.0, Chris Beyeler 24.11.2026, App
@@ -558,90 +565,84 @@ a.app-card:active,button.app-card:active,.app-row:active,.app-kosmos:active,.ide
 .day__top{display:grid;grid-template-columns:minmax(0,1fr) clamp(116px,34%,156px);gap:16px;align-items:start}
 .day__intro{display:grid;gap:4px;padding-top:4px}
 .day__phase{font:var(--type-label);color:var(--ink-2)}
-.day__arc{margin:-6px -6px 0 0}
 .heute-main{container:heute/inline-size}
 @container heute (min-width:620px){
   .day{grid-template-columns:minmax(0,1fr) 200px;column-gap:40px;padding:36px 40px}
   .day>*{grid-column:1}
   .day__top{display:contents}
   .day__intro{grid-column:1;grid-row:1}
-  .day__arc{grid-column:2;grid-row:1 / span 5;align-self:center;margin:0}
+  .day__arc{grid-column:2;grid-row:1 / span 5;align-self:center}
 }
 body[data-motion=off] .day-arc *{animation-play-state:paused}
 
 /* ---------- Auftritt ----------
    Beim Öffnen eines Screens erklärt die Bewegung, was da ist: der Inhalt
-   steigt auf, der Tag zeichnet sich bis jetzt, jetzt blüht auf, das Rad
-   baut sich Stück für Stück auf. Nur mit erlaubter Bewegung (.app-in auf
+   steigt auf, der Tag zeichnet sich bis jetzt, das Rad baut sich Stück für
+   Stück auf. Einmal, danach liegt alles still. Nur mit erlaubter Bewegung (.app-in auf
    <html>, gesetzt von app.js). Die Endwerte stehen in den Elementen selbst:
    ohne Bewegung ist alles sofort da. */
 @keyframes app-rise{from{opacity:0;transform:translateY(18px)}}
 @keyframes arc-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@keyframes now-bloom{from{transform:scale(0);opacity:0}60%{transform:scale(1.35)}}
-@keyframes face-in{from{transform:scale(.55);opacity:0}}
-.app-in .app-pagehead,.app-in .app-main .app-stack>*,.app-in .app-layout__aside>*,.app-in .discover>*{animation:app-rise var(--motion-reveal) var(--ease-out) both}
+@keyframes now-bloom{from{transform:scale(0);opacity:0}}
+.app-in .app-pagehead,.app-in .becken,.app-in .app-main .app-stack>*,.app-in .app-layout__aside>*,.app-in .discover>*{animation:app-rise var(--motion-reveal) var(--ease-out) both}
 .app-in .app-main .app-stack>:nth-child(2),.app-in .app-layout__aside>:nth-child(1){animation-delay:var(--motion-stagger)}
 .app-in .app-main .app-stack>:nth-child(3),.app-in .app-layout__aside>:nth-child(2){animation-delay:calc(var(--motion-stagger) * 2)}
 .app-in .app-main .app-stack>:nth-child(n+4),.app-in .app-layout__aside>:nth-child(n+3){animation-delay:calc(var(--motion-stagger) * 3)}
-.app-in .day-arc__done{animation:arc-draw calc(var(--motion-reveal) * 2) var(--ease-out) 350ms both}
+.app-in .becken__kreis::before{animation:wellen-lauf var(--motion-draw) var(--ease-out) both}
+.app-in .day-arc__done{animation:arc-draw var(--motion-draw) var(--ease-out) 350ms both}
 .app-in .day-arc__now{animation:now-bloom var(--motion-reveal) var(--ease-out) 1500ms both}
-@keyframes halo-in{from{opacity:0}to{opacity:.4}}
-.app-in .day-arc__halo{animation:halo-in var(--motion-reveal) var(--ease-out) 1500ms both,atem var(--motion-breath) var(--ease-in-out) 2200ms infinite}
-.app-in .rad-mini__face{animation:face-in var(--motion-move) var(--ease-out) both;animation-delay:calc(300ms + var(--i,0) * var(--motion-stagger))}
-body[data-motion=off] :is(.app-pagehead,.app-stack>*,.app-layout__aside>*,.discover>*,.day-arc__done,.day-arc__halo,.rad-mini__face){animation:none}
+body[data-motion=off] :is(.app-pagehead,.becken,.app-stack>*,.app-layout__aside>*,.discover>*,.day-arc__done,.day-arc__now,.becken__kreis){animation:none}
+body[data-motion=off] .becken__kreis::before{animation:none}
 
 /* ---------- Eine Frage zum Umdrehen ----------
    Neugier statt Feed: vorne eine Frage, hinten ein Anstoss. Ein Tipp dreht
    die Karte, noch ein Tipp dreht sie zurück. Ohne Bewegung wechselt sie
-   still. data-area färbt sie nach dem Element, aus dem die Frage kommt. */
-.app-flip{--tone:var(--sterne-tief);--tint:var(--sterne-hauch);--wash:var(--sterne-flaeche);display:block;width:100%;padding:0;border:0;background:none;text-align:left;font:inherit;color:var(--ink);cursor:pointer;perspective:1400px;border-radius:var(--radius-surface);transition:transform var(--motion-ui) var(--ease-out)}
-.app-flip[data-area=ich]{--tone:var(--ich-tief);--tint:var(--ich-hauch);--wash:var(--ich-flaeche)}
-.app-flip[data-area=bezug]{--tone:var(--bezug-tief);--tint:var(--bezug-hauch);--wash:var(--bezug-flaeche)}
+   still. data-area färbt den Kicker nach dem Element, aus dem die Frage kommt. */
+.app-flip{--tone:var(--sterne-tief);display:block;width:100%;padding:0;border:0;background:none;text-align:left;font:inherit;color:var(--ink);cursor:pointer;perspective:1400px;border-radius:var(--radius-surface);transition:transform var(--motion-ui) var(--ease-out)}
+.app-flip[data-area=ich]{--tone:var(--ich-tief)}
+.app-flip[data-area=bezug]{--tone:var(--bezug-tief)}
 .app-flip__inner{display:grid;transform-style:preserve-3d;transition:transform var(--motion-reveal) var(--ease-out)}
 .app-flip[aria-pressed=true] .app-flip__inner{transform:rotateY(180deg)}
 .app-flip__face{grid-area:1/1;display:flex;flex-direction:column;gap:14px;min-height:200px;padding:24px;border-radius:var(--radius-surface);-webkit-backface-visibility:hidden;backface-visibility:hidden;
-  background:radial-gradient(100% 90% at 100% 0%,color-mix(in srgb,var(--wash) 70%,transparent),transparent 65%),linear-gradient(160deg,var(--paper-light),var(--tint));
-  box-shadow:var(--raised-sm),var(--under) color-mix(in srgb,var(--tone) 70%,transparent)}
-.app-flip__face--back{transform:rotateY(180deg);background:radial-gradient(100% 90% at 0% 100%,color-mix(in srgb,var(--wash) 80%,transparent),transparent 70%),linear-gradient(160deg,var(--tint),var(--paper-light))}
+  background:url(../../assets/sand/koernung.png) 0 0/256px,var(--canvas);box-shadow:var(--raised-sm)}
+.app-flip__face--back{transform:rotateY(180deg)}
 .app-flip__kicker{display:flex;align-items:center;gap:10px;font:var(--type-label);font-weight:600;color:var(--tone)}
-.app-flip__kicker .icon{width:28px;height:28px;padding:3px;border-radius:50%;background:color-mix(in srgb,var(--white) 80%,transparent);color:var(--tone)}
-.app-flip__question{font:var(--type-title);letter-spacing:-.015em;text-wrap:balance}
+.app-flip__kicker .icon{color:var(--tone)}
+.app-flip__question{font:var(--type-title);letter-spacing:var(--tracking-title);text-wrap:balance}
 .app-flip__hint{display:inline-flex;align-items:center;gap:8px;margin-top:auto;font:var(--type-label);font-weight:600;color:var(--ink)}
 .app-flip__hint .icon{transition:transform var(--motion-ui) var(--ease-out)}
 @media(hover:hover) and (pointer:fine){
-  .app-flip:hover .app-flip__face{box-shadow:var(--raised-sm),var(--glow)}
+  .app-flip:hover .app-flip__face{background:url(../../assets/sand/koernung.png) 0 0/256px,var(--paper)}
   body:not([data-motion=off]) .app-flip:hover .app-flip__hint .icon{transform:rotate(-30deg)}
 }
 .app-flip:focus-visible{outline:none}
 .app-flip:focus-visible .app-flip__face{outline:var(--focus-width) solid var(--focus-color);outline-offset:var(--focus-offset)}
 body[data-motion=off] .app-flip__inner{transition:none}
 
-/* Kleines Rad im Auftritt: das wartende Stück glüht danach weiter. */
-.app-in .rad-mini__face.is-focus{animation:face-in var(--motion-move) var(--ease-out) both;animation-delay:calc(300ms + var(--i,0) * var(--motion-stagger))}
-
-/* Karte in der Farbe eines Bereichs (.area[data-area]): weicher Schleier, Glühen in Tief */
-.app-card--tint{background:radial-gradient(110% 90% at 100% 0%,color-mix(in srgb,var(--tint) 60%,var(--tone) 6%),transparent 62%),linear-gradient(160deg,var(--paper-light),var(--tint));box-shadow:var(--raised-sm),var(--under) color-mix(in srgb,var(--tone) 70%,transparent)}
+/* Karte eines Bereichs (.area[data-area]): Der Bereich steht im Kicker, die Fläche bleibt Sand. */
 .app-card--tint .app-card__kicker{color:var(--tone);font-weight:600}
 
 /* ---------- Kontrastmodus des Systems (forced-colors) ----------
    Wie in base.css: Kontur statt Relief, Auswahlfarbe statt Füllung. */
 @media(forced-colors:active){
-  :where(.app-card,.app-hero,.app-flip__face,.note,.prompt,.bubble,.app-kosmos,.app-actions,.app-composer,.event__date,.photo){outline:1px solid CanvasText;outline-offset:-1px}
+  :where(.app-card,.app-hero,.app-flip__face,.note,.prompt,.bubble,.app-kosmos,.event__date,.photo){outline:1px solid CanvasText;outline-offset:-1px}
   .app-sheet{border:1px solid CanvasText}
-  .app-nav{border-top:1px solid CanvasText}
+  .app-nav{background:Canvas;border-top:1px solid CanvasText}
   .app-nav__item[aria-current=page] .app-nav__icon{forced-color-adjust:none;background:Highlight;color:HighlightText;box-shadow:none}
-  .app-nav__item[aria-current=page] .app-nav__icon::before,.app-nav__item[aria-current=page] .app-nav__icon::after,.app-nav__item[aria-current=page]::before,.app-nav__item[aria-current=page]::after{display:none}
+  .becken__kreis::before,.day-arc::after{display:none}
+  .day-arc svg{--ink:CanvasText;--ink-2:CanvasText;--line-control:CanvasText;--paper:Canvas;--paper-light:Canvas;--sand-hell:CanvasText;--sterne-tief:Highlight;--sterne-sand:Highlight}
+  .day-arc::before{border:1px solid CanvasText}
   :is(.app-row,.app-kosmos)[aria-current=true]:not(:focus-visible){outline:2px solid Highlight;outline-offset:-2px}
   .app-dot,.app-row.is-new .app-row__meta::after{forced-color-adjust:none;background:Highlight;box-shadow:none}
   .person{forced-color-adjust:none;--ink:CanvasText;background:Canvas;color:CanvasText;box-shadow:none}
   .persons .person{box-shadow:0 0 0 1px CanvasText}
-  .app-steps{forced-color-adjust:none;--ink:CanvasText;--ink-2:CanvasText;--canvas:Canvas;--paper:Canvas;--sterne-tief:Highlight;--sterne-hauch:Canvas;--violet:Highlight;--rose:Highlight;color:CanvasText}
+  .app-steps{forced-color-adjust:none;--ink:CanvasText;--ink-2:CanvasText;--mulde:GrayText;--line-control:CanvasText;--paper-light:Canvas;--sterne-tief:Highlight;--sterne-sand:Highlight;color:CanvasText}
   .prompt__resonate{border:1px solid ButtonText}
   .prompt__resonate[aria-pressed=true]{forced-color-adjust:none;background:Highlight;color:HighlightText}
   .app-check:has(input:checked){outline:1px solid CanvasText}
   .app-sheet__grip{background:CanvasText}
 }
-@media(forced-colors:active) and (min-width:600px){.app-nav{border-top:0;border-right:1px solid CanvasText}}
+@media(forced-colors:active) and (min-width:600px){.app-nav{border:1px solid CanvasText}}
 @media(forced-colors:active) and (min-width:1024px){
   .app-nav__item[aria-current=page]{forced-color-adjust:none;background:Highlight;color:HighlightText;box-shadow:none}
   .app-nav__item[aria-current=page] .app-nav__icon{background:transparent}

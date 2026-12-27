@@ -1,5 +1,5 @@
 /* ============================================================
-   ELANUM Motion 4.5
+   ELANUM Motion 6.0
    Nach dem website-motion-Katalog: GSAP + ScrollTrigger, SplitText,
    DrawSVG. Nur dieses Modul spricht mit GSAP. Das Markup sagt mit
    data-anim, was sich bewegt:
@@ -12,7 +12,7 @@
      beziehung    Szene    Kreise rücken zusammen, Regler laufen mit
      resonanzrad  P10      Rad baut sich Bereich für Bereich auf;
                            mit data-pin auf breiten Schirmen festgehalten
-     umfeld       Szene    Menschen rücken auf ihre Nähe, Verbindungen zeichnen sich
+     umfeld       Szene    erst Ich, dann Formen und Menschen mit ihrem Rand (Deckkraft)
      track        P09      Spur wächst, Stationen erscheinen beim Erreichen;
                            mit data-scrub an den Scroll gekoppelt
 
@@ -73,7 +73,7 @@
     items.forEach(function (el, i) {
       if (/^H1$/.test(el.tagName)) {
         var split = window.SplitText.create(el, { type: 'lines', mask: 'lines' });
-        tl.from(split.lines, { yPercent: 100, duration: M.duration.title, ease: M.ease.title, stagger: M.stagger.hero }, 0);
+        tl.from(split.lines, { yPercent: 100, duration: M.duration.title, ease: M.ease.title, stagger: M.stagger.hero, onComplete: function () { split.revert(); } }, 0);
       } else {
         tl.fromTo(el, { y: M.y, opacity: 0 }, { y: 0, opacity: 1, duration: M.duration.reveal, clearProps: CLEAR }, 0.3 + i * M.stagger.hero);
       }
@@ -85,7 +85,7 @@
     all('[data-anim="title"]').forEach(function (el) {
       if (aboveFold(el)) return;
       var split = window.SplitText.create(el, { type: 'lines', mask: 'lines' });
-      gsap.from(split.lines, { yPercent: 100, duration: M.duration.title, ease: M.ease.title, stagger: M.stagger.hero,
+      gsap.from(split.lines, { yPercent: 100, duration: M.duration.title, ease: M.ease.title, stagger: M.stagger.hero, onComplete: function () { split.revert(); },
         scrollTrigger: { trigger: el, start: M.start.large, end: 'max', once: true } });
     });
   }
@@ -147,54 +147,45 @@
 
   /* ---------- Resonanzrad (P10) ---------- */
   function wheelTimeline(scene, parts, steps) {
-    var rad = scene.querySelector('.rad'), items = parts.items;
-    var tint = function (it) { return css('--' + it.group + '-hauch'); };
-    var final = function (it) { return it.done ? css('--' + it.group + '-flaeche') : css('--offen'); };
-    var original = parts.faces.map(function (f) { return f.style.fill; });
-    /* Endzustand sichern: Füllung zurück, Auswahlbogen und Anhebung sichtbar.
-       Nötig nach Pause oder Tab, weil revert() die Deckkraft 0 vom Start zurücklässt. */
+    var rad = scene.querySelector('.rad');
+    /* Endzustand sichern: Rad, Farbe, Auswahlbogen und Anhebung sichtbar.
+       Nötig nach Pause oder Tab, weil revert() die Startwerte zurücklässt. */
     var restore = function () {
-      parts.faces.forEach(function (f, i) { f.style.fill = original[i]; });
-      [parts.lift, parts.active].forEach(function (n) { n.style.removeProperty('opacity'); });
+      parts.farben.concat([parts.lift, parts.active, parts.bild]).forEach(function (n) { ['opacity', '--zug', '--fuell'].forEach(function (p) { n.style.removeProperty(p); }); });
     };
     finishers.push(restore);
     var tl = gsap.timeline({ defaults: { ease: M.ease.reveal } });
     tl.call(function () { rad.classList.add('is-entering'); }, null, 0);
     /* immediateRender: Der Startzustand gilt sofort, nicht erst beim ersten Abspielen.
-       Sonst zeigt das Rad kurz die Endfarben und springt dann auf Hauch. */
-    tl.set(parts.faces, { fill: function (i) { return tint(items[i]); }, immediateRender: true }, 0);
+       Sonst zeigt das Rad kurz die volle Farbe und springt dann auf Sand. */
+    tl.set(parts.bild, { '--zug': 0, immediateRender: true }, 0);
+    tl.set(parts.farben, { '--fuell': 0, opacity: 0, immediateRender: true }, 0);
     tl.set([parts.lift, parts.active], { opacity: 0, immediateRender: true }, 0);
     var stepIn = function (i, at) {
       if (!steps) return;
       if (i > 0) tl.to(steps[i - 1], { opacity: 0, y: -16, duration: 0.4 }, at);
       tl.fromTo(steps[i], { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5 }, at + 0.15);
     };
-    /* 1 · Im Zentrum stehst du */
-    tl.from([parts.track, parts.plate], { scale: 0.85, opacity: 0, duration: 0.9, transformOrigin: '50% 50%', stagger: 0.1 }, 0)
-      .from(parts.center, { scale: 0, opacity: 0, duration: 0.8, ease: 'back.out(1.6)', transformOrigin: '50% 50%' }, 0.3);
+    /* 1 · Im Zentrum stehst du, das Rad zeichnet sich im Kreis */
+    tl.from(parts.center, { opacity: 0, duration: 0.8 }, 0.3)
+      .to(parts.bild, { '--zug': 1, duration: 3, ease: 'power1.inOut' }, 0.3);
     stepIn(0, 0);
     /* 2 · Drei Bereiche, drei Farben */
     var chips = steps ? all('.rr-steps__areas li', steps[1]) : [];
     stepIn(1, 1.1);
-    parts.bands.forEach(function (band, g) {
+    parts.ringLabels.forEach(function (name, g) {
       var at = 1.4 + g * 0.55;
-      tl.from(band, { opacity: 0, duration: 0.6 }, at)
-        .from(parts.ringLabels[g], { opacity: 0, duration: 0.5 }, at + 0.2);
+      tl.from(name, { opacity: 0, duration: 0.6 }, at);
       if (chips[g]) tl.from(chips[g], { opacity: 0.25, x: -8, duration: 0.4 }, at);
     });
-    /* 3 · Drei Elemente pro Bereich: Stücke erscheinen, ausgefüllte füllen sich mit ihrer Nuance */
+    /* 3 · Drei Elemente pro Bereich: Zeichen erscheinen, in ausgefüllte Stücke rieselt farbiger Sand */
     stepIn(2, 3.2);
-    tl.from(parts.faces, { opacity: 0, duration: 0.5, stagger: 0.07 }, 3.4)
-      .from(parts.icons, { opacity: 0, duration: 0.5, stagger: 0.07 }, 3.6);
-    items.forEach(function (it, i) {
-      if (it.done) tl.to(parts.faces[i], { fill: final(it), duration: 0.6, ease: 'power1.inOut' }, 4.3 + Math.floor(i / 3) * 0.3 + (i % 3) * 0.1);
-      /* Offene Stücke werden im Schritt 4 grau, zusammen mit Strich und Plus. */
-      else tl.to(parts.faces[i], { fill: final(it), duration: 0.6, ease: 'power1.inOut' }, 5.8);
-    });
-    /* 4 · Farbe heisst ausgefüllt: Konturen schliessen sich oder bleiben offen */
+    tl.from(parts.icons, { opacity: 0, duration: 0.5, stagger: 0.07 }, 3.2)
+      .to(parts.farben, { '--fuell': 1, opacity: 1, duration: 1.1, ease: 'power1.inOut', stagger: 0.18 }, 3.6);
+    /* 4 · Farbe heisst ausgefüllt, eine punktierte Linie heisst offen */
     stepIn(3, 5.6);
-    tl.from(parts.contours, { drawSVG: '0%', duration: 0.9, ease: M.ease.line, stagger: 0.06 }, 5.8)
-      .to([parts.lift, parts.active], { opacity: 1, duration: 0.5 }, 6.6);
+    tl.from(parts.contours, { opacity: 0, duration: 0.6, stagger: 0.08 }, 5.2)
+      .to([parts.lift, parts.active], { opacity: 1, duration: 0.5 }, 6);
     if (steps) tl.to(steps[3], { opacity: 0, y: -16, duration: 0.4 }, 7.4);
     /* Lesebereich und Liste sind Inhalt: Nur im festgehaltenen Kapitel
        erscheinen sie am Ende der Erklärung, sonst sind sie sofort da. */
@@ -228,7 +219,7 @@
           return function () { stepsList.hidden = true; };
         }
         var once = wheelTimeline(scene, parts, null).pause();
-        once.timeScale(2.2);   /* ohne Festhalten: Aufbau in gut 3 s */
+        once.timeScale(2.5);   /* ohne Festhalten: Aufbau in 2,6 s */
         ScrollTrigger.create({ trigger: parts.wheel, start: 'top 75%', end: 'max', once: true, onEnter: function () { once.play(); } });
         if (aboveFold(parts.wheel)) once.play();
       });
@@ -244,32 +235,27 @@
          und dann für den Auftritt wieder zu verschwinden. */
       var panel = el.querySelector('.umfeld__panel');
       var filter = el.querySelector('.umfeld__filter');
-      var veiled = [stage, filter, panel].filter(Boolean);
+      var ansicht = el.querySelector('.umfeld__ansicht');
+      var veiled = [stage, ansicht, filter, panel].filter(Boolean);
       hideUntilVisible(veiled);
       finishers.push(function () { gsap.set(veiled, { clearProps: 'opacity' }); });
       whenVisible(stage, function () {
         gsap.set(veiled, { clearProps: 'opacity' });
         /* Teile erst jetzt lesen: das Bild baut sich je nach Breite neu auf. */
-        var people = api.parts.people;
-        var scale = stage.getBoundingClientRect().width / api.parts.width;
-        var tl = gsap.timeline({ defaults: { ease: M.ease.title } });
-        tl.fromTo(api.parts.me, { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0)
-          .from(api.parts.me, { drawSVG: '0%', duration: 1, ease: M.ease.line }, 0);
+        var parts = api.parts, people = parts.people;
+        var tl = gsap.timeline({ defaults: { ease: M.ease.reveal } });
+        /* Zuerst das Ich, dann heben sich die Formen aus dem Sand, zuletzt die Menschen mit ihrem farbigen
+           Rand. Alles steht, wenn die Wellen ausgelaufen sind (2,6 s). Nur Deckkraft: nichts fliegt, nichts springt. */
+        if (parts.me) tl.from([parts.me].concat(all('.umfeld__name--me', el)), { opacity: 0, duration: 0.8, clearProps: 'opacity' }, 0);
+        parts.forms.forEach(function (g) { tl.from(Array.prototype.slice.call(g.children), { opacity: 0, duration: 1.1, stagger: 0.12, clearProps: 'opacity' }, 0.3); });
         people.forEach(function (p, i) {
-          var dx = p.from.x - p.at.x, dy = p.from.y - p.at.y, at = 0.3 + i * M.stagger.items;
-          tl.from([p.disc, p.contour], { x: dx, y: dy, opacity: 0, duration: 1.3 }, at);
-          if (p.rings.length) tl.from(p.rings, { x: dx, y: dy, duration: 1.3, clearProps: 'transform' }, at);
-          /* In der Übersicht (Telefon) gibt es keine Namen-Knöpfe: nichts zu bewegen. */
-          if (p.name) tl.fromTo(p.name, { x: dx * scale, y: dy * scale, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 1.3, clearProps: CLEAR }, at);
+          var at = 0.6 + i * 0.08, teile = [p.scheibe, p.rand === p.name ? null : p.rand, p.contour, p.name, p.label].filter(Boolean);
+          tl.from(teile, { opacity: 0, duration: 0.9, clearProps: 'opacity' }, at);
         });
-        /* Die Linien um die Person blenden sanft ein, wo vorher die Verbindung gezeichnet wurde. */
-        people.forEach(function (p, i) { if (p.rings.length) tl.from(p.rings, { opacity: 0, duration: 0.9, ease: M.ease.reveal, stagger: 0.15, clearProps: 'opacity' }, 1.4 + i * 0.15); });
-        /* Bögen und Wörter der Arten blenden erst ein, wenn die Kreise stehen. */
-        if (api.parts.arcs && api.parts.arcs.length) tl.from(api.parts.arcs, { opacity: 0, duration: 0.8, ease: M.ease.reveal, stagger: 0.08, clearProps: 'opacity' }, 1.0);
         /* Das Panel als Ganzes früh: die Bedienung steht da, bevor die Kreise ankommen. */
-        if (panel) tl.from(panel, { opacity: 0, y: M.y, duration: 0.6, clearProps: CLEAR }, 0.4);
-        /* Die Filterzeile (nur im Hochformat sichtbar) kommt mit dem Panel. */
-        if (filter && !filter.hidden) tl.from(filter, { opacity: 0, y: M.y, duration: 0.6, clearProps: CLEAR }, 0.4);
+        if (panel && !panel.hidden) tl.from(panel, { opacity: 0, y: M.y, duration: 0.6, clearProps: CLEAR }, 0.4);
+        /* Umschalter und Filterzeile (nur im Hochformat sichtbar) kommen mit dem Panel. */
+        [ansicht, filter].forEach(function (n) { if (n && !n.hidden) tl.from(n, { opacity: 0, y: M.y, duration: 0.6, clearProps: CLEAR }, 0.4); });
       }, 0.3);
     });
   }
@@ -280,7 +266,7 @@
     var stations = all('.track__station', el), tl = gsap.timeline({ defaults: { ease: M.ease.reveal } });
     stations.forEach(function (st, i) {
       var at = i * 0.55;
-      tl.from(st.querySelector('.track__marker'), { scale: 0, duration: 0.45, ease: 'back.out(2)' }, at)
+      tl.from(st.querySelector('.track__marker'), { scale: 0, duration: 0.45, ease: M.ease.reveal }, at)
         .from(st.querySelector('.track__marker + .track__seg + div'), { opacity: 0, y: 16, duration: 0.5, clearProps: CLEAR }, at + 0.1);
       var seg = st.querySelector('.track__seg');
       if (seg && i < stations.length - 1) tl.from(seg, horizontal ? { scaleX: 0, duration: 0.5, ease: 'none' } : { scaleY: 0, duration: 0.5, ease: 'none' }, at + 0.2);
@@ -294,7 +280,7 @@
         ScrollTrigger.create({ trigger: el, start: 'top 75%', end: 'bottom 45%', scrub: 1, animation: tl, invalidateOnRefresh: true });
         return;
       }
-      /* Solange die Spur noch verdeckt ist, atmet «jetzt» nicht (base.css, Atemtakt). */
+      /* Bis die Spur zu sehen ist, wartet sie verdeckt. */
       el.classList.add('is-pending');
       finishers.push(function () { el.classList.remove('is-pending'); });
       hideUntilVisible(all('.track__station', el));
@@ -310,7 +296,7 @@
   document.addEventListener('elanum:status', function (e) {
     if (stopped) return;
     var el = e.detail && e.detail.element; if (!el) return;
-    gsap.fromTo(el.querySelector('.status__sign'), { scale: 0.6 }, { scale: 1, duration: 0.4, ease: 'back.out(2)', clearProps: 'transform' });
+    gsap.fromTo(el.querySelector('.status__sign'), { scale: 0.6 }, { scale: 1, duration: 0.4, ease: M.ease.reveal, clearProps: 'transform' });
     gsap.fromTo(el, { x: -6 }, { x: 0, duration: 0.3, ease: M.ease.reveal, clearProps: 'transform' });
   });
 
@@ -335,7 +321,7 @@
   document.addEventListener('elanum:layout', function () { if (!stopped) ScrollTrigger.refresh(); });
 
   /* ---------- Dauerschleifen ruhen ausserhalb des Fensters ----------
-     Lichtlauf und Atemtakt laufen nur, solange ihr Baustein zu sehen ist
+     Der Lichtlauf läuft nur, solange ihr Baustein zu sehen ist
      (base.css, .is-away). Bausteine, die später dazukommen, werden nachgetragen. */
   (function () {
     if (!('IntersectionObserver' in window)) return;
