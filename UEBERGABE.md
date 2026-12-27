@@ -1,6 +1,6 @@
 # Übergabe: ELANUM Gestaltungsatlas
 
-Stand 5. Dezember 2026. Auf `main` steht **Atlas 5.4** (Paket `@elanum/design` 5.4.0, PR #32 gemergt). Atlas 5.0 ist die Hauptversion mit neuem Beziehungsraum und Umfeld; die App hat ihre zwei Bausteine nachzubauen (Abschnitt «Atlas 5.0 in die App holen»). Auf GitHub fehlen die Tags `v4.11.0`, `v4.11.1`, `v4.13.0` und `v5.4.0`; der Push aus der Claude-Session wurde mit HTTP 403 abgelehnt. Vorhanden sind die Tags bis `v5.3.1`. Laut Stand 16.11.2026 nutzt die App `v4.10.0`. Mergen darf nur Tris (`CLAUDE.md`, «Mergen»). Diese Datei fasst alles zusammen, was es zum Weiterarbeiten braucht, auch Entscheide, die bisher nur in Gesprächen mit Claude standen.
+Stand 27. Dezember 2026. Auf `main` steht **Atlas 6.0** (Paket `@elanum/design` 6.0.0, [PR #34](https://github.com/maindnow/elanum-design/pull/34)), der Tag `v6.0.0` ist gesetzt. Die App pinnt `v5.4.0`. Was sie für 6.0 braucht, steht in «Atlas 6.0 in die App holen». Auf GitHub fehlen die Tags `v4.11.0`, `v4.11.1` und `v4.13.0`, der Push aus der Claude-Session wurde mit HTTP 403 abgelehnt. Mergen macht Chris (`CLAUDE.md`, «Mergen»). Diese Datei fasst alles zusammen, was es zum Weiterarbeiten braucht, auch Entscheide, die bisher nur in Gesprächen mit Claude standen.
 
 **Nachtrag 21. November 2026:** Atlas 5.0 ist auf `main`, der Tag `v5.0.0` steht, die App zeigt in soulresonance.ch PR #81 darauf. Der Entwurfs-PR «Resonanzrad, zweite Runde» bringt **Atlas 5.1** (Paket 5.1.0): Kernsatz am Telefon, «Mehr lesen», zugeklappte Liste, Blatt in zwei Stufen, kleinere Mitte, Tablet hochkant. Nach dem Merge der Tag `v5.1.0`. Offen dazu: `DESIGN-NOTES.md`, „Offen nach 5.1“.
 
@@ -14,7 +14,7 @@ Stand 5. Dezember 2026. Auf `main` steht **Atlas 5.4** (Paket `@elanum/design` 5
 
 **Nachtrag 4. Dezember 2026:** Der Tag `v5.3.1` steht. PR #32 «Lücken der App als Tokens» ist gemergt und bringt **5.4.0** (Minor, nur neue Tokens): `--gemeinsam` (L1, L2), `--button-fill`, `--button-fill-hover`, `--button-shadow`, `--button-shadow-pressed` (L11), `--segmented-inset`, `--radius-segmented` (L62), `--type-metric` (L63), `--mono-font` (L68), `--label-color` (L75). Anlass: Entscheid Chris Beyeler 04.12.2026, Punkt 6A («Lücken ins Design-Repo»). Dazu die Abbildung der App-Namen auf die Paket-Namen. Im selben PR zwei Muster in `base.css`, deren Form Chris am 04.12.2026 entschieden hat: `.segmented--wischbar` mit `assets/segmented.js` für Reiter mit mehr als vier Zielen (L62, App-Frage 249 a vom 19.10.2026) und die Kennzahl-Kachel `.kennzahl` im Raster `.kennzahlen` (L63, Antwort «A A»: Etikett, Zahl, Satz; alle Kacheln gleich, die wichtigste zuerst; nur Portal und Verwaltung). Tag `v5.4.0` auf den Merge `72e8aec` noch offen. Alles in `DESIGN-NOTES.md`, „Lücken der App als Tokens (5.4)“.
 
-**Nachtrag 27. Dezember 2026:** Der Entwurf «Warmer Sand» bringt **Atlas 6.0** (Paket 6.0.0, Major). Grundlage ist das Brandbook, das Chris Beyeler an diesem Tag in allen 13 Kapiteln angenommen hat. Die Regeln stehen in `MARKE.md`, die Umsetzung, die Tokens und die offenen Entscheide in `DESIGN-NOTES.md`, „Warmer Sand (6.0)“. Das Glossar ist unverändert, zehn Einträge passen nicht mehr ganz und brauchen eine Freigabe von Chris. Umfeld, Entdecken, Ankommen und Aktivitäten folgen dem Stand von `tris` vom 27.12.2026. Chris hat alle Screens am selben Tag am Bild beurteilt und angenommen. Nach dem Merge der Tag `v6.0.0`. Was die App dafür braucht, steht unten in «Atlas 6.0 in die App holen».
+**Nachtrag 27. Dezember 2026:** [PR #34](https://github.com/maindnow/elanum-design/pull/34) «Warmer Sand» ist gemergt und bringt **Atlas 6.0** (Paket 6.0.0, Major). Grundlage ist das Brandbook, das Chris Beyeler an diesem Tag in allen 13 Kapiteln angenommen hat. Die Regeln stehen in `MARKE.md`, die Umsetzung, die Tokens und die offenen Entscheide in `DESIGN-NOTES.md`, „Warmer Sand (6.0)“. Das Glossar ist unverändert, zehn Einträge passen nicht mehr ganz und brauchen eine Freigabe von Chris. Umfeld, Entdecken, Ankommen und Aktivitäten folgen dem Stand von `tris` vom 27.12.2026. Chris hat alle Screens am selben Tag am Bild beurteilt und angenommen. Der Tag `v6.0.0` steht. Zwei Fragen zur App hat Chris am selben Tag beantwortet: Das Resonanzrad bleibt beim Ziehen stehen, und die Karte in Entdecken ist Sand. Was die App braucht, steht unten in «Atlas 6.0 in die App holen».
 
 ## In zwei Minuten
 
@@ -44,10 +44,9 @@ git log --oneline -1
 
 ## Offen
 
-1. **Tags setzen (offen):** `v4.11.0` auf `2f6776f` (PR #18), `v4.11.1` auf `b2e2114` (PR #21), `v4.13.0` auf `ab6a914` (PR #22 «Feinschliff»), `v5.4.0` auf `72e8aec` (PR #32). Die Tags sind geprüft: die `package.json` an diesen Commits trägt die passende Version. Setzen mit der Vorlage in `CLAUDE.md` oder per `git tag` und `git push origin <tag>`. Die Claude-Session bekam beim Push HTTP 403. Danach die App auf den neuesten Tag anheben (Abschnitt „In der App“).
+1. **Tags setzen (offen):** `v4.11.0` auf `2f6776f` (PR #18), `v4.11.1` auf `b2e2114` (PR #21), `v4.13.0` auf `ab6a914` (PR #22 «Feinschliff»). Die Tags sind geprüft: die `package.json` an diesen Commits trägt die passende Version. Setzen mit der Vorlage in `CLAUDE.md` oder per `git tag` und `git push origin <tag>`. Die Claude-Session bekam beim Push HTTP 403. Danach die App auf den neuesten Tag anheben (Abschnitt „In der App“).
 1b. **Reife 4.13, offene Entscheide:** Abstände der Bausteine ins 4er-Raster (170 Stellen), Lesespalte 62ch oder 56ch, Karte «Wo es schwingt» hell wie in der App (L36), Sheet am Computer in der Mitte wie in der App (L52). Liste in `DESIGN-NOTES.md`, „Reife (4.13)“.
 1a. **Feinschliff 4.12, offene Punkte:** grösste Schrift noch mehrfach auf Ich und Aktivitäten, feste Farben in den Skripten der Bausteine, Wörter am Button ohne Glossar-Freigabe. Liste in `DESIGN-NOTES.md`, „Feinschliff (4.12)“.
-1. **PR #24 (Atlas 5.0):** Tris prüft und mergt, danach der Tag `v5.0.0` mit der Vorlage in `CLAUDE.md`. Die App springt von `v4.10.0` direkt auf `v5.0.0`, sofern sie 4.13 nicht vorher einzeln holt.
 1. **Freigaben von Chris zu 5.0, noch offen:** der Wortlaut der Glossar-Einträge Umfeld, Art, Beziehungsraum, Feld, «Nähe · Resonanz · Freiraum» und Atmung (in `assets/glossar.js` eingetragen, «Verbindung» ist gestrichen); die neuen Masse in `DESIGN-NOTES.md`, Abschnitt Bausteine.
 1. **Nähe in der App braucht einen eigenen Wert je Mensch.** Heute leitet die App die Nähe fest aus der Art ab (`NAEHE_JE_KATEGORIE` in `src/lib/components/elanum/umfeldGeometrie.js`: Partnerschaft 100, Familie 70, Freundschaft und Innerer Weg 40, Arbeit 10). Im Umfeld 5.0 sagt schon der Winkel die Art. Mit der festen Ableitung stünden alle Menschen einer Gruppe gleich weit weg, und der Abstand sagte nichts Eigenes mehr. Entscheid Chris und Tris: Woher kommt die Nähe (vom Menschen selbst gesetzt, oder aus der Rechnung)?
 1. **Freiraum in der App:** Der Beziehungsraum zeigt ihn als helle Fläche um jede Person. Die App führt den Wert nicht und setzt den Startwert 34. Liefert sie auch künftig keinen, setzt sie `data-freiraum="aus"`.
@@ -88,7 +87,8 @@ Gelesen im App-Repo am 27. Dezember 2026. Die App pinnt `v5.4.0`.
     - **Klassen im Umfeld:** Entfallen sind `.umfeld__arc`, `.umfeld__arcs`, `.umfeld__reader`, `.umfeld__ring`, `.umfeld__rings`, `.umfeld__platz` und die Farbklassen der Ringe. Neu sind `.mischung-rand`, `.umfeld__scheibe`, `.umfeld__kern`, `.umfeld__feld`, `.umfeld__sand`, `.umfeld__schild`, `.umfeld__toene` und `.umfeld__mischung`.
     - **Farben der Töne:** `--ton-vertrautheit`, `--ton-freiraum`, `--ton-anregung` und `--ton-ergaenzung` stehen jetzt in `tokens.css`. Die Kopie in `global.css` der App kann danach weg.
     - **Beziehungsraum:** fünf Ringe wie in der App, dazu Hang und Initialen. Die drei Werte als Wort erscheinen nur noch mit `data-skala="an"`.
-    - **Resonanzrad:** zwei Bilder aus `assets/sand/` statt gezeichneter Stücke. Das Licht ist im Bild festgelegt. In der App dreht sich das Rad beim Ziehen, das Licht drehte sich dann mit. Zu entscheiden: Bild stehen lassen und nur die Auswahl wandern lassen, oder das Licht über das drehende Rad legen.
+    - **Resonanzrad:** zwei Bilder aus `assets/sand/` statt gezeichneter Stücke. Das Licht ist im Bild festgelegt, darum bleibt das Rad auch beim Ziehen stehen und nur die Auswahl wandert (Entscheid Chris, 27.12.2026).
+    - **Entdecken:** Die Karte ist Sand. Die Färbung nach dem Rad der Person entfällt, weil eine Bereichsfarbe nie für einen Menschen steht (Entscheid Chris, 27.12.2026, hebt «Weg B» vom 26.11.2026 auf). Betroffen sind `bereichDerKarte` in `src/lib/shared/feedKarte.js`, `FeedKarte.svelte`, `src/lib/server/app/discoverPresentation.js` und der Test `tests/components/entdecken-karte.test.js`.
     - **Wort in der Legende:** Die App schreibt «Graue Ringe sind noch frei», hier heisst es «Ringe ohne Farbe sind noch frei», weil die Linien sandbraun sind.
 5. `assets/button.js` laden, sonst gibt der Knopf nur nach und sinkt nicht ein.
 
@@ -141,8 +141,8 @@ Gelesen im App-Repo am 16. November 2026 (`main`, Commit `4f9662fc`). Die App ba
 | 5.1.1 | Heute folgt der Überarbeitung in der App: Stimme, Karte «Für deinen Tag». Tag `v5.1.1` gesetzt |
 | 5.2 / 5.2.1 | Screen Astrologie, lange Lesefläche; Wortlaut nach Entscheid Chris. Tags `v5.2.0` und `v5.2.1` gesetzt |
 | 5.3 / 5.3.1 | Anordnung «Dein Tag» mit Tagesbogen ins Paket; Statusform ohne Balken. Tags `v5.3.0` und `v5.3.1` gesetzt |
-| 5.4 | Lücken der App als Tokens, Reiter wischbar, Kennzahl-Kachel. PR #32 gemergt, Tag `v5.4.0` offen |
-| 6.0 | Warmer Sand: Hang statt Schatten in fünf Höhen, Sandwellen, violetter Sand als Auswahl, Logofarbe für ein Wort je Überschrift, Albert Sans auch in Titeln, Heute, Ich und Umfeld mit gleichem Aufbau. Entwurf, Tag nach dem Merge |
+| 5.4 | Lücken der App als Tokens, Reiter wischbar, Kennzahl-Kachel. PR #32 gemergt, Tag `v5.4.0` gesetzt |
+| 6.0 | Warmer Sand: Hang statt Schatten in fünf Höhen, Sandwellen, violetter Sand als Auswahl, Logofarbe für ein Wort je Überschrift, Albert Sans auch in Titeln, Heute, Ich und Umfeld mit gleichem Aufbau. PR #34 gemergt, Tag `v6.0.0` gesetzt |
 
 Das Glossar trägt die Version 5.0.
 
@@ -175,7 +175,7 @@ Die weiteren Entscheide zu Zeichen, Bewegung und App (zum Beispiel: Farbatem ver
 ## Arbeitsweise
 
 - **Sprache:** Deutsch, Schweizer Schreibweise („ss“ statt „ß“). Begriffe genau wie im Glossar.
-- **Ablauf:** Claude arbeitet auf einem Branch `claude/…` und eröffnet einen PR als Entwurf mit einem Abschnitt «Für Tris». Chris prüft lokal mit dem Block aus `CLAUDE.md`. **Mergen darf nur Tris** (Chris, 15.11.2026), weder Chris noch Claude mergen. Nach dem Merge den Block für `main` und, bei neuer Paketversion, den Block für den Tag. PR #18 und #21 hat Claude am 15.11.2026 noch auf Chris' Wort gemergt, bevor diese Regel feststand.
+- **Ablauf:** Claude arbeitet auf einem Branch `claude/…` und eröffnet einen PR als Entwurf, mit einem Abschnitt «Für Tris», wenn er die App berührt. Chris prüft lokal mit dem Block aus `CLAUDE.md`. **Mergen macht Chris** (27.12.2026), Claude merged nie. Nach dem Merge den Block für `main` und, bei neuer Paketversion, den Block für den Tag. PR #18 und #21 hat Claude am 15.11.2026 noch auf Chris' Wort gemergt, bevor diese Regel feststand.
 - **Glossar ändern:** nur mit Freigabe von Chris und mit neuer Atlas-Version. Immer `assets/glossar.js` bearbeiten, dann `node tools/glossar-md.js`. `GLOSSAR.md` nie von Hand.
 - **Versionen und Tags:** Regeln in `CLAUDE.md`, „Versionen“. Die App verlässt sich auf die Tags: nie verschieben oder löschen.
 - **Vor jedem Push:** die Prüfungen aus `CLAUDE.md`, dazu der Atlas im Browser (Desktop, Tablet, Telefon, ohne Konsolenfehler).

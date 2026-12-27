@@ -80,12 +80,14 @@ Alles ist CSS und SVG, dazu 7 Bilder in `assets/sand/` (zusammen 724 KB). Der Ha
 2. **Namen der Elemente:** überall kurz, also Astrologie, Numerologie, Human Design und so weiter. Auch auf der Website.
 3. **Beziehungsraum:** Er atmet weiter.
 4. **Kreis in der Mitte:** nur dort, wo er etwas zeigt. Heute, Ich und Umfeld tragen einen, die übrigen Screens nicht.
+5. **Resonanzrad in der App:** Es bleibt beim Ziehen stehen, nur die Auswahl wandert. So stimmt das Licht im Sand. Im Atlas steht das Rad seit 4.11.1.
+6. **Karte in Entdecken:** Sie ist auch in der App Sand und trägt keine Farbe nach dem Rad der Person.
 
 ### Offen nach 6.0
 
 - **Glossar.** `assets/glossar.js` ist unverändert. Die Einträge «Glührand», «Relief», «ausgefüllt · offen», «Station», «Weg», «Bereichsfarbe», «Canvas · Papier · Ink», «Markenspektrum», «Status» und «Feld» («null bis drei» Linien, neu fünf Ringe) beschreiben zum Teil noch den Stand 5.4. Neu gebraucht werden Sandwellen, Mulde, Logofarbe, Mischung und die vier Töne. Der Atlas zeigt im Kapitel Glossar den Hinweis «Freigabe offen».
 - **Safari, Firefox, echte Telefone und Screenreader** sind noch nicht geprüft. Gemessen wurde in Chromium.
-- **Entdecken, Ankommen und Aktivitäten** folgen dem App-Code vom 27.12.2026 (`tris`). Weggelassen sind Stimme anhören, der zweite Weg über Dating mit Fotos und Selfie, «Genauer machen» und die Ortssuche mit Vorschlägen. Die App färbt die Karte in Entdecken nach dem Rad der Person, der Atlas nicht: Eine Bereichsfarbe steht nie für einen Menschen.
+- **Entdecken, Ankommen und Aktivitäten** folgen dem App-Code vom 27.12.2026 (`tris`). Weggelassen sind Stimme anhören, der zweite Weg über Dating mit Fotos und Selfie, «Genauer machen» und die Ortssuche mit Vorschlägen. Die App färbt die Karte in Entdecken heute noch nach dem Rad der Person, das entfällt (Entscheid 6).
 - **Wörter, die App und Atlas verschieden brauchen:** fünf Stärkewörter in der App, vier im Beziehungsraum; «Feld» auf Willkommen in der App, «Element» im Glossar; drei Arten von Aktivitäten in der App, vier im Atlas.
 - **Beispieldaten:** Linas Rad zeigt die Sonne in der Jungfrau (30.08.1985), die Seite Astrologie noch den Widder.
 - **App-Vorschau in Kotlin** (`app-kmp/`) hat eigene Farbwerte und folgt dem Paket nicht von selbst.
