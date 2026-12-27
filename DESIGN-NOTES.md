@@ -1,4 +1,6 @@
-# ELANUM — Gestaltungsatlas 5.4
+# ELANUM — Gestaltungsatlas 6.0
+
+6.0 legt alles auf warmen Sand. Flächen wachsen mit einem weichen Hang aus dem Grund, die Auswahl ist violetter Sand, ein Wort je Überschrift trägt die Logofarbe, und Albert Sans steht jetzt auch in den Titeln. Grundlage ist das Brandbook, das Chris Beyeler am 27.12.2026 in allen 13 Kapiteln angenommen hat. Regeln in [MARKE.md](MARKE.md), Entscheide und Folgen unten, „Warmer Sand (6.0)“.
 
 5.0 fasst Beziehungsraum und Umfeld neu, damit sie ohne Regler lesbar sind. Im Beziehungsraum ist Nähe der Abstand zweier Kreise, Freiraum die helle Fläche um jeden und Resonanz das Feld um beide. Im Umfeld stehen Menschen derselben Art beieinander, der Abstand zeigt die Nähe, Linien um den Kreis die Resonanz. Verbindungslinien und Öffnungen entfallen, darum eine neue Hauptversion.
 
@@ -18,6 +20,76 @@
 
 4.5 beruhigt den Atlas: weniger Schriftwechsel, mehr Raum, mehr Kontrast. Die Farben folgen jetzt den drei Bereichen des Resonanzrads. Das Rad, das Umfeld, der Beziehungsraum und der Weg sind echte Bausteine mit eigenen Seiten. Die neun Teile des Resonanzrads heissen Elemente. Die Bewegung erklärt, wie etwas funktioniert, statt nur einzublenden. Eine Quelle für alle Werte ist `tokens.css`.
 
+## Warmer Sand (6.0)
+
+Auftrag von Chris Beyeler, 27.12.2026: «Warmer Sand ist das Gefühl, wo dabei entstehen soll. Strand, Geborgenheit, Nähe.» Und: «Soll mehr Erhebung und weniger Karte sein, der drüber fliegt.» Das Regelwerk dazu steht in [MARKE.md](MARKE.md). Dieser Abschnitt sagt, wie der Atlas es umsetzt.
+
+### Was gilt
+
+| Regel | Was gilt | Wo |
+|---|---|---|
+| Ein Grund, eine Körnung | Canvas ist Sand `#F5E7CD`. Dieselbe Körnung läuft durch Grund, Hang, Farbe und Knopf. | `assets/sand/koernung.png`, `.sand` in `base.css` |
+| Fünf Höhen | Vertieft (Feld, Umschalter), Hauch (Navigation), Leicht (Karte), Sanft (Kreis), Mittel (Knopf). Mittel ist das Maximum. | `--hoehe-vertieft` bis `--hoehe-mittel`, `.hoehe` |
+| Hang statt Schatten | Links oben hell, rechts unten im Halbschatten, aussen und innen gleich stark. So hat die Fläche keine sichtbare Kante und nichts schwebt. | `tokens.css`, Block «Höhen» |
+| Flächen scheinen durch | Karten haben keine eigene Farbe, nur etwas Licht. Vertiefungen sind etwas Halbschatten. Beim Zeigen wird die Fläche heller. | `--erhoben`, `--erhoben-hell`, `--mulde` |
+| Knopf | Klare Kante, dünne Sandspur am Fuss. Beim Antippen sinkt er ein, wird leicht bedeckt und kommt wieder hoch, zusammen 1,27 s. Die Handlung selbst startet sofort. | `.button`, `assets/button.js`, `--motion-sink` |
+| Sandwellen | Stille Ringe um einen Kreis. Eine Ansicht hat einen Ursprung, die Ringe laufen vor Text aus. | `.wellen`, `--wellen-r`, `--wellen-maske` |
+| Auswahl | Violetter Sand und kräftigere Schrift. | `--auswahl`, `--auf-auswahl` |
+| Logofarbe | Genau ein Wort je Überschrift, ab 28 px. | `.wort`, auf Tinte `.wort--auf-tinte` |
+| Offen und ausgefüllt | Ausgefüllt ist farbiger Sand, am Rand kräftig, zur Mitte hin Sand. Offen bleibt Sand mit einer punktierten Linie. | `components/resonanzrad/` |
+| Weg und Tageslinie | Eine Rille. Bis «jetzt» liegt violetter Sand darin, danach ist sie leer. Offene Stationen sind kleine Punkte. | `.track` in `base.css` |
+| Rand der Mischung | Der farbige Sand um einen Menschen im Umfeld: vier Töne, der stärkste oben in der Mitte. Gestrichelt heisst: Es fehlen noch Antworten. | `components/umfeld/mischung.js`, `--ton-…` |
+| Ringe der Resonanz | Fünf Ringe um zwei Menschen im Beziehungsraum. Null bis fünf tragen Farbe, der Rest bleibt fein und sandbraun. | `components/beziehungsraum/` |
+| Ruhe | Was sich beim Einstieg zeichnet, steht danach still. Zwei Ausnahmen: der Glanz im Zeichen und die Atmung im Beziehungsraum. | `assets/motion.js`, `components/app/app.css` |
+
+### App
+
+- **Derselbe Aufbau:** Titel, Kreis, nächster Schritt, Navigation. Am Telefon richtet sich der Kreis nach der Fensterhöhe, damit der Knopf des nächsten Schritts ohne Scrollen über der Navigation steht (gemessen ab 360 × 640 px auf Heute und Ich). So stehen Heute (Tageskreis), Ich (Resonanzrad) und Umfeld (Menschen). Weg, Entdecken, Chats, Aktivitäten, Ankommen und Astrologie tragen denselben Titelkopf, dieselbe Navigation und dieselben Flächen, ihre Mitte ist aber eine Linie, eine Liste oder ein Text statt eines Kreises.
+- **Becken:** Der Kreis liegt in einer Mulde (`.becken`), darunter steigt der Sand an und trägt Text und Knopf, mittig und ohne Karte.
+- **Seitentitel** stehen wieder gross, in der Stufe Titel. Das hebt die Regel aus 4.12 auf (Seitentitel in der Stufe Überschrift). Beim Rollen steht der Name klein in der Kopfleiste. Die Kopfleiste ist oben auf der Seite unsichtbar.
+- **Handlungsleiste:** kein Kasten mehr. Der Inhalt läuft unter Sand, der nach oben weich ausläuft.
+- **Ich:** Unter dem Rad steht ohne Auswahl der nächste Schritt (`next: 'personality'` beim Einbau des Rads), im Rad ist nichts gewählt.
+- **Menschen** sind Kreise mit Initiale, auch in Entdecken. Fotos von Menschen gibt es keine (MARKE.md, «Bilder»).
+
+### Umgesetzt im Browser
+
+Alles ist CSS und SVG, dazu 7 Bilder in `assets/sand/` (zusammen 724 KB). Der Hang ist ein `box-shadow` mit äusserem und innerem Teil. Runde Formen in SVG tragen ihn als `filter`: die Form weichzeichnen, nach links oben und rechts unten versetzen und voneinander abziehen. Der Sand scheint so durch, es gibt weder Rand noch Fläche. Das Rad liegt als zwei Bilder vor (`rad.webp` leer, `rad-farbe.webp` mit Farbe), jedes Stück deckt seinen Keil auf. Die Sandwellen im Umfeld tragen eine Maske aus denselben Formen und Wörtern, darum laufen sie davor aus. Die Körnung auf dunklen Flächen läuft über `background-blend-mode: soft-light`. Im Kontrastmodus des Systems fallen Hang, Körnung und Wellen weg, Konturen und Systemfarben übernehmen.
+
+### Tokens: neu, geändert, entfallen
+
+**Neu:** `--sand-hell`, `--auswahl`, `--auf-auswahl`, `--sterne-sand`, `--ich-sand`, `--bezug-sand`, `--logofarbe`, `--logofarbe-auf-tinte` (je mit `-stops`), `--hang-licht`, `--hang-schatten`, `--hoehe-vertieft`, `--hoehe-hauch`, `--hoehe-leicht`, `--hoehe-sanft`, `--hoehe-klein`, `--hoehe-mittel`, `--mulde`, `--erhoben`, `--erhoben-hell`, `--rille-schatten`, `--relief-line`, `--pressed-button`, `--weight-display`, `--tracking-display`, `--tracking-title`, `--motion-sink`, `--motion-draw`, `--motion-raise`, dazu die vier Töne `--ton-vertrautheit`, `--ton-freiraum`, `--ton-anregung`, `--ton-ergaenzung`.
+
+**Geändert, gleicher Name:** alle Flächen- und Schattenwerte. `--display-font` ist Albert Sans. `--motion-ui` steht auf 200 ms statt 180 ms. `--raised`, `--raised-sm`, `--paper-shadow`, `--pressed`, `--raised-button`, `--lifted` und `--glow` zeigen auf die fünf Höhen.
+
+**Entfallen:** `--glow-rose`, `--glow-now`, `--glow-dot`. Die App nennt sie nirgends (gesucht am 27.12.2026 in `src`, `static`, `tests` und `app-kmp`).
+
+**Übergang bis 7.0:** `--edge-stops`, `--under`, `--under-far` und `--glow-line` bleiben gültig, zeigen aber nichts Leuchtendes mehr. Die Klasse `.glow-edge` bleibt, ihre Bedeutung ist neu: beim Zeigen heller, gewählt violetter Sand. Yrsa bleibt als Schriftdatei im Paket, weil die App sie in 43 Dateien beim Namen nennt (gezählt am 27.12.2026 in `src`, `static` und `app-kmp`).
+
+**Im Paket ohne Verwendung:** `--relief-zeichen`, `--drop-soft`, `--raised-dark`, `--raised-button`, `--text-lift`. Kandidaten für 7.0, vorher in der App suchen. `--ease` nutzt im Paket niemand, die App aber 55-mal (gezählt am 27.12.2026).
+
+### Wo der Atlas vom Regelwerk abweicht
+
+| Thema | Regelwerk | Atlas | Stand |
+|---|---|---|---|
+| Kleinste Schrift | 13 px | 15 px, auch in der Navigation | Atlas ist strenger und bleibt |
+| Namen der Farben | Sand, Licht, Tinte, Logofarbe | Canvas, Papier, Ink, Markenspektrum | offen, Glossar |
+
+### Entscheide von Chris am 27.12.2026
+
+1. **Glanz im Zeichen:** Er wandert dauernd. Die Form bleibt unverändert.
+2. **Namen der Elemente:** überall kurz, also Astrologie, Numerologie, Human Design und so weiter. Auch auf der Website.
+3. **Beziehungsraum:** Er atmet weiter.
+4. **Kreis in der Mitte:** nur dort, wo er etwas zeigt. Heute, Ich und Umfeld tragen einen, die übrigen Screens nicht.
+
+### Offen nach 6.0
+
+- **Glossar.** `assets/glossar.js` ist unverändert. Die Einträge «Glührand», «Relief», «ausgefüllt · offen», «Station», «Weg», «Bereichsfarbe», «Canvas · Papier · Ink», «Markenspektrum», «Status» und «Feld» («null bis drei» Linien, neu fünf Ringe) beschreiben zum Teil noch den Stand 5.4. Neu gebraucht werden Sandwellen, Mulde, Logofarbe, Mischung und die vier Töne. Der Atlas zeigt im Kapitel Glossar den Hinweis «Freigabe offen».
+- **Safari, Firefox, echte Telefone und Screenreader** sind noch nicht geprüft. Gemessen wurde in Chromium.
+- **Entdecken, Ankommen und Aktivitäten** folgen dem App-Code vom 27.12.2026 (`tris`). Weggelassen sind Stimme anhören, der zweite Weg über Dating mit Fotos und Selfie, «Genauer machen» und die Ortssuche mit Vorschlägen. Die App färbt die Karte in Entdecken nach dem Rad der Person, der Atlas nicht: Eine Bereichsfarbe steht nie für einen Menschen.
+- **Wörter, die App und Atlas verschieden brauchen:** fünf Stärkewörter in der App, vier im Beziehungsraum; «Feld» auf Willkommen in der App, «Element» im Glossar; drei Arten von Aktivitäten in der App, vier im Atlas.
+- **Beispieldaten:** Linas Rad zeigt die Sonne in der Jungfrau (30.08.1985), die Seite Astrologie noch den Widder.
+- **App-Vorschau in Kotlin** (`app-kmp/`) hat eigene Farbwerte und folgt dem Paket nicht von selbst.
+
 ## Lücken der App als Tokens (5.4)
 
 Anlass ist der Entscheid von Chris Beyeler vom 04.12.2026 (soulresonance.ch, `.planning/bausteine/harness-2026-12-04/ENTSCHEIDE-CHRIS-2026-12-04-DESIGN.md`, Punkt 6A): Fehlende Tokens kommen als Entwurf ins Paket, die Lückenliste der App (`docs/elanum-migration.md`) auf den richtigen Stand. Die App führt diese Werte heute selbst. Neu sind Tokens und zwei Muster in `base.css`, deren Form Chris am 04.12.2026 entschieden hat: die wischbare Segmentleiste (L62) und die Kennzahl-Kachel (L63). Sonst sieht im Atlas nichts anders aus.
@@ -27,7 +99,7 @@ Anlass ist der Entscheid von Chris Beyeler vom 04.12.2026 (soulresonance.ch, `.p
 | L1, L2 | `--gemeinsam` | `#B5387F`: 4,9:1 auf Papier, 4,6:1 auf Canvas, weisse Schrift darauf 5,5:1 | `--color-together`, `src/lib/styles/global.css:3637` |
 | L11 | `--button-fill`, `--button-fill-hover`, `--button-shadow`, `--button-shadow-pressed` | Ink-Verlauf aus `--ink` und `--ink-soft`; beim Zeigen 14 % Licht darüber; `--raised-button`, gedrückt `--pressed-ink` | `--button-primary-background`, `-hover-background`, `-active-background`, `-shadow` in `global.css:3716` bis `3722` |
 | L62 | `--segmented-inset`, `--radius-segmented` | 6 px, Radius der Kontrolle plus 6 px | Mulde der Reiter: `src/routes/admin/(v2)/_components/verwaltungRahmen.css:78, 81` (Verwaltung), `src/lib/components/coach/CoachPortalShell.svelte:1116, 1123` (Portal) |
-| L63 | `--type-metric` | Stufe Titel (Yrsa 400), Zeilenhöhe 1 | `.kpi-value` in `src/routes/hr/+page.svelte:395` (`--fs-2xl`, unter ELANUM die Stufe Titel, `line-height: 1`) |
+| L63 | `--type-metric` | Stufe Titel, Zeilenhöhe 1 | `.kpi-value` in `src/routes/hr/+page.svelte:395` (`--fs-2xl`, unter ELANUM die Stufe Titel, `line-height: 1`) |
 | L68 | `--mono-font` | `ui-monospace,monospace` | `src/routes/admin/(v2)/users/_components/KontoZugang.svelte:346` |
 | L75 | `--label-color` | `--ink-2`: 7,2:1 auf Canvas, 7,5:1 auf Papier, mit mehr Kontrast Ink | Etiketten auf `--fs-micro`, unter ELANUM 15 px (`global.css:3682`) |
 
@@ -220,7 +292,7 @@ Chris wollte am 15.11.2026 mehr Regeln im Design und alles auf dem neusten Stand
 
 - Abstände in den Bausteinen: 415 von 585 liegen im 4er-Raster, 170 auf Zwischenwerten (6, 10, 14, 18, 22 px). Die Skala steht in `tokens.css`, die Bausteine nutzen sie noch nicht. Angleichen würde an 170 Stellen 2 px verschieben.
 - Die Lesespalte `--measure` (62ch) ergibt gemessen 83 bis 88 Zeichen je Zeile. Als gut lesbar gelten 60 bis 75. Mit 56ch wären es rund 75.
-- Die Karte «Wo es schwingt» ist im Screen Entdecken dunkel. In der App ist sie hell gebaut (Lücke L36).
+- Die dunkle Karte «Wo es schwingt» gibt es seit 6.0 nicht mehr, der Beziehungsraum liegt auf Entdecken frei im Sand (Lücke L36 erledigt).
 - Das Sheet steht ab 1024 px am rechten Rand. In der App steht es in der Mitte (Lücke L52).
 - `screens.css` liegt nicht im Paket (Lücke L25). Ein eigener Baustein für Meldung, Auswahlfeld, Tabelle und Fortschritt fehlt (Lücke L16).
 - Die Schrift im Resonanzrad und im Umfeld ist Teil der Zeichnung und wächst nicht mit (Lücke L60).
@@ -234,6 +306,8 @@ Chris wollte am 15.11.2026 mehr Regeln im Design und alles auf dem neusten Stand
 - `tools/regel-messung.js` braucht Playwright und läuft darum nicht mit den Prüfbefehlen vor jedem Push.
 
 ## Feinschliff (4.12)
+
+> Teilweise überholt durch 6.0: Der Seitentitel steht wieder in der Stufe Titel, der Glührand und der Atemtakt der Orte sind weg, `--motion-ui` ist 200 ms. Es gilt „Warmer Sand (6.0)“.
 
 Chris hat am 15.11.2026 fünf Clips eines Studios und ein Markenbrett als Messlatte geschickt. Sie wurden Bild für Bild vermessen, ELANUM mit denselben Massen. Ergebnis: Zurückhaltung, Zeiten und Staffelung von ELANUM lagen schon auf der Höhe der Referenz (Auftritt 700 ms gegen 700–770 ms, Staffelung 90 ms gegen rund 100 ms), bei der Lesbarkeit ist ELANUM strenger. Es fehlte an Entschiedenheit im Einzelnen. Acht Regeln standen zur Freigabe, sieben sind gebaut.
 
@@ -293,13 +367,13 @@ Der Entwurf zeigt, was ELANUM nach dem Ankommen als Erstes sagt: ein persönlich
 
 Übersetzt in den Atlas:
 
-- **Schrift:** Yrsa statt Iowan, Albert Sans statt Avenir. Der gelesene Text steht in der Stufe Titel (32 bis 48 px) mit ruhiger Zeilenhöhe 1,36, der Name im Muster in der Stufe Display. Kleine Versalien mit Sperrung (0,72 bis 0,78 rem) gibt es nicht: Kicker, Legende und Hinweis stehen in 15 px, normal geschrieben.
+- **Schrift:** Yrsa statt Iowan, Albert Sans statt Avenir (seit 6.0 alles Albert Sans). Der gelesene Text steht in der Stufe Titel (32 bis 48 px) mit ruhiger Zeilenhöhe 1,36, der Name im Muster in der Stufe Display. Kleine Versalien mit Sperrung (0,72 bis 0,78 rem) gibt es nicht: Kicker, Legende und Hinweis stehen in 15 px, normal geschrieben.
 - **Farbe:** Der Entwurf gibt jeder Quelle eine eigene Farbe (Violett, Blau, Rosé). Im Atlas sind Astrologie, Numerologie und Human Design Elemente desselben Bereichs Sterne & Ursprung und tragen alle dessen Violett. Unterschieden wird über das Icon des Elements aus dem Resonanzrad. Eine Aussage aus einem Element von Ich & Orientierung oder Beziehung & Verbindung trägt Koralle oder Petrol. Kein Rauschen im Grund, die Fläche bleibt Canvas.
 - **Aussage:** Unterstrich in der Bereichsfarbe mit 42 % Deckkraft, damit sie nie wie ein Link aussieht (der ist Ink mit 1 px). Geöffnet bekommt die Aussage den Hauch ihres Bereichs als Grund und den vollen Unterstrich.
 - **Quelle:** Ring 1,6 px in der Bereichsfarbe, Grund im Hauch, Icon mit 1,6 px. Sichtbar 0,86 em, Trefferfläche 44 px statt der knapp 30 px im Entwurf. Hover und Fokus zeigen den Glührand und den Namen in 15 px auf Papier. Das letzte Wort bleibt mit den Quellen in einer Zeile.
 - **Quellenkarte:** ein echtes `<dialog>`, damit Fokus, Esc und Hintergrund von selbst stimmen. Auf dem Telefon von unten wie ein Sheet, ab 600 px schwebend über dem unteren Rand, so bleibt der Text darüber lesbar. Die Karte zeigt zusätzlich den Satz selbst, und bei zwei Quellen eine Auswahl. „Mehr dazu“ heisst „Mehr über Astrologie“ und erscheint nur mit Ziel. Liegt die Aussage hinter der Karte, rollt die Seite sie darüber.
 - **Linien:** Der Entwurf trennt Kopf, Text und Schluss mit Haarlinien. Im Atlas trennt Raum.
-- **Zwei Stufen:** Stimme (Yrsa) für den Moment, in dem ELANUM zu dir spricht, leise (Albert Sans, Stufe Text) in Karten. Auf Heute ersetzt der leise Fliesstext die Chips „Mond in den Fischen“ und „Persönlicher Tag 7“ unter dem Tagestext: Die Herkunft steht jetzt beim Satz, den sie betrifft.
+- **Zwei Stufen:** Stimme (Stufe Titel, seit 6.0 Albert Sans leicht) für den Moment, in dem ELANUM zu dir spricht, leise (Albert Sans, Stufe Text) in Karten. Auf Heute ersetzt der leise Fliesstext die Chips „Mond in den Fischen“ und „Persönlicher Tag 7“ unter dem Tagestext: Die Herkunft steht jetzt beim Satz, den sie betrifft.
 
 Abgleich mit der App: soulresonance.ch hat dasselbe Prinzip schon als Muster M1 „Herkunft je Satz“ (`AbsatzMitHerkunft.svelte`). Gleich sind Zeichen am Satzende als Knopf, Markierung des Satzes beim Antippen, Esc und Fokus zurück. Anders sind drei Dinge, die vor dem Nachzug in der App zu entscheiden sind: (1) Im Fliesstext ist die Kernaussage auch in Ruhe leise unterstrichen, in M1 erst beim Antippen. (2) Die Herleitung steht hier in der Quellenkarte, in M1 als Aufklapper unter dem Absatz. (3) Die Farben folgen hier den Bereichen des Rads, in M1 hat jedes System eine eigene Quellenfarbe.
 
@@ -308,6 +382,8 @@ Abgleich mit der App: soulresonance.ch hat dasselbe Prinzip schon als Muster M1 
 Diese Namen stehen im Baustein, aber noch nicht im Glossar: Fliesstext, Aussage, Quelle, Quellenkarte. Das Glossar ist unverändert, bis sie freigegeben sind.
 
 ## In der App (4.10)
+
+> Teilweise überholt durch 6.0: Glührand, Schleier der Hauptfläche, glühendes Stück im kleinen Rad und Kartenfarben sind weg. Aufbau, Navigation und Breiten gelten weiter. Es gilt „Warmer Sand (6.0)“.
 
 ### Grundlage
 
@@ -339,13 +415,13 @@ Die heutige App (Repository `maindnow/soulresonance.ch`, Stand 14.10.2026) hat d
 Rückmeldung nach dem ersten Stand (14.10.2026): Das Zeichen darf nicht Ink sein, alles wirkte fade, es braucht mehr Führung und mehr Feinfühligkeit. Daraus:
 
 - **Zeichen in Spektrum** in Navigation, Kopf, Favicon und im Atlas. Ink bleibt für Einfarbiges. Seit dem Zusammenführen mit 4.9 bewegt es sich mit dem Baustein Zeichen: in Navigation und Kopf der App sanft und dauernd im Lichtlauf, beim ersten Start (Ankommen) einmal im Zeichenaufbau. Die Form steht.
-- **Ein Moment pro Screen:** die Hauptfläche `.app-hero`. Heute: der Satz des Tages mit Tagesbogen. Weg: das aktuelle Kapitel. Entdecken: „Wo es schwingt“ mit dem Beziehungsraum. Aktivitäten: das eine Erlebnis der Woche. Ankommen: die Frage des Schritts.
+- **Ein Moment pro Screen:** die Hauptfläche `.app-hero`. Heute: der Satz des Tages mit Tagesbogen. Weg: das aktuelle Kapitel. Entdecken: der Beziehungsraum mit dem Menschen der Ansicht. Aktivitäten: das eine Erlebnis der Woche. Ankommen: die Frage des Schritts.
 - **Ein nächster Schritt:** Heute führt direkt unter dem Tag zum nächsten offenen Element, mit kleinem Resonanzrad und einer primären Handlung.
 - **Tagesbogen:** Der Tag als offener Kreis, die Öffnung unten ist die Nacht. Bis „jetzt“ führt die Verbindung im Markenspektrum (wie die Spur der Tageslinie bis „jetzt“), danach bleibt der Bogen gestrichelt offen. Stationen sind Knoten, „jetzt“ ist ein Ring, der im Atemtakt glüht. Der Kreis steht seit 4.12 still.
 - **Wo du bist, glüht:** Der aktive Ort in der Navigation trägt den Glührand. Seit 4.12 steht der Rand, und der Ort atmet nur, wenn der Screen keinen eigenen Ort im Atemtakt hat. Beim Wechsel gleitet er zum neuen Ziel (View Transitions zwischen Seiten), Navigation und Kopf bleiben stehen, der Inhalt steigt weich auf.
 - **Licht von links oben** auch auf der Grundfläche: eine warme Aufhellung oben links, ein Hauch Schatten unten rechts.
 - **Drücken gibt nach:** Karten, Zeilen und Ziele der Leiste geben beim Tippen kurz nach (90 ms).
-- **Resonanz ist Verbindung:** Die Nachricht „zeigt Resonanz auf“ im Chat trägt den Rand im Markenspektrum, neue Nachrichten einen Punkt im Spektrum.
+- **Resonanz ist Verbindung:** Die Nachricht „Ihr möchtet euch beide kennenlernen“ im Chat trägt den Rand im Markenspektrum, neue Nachrichten einen Punkt im Spektrum.
 
 Das Markenspektrum bleibt bei Zeichen, Verbindung und Glührand. Es wird nie Fläche.
 
@@ -357,7 +433,7 @@ Zweite Rückmeldung (14.10.2026): Die Auswahl über der Vorschau entsprach nicht
 - **Farbe mit Bedeutung:** Karten tragen die Farbe des Bereichs, aus dem ihr Inhalt kommt (`.app-card--tint`): „Diese Woche“ Violett (Sterne), „Umfeld“ Petrol (Beziehung), der nächste Schritt Koralle (Persönlichkeit). Im kleinen Rad hebt sich das Stück ab, das wartet, und glüht (`mini({ focus })`).
 - **Bewegung, die antwortet:** Beim Öffnen steigt der Inhalt auf, der Tagesbogen zeichnet sich bis jetzt, jetzt blüht auf, das kleine Rad baut sich Stück für Stück auf. Rein in CSS, nur mit erlaubter Bewegung (`.app-in`), die Endwerte stehen in den Elementen.
 - **Neugier:** „Eine Frage für heute“ zum Umdrehen (`.app-flip`), vorne die Frage aus einem Element, hinten ein Anstoss.
-- **Resonanz als Moment:** Nach „Resonanz zeigen“ rücken im Sheet zwei eigene Kreise zusammen und die Verbindung entsteht. Weiter geht es erst mit „Weiter zu …“, ohne Konfetti.
+- **Resonanz als Moment:** Nach „Kennenlernen“ steht „Jetzt ist Noah dran.“ Möchten beide, rücken zwei Kreise zusammen und die Verbindung entsteht. Ohne Konfetti.
 - **Vorschau:** Die Screens stehen in einer Segmentleiste wie überall im Atlas, die Kosmen trennt nur Abstand. Darunter steht, wo man ist, rechts die Ansicht. Die Rahmen stehen unten bündig. Wer im Telefon tippt, nimmt den Desktop mit.
 
 ### Screens
@@ -366,10 +442,10 @@ Zweite Rückmeldung (14.10.2026): Die Auswahl über der Vorschau entsprach nicht
 - **Ich:** das Resonanzrad als Baustein, darunter der Weg bis jetzt.
 - **Umfeld:** der Baustein Umfeld, verlinkt zum Beziehungsraum.
 - **Weg:** das aktuelle Kapitel zuerst, dann Zeitstufe (Monat, Jahr, Leben) und die Spur, daneben ein gespeicherter Gedanke auf Papier.
-- **Entdecken:** drei Menschen für heute, als Stationen oben (gesehen, jetzt, offen), jede Station ein Knopf. Kopf mit Name, Alter, Ort, dann Foto, Kopfsatz, „Wo es schwingt“ mit Beziehungsraum und drei Beobachtungen, eine davon „Hier seid ihr unterschiedlich“. Fragen mit Antwort, Resonanz gilt einer Antwort. Das kleine Resonanzrad der Person. Handlungen „Überspringen“ und „Resonanz zeigen“ in der Daumenzone. Nach dem dritten Menschen ein ruhiges Ende.
+- **Entdecken** (6.0, Stand der App): ein Mensch je Ansicht, ohne Tagesgrenze. Drei Stationen: „Ihr zwei“ mit Beziehungsraum, Stärkewort, Name und einem Grund, dann seine Worte, dann sein Leben. Blättern mit Pfeil, Pfeiltaste oder Wischen. Handlungen „Weiter“ und „Kennenlernen“ in der Daumenzone, nach „Weiter“ holt „Noah zurückholen“ den letzten zurück. Bilder sehen beide erst, wenn beide Ja gesagt haben.
 - **Chats:** Liste und Verlauf, ab 1024 px nebeneinander. Auf dem Telefon ersetzt der Kopf des Verlaufs (Zurück, Person, Beziehungsraum) Kopf und Leiste. Gesprächsideen, solange es still ist, in einer Zeile zum Wischen.
-- **Aktivitäten:** ein hervorgehobenes Erlebnis, darunter Karten mit Datum als Kreis, wer dabei ist als Kreise und Plätze sachlich. Das Sheet zeigt Zeit, Ort (genaue Adresse am Vortag), Text, wer dabei ist und die Antwort Dabei, Vielleicht, Nicht dabei.
-- **Ankommen:** Ablauf ohne Navigation. Schritte als Stationen, die Frage auf der dunklen Fläche, Geburtsdatum, Uhrzeit (mit „Uhrzeit unbekannt“ und Hinweis), Geburtsort. Ab 1024 px links das Zeichen und die Aussage.
+- **Aktivitäten** (6.0, Stand der App): ein hervorgehobenes Erlebnis, darunter Karten mit Datum als Kreis, Gruppengrösse 2 bis 8 und fester Termin. Das Team prüft jede Aktivität. Das Sheet fragt „Möchtest du mitkommen?“ mit „Anfrage senden“, die Teilnehmenden sieht man erst nach der Zusage.
+- **Ankommen** (6.0, Stand der App): eine Frage je Bildschirm, ohne Navigation. Geburtsdatum, drei Sätze, E-Mail und Code, sechs Fragen, Willkommen mit drei Schritten. Jeder Bildschirm hat eine eigene Adresse (`ankommen.html#ort`), Zurück im Browser geht.
 
 Alle Ziele ohne eigene Vorschau (Likes, Profil, Events, Meine, Wissen, Konto, Hilfe) zeigen einen ruhigen Platzhalter mit derselben Navigation.
 
@@ -377,8 +453,8 @@ Alle Ziele ohne eigene Vorschau (Likes, Profil, Events, Meine, Wissen, Konto, Hi
 
 Übernommen wird, was beim Wählen hilft; was zum Weitermachen belohnt, bleibt draussen.
 
-- **Hinge:** endliche Auswahl am Tag, Like auf eine bestimmte Antwort statt auf den ganzen Menschen → „Resonanz zeigen“ auf eine Frage.
-- **Once, The League:** wenige, kuratierte Menschen pro Tag → „Drei Menschen für heute“ mit Ende.
+- **Hinge:** endliche Auswahl am Tag, Like auf eine bestimmte Antwort statt auf den ganzen Menschen → im Atlas bis 5.4 „Resonanz zeigen“ auf eine Frage, seit 6.0 wie in der App „Kennenlernen“.
+- **Once, The League:** ein Mensch auf einmal statt eines Rasters → Entdecken zeigt einen Menschen je Ansicht.
 - **Co-Star, The Pattern:** Text zuerst, ruhige Typografie, Beziehung als Perspektive, nicht als Urteil. Kritik an Co-Star: abstrakte Icons ohne Namen verwirren → Icons tragen immer Namen.
 - **Headspace, Stoic:** ein Satz pro Tag, Morgen und Abend als Rhythmus, langsame Übergänge → Heute mit Tagesbogen und Tageslinie.
 - **Timeleft, Luma, Partiful:** wer dabei ist, sichtbar vor der Zusage, Antwort in natürlicher Reihenfolge, Ort am Vortag.
@@ -401,64 +477,67 @@ Offene Flächen, klare Kreise, bewusst gesetzte Öffnungen und kurze Verbindunge
 
 ## Typografie: fünf Stufen
 
-In einer App ist die meiste Schrift klein, schnell und bedienbar: Buttons, Listen, Werte, Beschriftungen. Albert Sans trägt sie. Grosse x-Höhe und Tabellenziffern halten sie ab 15 px klar lesbar. Yrsa hat eine kleine x-Höhe und wirkt erst gross. Sie ist die persönliche Stimme für Titel, Namen und eine Aussage pro Kapitel. Kursiv gibt es nicht mehr, betont wird über Grösse, Gewicht oder Farbe.
+In einer App ist die meiste Schrift klein, schnell und bedienbar: Buttons, Listen, Werte, Beschriftungen. Albert Sans trägt sie. Grosse x-Höhe und Tabellenziffern halten sie ab 15 px klar lesbar. Seit 6.0 trägt dieselbe Familie auch die Titel, gross und im leichten Schnitt (300). Betont wird über Grösse, Gewicht oder Farbe, nie kursiv. Genau ein Wort je Überschrift steht in der Logofarbe, erst ab 28 px.
 
 | Stufe | Schrift | Telefon / Desktop | Einsatz |
 |---|---|---|---|
-| Display | Yrsa 400 | 52 / 96 px | H1, eine grosse Aussage |
-| Titel | Yrsa 400 | 32 / 48 px | Kapitel, Namen, Rad-Zentrum |
-| Überschrift | Albert Sans 600 | 20 / 22 px | Unterabschnitte, Karten, Werte |
+| Display | Albert Sans 300 | 40 / 92 px | H1, eine grosse Aussage |
+| Titel | Albert Sans 300 | 34 / 56 px | Kapitel, Seitentitel der App, Namen |
+| Überschrift | Albert Sans 600 | 20 / 21 px | Unterabschnitte, Karten, Werte |
 | Text | Albert Sans 400 | 17 / 18 px | Fliesstext |
 | Label | Albert Sans 500, betont 600 | 15 px | Beschriftung, Tabs, Buttons. Das Minimum. |
 
-In der App steht der Seitentitel seit 4.12 in der Stufe Überschrift, damit die grösste Schrift dem einen Moment des Screens gehört.
+Grosse leichte Schrift steht enger: `--tracking-display` −0,038 em, `--tracking-title` −0,03 em.
 
-Sekundärtext ist `#3D5055` (7,2:1 auf Canvas). Im Rad werden Ringschrift und Icons auf echte 15 bzw. 30 px umgerechnet, egal wie gross das Rad gezeigt wird.
+Sekundärtext ist `#3D5055` (6,9:1 auf Sand). Im Rad werden Ringschrift und Icons auf echte 15 bzw. 30 px umgerechnet, egal wie gross das Rad gezeigt wird.
 
-## Farbe: drei Rollen
+## Farbe: vier Rollen
 
-**Neutral:** Canvas `#F0ECE3`, Papier `#F6F1E7`, Ink `#16363B`, Sekundärtext `#3D5055`.
+**Neutral:** Canvas `#F5E7CD` (der Sand), Papier `#F8ECD5`, Licht `#FFFAEE`, Ink `#16363B`, Sekundärtext `#3D5055`.
 
-**Bereiche des Resonanzrads:** Jeder Bereich hat drei Farben: Tief für Schrift, eine Fläche für ausgefüllte Elemente und den Hauch für den Ring. Gleiche Helligkeit in allen drei Bereichen (OKLCH L 0,46 / 0,864 / 0,94), die Sättigung pro Farbton angeglichen (Koralle und Petrol etwas zurückgenommen, weil sie sonst schwerer wirken).
+**Bereiche des Resonanzrads:** Jeder Bereich hat vier Töne: Tief für Schrift und Zeichen, Sand für die Elemente im Rad, eine Fläche für Balken und Kästchen und den Hauch hinter Text.
 
-| Bereich | Tief · Schrift | Fläche · ausgefüllt | Hauch · Ring |
-|---|---|---|---|
-| Sterne & Ursprung · Violett | `#59479A` | `#D1CDF4` | `#EFEEFE` |
-| Ich & Orientierung · Koralle | `#8E3931` | `#EFC8C1` | `#FFEBE7` |
-| Beziehung & Verbindung · Petrol | `#006868` | `#B8DADA` | `#E3F4F4` |
+| Bereich | Tief · Schrift | Sand · Rad | Fläche | Hauch |
+|---|---|---|---|---|
+| Sterne & Ursprung · Violett | `#59479A` | `#9681E2` | `#BCAADA` | `#E8DAE2` |
+| Ich & Orientierung · Koralle | `#8E3931` | `#E98A7B` | `#EEAF9C` | `#F6D8C6` |
+| Beziehung & Verbindung · Petrol | `#006868` | `#54AEAD` | `#94C5BA` | `#DAE2CF` |
 
-Offene Elemente: Grau `#E5E0D6` (`--offen`).
+**Vier Töne einer Verbindung:** Vertrautheit `#A65176`, Freiraum `#E3BE7B`, Anregung `#7F9A5D`, Ergänzung `#5082C4`. Sie färben im Umfeld Rand, Feld und Punkt, nie Schrift. Keiner kommt im Resonanzrad vor, damit eine Farbe nur eine Bedeutung hat.
 
-**Ein Zustand, ein Zeichen.** Im Resonanzrad heisst Farbe ausgefüllt: alle ausgefüllten Elemente eines Bereichs in derselben Fläche. Offen heisst grau, gestrichelt umrandet und mit einem Plus in Ink, das zum Ausfüllen einlädt. Früher trug jedes Element eine eigene Nuance (Stufe 1 bis 3) und zusätzlich eine geschlossene oder geöffnete Kontur. Helligkeit las sich dabei als Menge: Bindungsstil (Stufe 1) wirkte „voller“ als Werte (Stufe 3), obwohl beide gleich ausgefüllt waren. Deshalb gibt es keine Nuancen mehr, die Elemente eines Bereichs unterscheiden sich über Icon und Name.
+Offene Elemente bleiben Sand (`--offen`).
+
+**Ein Zustand, ein Zeichen.** Im Resonanzrad heisst Farbe ausgefüllt: Alle ausgefüllten Elemente eines Bereichs liegen in demselben farbigen Sand. Offen heisst Sand mit einer punktierten Linie. Früher trug jedes Element eine eigene Nuance (Stufe 1 bis 3) und zusätzlich eine geschlossene oder geöffnete Kontur. Helligkeit las sich dabei als Menge: Bindungsstil (Stufe 1) wirkte „voller“ als Werte (Stufe 3), obwohl beide gleich ausgefüllt waren. Deshalb gibt es keine Nuancen mehr, die Elemente eines Bereichs unterscheiden sich über Icon und Name.
 
 Violett, Koralle und Petrol wurden gegen andere Trios getestet, auch für Farbsehschwächen. Merkbar sind sie über ihre Bedeutung: Violett für Herkunft und Tiefe, Koralle für Wärme und das Selbst, Petrol für Verbindung und die Nähe zum Ink.
 
-Regeln: Weisse Schrift nur auf Tief (mindestens 6,6:1). Tief als Schriftfarbe auf Canvas und Hauch (mindestens 5,4:1). Ink auf dem Hauch (mindestens 10:1). Auf der Fläche stehen Icon, Name und Ergebnis in Ink (mindestens 8,4:1), auf Grau stehen Icon und Name in Sekundärtext (6,4:1). Die Flächen sind bewusst hell, damit das Rad auch nach dem Aufbau ruhig bleibt. Der Ring zeigt alle drei Bereiche gleich stark im Hauch und hebt nichts hervor. Der Auswahlbogen über dem gewählten Element steht in Tief seines Bereichs und glüht in derselben Farbe, nie im Markenspektrum: Violett auf Petrol oder Koralle wirkt fremd. Die frühere Feldpalette aus 4.4 (Blue, Orchid, Pink, Amber, Moss, Teal in Gruppen A–C) ist ersetzt.
+Regeln: Weisse Schrift nur auf Tief. Tief als Schriftfarbe auf Sand (mindestens 5,4:1) und Hauch (mindestens 4,8:1). Ink auf der Fläche mindestens 6:1. Ein dünner Bogen aussen am Rad trägt je Bereich die Farbe, dahinter steht der Name im tiefen Ton. Die frühere Feldpalette aus 4.4 (Blue, Orchid, Pink, Amber, Moss, Teal in Gruppen A–C) ist ersetzt.
 
-**Markenspektrum** Violet → Blue → Orchid → Rose → Pink: für das Zeichen, die Verbindungslinie und den Glührand. Keine Fläche, keine Kategorie.
+**Auswahl:** violetter Sand `#D3C3F2`, Schrift darauf `#1F1A4A` (9,9:1).
+
+**Markenspektrum** Violet → Blue → Orchid → Rose → Pink: für das Zeichen und die Verbindung zwischen zwei Menschen. Keine Fläche, keine Kategorie.
+
+**Logofarbe:** ein dunklerer Verlauf für genau ein Wort je Überschrift, ab 28 px. Auf Sand 4,0 bis 6,1:1.
 
 **Verläufe als Liste** (auch im Atlas kopierbar, Werte in `tokens.css`):
 
 - Markenspektrum: `#6756D9, #4D7FE8, #9466DF, #D85BA9, #F0719A`
 - Verbindung: `#6756D9, #D85BA9`
-- Glührand, geschlossener Kreis: `#6756D9, #4D7FE8, #9466DF, #D85BA9, #F0719A, #6756D9`
-- Sterne & Ursprung, tief bis Hauch: `#59479A, #D1CDF4, #EFEEFE`
-- Ich & Orientierung, tief bis Hauch: `#8E3931, #EFC8C1, #FFEBE7`
-- Beziehung & Verbindung, tief bis Hauch: `#006868, #B8DADA, #E3F4F4`
+- Logofarbe: `#4A3FC4, #7A3FC4 38%, #B8357F 74%, #C4473A`
+- Logofarbe auf Ink: `#B7A6FF, #E19BF0 42%, #FF9FB8 74%, #FFB58E`
+- Sterne & Ursprung, tief bis Hauch: `#59479A, #9681E2, #BCAADA, #E8DAE2`
+- Ich & Orientierung, tief bis Hauch: `#8E3931, #E98A7B, #EEAF9C, #F6D8C6`
+- Beziehung & Verbindung, tief bis Hauch: `#006868, #54AEAD, #94C5BA, #DAE2CF`
 
-**Status:** Info `#2863AB`, Hinweis `#875500`, Fehler `#B02A2D`, Erfolg `#2B7440`, je mit eigener Hauchfläche. Text auf der Fläche hat mindestens 5:1. Jeder Status hat ein gefülltes Zeichen im Kreis und ein Label. Weil Koralle-Tief nahe am Fehler-Rot liegt, unterscheidet die Form: Status hat immer Zeichen und Label, Bereiche nie. Der 4-px-Balken am linken Rand ist seit 5.3.1 weg (Chris Beyeler, 27.11.2026: keine einseitigen Balken, an keiner Stelle). Die Fläche trägt rundum den Radius der Zeile (`--radius-button`), wie `.note`.
+**Status:** Info `#245C9F`, Hinweis `#7A4C00`, Fehler `#A32326`, Erfolg `#266A39`, je mit eigener Hauchfläche, die als farbiger Sand in einer flachen Mulde liegt. Text auf der Fläche hat mindestens 5:1. Jeder Status hat ein gefülltes Zeichen im Kreis und ein Label. Weil Koralle-Tief nahe am Fehler-Rot liegt, unterscheidet die Form: Status hat immer Zeichen und Label, Bereiche nie. Der 4-px-Balken am linken Rand ist seit 5.3.1 weg (Chris Beyeler, 27.11.2026: keine einseitigen Balken, an keiner Stelle). Die Fläche trägt rundum den Radius der Zeile (`--radius-button`), wie `.note`.
 
 ## Material
 
-Warme Reliefoberfläche, Licht von links oben. Was man bedienen kann, hebt sich an (`--raised`), Eingaben liegen vertieft (`--pressed`). Radien: Control 12 px, Button 16 px, Fläche 28 px. Schatten tragen nie allein eine Funktion; Auswahl hat immer auch Text, Fokus oder ein Zeichen.
+Alles ist Sand, das Licht kommt von links oben. Flächen wachsen mit einem weichen Hang aus dem Grund, Eingaben und Umschalter liegen in einer Mulde, der Knopf ragt am höchsten heraus. Die fünf Höhen, die Sandwellen und die Körnung stehen oben in „Warmer Sand (6.0)“. Radien: Control 12 px, Button 16 px, Fläche 28 px. Der Hang trägt nie allein eine Funktion; Auswahl hat immer auch Text, Fokus oder ein Zeichen.
 
-**Glührand und Hover:** Bedienbare Flächen zeigen bei Hover, Fokus und Auswahl einen Rand im Markenspektrum, dazu ein weiches Glühen. Bei Hover und Fokus wandert die Farbe im Kreis (6 s pro Umlauf). In der Auswahl (gewähltes Element, gewählte Person, aktiver Tab, bewusste Auswahl) steht der Rand seit 4.12, und die Fläche glüht ruhig. Jeder Hover ist gut sichtbar: Karten heben sich und glühen, Listen und Navigation bekommen eine Fläche, Links werden violett mit kräftigerer Unterstreichung, Buttons hellen auf und heben sich. Ohne Bewegung steht der Verlauf still.
+**Zeigen und Wählen:** Beim Zeigen wird eine Fläche heller, sie hebt sich nicht und nichts wandert. Gewähltes liegt in violettem Sand und trägt kräftigere Schrift. Den Fokus zeigt der Fokusring in Violett (3 px). Links bekommen beim Zeigen eine kräftigere Unterstreichung, der Griff des Schiebereglers einen Ring. Der frühere Glührand ist seit 6.0 weg, der Klassenname `.glow-edge` bleibt.
 
-Der Glührand gilt durchgängig für alles, was man bedienen kann: Buttons (über `.button` automatisch), Segmente, Tabs, Listen, Navigation, Links mit Klasse, Farbstufen, Kopieren-Knöpfe, Checkbox-Zeilen und Pause-Schalter. Eingabefelder und Textfelder liegen in einer Hülle `.field.glow-edge`, die Vertiefung und Rand trägt; sie leuchtet bei Hover und sobald das Feld den Fokus hat. Schieberegler zeigen den wandernden Rand als Ring um den Griff. Ausnahmen: das ELANUM-Zeichen als Link, Textlinks im Fliesstext und der Sprunglink (Fokusring).
-
-Das Papier (gespeicherter Gedanke) hat dieselben 28 px Radius wie jede Fläche und einen eigenen, ruhigeren Schatten (`--paper-shadow`).
-
-Buttons blitzen nicht mehr: Die Grundfarbe liegt unter dem Verlauf, und Hover hellt über eine eigene Ebene auf, statt den Hintergrund zu tauschen. In 4.4 tauschte die Hover-Regel den Verlauf gegen eine Fläche, die von transparent einblendete; dazwischen schien die helle Fläche durch.
+Buttons blitzen nicht: Hover hellt über eine eigene Ebene auf, statt den Hintergrund zu tauschen. In 4.4 tauschte die Hover-Regel den Verlauf gegen eine Fläche, die von transparent einblendete; dazwischen schien die helle Fläche durch.
 
 ## Das ELANUM-Zeichen: Kreiskonstruktion im Goldenen Schnitt
 
@@ -483,7 +562,7 @@ Die Zeichen-Karte im Atlas zeigt nur dieses Zeichen: Spektrum, Ink, Invers, Reli
 Die Form bewegt sich nie: kein Skalieren, Drehen oder Verformen. Unter jeder Bewegung liegt die unveränderte Datei `ELANUM-Master-Spektrum-Harmonic.svg`, am Ende steht immer genau sie. Das Farbnetz hat 697 Verläufe. Es wird nur einmal gezeichnet und nie animiert. Bewegt werden Deckkraft und Drehung eigener, leichter Ebenen (`components/zeichen/`); das rechnet die Grafikkarte.
 
 - **Zeichenaufbau**, einmal, knapp 3 s: Aussenkreis mit Kerbe und Öffnung zeichnen sich als feine Linie (1,4 px) im Markenspektrum, weich beschleunigt und gebremst. Ab 1,1 s blendet die Farbe in 1,4 s sanft ein, danach verschwindet die Linie. Keine Hilfskreise, keine Mittellinien. Die Kontur schreibt `tools/build_logo_circles.py` in die Zeile `var K` von `zeichen.js`.
-- **Lichtlauf**, dauernd: ein weicher, weisser Glanz, auf die Silhouette zugeschnitten, kreist um die Mitte des Aussenkreises, 24 s pro Umlauf, Überblendung „screen“ mit 60 % Deckkraft. Wie der Glührand, nur langsamer. Die Maske steht still, nur der Glanz dreht sich als eigene HTML-Ebene.
+- **Lichtlauf**, dauernd: ein weicher, weisser Glanz, auf die Silhouette zugeschnitten, kreist um die Mitte des Aussenkreises, 24 s pro Umlauf, Überblendung „screen“ mit 60 % Deckkraft. Die Maske steht still, nur der Glanz dreht sich als eigene HTML-Ebene.
 
 Ohne Skript, bei reduzierter Bewegung und in der Pause steht das ruhende Zeichen. Tab beendet einen laufenden Zeichenaufbau.
 
@@ -515,20 +594,30 @@ Im Zentrum steht das Resonanzrad mit neun Elementen: den Grundlagen, aus denen R
 
 **Resonanzrad** (`components/resonanzrad/`), wiederhergestellt aus dem persönlichen Rad (Repo-Stand `8995945`) und überarbeitet:
 - Geometrie unverändert verbindlich: exakter Kreis, neun Stücke à 40°, drei Bereiche à 120°, ein gemeinsamer Mittelpunkt.
-- Farbe heisst ausgefüllt: Ein ausgefülltes Stück trägt die Fläche seines Bereichs, alle drei Elemente eines Bereichs gleich. Ein offenes Stück ist grau, gestrichelt umrandet und trägt ein Plus in Ink. In der Liste steht „+ Ausfüllen“; ein Tipp darauf wählt das Element und öffnet sein Blatt mit „Jetzt ausfüllen“. Das Plus hat eine eigene Zeile mit Abstand und überlappt nie Icon oder Name.
-- Beschriftung im Rad, gemessen so gesetzt, dass nichts überlappt und nichts über sein Stück hinausragt (2 px Rand, für jede der neun Auswahlen geprüft): Ab 500 px Raddurchmesser stehen Name und darunter Ergebnis oder Plus, in echten 15 px. Darunter zeigt jedes Stück nur sein Icon, offene Stücke zusätzlich das Plus (ab 300 px). Name und Ergebnis stehen dann in der Zeile direkt unter dem Rad. Im Atlas bekommt das Rad ab 1280 px Fensterbreite seine vollen 520 px, damit Name und Ergebnis auf üblichen Laptops im Stück stehen. Icon, Name und Ergebnis zusammen sind für ein 40°-Stück zu gross; frühere Stände überlappten deshalb an den Rändern. Der Auswahlbogen steht in der Farbe seines Bereichs und glüht im Atemtakt. Namen, Ergebnisse und Status stehen in der Liste und im Lesebereich. Die Liste ist die Tastaturbedienung (Pfeile, Home, End).
+- Farbe heisst ausgefüllt: Ein ausgefülltes Stück trägt die Fläche seines Bereichs, alle drei Elemente eines Bereichs gleich. Ein offenes Stück bleibt Sand mit einer punktierten Linie. In der Liste steht „+ Ausfüllen“; ein Tipp darauf wählt das Element und öffnet sein Blatt mit „Jetzt ausfüllen“.
+- Im Rad steht je Stück nur das Zeichen, aussen der Name des Bereichs. Name, Ergebnis und Handlung stehen in der Zeile unter dem Rad (am Computer daneben) und in der Liste. Die Liste ist die Tastaturbedienung, jede Zeile ist ein Knopf. Die Beschriftung im Stück ab 500 px Raddurchmesser (bis 5.4) entfällt.
 - Der Ring zeigt die drei Bereiche gleich stark und hebt nichts hervor. Icons, Konturen und Auswahlbogen sind Ink.
 - Seit 4.11.1 steht das Rad still: Ein Tipp wählt das Stück an seinem Platz, nichts dreht und nichts lässt sich ziehen. Seit 4.13 hat der Baustein den Aufbau der App (dort live seit dem 15.11.2026): Beim Öffnen ist nichts gewählt. Rad und Pfeile wählen nur. Unter dem Rad steht das gewählte Element mit den Pfeilen neben dem Namen, dem eigenen Wort in der Stufe Titel, einem Satz und «Lesen» oder «Ausfüllen». «Lesen» und die Liste öffnen das Detail als Blatt (`dialog`, Telefon von unten, ab 600 px in der Mitte). Im Blatt stehen Name klein, Wort gross, Fachzeile, Kernsatz und Text. Am Telefon steht das Element ohne Rahmen, und das Rad richtet sich nach der Höhe des Fensters (`--rad-rest`), damit «Lesen» ohne Scrollen sichtbar ist. Die Liste trägt kein Farbfeld und keine Legende mehr, das Zeichen in der Bereichsfarbe genügt. Die Regeln der früheren Form (`.rad__nav`, `.rad__current`, `.rad__swatch`, `.rad__legend`, `.rad__result`) bleiben im Stylesheet gültig.
 
-**Umfeld** (`components/umfeld/`): Ich in der Mitte, Menschen als eigene, geschlossene Kreise. Der Abstand zeigt die Nähe. Null bis drei Linien im Verlauf um die Person zeigen die Resonanz, wie im Beziehungsraum; ohne aktive Resonanz gibt es keine Linie. Keine Linie führt zur Mitte, und einen Freiraum gibt es nicht, weil das Umfeld den Wert nicht kennt. Die Kreise sind Knöpfe: Ein Klick auf Kreis oder Name wählt den Menschen. Aufbau: das Bild, darunter ein einziges Panel (erhöhte Karte, ohne Trennstrich). Oben im Panel stehen die Pfeile (wie beim Resonanzrad) mit dem Namen des gewählten Menschen, direkt darunter Nähe und Resonanz als Pillen, die Notiz und der Knopf, alles zentriert. Jede Angabe steht nur einmal: kein „Du & Name“ und keine zweite Zustandszeile. Der Lesebereich lässt sich mit Finger oder Maus ziehen, Kreis, Name und Lesebereich bleiben im Gleichschritt. Die Liste entfällt, und die Karte mit Zähler ebenso (Rückmeldung Chris vom 15.11.2026: Design wie Ich-Übersicht, gleiche Pfeile, Pillen, mehr Raum und früher sichtbar; Rückmeldung Chris vom 16.11.2026: eine Einheit, jede Angabe einmal). Das Bild ist senkrecht auf den Inhalt beschnitten, damit das Panel früh im Sichtfeld steht, und im Auftritt erscheint es als Ganzes nach 0,4 Sekunden. Ab 900 px steht das Panel rechts neben dem Bild, zur Bildmitte ausgerichtet. Der Lesebereich öffnet den Beziehungsraum mit den Werten des Menschen. So trägt das Umfeld mehr als eine einzelne Beziehung. Unter 520 px Bühnenbreite Breite der Bühne gilt das Hochformat (Telefon): Über dem Bild steht eine Filterzeile nach Art («Alle», Partnerschaft, Familie, Freundschaft, Innerer Weg, Arbeit). «Alle» ist die Übersicht, die Menschen stehen als kleine Punkte ohne Namen in ihren Gruppen, über jeder Gruppe liegt ein einziger Knopf (Tipp wählt die Art und den ersten Menschen). Eine Art zeigt nur ihre Menschen, gross und mit Namen in echten 15 px, gleichmässig rund um «Ich», ohne Bögen. Pfeile und Slider laufen weiter durch alle Menschen, der Filter folgt der Auswahl. Grund: Neun Menschen waren bei 390 px zu eng, gemessen (Ringe überlappten um 4 bis 6 px, bei 320 px ragte «Jonas» aus dem Kreis). Entscheid Chris vom 16.11.2026. Ab 520 px Bühnenbreite gibt es keinen Filter, das Bild zeigt alle mit Namen. Entwurf vom 15.11.2026, die Version ist noch nicht freigegeben. Cluster nach Art: Der Winkel ist die Art, der Abstand die Nähe, die Linien sind die Resonanz. Wer zusammengehört, steht beieinander. Ein feiner Bogen mit dem Wort der Art fasst jede Gruppe, wie die Bereiche des Resonanzrads (Wort mindestens 15 px, in der unteren Hälfte andersherum, damit es nicht auf dem Kopf steht). Arten ohne Menschen bekommen keinen Platz, zwischen den Gruppen liegen 16°, die erste Gruppe steht oben. Die Art steht als erste Pille beim Menschen. Die Liste Partnerschaft, Familie, Freundschaft, Innerer Weg, Arbeit hat Chris am 16.11.2026 freigegeben. Der Glossar-Eintrag dazu steht noch aus. Der Filter nach Art auf dem Telefon ist umgesetzt (siehe oben).
+**Umfeld** (`components/umfeld/`), neu in 6.0 nach dem Stand der App (`umfeldWolke.js`, gelesen am 27.12.2026). Anlass: Chris am 27.12.2026, «die Übersicht entspricht nicht der aktuellen Übersicht».
+- Du stehst in der Mitte. Die Richtung ist die Art (Partnerschaft oben, dann im Uhrzeigersinn Familie, Arbeit, Freundschaft, Innerer Weg).
+- Wer zusammengehört, liegt in derselben Form aus Sand. Ein Wort je Art steht aussen daran.
+- Der farbige Rand um einen Menschen zeigt eure Mischung aus vier Tönen: Vertrautheit, Freiraum, Anregung und Ergänzung. Er ersetzt die fünf Ringe der Resonanz (Entscheid von Chris und Tris, 27.12.2026, [PR 216 der App](https://github.com/maindnow/elanum/pull/216)). Der stärkste Ton liegt oben in der Mitte, die übrigen folgen im Uhrzeigersinn, die Übergänge sind in OKLab gemischt. Gestrichelt heisst: Es fehlen noch Antworten. Ein grauer gestrichelter Kreis heisst: noch keine Rechnung möglich.
+- Zwei Ansichten: «Gruppen» ist das Bild mit den Formen. «Mischung» legt alle Menschen in ein Feld aus farbigem Sand zwischen den vier Tönen, je näher bei einer Ecke, desto mehr davon. Die Schilder weichen einander aus und bleiben auf ihrer Seite der Mitte.
+- Die Legende nennt die vier Töne als Knöpfe. Ein Druck hebt einen Ton hervor, wer ihn nicht im Rand trägt, tritt zurück.
+- Das Panel zeigt «Eure Mischung»: Titel, je Ton ein Satz und ein Rat. Texte und Rechenregel stammen aus der App, der Baustein rechnet nichts.
+- Zuerst ist niemand gewählt. Ein Tipp öffnet das Panel, am Telefon rollt es ins Bild, ab 54rem steht es daneben. «Alle» schliesst es. Steht nur ein Mensch in der Gruppe, ist er gleich offen (wie in der App, Chris 24.12.2026).
+- Am Telefon wählt der Filter «Alle» oder eine Art. Zwei Knöpfe vergrössern das Bild.
+- Tippflächen messen 44 × 44 px, das Bild wird dafür nie schmaler als nötig (`--umfeld-min`).
+- Entfallen: Bögen um die Gruppen, Nähe als Abstand zur Mitte, der Lesebereich zum Ziehen.
 
 **Beziehungsraum** (`components/beziehungsraum/`), neue Darstellung vom 15.11.2026 (Entwurf, PR 24). Der Baustein wird in der App ohne Regler gezeigt, darum muss das Bild allein lesbar sein. Jeder Wert hat ein eigenes Zeichen:
 - SVG-Raum 720 × 400, Mitte y = 170. Die Person ist ein Kreis mit Radius 50, immer gleich gross.
 - **Nähe** ist der Abstand der zwei Personenkreise: Lücke 190 bei «weit» bis 10 bei «sehr nah» (190 − 1,8 × Nähe). Sie überlappen nie.
-- **Freiraum** ist die helle Fläche um jede Person, Radius 66 bis 112 (in der Atmung höchstens 117,6).  In der Mitte endet der eigene Platz dort, wo der des anderen beginnt.
-- **Resonanz** ist das Feld um beide: drei Linien im Abstand 132, 146 und 160 um beide Personen. Null bis drei stehen im Spektrum da, bei jedem Abstand gleich gut lesbar. Das Bild zeigt nur, was gilt: keine Hilfslinien, keine gepunkteten Linien, kein Leuchten. Eine erste Fassung zeigte das Höchstmass des Freiraums als feine Linie und die nicht geltenden Feldlinien gepunktet; das waren bis zu neun Linien und zu unruhig (Entscheid Chris, 15.11.2026). Die Stufe trägt das Wort darunter.
-- Unter dem Bild stehen die drei Werte als Wort (`.relationship-scale`, vom Skript erzeugt): Name leise oben, Wert kräftig darunter. Abschalten mit `data-skala="aus"` (Match-Moment in der App, Bewegungsbeispiel im Atlas). Der Vorlesetext des Bilds nennt die drei Stufen.
-- Namen sind HTML-Text unter den Personen. Stehen zwei Menschen sehr nah, rücken die Namen so weit auseinander, dass sie sich nicht berühren. Werte sind Gestaltungsparameter, keine Messung.
+- **Freiraum** ist die helle Fläche um jede Person, Radius 62 bis 98. Auf Sand läuft sie weich aus. In der Mitte endet der eigene Platz dort, wo der des anderen beginnt.
+- **Resonanz** ist das Feld um beide: seit 6.0 fünf Ringe im Abstand 104, 118, 132, 146 und 160 um beide Personen, wie in der App. Null bis fünf tragen Farbe, der Rest bleibt fein und ohne Farbe.
+- Die drei Werte als Wort (`.relationship-scale`) stehen seit 6.0 nur noch mit `data-skala="an"` unter dem Bild. Der Vorlesetext des Bilds nennt die drei Stufen immer.
+- Im Kreis steht die Initiale. Namen sind HTML-Text unter den Personen. Stehen zwei Menschen sehr nah, rücken die Namen so weit auseinander, dass sie sich nicht berühren. Werte sind Gestaltungsparameter, keine Messung.
 - Es atmet nur der Freiraum (5 %), das Feld wird im Atem leicht kräftiger.
 - Verworfen: die frühere Form mit zwei grossen Kreisen (Radius 128), Verbindungslinie und Öffnung unten. Bei grosser Nähe war die Resonanz nicht lesbar, die Öffnung sagte nichts über Freiraum, und es fehlte jede Referenz für Minimum und Maximum. Ebenfalls verworfen: Wortreihen mit allen Stufen, Messlinien, Beschriftung im Bild, Freiraum als Grösse des Personenkreises.
 - Seit 4.11.2 wird der Seitentitel der Bausteinseiten (`.page-intro h1`) unter 400 px Fensterbreite mit dem Fenster kleiner (13vw, bei 320 px sind das 41,6 px). Vorher war «Beziehungsraum» in 52 px 325 px breit, Platz waren 272 px.
@@ -541,7 +630,7 @@ Im Zentrum steht das Resonanzrad mit neun Elementen: den Grundlagen, aus denen R
 
 - `resonanzrad.css` trug seit 4.13 eine überzählige schliessende Klammer (Zeile 86). Browser übergehen sie, der Bau der App (postcss) bricht daran ab. In 5.0 entfernt; gefunden beim Einbinden in die App am 16.11.2026.
 
-**Weg und Tageslinie** (`components/weg/`, Baustein `.track` in `base.css`): Stationen erledigt (gefüllter Punkt), jetzt (Ring) und offen (Kontur mit Öffnung unten). Bis „jetzt“ führt die Spur, danach eine Unterbrechung. Labels stehen in einer eigenen Spalte und kreuzen die Linie nie. Waagrecht ab 900 px, darunter senkrecht.
+**Weg und Tageslinie** (`components/weg/`, Baustein `.track` in `base.css`): Stationen erledigt (heller Punkt in der Farbe), jetzt (Ring) und offen (kleiner Punkt). Die Linie ist seit 6.0 eine Rille: Bis „jetzt“ liegt violetter Sand darin, danach ist sie leer. Labels stehen in einer eigenen Spalte und kreuzen die Linie nie. Waagrecht ab 900 px, darunter senkrecht.
 
 **Zeichen in Bewegung** (`components/zeichen/`): Zeichenaufbau und Lichtlauf, siehe oben beim ELANUM-Zeichen. Markup `<div class="zeichen" data-zeichen="aufbau | lichtlauf">` mit dem Spektrum als `<img>`; ohne Skript steht das Bild.
 
@@ -561,11 +650,11 @@ Bewegung erklärt: Kreise rücken zusammen, das Rad baut sich Bereich für Berei
 | Beziehung | Kreise starten weit, Konturen zeichnen sich, dann rücken sie auf „nah“, die Verbindung entsteht. Die Regler laufen mit und zeigen, was sie bedeuten. Wer einen Regler anfasst, übernimmt sofort. |
 | Resonanzrad | Das einzige festgehaltene Kapitel (ab 900 px): Zentrum, drei Bereiche nacheinander, Stücke, Füllung der ausgefüllten Elemente, Konturen. Daneben erklären vier Schritte, was geschieht. Schmaler läuft dieselbe Folge einmal ohne Festhalten. |
 | Farbe | Jede Rampe wächst von Tief nach Hauch. |
-| Umfeld | Menschen rücken aus dem Rand auf ihre Nähe, danach blenden die Linien um die Person ein. |
+| Umfeld | Zuerst Ich, dann die Formen, dann die Menschen mit ihrem Rand. Alles nur über die Deckkraft, bis 2,6 s. |
 | Weg und Tageslinie | Die Spur wächst, Stationen erscheinen beim Erreichen. Auf der Element-Seite an den Scroll gekoppelt. |
-| Status | Das Zeichen federt beim Wechsel kurz ein. |
-| Glühen | Je Screen atmet ein Ort (Feinschliff 4.12), alle anderen glühen ruhig; Verbindungslinien leuchten weich. |
-| Bedienung | 180 ms (`--motion-ui`), Drücken 90 ms (`--motion-press`), ohne Blitz. |
+| Status | Das Zeichen erscheint beim Wechsel kurz und weich. |
+| Knopf | Sinkt in 0,2 s ein, wird leicht bedeckt und kommt in 0,95 s wieder hoch (`--motion-sink`). |
+| Bedienung | 200 ms (`--motion-ui`), Drücken 90 ms (`--motion-press`), ohne Blitz. |
 | Schliessen | Sheet und Quellenkarte laufen denselben Weg zurück, in zwei Dritteln der Zeit. |
 | Antwort | Der Button zeigt «läuft» und «bestätigt» am Ort der Handlung. |
 | Zeichen | Zeichenaufbau einmal, sobald das Zeichen zu sehen ist. Lichtlauf dauernd, wo er gesetzt ist. Die Form steht. |

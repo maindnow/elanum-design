@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#F0ECE3">
+<meta name="theme-color" content="#F5E7CD">
 <title>ELANUM · Heute</title>
 <link rel="icon" href="../../assets/ELANUM-Master-Spektrum-Harmonic.svg" type="image/svg+xml">
 <script src="../../assets/boot.js" data-base="../../"></script>
@@ -29,30 +29,37 @@
 
 <main class="app-main" id="main" tabindex="-1">
   <header class="app-pagehead">
-    <p class="app-kicker">Dienstag, 14. Oktober · 19:10</p>
-    <h1 class="app-title">Guten Abend, Lina.</h1>
+    <h1 class="app-title">Guten Abend, <em class="wort">Lina</em>.</h1>
+    <p class="app-kicker">Dienstag, 14. Oktober</p>
   </header>
+
+  <section class="becken" aria-label="Dein Tag">
+    <div class="becken__kreis">
+      <div class="day-arc" data-day-arc>
+        <div class="day-arc__satz">
+          <p class="app-kicker">19:10, Abend</p>
+          <p class="app-hero__voice">Heute darf etwas <em class="wort">offen</em> bleiben.</p>
+        </div>
+      </div>
+    </div>
+    <div class="app-next">
+      <p class="app-next__kicker">Jetzt</p>
+      <h2 class="app-next__title">Nachspüren</h2>
+      <p class="app-next__text">Was hat dich heute berührt?</p>
+      <div class="app-next__actions"><a class="button" href="#noteField">Aufschreiben</a></div>
+    </div>
+  </section>
 
   <div class="app-layout">
     <div class="app-stack heute-main">
-      <article class="app-hero day" data-area="sterne" aria-labelledby="dayTitle">
-        <div class="day__top">
-          <div class="day__intro"><p class="app-card__kicker" id="dayTitle">Dein Tag</p><p class="day__phase">Abend, die Zeit zum Nachspüren</p></div>
-          <div class="day__arc" data-day-arc></div>
-        </div>
-        <div class="fliesstext" data-fliesstext data-day-voice>
-          <p class="app-hero__voice"><mark class="fliesstext__aussage" data-quellen="astrology">Heute darf etwas offen bleiben.</mark></p>
-        </div>
-        <div class="element-chips" aria-label="Woher dieser Text kommt">
-          <span class="element-chip area" data-area="sterne"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" data-rad-icon="astrology"></svg>Mond in den Fischen</span>
-          <span class="element-chip area" data-area="sterne"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" data-rad-icon="numerology"></svg>Persönlicher Tag 7</span>
-        </div>
-        <div class="app-card__foot"><a class="app-more glow-edge" href="#">Mehr zu deinem Tag <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" data-icon="pfeil"></svg></a></div>
-        <p class="secondary day__deutung"><strong>Aus Geburtsdaten gedeutet.</strong> Diese Aussagen stammen aus einem Deutungsmodell. Prüfe an konkreten Situationen, was du wiedererkennst und was nicht. Deine Erfahrung hat Vorrang.</p>
-      </article>
-
       <article class="app-card area day-lines" data-area="sterne" aria-labelledby="linesTitle">
-        <h2 class="app-card__kicker day-lines__title" id="linesTitle">Für deinen Tag</h2>
+        <h2 class="app-card__title" id="linesTitle">Für deinen Tag</h2>
+        <div class="day-lines__line">
+          <p class="app-card__kicker">Dein Tag</p>
+          <div class="fliesstext fliesstext--leise" data-fliesstext data-day-voice>
+            <p><mark class="fliesstext__aussage" data-quellen="astrology">Heute darf etwas offen bleiben.</mark> Der Abend ist die Zeit zum Nachspüren.</p>
+          </div>
+        </div>
         <div class="day-lines__line">
           <p class="app-card__kicker">Im Gespräch</p>
           <div class="fliesstext fliesstext--leise" data-fliesstext data-day-text>
@@ -65,6 +72,8 @@
             <p><mark class="fliesstext__aussage" data-quellen="numerology">Was sich heute nicht klärt, darf bis morgen warten.</mark></p>
           </div>
         </div>
+        <p class="secondary day__deutung"><strong>Aus Geburtsdaten gedeutet.</strong> Diese Aussagen stammen aus einem Deutungsmodell. Prüfe an konkreten Situationen, was du wiedererkennst und was nicht. Deine Erfahrung hat Vorrang.</p>
+        <div class="app-card__foot"><a class="app-more glow-edge" href="#">Mehr zu deinem Tag <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" data-icon="pfeil"></svg></a></div>
       </article>
 
       <article class="app-card app-card--tint next area" data-area="ich" aria-labelledby="nextTitle">
@@ -74,7 +83,7 @@
           <h2 class="app-card__title" id="nextTitle">Persönlichkeit ausfüllen</h2>
           <p class="app-card__text">Wie du wahrnimmst, entscheidest und handelst. Zwölf Fragen, etwa sechs Minuten.</p>
         </div>
-        <div class="next__actions"><a class="button" href="ich.html">Jetzt beginnen</a><a class="app-more glow-edge" href="ich.html">Alle Elemente</a></div>
+        <div class="next__actions"><a class="button button--secondary" href="ich.html">Jetzt beginnen</a><a class="app-more glow-edge" href="ich.html">Alle Elemente</a></div>
       </article>
 
       <button class="app-flip area" data-area="ich" type="button" data-flip aria-pressed="false">

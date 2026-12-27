@@ -1,6 +1,6 @@
 'use strict';
 /* ============================================================
-   ELANUM Gestaltungsatlas 5.4 · Bedienlogik
+   ELANUM Gestaltungsatlas 6.0 · Bedienlogik
    Elemente (Beziehungsraum, Resonanzrad, Umfeld, Zeichen, App-Rahmen, Fliesstext) liegen
    unter components/ und werden hier nur eingebunden. Bewegung steuert
    assets/motion.js; dieses Skript meldet Pause und Layoutwechsel.
@@ -141,9 +141,15 @@ function swatch(name, token, dark) {
   button.addEventListener('click', () => copyText(hex, hex + ' kopiert'));
   return button;
 }
-[['Canvas', '--canvas'], ['Papier', '--paper'], ['Ink', '--ink', true], ['Text sekundär', '--ink-2', true]].forEach(([name, token, dark]) => $('#neutralPalette').append(swatch(name, token, dark)));
+[['Canvas, der Sand', '--canvas'], ['Papier im Licht', '--paper-light'], ['Ink', '--ink', true], ['Text sekundär', '--ink-2', true]].forEach(([name, token, dark]) => $('#neutralPalette').append(swatch(name, token, dark)));
 
-const STEPS = [['Tief · Schrift', 'tief'], ['Fläche · ausgefüllt', 'flaeche'], ['Hauch · Ring', 'hauch']];
+window.ElanumMischung.toene.forEach(t => {
+  const card = swatch(t.name, '--ton-' + t.ton);
+  card.className = 'ton-karte glow-edge'; card.style.setProperty('--punkt', `var(--ton-${t.ton})`);
+  $('#tonePalette').append(card);
+});
+
+const STEPS = [['Tief', 'tief'], ['Sand', 'sand'], ['Fläche', 'flaeche'], ['Hauch', 'hauch']];
 rad.groups.forEach(group => {
   const card = document.createElement('article');
   card.className = 'area-card area'; card.dataset.area = group.id;
@@ -168,13 +174,14 @@ $('#spectrumPalette').addEventListener('click', event => { const b = event.targe
 const GRADIENTS = [
   ['Markenspektrum', 'Zeichen und Verbindung', css('--spectrum-stops')],
   ['Verbindung', 'Linie zwischen zwei Menschen', css('--bridge-stops')],
-  ['Glührand', 'Rand bei Hover, Fokus und Auswahl, wandert im Kreis', css('--edge-stops'), true],
-  ...rad.groups.map(group => [group.label, 'Tief, Fläche, Hauch', ['tief', 'flaeche', 'hauch'].map(n => css(`--${group.id}-${n}`)).join(', ')])
+  ['Logofarbe', 'ein Wort je Überschrift, ab 28 px', css('--logofarbe-stops')],
+  ['Logofarbe auf Ink', 'dasselbe Wort auf dunkler Fläche', css('--logofarbe-auf-tinte-stops')],
+  ...rad.groups.map(group => [group.label, 'Tief, Sand, Fläche, Hauch', ['tief', 'sand', 'flaeche', 'hauch'].map(n => css(`--${group.id}-${n}`)).join(', ')])
 ];
-GRADIENTS.forEach(([name, use, stops, edge]) => {
+GRADIENTS.forEach(([name, use, stops]) => {
   const row = document.createElement('div');
   row.className = 'gradient';
-  row.innerHTML = `<span class="gradient__bar${edge ? ' gradient__bar--edge' : ''}" style="--stops:${stops}" aria-hidden="true"></span>` +
+  row.innerHTML = `<span class="gradient__bar" style="--stops:${stops}" aria-hidden="true"></span>` +
     `<span><span class="gradient__name">${name}</span> <span class="secondary t-label">· ${use}</span><code class="gradient__stops">${stops}</code></span>` +
     `<button type="button" class="gradient__copy glow-edge" aria-label="${name} als Liste kopieren">Kopieren</button>`;
   row.querySelector('button').addEventListener('click', () => copyText(stops, name + ' kopiert'));
@@ -285,8 +292,8 @@ appNav.kosmen.forEach(kosmos => {
   const card = document.createElement('article');
   card.className = 'kosmos-nav__card';
   card.innerHTML = `<h4>${kosmos.name}</h4><p class="secondary">${kosmos.sentence}</p><ul>` +
-    kosmos.items.map(item => `<li>${appNav.iconSvg(item.icon)}<span>${item.label}</span>${item.name ? `<span class="secondary t-label">· ${item.name}</span>` : ''}</li>`).join('') +
-    `<li class="kosmos-nav__menu">${appNav.iconSvg('menue')}<span>Menü</span><span class="secondary t-label">· Kosmos wechseln, Wissen, Konto</span></li></ul>`;
+    kosmos.items.map(item => `<li>${appNav.iconSvg(item.icon)}<span>${item.label}</span>${item.name ? `<span class="secondary t-label">${item.name}</span>` : ''}</li>`).join('') +
+    `<li class="kosmos-nav__menu">${appNav.iconSvg('menue')}<span>Menü</span><span class="secondary t-label">Kosmos wechseln, Wissen, Konto</span></li></ul>`;
   $('#kosmosNav').append(card);
 });
 
@@ -308,7 +315,9 @@ ElanumFliesstext.mount($('.atlas-fliesstext'), { quellen: {
 const RULES = [
   ['Das Zeichen bleibt', 'Grundform, Linien und Proportionen bleiben. Seine Form bewegt sich nie, nur Licht und Farbe.'],
   ['Kreise bleiben rund', 'Auch in Bewegung und auf kleinen Bildschirmen.'],
-  ['Fünf Schriftstufen', 'Yrsa nur gross, kein Kursiv, nichts unter 15 px.'],
+  ['Fünf Schriftstufen', 'Albert Sans für alles, Titel leicht, kein Kursiv, nichts unter 15 px.'],
+  ['Ein Wort in Logofarbe', 'Genau eines je Überschrift, das Wort, um das es geht, ab 28 px.'],
+  ['Alles wächst aus dem Sand', 'Weicher Hang, Licht von links oben, eine Körnung. Höher als ein Knopf liegt nichts.'],
   ['Farbe hat eine Rolle', 'Neutral, Bereich oder Status. Die Rollen mischen sich nicht.'],
   ['Text auf Farbe ist lesbar', 'Weisse Schrift nur auf Tief, Ink auf dem Hauch. Elemente tragen nur Icons.'],
   ['Raum statt Rahmen', 'Abstand gliedert, Linien trennen nur Kapitel.'],
@@ -332,6 +341,7 @@ $$('#checklist input').forEach(input => input.addEventListener('change', () => {
 /* ---------- 15 Glossar: verbindliche Begriffe aus assets/glossar.js ---------- */
 const G = window.ELANUM_GLOSSAR;
 $('#glossarRule').textContent = G.rule;
+$('#glossarRule').innerHTML = $('#glossarRule').innerHTML.replace(/(\S+ \S+)$/, '<span class="zusammen">$1</span>');
 $('#glossarSentence').textContent = '«' + G.sentence + '»';
 G.groups.forEach(group => {
   const section = document.createElement('section');
@@ -364,20 +374,22 @@ filterGlossar();
 
 /* ---------- 16 Tokens: der Block liest die Werte aus tokens.css ---------- */
 const TOKEN_GROUPS = [
-  ['Fläche und Schrift', ['--canvas', '--paper', '--paper-light', '--sand', '--sand-deep', '--ink', '--ink-2', '--ink-soft', '--on-dark', '--line', '--line-control', '--white', '--black', '--label-color']],
-  ['Bereiche: tief · Fläche · Hauch, offen', ['--sterne-tief', '--sterne-flaeche', '--sterne-hauch', '--ich-tief', '--ich-flaeche', '--ich-hauch', '--bezug-tief', '--bezug-flaeche', '--bezug-hauch', '--offen']],
+  ['Fläche und Schrift', ['--canvas', '--sand-hell', '--sand', '--sand-deep', '--paper', '--paper-light', '--ink', '--ink-2', '--ink-soft', '--on-dark', '--line', '--line-control', '--white', '--black', '--label-color']],
+  ['Auswahl und Logofarbe', ['--auswahl', '--auf-auswahl', '--logofarbe-stops', '--logofarbe', '--logofarbe-auf-tinte-stops', '--logofarbe-auf-tinte']],
+  ['Bereiche: Sand · tief · Fläche · Hauch, offen', ['--sterne-sand', '--sterne-tief', '--sterne-flaeche', '--sterne-hauch', '--ich-sand', '--ich-tief', '--ich-flaeche', '--ich-hauch', '--bezug-sand', '--bezug-tief', '--bezug-flaeche', '--bezug-hauch', '--offen']],
   ['Gemeinsam: zwei Menschen zusammen', ['--gemeinsam']],
   ['Status', ['--info', '--info-bg', '--hint', '--hint-bg', '--error', '--error-bg', '--success', '--success-bg']],
   ['Typografie: Grösse und Zeilenhöhe je Stufe, in rem', ['--size-display', '--leading-display', '--size-title', '--leading-title', '--size-heading', '--leading-heading', '--size-body', '--leading-body', '--size-label', '--leading-label']],
+  ['Typografie: Schnitt und Laufweite der Titel', ['--weight-display', '--tracking-display', '--tracking-title']],
   ['Typografie: die fünf Stufen als Ganzes', ['--type-display', '--type-title', '--type-heading', '--type-body', '--type-label']],
   ['Typografie: Kennzahl und Monospace', ['--type-metric', '--mono-font']],
   ['Markenspektrum, einzelne Stopps', ['--violet', '--blue', '--orchid', '--rose', '--pink']],
   ['Raum und Form', ['--gutter', '--section', '--content', '--measure', '--radius-control', '--radius-button', '--radius-surface', '--radius-round']],
   ['Abstände im 4er-Raster', ['--space-1', '--space-2', '--space-3', '--space-4', '--space-5', '--space-6', '--space-8', '--space-10', '--space-12', '--space-16']],
   ['Bedienung und Ebenen', ['--target', '--button-height', '--button-fill', '--button-fill-hover', '--button-shadow', '--button-shadow-pressed', '--segmented-inset', '--radius-segmented', '--focus-width', '--focus-offset', '--focus-color', '--focus-color-dark', '--layer-float', '--layer-head', '--layer-nav', '--layer-toast', '--layer-skip']],
-  ['Relief', ['--raised', '--raised-sm', '--pressed', '--paper-shadow', '--lifted', '--lifted-deep', '--sheen', '--sheet-shadow', '--float-shadow', '--bar-shadow']],
-  ['Glühen', ['--glow', '--glow-line', '--glow-rose', '--glow-now', '--glow-dot']],
-  ['Linien und Bewegung', ['--trace', '--bridge', '--ease-out', '--ease-in-out', '--motion-press', '--motion-ui', '--motion-enter', '--motion-move', '--motion-reveal', '--motion-stagger', '--motion-breath']]
+  ['Höhen im Sand', ['--hang-licht', '--hang-schatten', '--hoehe-vertieft', '--hoehe-hauch', '--hoehe-leicht', '--hoehe-sanft', '--hoehe-mittel', '--erhoben', '--erhoben-hell', '--mulde', '--rille-schatten']],
+  ['Dieselben Höhen unter früheren Namen', ['--raised', '--raised-sm', '--pressed', '--paper-shadow', '--lifted', '--lifted-deep', '--sheen', '--sheet-shadow', '--float-shadow', '--bar-shadow']],
+  ['Linien und Bewegung', ['--trace', '--bridge', '--ease-out', '--ease-in-out', '--motion-press', '--motion-ui', '--motion-enter', '--motion-move', '--motion-reveal', '--motion-stagger', '--motion-sink', '--motion-draw', '--motion-raise', '--motion-breath']]
 ];
 $('#tokenCode').textContent = ':root {\n' + TOKEN_GROUPS.map(([title, names]) =>
   `  /* ${title} */\n` + names.map(name => `  ${name}: ${css(name)};`).join('\n')).join('\n\n') + '\n}';

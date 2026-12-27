@@ -1,6 +1,6 @@
 {
   "name": "@elanum/design",
-  "version": "5.4.0",
+  "version": "6.0.0",
   "private": true,
   "description": "ELANUM Gestaltungsatlas: Tokens, Basis, Bausteine und Assets der App ELANUM",
   "repository": {
@@ -15,6 +15,7 @@
     "components/beziehungsraum/beziehungsraum.js",
     "components/resonanzrad/resonanzrad.css",
     "components/resonanzrad/resonanzrad.js",
+    "components/umfeld/mischung.js",
     "components/umfeld/umfeld.css",
     "components/umfeld/umfeld.js",
     "components/zeichen/zeichen.css",
@@ -25,13 +26,15 @@
     "components/fliesstext/fliesstext.js",
     "assets/ELANUM-*-Harmonic.svg",
     "assets/fonts/",
+    "assets/sand/",
     "assets/boot.js",
     "assets/button.js",
     "assets/segmented.js",
     "assets/motion.js",
     "assets/glossar.js",
     "assets/vendor/gsap/",
-    "GLOSSAR.md"
+    "GLOSSAR.md",
+    "MARKE.md"
   ],
   "exports": {
     "./tokens.css": "./tokens.css",

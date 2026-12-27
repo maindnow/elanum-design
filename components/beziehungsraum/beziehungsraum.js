@@ -3,12 +3,17 @@
    Zwei Menschen, jeder Wert mit eigenem Zeichen:
    - Nähe ist der Abstand der zwei Personenkreise. Sie überlappen nie.
    - Freiraum ist die helle Fläche um jede Person. In der Mitte endet der
-     eigene Platz dort, wo der des anderen beginnt.
-   - Resonanz ist das Feld um beide: null bis drei Linien im Spektrum.
-   Das Bild zeigt nur, was gilt: keine Hilfslinien, kein Leuchten.
-   Unter dem Bild stehen die drei Werte als Wort. Ohne: data-skala="aus".
+     eigene Platz dort, wo der des anderen beginnt. Ohne: data-freiraum="aus".
+   - Resonanz ist das Feld um beide: fünf Plätze, je Stufe ein Ring in der
+     Logofarbe. Die übrigen sind feine Linien ohne Farbe. data-offen
+     strichelt die erreichten: noch nicht alle Bereiche gemeinsam ausgefüllt.
+   Im Kreis steht die Initiale, darunter der Name. Das Bild zeigt nur, was
+   gilt: keine Hilfslinien, kein Leuchten, keine Wörter darunter. Wer die
+   drei Werte als Wort braucht, setzt data-skala="an".
    Eine Uhr bewegt alle Darstellungen gemeinsam: 3,4 s Raum geben, 4,4 s zur
-   Ruhe kommen. Es atmet nur der Freiraum (höchstens 5 %) und das Leuchten.
+   Ruhe kommen. Es atmet nur der Freiraum (höchstens 5 %) und
+   die Kraft der erreichten Ringe. Das ist die einzige Darstellung, die nach
+   dem Einstieg in Bewegung bleibt.
 
    Markup:  <div data-beziehung [data-dark]><svg viewBox="0 0 720 400"></svg>
               <div class="relationship-label" data-person="a">…</div>
@@ -25,7 +30,7 @@
   var BREATH = 7800, EXPAND = 3400, CALM = 4400;
   var reduced = matchMedia('(prefers-reduced-motion:reduce)');
   var paused = false, elapsed = 0, lastTime = 0, frameId = 0, phaseListeners = [], lastPhase = '';
-  var frames = [];
+  var frames = [], zahl = 0;
   /* Die Stufen jedes Werts: Name, dann je Stufe [Wort, gilt unterhalb von]. */
   var SCALE = {
     proximity: { label: 'Nähe', steps: [['weit', 34], ['nah', 75], ['sehr nah', Infinity]] },
@@ -34,7 +39,7 @@
   };
   var KEYS = ['proximity', 'resonance', 'openness'];
   /* Masse im SVG-Raum 720 × 400. */
-  var CY = 170, PERSON = 50, ROOM = [66, 112], FIELD = [132, 146, 160], GAP = [190, 10];
+  var CY = 170, PERSON = 50, ROOM = [62, 98], FIELD = [104, 118, 132, 146, 160], GAP = [190, 10];
   function level(key, value) {
     var steps = SCALE[key].steps, i = 0;
     while (i < steps.length - 1 && value >= steps[i][1]) i++;
@@ -45,8 +50,15 @@
     KEYS.forEach(function (k) { if (values[k] != null) out[k] = SCALE[k].steps[level(k, values[k])][0]; });
     return out;
   }
+  /* Ringe: einer je Stufe, Stufe mal 20 ergibt den Wert. */
+  function rings(value) { return value < .5 ? 0 : Math.max(1, Math.min(FIELD.length, Math.round(value / 20))); }
+  function initial(label) {
+    if (!label) return '';
+    var n = label.querySelector('[data-name]'), t = (n ? n.textContent : label.firstChild ? label.firstChild.textContent : '').trim();
+    return t ? Array.from(t)[0].toLocaleUpperCase('de') : '';
+  }
   function buildScale(container) {
-    if (container.getAttribute('data-skala') === 'aus') return null;
+    if (container.getAttribute('data-skala') !== 'an') return null;
     var dl = document.createElement('dl'), items = {};
     dl.className = 'relationship-scale'; dl.setAttribute('aria-hidden', 'true');
     KEYS.forEach(function (k) {
@@ -75,6 +87,20 @@
     for (var k in attrs) n.setAttribute(k, attrs[k]);
     return n;
   }
+  /* Der Hang: Licht von links oben, Halbschatten rechts unten, dazwischen scheint der Sand durch. Wie im Umfeld. */
+  function hang(id) {
+    var f = svgEl('filter', { id: id, filterUnits: 'userSpaceOnUse', primitiveUnits: 'userSpaceOnUse', x: 0, y: CY - 90, width: 720, height: 180, 'color-interpolation-filters': 'sRGB' });
+    f.appendChild(svgEl('feGaussianBlur', { in: 'SourceAlpha', stdDeviation: 10, result: 'weich' }));
+    f.appendChild(svgEl('feOffset', { in: 'weich', dx: 8, dy: 9.5, result: 'unten' }));
+    f.appendChild(svgEl('feOffset', { in: 'weich', dx: -8, dy: -8, result: 'oben' }));
+    [['oben', 'unten', 'licht'], ['unten', 'oben', 'schatten']].forEach(function (z) {
+      f.appendChild(svgEl('feComposite', { in: z[0], in2: z[1], operator: 'arithmetic', k1: 0, k2: 1.4, k3: -1.4, k4: 0, result: z[2] }));
+      f.appendChild(svgEl('feFlood', { class: 'relationship-' + z[2], result: z[2] + '-farbe' }));
+      f.appendChild(svgEl('feComposite', { in: z[2] + '-farbe', in2: z[2], operator: 'in', result: z[2] + '-hang' }));
+    });
+    var m = svgEl('feMerge', {}); m.appendChild(svgEl('feMergeNode', { in: 'schatten-hang' })); m.appendChild(svgEl('feMergeNode', { in: 'licht-hang' })); f.appendChild(m);
+    return f;
+  }
   function breathAt(t) {
     t = t % BREATH;
     return t < EXPAND ? (1 - Math.cos(Math.PI * t / EXPAND)) / 2 : (1 + Math.cos(Math.PI * (t - EXPAND) / CALM)) / 2;
@@ -84,42 +110,53 @@
   function mount(container) {
     if (container._beziehung) return container._beziehung;
     var svg = container.querySelector('svg'), dark = container.hasAttribute('data-dark');
-    var id = frames.length, ink = dark ? '#E8EEEA' : '#16363B';
+    var id = ++zahl, ink = dark ? '#CBD9D699' : 'color-mix(in srgb,var(--line-control) 55%,transparent)';
     var defs = svgEl('defs', {});
     var gradient = svgEl('linearGradient', { id: 'bz-gradient-' + id, gradientUnits: 'userSpaceOnUse', x1: 0, y1: CY, x2: 720, y2: CY });
     var colors = dark ? ['#B4A4FF', '#8DBBFF', '#D7B0F1', '#F4A5C7', '#F9B8CD'] : ['#6756D9', '#4D7FE8', '#9466DF', '#D85BA9', '#F0719A'];
     [0, .28, .53, .77, 1].forEach(function (o, i) { gradient.appendChild(svgEl('stop', { offset: o, 'stop-color': colors[i] })); });
-    var relief = svgEl('linearGradient', { id: 'bz-relief-' + id, x1: '0%', y1: '0%', x2: '100%', y2: '100%' });
-    relief.appendChild(svgEl('stop', { offset: 0, 'stop-color': dark ? '#4A686E' : '#FCF9F0' }));
-    relief.appendChild(svgEl('stop', { offset: 1, 'stop-color': dark ? '#2A474D' : '#E2DBCD' }));
+    var relief;
+    if (dark) {
+      relief = svgEl('linearGradient', { id: 'bz-relief-' + id, x1: '0%', y1: '0%', x2: '100%', y2: '100%' });
+      relief.appendChild(svgEl('stop', { offset: 0, 'stop-color': '#4A686E' }));
+      relief.appendChild(svgEl('stop', { offset: 1, 'stop-color': '#2A474D' }));
+    } else relief = hang('bz-relief-' + id);
     /* Der eigene Platz endet in der Mitte, wo der des anderen beginnt. */
     var clipA = svgEl('clipPath', { id: 'bz-left-' + id }), clipB = svgEl('clipPath', { id: 'bz-right-' + id });
     clipA.appendChild(svgEl('rect', { x: 0, y: 0, width: 358.5, height: 400 }));
     clipB.appendChild(svgEl('rect', { x: 361.5, y: 0, width: 358.5, height: 400 }));
-    [gradient, relief, clipA, clipB].forEach(function (n) { defs.appendChild(n); });
+    /* Der Freiraum auf dem Sand hat keine Kante: Er läuft nach aussen in den Grund aus. */
+    var raum = svgEl('radialGradient', { id: 'bz-raum-' + id });
+    [[0, 1], [.6, .85], [.82, .4], [1, 0]].forEach(function (z) { raum.appendChild(svgEl('stop', { offset: z[0], 'stop-color': 'var(--hang-licht)', 'stop-opacity': z[1] })); });
+    [gradient, relief, raum, clipA, clipB].forEach(function (n) { defs.appendChild(n); });
     svg.appendChild(defs);
+    var offen = container.hasAttribute('data-offen'), frei = dark ? '#CBD9D659' : 'color-mix(in srgb,var(--line-control) 50%,transparent)';
     var field = FIELD.map(function () {
       var n = svgEl('path', { fill: 'none', 'stroke-linecap': 'round', 'vector-effect': 'non-scaling-stroke', 'data-field': '' });
       svg.appendChild(n); return n;
     });
     var side = function (clip) {
       var g = svgEl('g', { 'clip-path': 'url(#' + clip + id + ')' });
-      var room = svgEl('circle', { cy: CY, fill: dark ? '#DCE8E4' : '#16363B', opacity: dark ? .2 : .1, 'data-room': '' });
+      var room = svgEl('circle', { cy: CY, fill: dark ? '#DCE8E4' : 'url(#bz-raum-' + id + ')', opacity: container.getAttribute('data-freiraum') === 'aus' ? 0 : dark ? .16 : .7, 'data-room': '' });
       g.appendChild(room); svg.appendChild(g);
       return { room: room };
     };
     var roomA = side('bz-left-'), roomB = side('bz-right-');
-    var disc = function () { var n = svgEl('circle', { cy: CY, r: PERSON, fill: 'url(#bz-relief-' + id + ')', class: 'relief-disc' }); svg.appendChild(n); return n; };
+    /* Auf dem Sand wächst der Kreis als Hang aus dem Grund, auf Tinte ist er eine Scheibe mit feiner Linie. */
+    var hills = svgEl('g', dark ? {} : { filter: 'url(#bz-relief-' + id + ')' }); svg.appendChild(hills);
+    var disc = function () { var n = svgEl('circle', { cy: CY, r: PERSON, fill: dark ? 'url(#bz-relief-' + id + ')' : 'var(--ink)', class: dark ? 'relief-disc' : 'relationship-hill' }); hills.appendChild(n); return n; };
     var discA = disc(), discB = disc();
-    var contour = function () { var n = svgEl('circle', { cy: CY, r: PERSON, fill: 'none', stroke: ink, 'stroke-width': 1.6, 'vector-effect': 'non-scaling-stroke', 'data-contour': '' }); svg.appendChild(n); return n; };
+    var contour = function () { var n = svgEl('circle', { cy: CY, r: PERSON, fill: 'none', stroke: dark ? ink : 'none', 'stroke-width': 1, 'vector-effect': 'non-scaling-stroke', 'data-contour': '' }); svg.appendChild(n); return n; };
     var a = contour(), b = contour();
+    var letter = function () { var n = svgEl('text', { y: CY, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': 38, class: 'relationship-initial' }); svg.appendChild(n); return n; };
+    var letterA = letter(), letterB = letter();
     var start = {
       proximity: +(container.getAttribute('data-proximity') || 58),
       resonance: +(container.getAttribute('data-resonance') || 72),
       openness: +(container.getAttribute('data-openness') || 34)
     };
     var frame = {
-      container: container, svg: svg, gradient: gradient, field: field, roomA: roomA, roomB: roomB, discA: discA, discB: discB, a: a, b: b,
+      container: container, svg: svg, gradient: gradient, field: field, roomA: roomA, roomB: roomB, discA: discA, discB: discB, a: a, b: b, letterA: letterA, letterB: letterB, offen: offen, frei: frei,
       ink: ink, id: id, mode: 'spectrum', visible: false, target: Object.assign({}, start), current: Object.assign({}, start),
       labelA: container.querySelector('[data-person=a]'), labelB: container.querySelector('[data-person=b]'), width: 0, wide: 0,
       scale: buildScale(container), scaleKey: '', img: container.getAttribute('role') === 'img', base: '', label: null
@@ -133,10 +170,19 @@
     return frame;
   }
 
+  /* Gibt einen Rahmen wieder frei, wenn die Seite ihn entfernt. */
+  function unmount(container) {
+    var f = container._beziehung; if (!f) return;
+    frames.splice(frames.indexOf(f), 1); observer.unobserve(container); if (sizes) sizes.unobserve(container);
+    delete container._beziehung;
+  }
+
+  function letters(f) { f.letterA.textContent = initial(f.labelA); f.letterB.textContent = initial(f.labelB); }
   /* Die Namen stehen unter den Personen. Stehen zwei Menschen sehr nah, rücken
      die Namen so weit auseinander, dass sie sich nicht berühren. */
   function measure(f) {
     f.width = f.svg.getBoundingClientRect().width;
+    letters(f);
     f.wide = ((f.labelA ? f.labelA.offsetWidth : 0) + (f.labelB ? f.labelB.offsetWidth : 0)) / 2 + 16;
     var tall = Math.max(f.labelA ? f.labelA.offsetHeight : 0, f.labelB ? f.labelB.offsetHeight : 0);
     f.svg.style.marginBottom = Math.max(0, Math.ceil(tall - f.width * 54 / 720)) + 'px';
@@ -151,16 +197,18 @@
       r[0].room.setAttribute('cx', r[1]); r[0].room.setAttribute('r', room);
     });
     [[f.discA, cxA], [f.discB, cxB], [f.a, cxA], [f.b, cxB]].forEach(function (d) { d[0].setAttribute('cx', d[1]); });
-    var lvl = level('resonance', s.resonance);
+    f.letterA.setAttribute('x', cxA); f.letterB.setAttribute('x', cxB);
+    var lvl = rings(s.resonance);
     f.field.forEach(function (n, i) {
       var R = FIELD[i], on = i < lvl;
       n.setAttribute('d', 'M' + cxA + ' ' + (CY - R) + 'L' + cxB + ' ' + (CY - R) + 'A' + R + ' ' + R + ' 0 0 1 ' + cxB + ' ' + (CY + R) + 'L' + cxA + ' ' + (CY + R) + 'A' + R + ' ' + R + ' 0 0 1 ' + cxA + ' ' + (CY - R) + 'Z');
-      n.setAttribute('stroke', f.mode === 'ink' ? f.ink : 'url(#bz-gradient-' + f.id + ')');
-      n.setAttribute('stroke-width', 1.8);
-      n.setAttribute('opacity', on ? .86 + .14 * breath : 0);
+      n.setAttribute('stroke', !on ? f.frei : f.mode === 'ink' ? f.ink : 'url(#bz-gradient-' + f.id + ')');
+      n.setAttribute('stroke-width', on ? 1.8 : 1);
+      n.setAttribute('opacity', on ? .86 + .14 * breath : 1);
+      if (on && f.offen) n.setAttribute('stroke-dasharray', '6 6'); else n.removeAttribute('stroke-dasharray');
       if (on) n.setAttribute('data-on', ''); else n.removeAttribute('data-on');
     });
-    f.gradient.setAttribute('x1', cxA - FIELD[2]); f.gradient.setAttribute('x2', cxB + FIELD[2]);
+    f.gradient.setAttribute('x1', cxA - FIELD[4]); f.gradient.setAttribute('x2', cxB + FIELD[4]);
     var push = f.width ? Math.max(0, (f.wide - (cxB - cxA) / 720 * f.width) / 2) : 0;
     if (f.labelA) f.labelA.style.left = 'calc(' + cxA / 720 * 100 + '% - ' + push + 'px)';
     if (f.labelB) f.labelB.style.left = 'calc(' + cxB / 720 * 100 + '% + ' + push + 'px)';
@@ -210,11 +258,12 @@
   reduced.addEventListener('change', function () { frames.forEach(function (f) { draw(f, 0); }); request(); });
 
   window.ElanumBeziehung = {
-    mount: mount,
+    mount: mount, unmount: unmount,
     mountAll: function (root) { (root || document).querySelectorAll('[data-beziehung]').forEach(mount); return frames; },
     set: function (el, values, immediate) {
       var f = mount(el);
       Object.keys(values).forEach(function (k) { f.target[k] = values[k]; if (immediate || reduced.matches) f.current[k] = values[k]; });
+      letters(f);
       if (immediate) draw(f, reduced.matches ? 0 : breathAt(elapsed));
       request();
     },

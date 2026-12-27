@@ -29,6 +29,9 @@
    Dann:  node tools/regel-messung.js
    Mit grösserer Schrift (die App kennt 112,5 und 125 Prozent):
           SCHRIFT=125 node tools/regel-messung.js
+   Nur ein Teil der Seiten, damit mehrere Läufe nebeneinander gehen:
+          SEITE='^App' node tools/regel-messung.js
+          SEITE='^(Baustein|Atlas)' node tools/regel-messung.js
    Braucht Playwright (npm i -D playwright oder PLAYWRIGHT=/pfad/zu/playwright).
    Meldet es nichts, endet es mit 0, sonst mit 1.
    ============================================================ */
@@ -39,7 +42,8 @@ const BASE = process.env.ATLAS_URL || 'http://127.0.0.1:4173/';
 const SCHRIFT = Number(process.env.SCHRIFT) || 100;
 const SCREENS = ['heute', 'ich', 'astrologie', 'umfeld', 'weg', 'entdecken', 'chats', 'aktivitaeten', 'ankommen', 'folgt', 'index'].map(s => ['App · ' + s, 'components/app/' + s + '.html']);
 const BAUSTEINE = ['resonanzrad', 'umfeld', 'beziehungsraum', 'weg', 'zeichen', 'fliesstext'].map(k => ['Baustein · ' + k, 'components/' + k + '/index.html']);
-const SEITEN = [...SCREENS, ...BAUSTEINE, ['Atlas', 'index.html']];
+const SEITE = new RegExp(process.env.SEITE || '.');
+const SEITEN = [...SCREENS, ...BAUSTEINE, ['Atlas', 'index.html']].filter(([titel]) => SEITE.test(titel));
 const BREITEN = [[320, 640], [360, 780], [390, 844], [834, 1112], [1024, 768], [1280, 800], [1440, 900]];
 
 /* Läuft in der Seite. */

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#F0ECE3">
+<meta name="theme-color" content="#F5E7CD">
 <title>ELANUM · Entdecken</title>
 <link rel="icon" href="../../assets/ELANUM-Master-Spektrum-Harmonic.svg" type="image/svg+xml">
 <script src="../../assets/boot.js" data-base="../../"></script>
@@ -28,35 +28,61 @@
 
 <main class="app-main" id="main" tabindex="-1">
   <header class="app-pagehead">
-    <p class="app-kicker">Heute für dich</p>
-    <h1 class="app-title">Drei Menschen für heute.</h1>
-    <p class="app-lead">Eine kurze Auswahl, erklärt statt bewertet. Morgen kommen neue.</p>
+    <h1 class="app-title"><em class="wort">Entdecken</em>.</h1>
+    <p class="app-lead">Menschen, deren Art zu dir passt.</p>
   </header>
 
-  <div class="discover">
-    <ol class="app-steps discover__steps" aria-label="Deine Auswahl für heute" data-discover-steps></ol>
-    <div data-discover-profile></div>
-  </div>
+  <!-- Ein Mensch je Ansicht, drei Stationen je Mensch: Ihr zwei, In Noahs Worten, Noahs Leben.
+       Der Kopf mit den Pfeilen und die Handlungen bleiben stehen, nur der Inhalt wechselt: So bleibt der Fokus, wo er ist. -->
+  <article class="mensch" aria-labelledby="menschName" data-mensch>
+    <div class="mensch__kopf">
+      <span class="striche" aria-hidden="true" data-striche><i></i><i></i><i></i></span>
+      <button class="app-icon-button glow-edge" type="button" data-menue aria-haspopup="dialog" aria-label="Blockieren und Melden"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12h.01M12 12h.01M18.5 12h.01" stroke-width="3.2"/></svg></button>
+      <div class="mensch__blaettern">
+        <button class="app-icon-button glow-edge" type="button" data-blatt="-1" aria-label="Vorige Ansicht"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" data-icon="zurueck"></svg></button>
+        <p class="mensch__station" role="status" data-station></p>
+        <button class="app-icon-button glow-edge" type="button" data-blatt="1" aria-label="Nächste Ansicht"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" data-icon="weiter"></svg></button>
+      </div>
+    </div>
+    <div class="mensch__inhalt" data-inhalt></div>
+  </article>
 
-  <div class="app-actions" data-discover-actions>
-    <button class="button button--secondary glow-edge" type="button" data-skip>Überspringen</button>
-    <button class="button" type="button" data-resonate>Resonanz zeigen</button>
+  <!-- Statt eines Menschen: der Moment nach «Kennenlernen», die Themen und das Ende der Liste. -->
+  <section class="zwischen" aria-labelledby="zwischenTitel" data-zwischen hidden></section>
+
+  <div class="app-actions mensch__handlungen">
+    <button class="button button--secondary button--icon glow-edge" type="button" data-bei="mensch" data-zurueckholen hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+    <button class="button button--secondary glow-edge" type="button" data-bei="mensch" data-weiter>Weiter</button>
+    <button class="button" type="button" data-bei="mensch" data-kennenlernen>Kennenlernen</button>
+    <button class="button" type="button" data-bei="moment" data-weitere hidden>Weitere Menschen ansehen</button>
+    <button class="button button--secondary glow-edge" type="button" data-bei="match" data-weitere hidden>Schliessen</button>
+    <a class="button" href="chats.html" data-bei="match" data-schreiben hidden></a>
+    <button class="button button--secondary glow-edge" type="button" data-bei="themen" data-weitere hidden>Später</button>
+    <a class="button" href="ich.html" data-bei="themen" hidden>Lebensrichtung ausfüllen</a>
+    <button class="button" type="button" data-bei="ende" data-neu hidden>Jetzt erneut ansehen</button>
   </div>
+  <p class="visually-hidden" role="status" data-ansage></p>
 </main>
 
-<dialog data-sheet id="resonateSheet" aria-labelledby="resonateTitle">
+<dialog data-sheet id="menueSheet" aria-labelledby="menueTitel">
   <span class="app-sheet__grip" aria-hidden="true"></span>
-  <div class="app-sheet__head"><h2 class="t-heading" id="resonateTitle">Resonanz zeigen</h2><button class="app-icon-button glow-edge" type="button" data-close aria-label="Schliessen"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" data-icon="schliessen"></svg></button></div>
-  <form class="app-sheet__body" method="dialog" data-resonate-form>
-    <div class="resonate-on" data-resonate-on></div>
-    <div class="app-field">
-      <label for="resonateText">Ein Satz dazu, wenn du magst</label>
-      <span class="field field--area glow-edge"><textarea id="resonateText" rows="3" placeholder="Was hat dich angesprochen?"></textarea></span>
-      <p class="app-field__hint">Ein persönlicher Satz macht den Anfang leichter. Er ist freiwillig.</p>
+  <div class="app-sheet__head"><h2 class="t-heading" id="menueTitel">Blockieren und Melden</h2><button class="app-icon-button glow-edge" type="button" data-close aria-label="Schliessen"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" data-icon="schliessen"></svg></button></div>
+  <div class="app-sheet__body app-list">
+    <button class="app-row app-row--compact app-row--schlicht" type="button" data-blockieren><span class="app-row__title">Blockieren</span></button>
+    <button class="app-row app-row--compact app-row--schlicht" type="button" data-close><span class="app-row__title">Melden</span></button>
+  </div>
+</dialog>
+
+<dialog data-sheet id="tiefeSheet" aria-labelledby="tiefeTitel">
+  <span class="app-sheet__grip" aria-hidden="true"></span>
+  <div class="app-sheet__head"><h2 class="t-heading" id="tiefeTitel" tabindex="-1" data-tiefe-titel></h2><button class="app-icon-button glow-edge" type="button" data-close aria-label="Schliessen"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" data-icon="schliessen"></svg></button></div>
+  <div class="app-sheet__body">
+    <div class="tiefe" data-tiefe></div>
+    <div class="tiefe__handlungen">
+      <button class="button button--secondary glow-edge" type="button" data-weiter>Weiter</button>
+      <button class="button" type="button" data-kennenlernen>Kennenlernen</button>
     </div>
-    <button class="button" type="submit" value="send" data-commit data-busy="Wird gesendet" data-done="Gesendet">Senden</button>
-  </form>
-  <div class="app-sheet__body" data-resonate-moment hidden aria-live="polite"></div>
+  </div>
 </dialog>
 
 <script src="../beziehungsraum/beziehungsraum.js"></script>

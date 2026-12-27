@@ -1,5 +1,5 @@
 /* ============================================================
-   ELANUM Button 5.4 · Antwort am Ort der Handlung
+   ELANUM Button 6.0 · Antwort am Ort der Handlung
    Wer etwas speichert oder sendet, sieht drei Zustände am selben
    Knopf: Ruhe, läuft, bestätigt. Darstellung in base.css.
 
@@ -18,6 +18,8 @@
 
    «läuft» trägt aria-busy. Beide Zustände werden angesagt (role=status).
    Solange der Knopf nicht in Ruhe ist, löst ein Klick nichts aus.
+   Jeder Knopf (.button) sinkt beim Antippen in den Sand und kommt
+   wieder hoch, dafür braucht es keinen Aufruf.
    ============================================================ */
 (function () {
   'use strict';
@@ -96,6 +98,26 @@
     button._elanumCommit = lauf;
     return lauf;
   }
+
+  /* Der Knopf sinkt in den Sand: Jedes Antippen spielt die Bewegung einmal ganz (base.css, .is-sinking),
+     auch ein kurzer Tipp und die Tastatur. Der Klick selbst wirkt sofort, die Bewegung hält nichts auf. */
+  function sinke(button) {
+    if (!button || button.disabled || button.getAttribute('aria-disabled') === 'true') return;
+    button.classList.remove('is-sinking');
+    void button.offsetWidth;                         /* neu beginnen, wenn jemand zweimal tippt */
+    button.classList.add('is-sinking');
+    /* Ist die Bewegung aus, läuft nichts: Die Klasse geht sofort wieder weg, sonst spielte sie später von selbst. */
+    if (getComputedStyle(button).animationName !== 'knopf-sinkt') button.classList.remove('is-sinking');
+  }
+  function knopf(e) { return e.target.closest && e.target.closest('.button'); }
+  document.addEventListener('pointerdown', function (e) { if (e.button === 0) sinke(knopf(e)); });
+  document.addEventListener('click', function (e) { if (e.detail === 0) sinke(knopf(e)); });
+  /* animationcancel kommt, wenn der Knopf mitten in der Bewegung verschwindet, etwa mit seinem Blatt. */
+  ['animationend', 'animationcancel'].forEach(function (art) {
+    document.addEventListener(art, function (e) {
+      if (e.animationName === 'knopf-sinkt' && !e.pseudoElement) e.target.classList.remove('is-sinking');
+    });
+  });
 
   /* Solange ein Knopf läuft oder bestätigt zeigt, löst ein Klick nichts aus. */
   document.addEventListener('click', function (e) {

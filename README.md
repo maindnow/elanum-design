@@ -1,10 +1,10 @@
-# ELANUM Gestaltungsatlas 5.4
+# ELANUM Gestaltungsatlas 6.0
 
 ![Gestaltungsatlas: Einstieg mit dem ELANUM-Zeichen im Goldenen Schnitt](docs/screenshots/atlas-desktop.png)
 
 <table>
   <tr>
-    <td width="66%"><img src="docs/screenshots/atlas-resonanzrad.png" alt="Resonanzrad: ausgefüllte Elemente in der Farbe ihres Bereichs, offene grau mit Plus"></td>
+    <td width="66%"><img src="docs/screenshots/atlas-resonanzrad.png" alt="Resonanzrad: ausgefüllte Elemente in der Farbe ihres Bereichs, offene als Sand mit punktierter Linie"></td>
     <td width="34%"><img src="docs/screenshots/atlas-mobil.png" alt="Gestaltungsatlas auf dem Telefon"></td>
   </tr>
   <tr>
@@ -15,9 +15,9 @@
 
 <table>
   <tr>
-    <td width="66%"><img src="docs/screenshots/app-desktop.png" alt="App am Desktop: Seitenleiste nach Kosmen, Heute in weichem Licht mit Tagesbogen"></td>
+    <td width="66%"><img src="docs/screenshots/app-desktop.png" alt="App am Desktop: Seitenleiste nach Kosmen, Heute mit Tagesbogen auf warmem Sand"></td>
     <td width="17%"><img src="docs/screenshots/app-telefon.png" alt="App auf dem Telefon: Heute mit Tagesbogen und Leiste unten"></td>
-    <td width="17%"><img src="docs/screenshots/app-entdecken-telefon.png" alt="App auf dem Telefon: Entdecken im Datingkosmos, drei Menschen für heute"></td>
+    <td width="17%"><img src="docs/screenshots/app-entdecken-telefon.png" alt="App auf dem Telefon: Entdecken im Datingkosmos, ein Mensch je Ansicht"></td>
   </tr>
   <tr>
     <td>App am Desktop</td>
@@ -37,18 +37,18 @@
   </tr>
 </table>
 
-Der interaktive ELANUM-Gestaltungsatlas im Stil **Soft 3D Relief**, mit den Bausteinen Resonanzrad, Umfeld, Beziehungsraum, Weg und Tageslinie, dem Zeichen in Bewegung, dem App-Rahmen und dem Fliesstext. Im Zentrum steht das Resonanzrad mit seinen neun Elementen. Seit 4.10 zeigt der Atlas, wie die App aussieht: mobile zuerst, in jeder Breite.
+Der interaktive ELANUM-Gestaltungsatlas auf **warmem Sand**, mit den Bausteinen Resonanzrad, Umfeld, Beziehungsraum, Weg und Tageslinie, dem Zeichen in Bewegung, dem App-Rahmen und dem Fliesstext. Im Zentrum steht das Resonanzrad mit seinen neun Elementen. Seit 4.10 zeigt der Atlas, wie die App aussieht: mobile zuerst, in jeder Breite.
 
-[Atlas öffnen](index.html) · [App-Screens](components/app/) · [Gestaltungsnotizen](DESIGN-NOTES.md) · [Bausteine](components/) · [Übergabe](UEBERGABE.md)
+[Atlas öffnen](index.html) · [App-Screens](components/app/) · [Marke](MARKE.md) · [Gestaltungsnotizen](DESIGN-NOTES.md) · [Bausteine](components/) · [Übergabe](UEBERGABE.md)
 
 **Benennung:** Im Zentrum steht das Resonanzrad mit neun Elementen. ELANUM hat drei Kosmen: den **Resonanzkosmos** als Einstieg, daneben den **Datingkosmos** und den **Erlebniskosmos**. Verbindlich ist das [Glossar](GLOSSAR.md).
 
 ## Was der Atlas zeigt
 
 - **Zeichen:** das ELANUM-Zeichen, vollständig aus Kreisbögen konstruiert, alle Radien im Goldenen Schnitt. Spektrum, Ink, Invers, Papierrelief und Blueprint. Seine Form bewegt sich nie, nur Licht und Farbe bewegen sich darin: einmal im Zeichenaufbau oder dauernd im Lichtlauf, gross wie klein.
-- **Typografie:** fünf Stufen. Albert Sans trägt die Bedienung, Yrsa ist die Stimme und erscheint nur gross. Kein Kursiv, nichts unter 15 px.
-- **Farbe:** neutrale Flächen, drei ausgeglichene Bereichsfarben des Resonanzrads (Violett, Koralle, Petrol) mit Tief, Fläche für ausgefüllte Elemente und Hauch; offene Elemente grau mit Plus, das Markenspektrum nur für Zeichen und Verbindung, kräftige Statusfarben mit Zeichen und Balken.
-- **Material:** warme Reliefoberfläche, Licht von links oben, angehobene Bedienung, vertiefte Eingaben.
+- **Typografie:** fünf Stufen, eine Familie. Albert Sans steht in Titeln gross und leicht, in der Bedienung klein und ruhig. Genau ein Wort je Überschrift trägt die Logofarbe. Kein Kursiv, nichts unter 15 px.
+- **Farbe:** warmer Sand als Grund, drei Bereichsfarben des Resonanzrads (Violett, Koralle, Petrol) in vier Tönen, vier Töne für die Verbindung im Umfeld, violetter Sand für die Auswahl, das Markenspektrum für Zeichen und Verbindung, Statusfarben mit Zeichen und Text.
+- **Material:** Flächen wachsen mit einem weichen Hang aus dem Sand, das Licht kommt von links oben. Fünf Höhen, der Knopf ist die höchste. Eingaben und Umschalter liegen vertieft. Sandwellen gehen von einem Kreis aus und liegen still.
 - **Bausteine:** Resonanzrad, Umfeld, Beziehungsraum, Weg und Tageslinie, Zeichen in Bewegung, App-Rahmen, Fliesstext, je als eigene Seite unter `components/` und im Atlas eingebunden.
 - **In der App:** neun Screens als echte, responsive Seiten (Heute, Ich, Astrologie, Umfeld, Weg, Entdecken, Chats, Aktivitäten, Ankommen). Im Atlas in Telefon- und Desktop-Rahmen nebeneinander oder in freier Breite von 320 bis 1440 px. Dazu die Navigation in drei Formen, acht Regeln für mobile zuerst, was von vergleichbaren Plattformen übernommen wurde und was sich gegenüber der heutigen App ändert.
 - **Fliesstext:** ein Text, der zu dir spricht und bei jeder Kernaussage zeigt, woher sie kommt. Die Aussage ist leise unterstrichen, am Satzende steht für jedes Element eine runde Quelle mit seinem Icon, Antippen öffnet die Quellenkarte „Woher kommt diese Aussage?“. Als Stimme für dein erstes Muster, leise in den Karten der App.
@@ -75,7 +75,7 @@ Kein Paketmanager, Build oder Backend erforderlich. Schriften und SVG-Assets lie
 | Datei | Aufgabe |
 | --- | --- |
 | [index.html](index.html) | Atlas mit allen Kapiteln |
-| [tokens.css](tokens.css) | Eine Quelle für Farben, Schrift, Raum, Relief und Bewegung |
+| [tokens.css](tokens.css) | Eine Quelle für Farben, Schrift, Raum, Höhen und Bewegung |
 | [tokens.json](tokens.json) | Dieselben Werte als Liste für Werkzeuge und Agenten, erzeugt mit `node tools/tokens-json.js` |
 | [base.css](base.css) | Gemeinsame Bausteine: Schriftstufen, Buttons, Status, Element-Chip, Stationslinie, Seitenrahmen |
 | [style.css](style.css) | Layout des Atlas |
@@ -84,18 +84,20 @@ Kein Paketmanager, Build oder Backend erforderlich. Schriften und SVG-Assets lie
 | [components/app/](components/app/) | App-Rahmen (`app.css`, `app.js`), die Screens als Beispielseiten (`heute.html` …, `screens.css`, `screens.js`) und die Gerätevorschau (`vorschau.css`, `vorschau.js`) |
 | [assets/boot.js](assets/boot.js) | Versteck-Guard, Schriften unter `file://`, GSAP nach dem ersten Paint |
 | [assets/motion.js](assets/motion.js) | Alle Bewegung, deklarativ über `data-anim` |
-| [assets/button.js](assets/button.js) | Antwort am Ort der Handlung: der Button mit den Zuständen «läuft» und «bestätigt» |
+| [assets/button.js](assets/button.js) | Der Knopf sinkt beim Antippen in den Sand, dazu die Zustände «läuft» und «bestätigt» |
 | [assets/segmented.js](assets/segmented.js) | Wischbare Segmentleiste (`.segmented--wischbar`): aktiver Reiter im Blick, weicher Rand, wo es weitergeht |
+| [assets/sand/](assets/sand/) | Vier Bilder: Körnung, Sandwellen, Sandspur am Knopf und die Decke beim Einsinken |
 | [assets/vendor/gsap/](assets/vendor/gsap/) | GSAP 3.15 lokal, mit Lizenzhinweis |
 | [tools/embed-fonts.py](tools/embed-fonts.py) | Erzeugt `assets/fonts/fonts-embedded.css` neu |
 | [tools/build_logo_circles.py](tools/build_logo_circles.py) | Erzeugt das ELANUM-Zeichen im Goldenen Schnitt (Ink, Spektrum, Blueprint) und die Konstruktion für den Zeichenaufbau in `components/zeichen/zeichen.js`, prüft Knicke; mit `--masks` die Relief-Maske. Nur Python-Standardbibliothek |
 | [tools/serve.py](tools/serve.py) | Lokaler Server auf Port 4173 ohne Browser-Cache. Nur Python-Standardbibliothek |
 | [tools/token-check.js](tools/token-check.js) | Meldet jeden Wert im CSS, der nicht aus `tokens.css` kommt: Farben, Schatten, Radien, Kurven, Dauern, Schrift in px, Ebenen, Fokusring |
 | [tools/tokens-json.js](tools/tokens-json.js) | Erzeugt `tokens.json` aus `tokens.css`: jedes Token mit Name, Wert, Gruppe und Notiz, für Werkzeuge und Agenten |
-| [tools/regel-messung.js](tools/regel-messung.js) | Misst im Browser fünf Regeln auf jeder Seite in sechs Breiten: Bedienziel 44 px, Berührung, einsames Wort, Titel ohne Ausgleich, Überlauf. Mit `SCHRIFT=125` bei grösserer Schrift (Server auf Port 4173, braucht Playwright) |
+| [tools/regel-messung.js](tools/regel-messung.js) | Misst im Browser sechs Regeln auf jeder Seite in sieben Breiten, zum Beispiel Bedienziel 44 px, Berührung, einsames Wort und Überlauf. Mit `SCHRIFT=125` bei grösserer Schrift, mit `SEITE='^App'` nur ein Teil der Seiten (Server auf Port 4173, braucht Playwright) |
 | [tools/screenshots.js](tools/screenshots.js) | Erzeugt die Screenshots in `docs/screenshots/` neu, auch die der App (Server auf Port 4173, braucht Playwright) |
 | [assets/glossar.js](assets/glossar.js) | Glossar: die eine Quelle aller Begriffe |
 | [GLOSSAR.md](GLOSSAR.md) | Glossar als Datei, erzeugt mit `node tools/glossar-md.js` |
+| [MARKE.md](MARKE.md) | Regelwerk der Marke aus dem Brandbook: Idee, Zeichen, Rad, Sand, Farbe, Schrift, Bewegung, Sprache |
 | [DESIGN-NOTES.md](DESIGN-NOTES.md) | Gestaltungs- und Konstruktionsentscheidungen |
 | [package.json](package.json) | Paket `@elanum/design` für die App: Version, ausgelieferte Dateien, Einstiege |
 
@@ -103,7 +105,7 @@ Die Stylesheets laden in der Reihenfolge `tokens.css`, `base.css`, Element-Style
 
 ## In der App verwenden
 
-Dieses Repository ist die einzige Designquelle der App ELANUM. Die App installiert es als Paket `@elanum/design` direkt von GitHub, fixiert auf einen Tag. Die Paketversion ist die Atlas-Version: Atlas 5.0 ist `5.0.0`, der Tag dazu `v5.0.0`.
+Dieses Repository ist die einzige Designquelle der App ELANUM. Die App installiert es als Paket `@elanum/design` direkt von GitHub, fixiert auf einen Tag. Die Paketversion ist die Atlas-Version: Atlas 6.0 ist `6.0.0`, der Tag dazu `v6.0.0`.
 
 ### Installation
 
@@ -111,7 +113,7 @@ In der `package.json` der App:
 
 ```json
 "dependencies": {
-  "@elanum/design": "github:maindnow/elanum-design#v5.4.0"
+  "@elanum/design": "github:maindnow/elanum-design#v6.0.0"
 }
 ```
 
@@ -125,11 +127,13 @@ Ausgeliefert wird nur, was die App braucht (`files` in [package.json](package.js
 | `tokens.json` | Die Werte aus `tokens.css` als Liste: Name, Wert, Gruppe, Notiz |
 | `components/<name>/<name>.css` und `.js` | Resonanzrad, Umfeld, Beziehungsraum, Zeichen, App-Rahmen (`components/app/app.css`, `app.js`), Fliesstext |
 | `assets/ELANUM-*-Harmonic.svg` | ELANUM-Zeichen: Spektrum, Ink, Blueprint |
-| `assets/fonts/` | Albert Sans und Yrsa mit OFL-Lizenzen, dazu die eingebetteten Schriften für `file://` |
+| `assets/fonts/` | Albert Sans mit OFL-Lizenz, dazu die eingebetteten Schriften für `file://`. Yrsa bleibt bis 7.0, weil die App sie noch nennt |
+| `assets/sand/` | Körnung, Sandwellen und Sand am Knopf. `base.css` und die Bausteine laden sie relativ, der Ordner muss mitkommen |
 | `assets/boot.js`, `assets/motion.js`, `assets/vendor/gsap/` | Bewegung, GSAP mit Lizenzhinweis |
-| `assets/button.js` | Button mit den Zuständen «läuft» und «bestätigt» |
+| `assets/button.js` | Der Knopf sinkt ein, dazu die Zustände «läuft» und «bestätigt» |
 | `assets/segmented.js` | Reiter mit mehr als vier Zielen: hält in `.segmented--wischbar` den aktiven Reiter im Blick |
 | `assets/glossar.js`, `GLOSSAR.md` | Glossar |
+| `MARKE.md` | Regelwerk der Marke |
 
 Atlas (`index.html`, `style.css`, `app.js`), die Demoseiten der Bausteine (`index.html`, `page.css`, `page.js`, `weg.css`), die App-Screens mit ihren Daten (`components/app/*.html`, `screens.css`, `screens.js`, `vorschau.*`), frühere Fassungen des Zeichens, `docs/` und `tools/` bleiben im Repository, aber ausserhalb des Pakets.
 
@@ -171,6 +175,7 @@ Die Dateien verweisen relativ aufeinander: `tokens.css` lädt die Schriften aus 
   …
   <script src="/elanum/components/beziehungsraum/beziehungsraum.js"></script>
   <script src="/elanum/components/resonanzrad/resonanzrad.js"></script>
+  <script src="/elanum/components/umfeld/mischung.js"></script>
   <script src="/elanum/components/umfeld/umfeld.js"></script>
   <script src="/elanum/components/zeichen/zeichen.js"></script>
   <script src="/elanum/components/app/app.js"></script>
@@ -182,14 +187,14 @@ Die Dateien verweisen relativ aufeinander: `tokens.css` lädt die Schriften aus 
 1. `boot.js` synchron im `<head>`, vor allen Stylesheets. Es setzt den Versteck-Guard und lädt GSAP und `motion.js` nach dem ersten Paint selbst.
 2. `tokens.css`: alle Werte und die Schriften.
 3. `base.css`: setzt `tokens.css` voraus.
-4. Stylesheets der Bausteine, nur die gebrauchten. `umfeld.css` braucht `beziehungsraum.css` (Relief der Kreise). `app.css` ist der Rahmen jeder Seite der App.
+4. Stylesheets der Bausteine, nur die gebrauchten. `umfeld.css` braucht `beziehungsraum.css` (Hang der Kreise). `app.css` ist der Rahmen jeder Seite der App.
 5. Eigene Stylesheets der App zuletzt.
 
 Die Skripte der Bausteine stehen am Ende von `<body>`, die App montiert die Bausteine gleich beim Laden. `motion.js` liest das Markup einmal nach `document.fonts.ready`; was später erscheint, steht ohne Auftritt da, aber nie versteckt.
 
 ### Seitenwechsel
 
-Den Übergang zwischen zwei Seiten liefert `components/app/app.css`: Navigation und Kopf bleiben stehen, der alte Inhalt blendet in 180 ms aus, der neue in 360 ms ein, der aktive Ort der Navigation gleitet zum neuen Ziel. Die App setzt keine eigenen `::view-transition`-Regeln daneben.
+Den Übergang zwischen zwei Seiten liefert `components/app/app.css`: Navigation und Kopf bleiben stehen, der alte Inhalt blendet in 200 ms aus, der neue in 360 ms ein, der aktive Ort der Navigation gleitet zum neuen Ziel. Die App setzt keine eigenen `::view-transition`-Regeln daneben.
 
 `base.css` rollt Sprünge innerhalb einer Seite weich (`scroll-behavior: smooth`). Wechselt die App die Seite ohne neues Dokument, setzt sie für die Dauer des Wechsels das Attribut `data-seitenwechsel` auf `<html>` und entfernt es danach wieder. So steht die neue Seite sofort oben und fährt nicht von der alten Stelle herauf. In SvelteKit steht das in `onNavigate`:
 
@@ -204,9 +209,9 @@ Jeder Baustein ist ein klassisches Skript und legt ein Objekt auf `window`. Mit 
 
 **Resonanzrad** · `components/resonanzrad/` · `window.ElanumResonanzrad`
 
-- `mount(root, { heading, select })` baut das Rad in `root` und gibt `{ select(i), open(), close(), parts }` zurück. `heading` ist `'h2'` (Standard) oder `'h3'` und gilt für den Titel der Liste. Beim Start ist nichts gewählt; `select` (id oder Zahl) wählt ein Element vor. `select(i)` wählt nur, `open()` öffnet das Blatt zum gewählten Element. Das Rad steht, das Detail öffnet sich als `dialog` (Telefon von unten, ab 600 px in der Mitte).
+- `mount(root, { heading, select, next })` baut das Rad in `root` und gibt `{ select(i), open(), close(), parts }` zurück. `heading` ist `'h2'` (Standard) oder `'h3'` und gilt für den Titel der Liste. Beim Start ist nichts gewählt; `select` (id oder Zahl) wählt ein Element vor. `next` (id) nennt das Element, das als Nächstes kommt: Ohne Auswahl steht es unter dem Rad als «Nächster Schritt» mit Knopf. `select(i)` wählt nur, `open()` öffnet das Blatt zum gewählten Element. Das Rad steht, das Detail öffnet sich als `dialog` (Telefon von unten, ab 600 px in der Mitte).
 - Am Telefon richtet sich das Rad nach der Höhe des Fensters. Eine Seite mit längerem Kopf setzt `--rad-rest` an der Hülle des Rads (Vorgabe 24,75 rem): die Höhe von allem, was neben dem Rad ins Bild muss.
-- `mini(root, { done, focus, label })` zeichnet ein kleines Rad für Karten (ohne Schrift, ohne Bedienung) und gibt `{ done, total }` zurück. `done` ist die Liste der ausgefüllten Element-ids, `focus` das Element, das als Nächstes wartet: sein Stück hebt sich ab und glüht.
+- `mini(root, { done, focus, label })` zeichnet ein kleines Rad für Karten (ohne Schrift, ohne Bedienung) und gibt `{ done, total }` zurück. `done` ist die Liste der ausgefüllten Element-ids, `focus` das Element, das als Nächstes wartet: sein Stück hebt sich leicht ab.
 - `groups`, `items`, `icons`, `iconSvg(id)`: Bereiche, Elemente und ihre Icons.
 
 ```html
@@ -218,11 +223,15 @@ Jeder Baustein ist ein klassisches Skript und legt ein Objekt auf `window`. Mit 
 </script>
 ```
 
-**Umfeld** · `components/umfeld/`, dazu `beziehungsraum.css` · `window.ElanumUmfeld`
+**Umfeld** · `components/umfeld/`, dazu `beziehungsraum.css` · `window.ElanumUmfeld`, `window.ElanumMischung`
 
-- `mount(root, { link, heading, people, kinds })` zeichnet Ich und die Menschen darum und gibt `{ select(i), parts }` zurück. `link` führt zum Beziehungsraum, ergänzt um `?person=…&proximity=…&resonance=…`. `people` ist ein Array `{ name, kind, proximity, resonance, note }` (0 bis 100, Vorgabe: die Beispielmenschen), `kinds` die Reihenfolge der Arten als Array von Strings (Vorgabe `['Partner','Familie','Freunde','Arbeit']`). Arten, die nur in `people` vorkommen, hängen hinten an (Reihenfolge des ersten Auftretens), Arten ohne Menschen bekommen weder Platz noch Pille. Gibt es weniger als zwei Arten (oder fehlt `kind` überall), entfallen Bögen, Wörter und Filter, und die Menschen stehen gleichmässig verteilt. Wer bei mehreren Arten keine hat, steht in der Gruppe «Weitere». Null Menschen zeigen nur «Ich» ohne Panel, ein Mensch hat keine Pfeile. Namen und Notizen werden als Text gesetzt, nie als HTML.
-- Bedienung: Die Kreise im Bild sind Knöpfe (Pfeiltasten wechseln den Menschen). Aufbau: das Bild, darunter (daneben, sobald der Baustein selbst 61rem breit ist) ein Panel `.umfeld__panel` (erhöhte Karte). Oben im Panel `.umfeld__nav` mit den Pfeilen und dem Namen des gewählten Menschen (`.umfeld__current`, als Überschrift im mit `heading` gewählten Level), darunter der Lesebereich `.umfeld__reader` mit Pillen für Nähe und Resonanz, Notiz und Knopf, zentriert, zum Ziehen mit Finger oder Maus. Jede Angabe steht nur einmal. Das Bild ist senkrecht auf den Inhalt beschnitten. Eine Liste gibt es nicht. Unter 520 px Bühnenbreite (Telefon) steht über dem Bild die Filterzeile `.umfeld__filter` («Alle» und je eine Art, immer eine Zeile, waagrecht wischbar, die gewählte Pille rollt ins Bild): «Alle» zeigt die Menschen als Punkte ohne Namen mit einem Knopf `.umfeld__group` je Gruppe, eine Art zeigt ihre Menschen gross mit Namen. Pfeile und Slider laufen durch alle, der Filter folgt der Auswahl. `parts.view` ist `wide`, `all` oder `kind`. Grund: Rückmeldungen Chris vom 15.11. und 16.11.2026, Design wie die Ich-Übersicht, eine Einheit.
-- `ElanumUmfeld.people` und `ElanumUmfeld.kinds`: die Beispieldaten und die Vorgabe der Arten. Die Menschen haben je `kind` (Art), `proximity` und `resonance`. Der Winkel sagt die Art (Partnerschaft, Familie, Freundschaft, Innerer Weg, Arbeit, im Uhrzeigersinn, die erste oben), der Abstand die Nähe, die Linien die Resonanz. Ein feiner Bogen mit dem Wort der Art fasst jede Gruppe (`parts.arcs`), das Wort misst am Bildschirm mindestens 15 px. Die Art steht als erste Pille. Auf dem Telefon wird es ab etwa acht Menschen eng, dann braucht es einen Filter nach Art.
+- `mount(root, { link, heading, people, kinds, action })` zeichnet Ich und die Menschen darum und gibt `{ select(i), close(), unmount(), parts }` zurück. `link` führt zum Beziehungsraum, ergänzt um `?person=…&proximity=…&resonance=…`. `action: { label, href }` setzt den nächsten Schritt unter das Bild.
+- `people` ist ein Array `{ name, kind, role, mischung, note, proximity, resonance, openness, complete }`. `mischung` hat das Format der App (`{ rand, stark, dazu, ort, richtung, genau, nurTitel }`, beschrieben in `mischung.js`) und zeichnet den farbigen Rand. `genau: false` strichelt ihn (es fehlen noch Antworten). Ohne `mischung` steht ein grauer gestrichelter Kreis (noch keine Rechnung möglich) und im Panel die `note`. `proximity`, `resonance`, `openness` und `complete` gelten nur für den Beziehungsraum. Null Menschen zeigen nur «Ich».
+- `mischung.js` wird vor `umfeld.js` geladen. `ElanumMischung` gibt Titel, Sätze, Rand und Plätze im Feld zurück und rechnet keine Mischung aus.
+- `kinds` ist die Reihenfolge der Arten (Vorgabe Partnerschaft, Familie, Freundschaft, Innerer Weg, Arbeit). Arten, die nur in `people` vorkommen, hängen hinten an, Arten ohne Menschen bekommen keinen Platz. Namen und Notizen werden als Text gesetzt, nie als HTML.
+- Wer zusammengehört, liegt in derselben Form aus Sand. Der Umschalter darüber wechselt zwischen «Gruppen» und «Mischung». Zuerst ist niemand gewählt. Ein Tipp auf einen Menschen öffnet das Panel mit Name, Pfeilen, Art, Rolle, «Eure Mischung» und «Beziehungsraum öffnen», das Kreuz schliesst es. Ab 54rem Breite steht das Panel neben dem Bild.
+- Unter 520 px Breite steht über dem Bild der Filter `.umfeld__filter`: «Alle» zeigt die Menschen klein, eine Art zeigt ihre Menschen gross mit Namen, Partnerschaft je Mensch einen Beziehungsraum (braucht `beziehungsraum.js`). Zwei Knöpfe vergrössern das Bild bis 4-fach.
+- `parts` enthält `me`, `forms`, `people` und `view`. `ElanumUmfeld.people` und `ElanumUmfeld.kinds` sind die Beispieldaten.
 
 ```html
 <div data-umfeld data-anim="umfeld"></div>
@@ -239,19 +248,20 @@ ElanumUmfeld.mount(document.querySelector('[data-umfeld]'), {
   heading: 'h3',
   kinds: ['Familie', 'Freundschaft'],
   people: [
-    { name: 'Noa', kind: 'Familie', proximity: 80, resonance: 70, note: 'Sehr nah.' },
-    { name: 'Eli', kind: 'Freundschaft', proximity: 35, resonance: 0, note: 'Selten, ohne aktive Resonanz.' }
+    { name: 'Noa', kind: 'Familie', role: 'Schwester', proximity: 80, resonance: 70,
+      mischung: { rand: [{ ton: 'vertrautheit', teil: 4 }, { ton: 'freiraum', teil: 2 }], stark: ['vertrautheit'], dazu: ['freiraum'], ort: { x: 1, y: 0 }, genau: true } },
+    { name: 'Eli', kind: 'Freundschaft', role: 'Freund', proximity: 35, note: 'Für Eli fehlt noch das Geburtsdatum.' }
   ]
 });
 ```
 
 **Beziehungsraum** · `components/beziehungsraum/` · `window.ElanumBeziehung`
 
-- `mount(el)`, `mountAll(root)`: zeichnet jeden Rahmen mit `data-beziehung`. Startwerte aus `data-proximity`, `data-resonance`, `data-openness`, `data-dark` für dunklen Grund.
+- `mount(el)`, `unmount(el)`, `mountAll(root)`: zeichnet jeden Rahmen mit `data-beziehung`. Startwerte aus `data-proximity`, `data-resonance`, `data-openness`, `data-dark` für dunklen Grund.
 - `set(el, { proximity, resonance, openness }, immediate)`: Nähe, Resonanz und Freiraum, je 0 bis 100.
 - `setMode(el, 'spectrum' | 'ink')`, `setPaused(bool)`, `isPaused()`, `onPhase(fn)` für die Atmung, `redraw()`.
 - `words({ proximity, resonance, openness })` gibt die Stufen als Wörter zurück (`nah`, `spürbar`, `offen`), `SCALE` die Stufen mit ihren Grenzen.
-- Nähe ist der Abstand der Personenkreise, Freiraum die helle Fläche um jeden, Resonanz das Feld um beide (null bis drei Linien). Unter dem Bild stehen die drei Werte als Wort. `data-skala="aus"` lässt sie weg. Die Namen stehen unter den Personen.
+- Nähe ist der Abstand der Personenkreise, Freiraum die helle Fläche um jeden, Resonanz das Feld um beide: fünf Ringe, null bis fünf davon in Farbe. Im Kreis steht die Initiale, die Namen stehen unter den Personen. `data-skala="an"` schreibt die drei Werte als Wort darunter, `data-freiraum="aus"` lässt die helle Fläche weg, `data-offen` strichelt die Ringe.
 
 ```html
 <div class="relationship-frame" data-beziehung data-anim="beziehung" role="img" aria-label="Zwei Menschen als Kreise, um jeden sein Freiraum, um beide das Feld der Resonanz.">
@@ -305,7 +315,7 @@ Der Rahmen jeder Seite: Navigation, Kopf, Inhalt, Sheet und die Muster der Kosme
 | 600 bis 1023 px | Schiene links, Icon über dem Namen | Karten in zwei Spalten |
 | ab 1024 px | Seitenleiste, nach Kosmos gegliedert, „Kosmos wechseln“ immer sichtbar | Haupt- und Begleitspalte, Liste und Detail nebeneinander |
 
-Karten und Spalten richten sich nach dem Platz im Inhalt (Container Queries auf `.app-main`), nicht nach dem Fenster. Der aktive Ort trägt den Glührand im Atemtakt. Zwischen Seiten gleitet er weich zum neuen Ziel (View Transitions), Navigation und Kopf bleiben stehen.
+Karten und Spalten richten sich nach dem Platz im Inhalt (Container Queries auf `.app-main`), nicht nach dem Fenster. Der aktive Ort liegt in violettem Sand. Zwischen Seiten gleitet er weich zum neuen Ziel (View Transitions), Navigation und Kopf bleiben stehen.
 
 - `mount({ kosmos, current, href, base, me })` baut die Navigation in `[data-app-nav]` und das Menü, verbindet Kopf und Sheets und hört auf die Pause aus dem Atlas. `kosmos` ist `'resonanz'`, `'dating'` oder `'erleben'`, `current` die id des Ziels, `href(id)` liefert die Adresse.
 - `nav(el, opts)`: nur die Navigation.
@@ -325,15 +335,15 @@ Karten und Spalten richten sich nach dem Platz im Inhalt (Container Queries auf 
     <div class="app-head__actions">…</div>
   </header>
   <main class="app-main" id="main" tabindex="-1">
-    <header class="app-pagehead"><p class="app-kicker">Dienstag, 14. Oktober</p><h1 class="app-title">Guten Abend, Lina.</h1></header>
-    <article class="app-hero">…</article>
+    <header class="app-pagehead"><h1 class="app-title">Guten Abend, <em class="wort">Lina</em>.</h1><p class="app-lead">Dienstag, 14. Oktober</p></header>
+    <div class="becken">…</div>
     <div class="app-actions"><button class="button button--secondary">Später</button><button class="button">Weiter</button></div>
   </main>
   <script>ElanumApp.mount({ kosmos: 'resonanz', current: 'heute', href: id => '/' + id, base: '/elanum/' });</script>
 </body>
 ```
 
-Muster in `app.css`: `.app-card`, `.app-card--tint` (Karte in der Farbe ihres Bereichs), `.app-hero` (Hauptfläche in weichem Licht, ein Moment pro Screen, `data-area` für die Farbe, `.app-hero--dark` nur für den Beziehungsraum), `.app-flip` (Frage zum Umdrehen, `data-flip`), `.app-layout` und `.app-grid` (Spalten nach Platz), `.app-split` (Liste und Detail), `.app-list` mit `.app-row`, `.person` (eigener, offener Kreis), `.profile`, `.photo`, `.note`, `.prompt`, `.event`, `.bubble`, `.app-composer`, `.app-steps`, `.app-field`, `.app-check`, `.app-actions`, `.app-end`. Die Beispielseiten unter `components/app/` zeigen jedes Muster im Einsatz. Der Element-Chip (`.element-chip`, `.element-chips`) liegt seit 4.11 in `base.css`, weil ihn auch der Fliesstext braucht.
+Muster in `app.css`: `.app-card`, `.app-card--tint` (Karte in der Farbe ihres Bereichs), `.becken` (die Mulde mit dem Kreis des Screens, darunter der nächste Schritt ohne Karte), `.app-hero` (Hauptfläche, `.app-hero--dark` nur für den Beziehungsraum), `.app-flip` (Frage zum Umdrehen, `data-flip`), `.app-layout` und `.app-grid` (Spalten nach Platz), `.app-split` (Liste und Detail), `.app-list` mit `.app-row`, `.person` (eigener, offener Kreis), `.profile`, `.photo`, `.note`, `.prompt`, `.event`, `.bubble`, `.app-composer`, `.app-steps`, `.app-field`, `.app-check`, `.app-actions`, `.app-end`. Die Beispielseiten unter `components/app/` zeigen jedes Muster im Einsatz. Der Element-Chip (`.element-chip`, `.element-chips`) liegt seit 4.11 in `base.css`, weil ihn auch der Fliesstext braucht.
 
 **Fliesstext** · `components/fliesstext/` · `window.ElanumFliesstext`
 
@@ -343,7 +353,7 @@ Ein Text, der zu einem Menschen spricht und bei jeder Kernaussage zeigt, woher s
 - **Quelle:** am Satzende ein runder Knopf für jedes Element aus `data-quellen` (ids aus `ElanumResonanzrad.items`), mit dessen Icon und Bereichsfarbe. Astrologie, Numerologie und Human Design sind alle Violett, das Icon unterscheidet. Der Name erscheint bei Hover und Fokus und bleibt im Fenster. Sichtbar 0,86 em, Trefferfläche 44 px. Das letzte Wort bleibt mit den Quellen in einer Zeile.
 - **Quellenkarte:** ein `<dialog>` „Woher kommt diese Aussage?“ mit dem Satz, dem Element (bei mehreren eine Auswahl), der Herleitung und „Mehr über …“, wenn ein Ziel da ist. Telefon von unten, ab 600 px schwebend über dem unteren Rand. Liegt die Aussage hinter der Karte, rollt die Seite sie darüber. Esc, Schliessen und ein Tipp daneben schliessen, der Fokus kehrt zur Quelle zurück.
 
-Zwei Stufen: `.fliesstext` ist die Stimme (Yrsa, Stufe Titel) für den Moment, in dem ELANUM zu dir spricht, etwa dein erstes Muster. `.fliesstext--leise` ist Albert Sans in der Stufe Text, für Karten. Die Legende `.fliesstext-legende` zeigt die Quellen eines Textes als Element-Chips.
+Zwei Stufen: `.fliesstext` ist die Stimme (Stufe Titel, leicht) für den Moment, in dem ELANUM zu dir spricht, etwa dein erstes Muster. `.fliesstext--leise` ist die Stufe Text, für Karten. Die Legende `.fliesstext-legende` zeigt die Quellen eines Textes als Element-Chips.
 
 - `mount(root, { quellen, titel })` gibt `{ open(aussage, id), close() }`. `quellen` ist `{ id: { text, href, mehr } }` oder `function (id, aussage)`, `titel` ersetzt den Titel der Karte.
 - `mountAll(opts)`: montiert jedes `[data-fliesstext]` und füllt jede `[data-fliesstext-legende]`.
@@ -376,6 +386,8 @@ const resonanz = ELANUM_GLOSSAR.groups.flatMap(g => g.terms).find(t => t.term ==
 ```
 
 **Button** · `assets/button.js` · `window.ElanumButton`
+
+Das Skript lässt jeden `.button` beim Antippen in den Sand sinken, ohne die Handlung zu verzögern. Ohne Skript gibt der Knopf nur beim Drücken nach.
 
 Wer etwas speichert oder sendet, sieht drei Zustände am selben Knopf: Ruhe, läuft, bestätigt. `commit` nimmt den Knopf und die Arbeit (eine Funktion, die ein Promise liefert, oder ein Promise).
 
@@ -433,13 +445,14 @@ document.dispatchEvent(new CustomEvent('elanum:motion', { detail: { off: true } 
 ## Gestaltungsregeln
 
 - **Zeichen in Spektrum.** Als Marke steht in App, Atlas und Favicon immer `ELANUM-Master-Spektrum-Harmonic.svg`, auch klein. Es darf sich bewegen, seine Form nie: in Navigation und Kopf der App mit Lichtlauf, beim ersten Start im Zeichenaufbau. Ink nur, wo nur eine Farbe geht: Druck, Prägung, Stempel.
-- **Mobile zuerst.** Jeder Screen wird zuerst für 360 bis 390 px gebaut und auf 320, 390, 834, 1280 und 1440 px geprüft. Navigation und Hauptaktion in der Daumenzone, ein Hauptmoment in weichem Licht pro Screen, jede Geste mit Knopf, ein ruhiges Ende statt Endlosliste.
+- **Mobile zuerst.** Jeder Screen wird zuerst für 360 bis 390 px gebaut und auf 320, 390, 834, 1280 und 1440 px geprüft. Navigation und Hauptaktion in der Daumenzone, ein Hauptmoment pro Screen, wo möglich ein Kreis, jede Geste mit Knopf, ein ruhiges Ende statt Endlosliste.
 - **Zeichen aus Kreisen.** Gültig ist `-Harmonic`: jede Kontur ein Kreisbogen, alle Radien aus der Reihe R · φ^(−k/4) (Goldener Schnitt), Übergänge ohne Knick. `ELANUM-Konstruktion-Harmonic.svg` zeigt die Konstruktion. Diese Dateien und die Zeile `var K` in `components/zeichen/zeichen.js` nie von Hand bearbeiten, sondern mit `python3 tools/build_logo_circles.py` neu erzeugen; die Relief-Maske in `app.js` (`RELIEF_MASK`) kommt aus `python3 tools/build_logo_circles.py --masks`. Dateien ohne Suffix sind die unveränderten Quellen, `-Curves` ist die frühere Kurvenkorrektur, `-Geometrisch` die verworfene Alternative aus sechs Grundkreisen.
-- **Fünf Schriftstufen.** Display, Titel, Überschrift, Text, Label. Neue Texte verwenden eine dieser Stufen.
-- **Farbe hat eine Rolle.** Neutral, Bereich oder Status. Weisse Schrift nur auf Tief, Ink auf dem Hauch; auf den Elementen im Rad steht Text nur in Ink.
+- **Alles wächst aus dem Sand.** Fünf Höhen, höher als ein Knopf liegt nichts. Kein Schlagschatten, nichts schwebt. Eine Ansicht hat einen Ursprung für Sandwellen, hinter Text liegen keine.
+- **Fünf Schriftstufen.** Display, Titel, Überschrift, Text, Label. Neue Texte verwenden eine dieser Stufen. Genau ein Wort je Überschrift trägt die Logofarbe (`.wort`), erst ab 28 px.
+- **Farbe hat eine Rolle.** Neutral, Bereich, Auswahl oder Status. Eine Bereichsfarbe steht nie für einen Menschen. Weisse Schrift nur auf Tief, Ink auf dem Hauch; auf den Elementen im Rad steht Text nur in Ink.
 - **Raum statt Rahmen.** Abstand gliedert, Linien trennen nur Kapitel.
 - **Bewegung erklärt und bleibt kontrollierbar.** Jede Animation zeigt eine Beziehung, Reihenfolge oder einen Zustand. Keine Animation versteckt Inhalte dauerhaft; Pause, Tastatur und `prefers-reduced-motion` beenden alle Auftritte.
-- **Bewegung hat ein Vokabular.** Zwei Kurven (`--ease-out` für Erscheinen und Antworten, `--ease-in-out` für Ortswechsel) und fünf Dauern (`--motion-press`, `-ui`, `-enter`, `-move`, `-reveal`), dazu `--motion-stagger`. Was erscheint, verschwindet auch mit Bewegung. Je Screen atmet ein Ort, der Glührand wandert nur bei Hover und Fokus.
+- **Bewegung hat ein Vokabular.** Zwei Kurven (`--ease-out` für Erscheinen und Antworten, `--ease-in-out` für Ortswechsel) und fünf Dauern (`--motion-press`, `-ui`, `-enter`, `-move`, `-reveal`), dazu `--motion-stagger` und drei Dauern für den Sand (`--motion-sink`, `-draw`, `-raise`). Was erscheint, verschwindet auch mit Bewegung. Was sich beim Einstieg zeichnet, steht danach still.
 - **Jeder Wert hat einen Namen.** Farben, Schatten, Radien, Kurven, Dauern, Schriftgrössen (in rem), Ebenen und der Fokusring stehen als Wert nur in `tokens.css`. `node tools/token-check.js` meldet alles andere. Nach einer Änderung an `tokens.css` `node tools/tokens-json.js` ausführen.
 - **Messen, was das CSS nicht zeigt.** `node tools/regel-messung.js` prüft im Browser: Jedes Bedienelement ist auf 44 px treffbar, nichts berührt sich, kein Absatz endet mit einem einsamen Wort, jeder Titel bricht ausgeglichen um, keine Seite läuft über.
 - **Antwort am Ort der Handlung.** Speichern und Senden zeigen «läuft» und «bestätigt» am selben Knopf (`assets/button.js`).
@@ -452,6 +465,7 @@ document.dispatchEvent(new CustomEvent('elanum:motion', { detail: { off: true } 
 for f in app.js assets/*.js components/*/*.js; do node --check "$f"; done
 python3 tools/build_logo_circles.py
 node tools/glossar-md.js
+node tools/tokens-json.js
 node tools/token-check.js
 git diff --check
 ```
@@ -462,11 +476,13 @@ Zusätzlich im Browser, für den Atlas und jede Seite unter `components/`:
 - App: Navigation in allen drei Formen, Sheets mit Esc und Fokus zurück, Chat auf dem Telefon ohne Leiste, Zusage im Sheet.
 - Fliesstext: Quelle per Tipp und Tastatur, Wechsel der Quelle in der Karte, Esc und Tipp daneben mit Fokus zurück, die Aussage bleibt über der Karte sichtbar, Trefferflächen 44 px.
 - Resonanzrad: Auswahl per Tipp, Liste und Tastatur; Ausfüllstatus über Farbe und Kontur.
-- Schleifen und Antwort: je Screen höchstens zwei Dauerschleifen (Lichtlauf und ein Ort im Atemtakt), Sheet und Quellenkarte schliessen mit Übergang, Speichern und Senden zeigen «läuft» und «bestätigt».
+- Schleifen und Antwort: je Screen höchstens zwei Dauerschleifen (Lichtlauf und die Atmung im Beziehungsraum), Sheet und Quellenkarte schliessen mit Übergang, Speichern und Senden zeigen «läuft» und «bestätigt».
 - Bewegung: Einstieg mit Zeichenaufbau, festgehaltenes Resonanzrad-Kapitel, Pause, reduzierte Bewegung, Tab-Durchlauf. In der Pause steht das ruhende Zeichen.
 - Assets: keine fehlenden Dateien oder Konsolenfehler, auch unter `file://`.
 
 ## Stand und Historie
+
+6.0 legt alles auf warmen Sand (Chris Beyeler, 27.12.2026, Brandbook in allen 13 Kapiteln angenommen). Flächen wachsen mit einem weichen Hang aus dem Grund statt als Karten darüber zu liegen, in fünf Höhen mit dem Knopf als höchster. Der Knopf sinkt beim Antippen in den Sand. Die Auswahl ist violetter Sand statt Glührand. Im Resonanzrad liegt farbiger Sand, offene Elemente tragen eine punktierte Linie. Albert Sans ersetzt Yrsa in den Titeln, ein Wort je Überschrift trägt die Logofarbe. Heute, Ich und Umfeld haben denselben Aufbau: Titel, Kreis, nächster Schritt, Navigation. Neue Hauptversion, weil `--glow-rose`, `--glow-now` und `--glow-dot` entfallen und sich das Aussehen jedes Bausteins ändert. Neu sind `assets/sand/` und [MARKE.md](MARKE.md). Einzelheiten in `DESIGN-NOTES.md`, „Warmer Sand (6.0)“.
 
 5.4 nimmt sieben Lücken der App als Tokens ins Paket (Chris Beyeler 04.12.2026): `--gemeinsam` für «gemeinsam» in Paar-Ansichten, die Werte des Hauptknopfs unter eigenem Namen (`--button-fill`, `--button-fill-hover`, `--button-shadow`, `--button-shadow-pressed`), die Mulde der Segmentleiste und der Reiter (`--segmented-inset`, `--radius-segmented`), die Kennzahl (`--type-metric`), Monospace (`--mono-font`) und die Farbe der Etiketten (`--label-color`). Dazu zwei Muster in `base.css`, entschieden von Chris am 04.12.2026: Reiter mit mehr als vier Zielen als wischbare Segmentleiste (`.segmented--wischbar`, `assets/segmented.js`) und die Kennzahl-Kachel (`.kennzahl`, `.kennzahlen`) nur für Portal und Verwaltung. Im Atlas im Kapitel Bedienung. Einzelheiten und die Namen der App in `DESIGN-NOTES.md`, „Lücken der App als Tokens (5.4)“.
 
@@ -486,4 +502,4 @@ Zusätzlich im Browser, für den Atlas und jede Seite unter `components/`:
 
 ## Schriften und Nutzungsrechte
 
-Yrsa und Albert Sans sind lokal eingebunden. Ihre OFL-Lizenzen liegen unter [assets/fonts/](assets/fonts/). Diese Font-Lizenzen erteilen keine allgemeine Nutzungsfreigabe für ELANUM-Markenassets. GSAP steht unter der GreenSock Standard License, siehe [assets/vendor/gsap/](assets/vendor/gsap/).
+Albert Sans ist lokal eingebunden, Yrsa bleibt bis 7.0 für die App im Paket. Ihre OFL-Lizenzen liegen unter [assets/fonts/](assets/fonts/). Diese Font-Lizenzen erteilen keine allgemeine Nutzungsfreigabe für ELANUM-Markenassets. GSAP steht unter der GreenSock Standard License, siehe [assets/vendor/gsap/](assets/vendor/gsap/).

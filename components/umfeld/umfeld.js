@@ -1,90 +1,100 @@
 /* ============================================================
    ELANUM Umfeld
-   "Ich" in der Mitte, Menschen als eigene, geschlossene Kreise darum.
-   Abstand zeigt Nähe. Null bis drei Linien im Verlauf um die Person zeigen
-   die Resonanz (wie im Beziehungsraum), keine Linie führt zur Mitte. Ohne
-   aktive Resonanz bleibt nur der Abstand. Der Freiraum fehlt, das Umfeld
-   kennt den Wert nicht.
-   Der Winkel sagt die Art (opts.kinds, Vorgabe Partnerschaft, Familie, Freundschaft, Innerer Weg, Arbeit: die fünf Arten der App, im Uhrzeigersinn,
-   die erste oben). Wer zusammengehört, steht beieinander. Ein feiner Bogen mit dem Wort
-   der Art fasst jede Gruppe, wie die Bereiche des Resonanzrads. Das Wort misst am
-   Bildschirm mindestens 15 px, das Bild baut sich bei Breitenwechsel neu auf.
-   Aufbau: das Bild, darunter oder daneben ein einziges Panel (erhöhte Karte).
-   Oben im Panel stehen die Pfeile mit dem Namen des gewählten Menschen (als
-   Überschrift), direkt darunter im Lesebereich die Pillen für Nähe und
-   Resonanz (die Art steht als erste Pille), die Notiz und der Knopf, alles zentriert. Jede Angabe steht nur
-   einmal. Die Kreise im Bild sind Knöpfe, der Lesebereich lässt sich ziehen
-   (Finger oder Maus), Kreis, Name und Lesebereich bleiben im Gleichschritt.
-   Eine Liste gibt es nicht. Für Vorleser trägt das Panel die Rolle Karussell,
-   und eine Live-Zeile sagt «Du & Name, Art, Nähe, Resonanz» an.
-   Das Bild ist auf seinen Inhalt beschnitten (Rand 16 Einheiten),
-   damit das Panel früh im Sichtfeld steht.
+   «Ich» in der Mitte, die Menschen darum. Wer zusammengehört, steht beieinander: Je Art der
+   Verbindung liegt eine runde Form im Sand, das Wort steht an der Form. So zeigt es die App seit
+   dem 21.11.2026 (Wolke). Der Abstand sagt nichts über die Nähe, die Linien führen nirgends hin.
 
-   Mobile-first: Unter 520 px Bühnenbreite gilt das Hochformat. Neun Menschen waren dort bei 390 px zu eng
-   (gemessen), darum steht über dem Bild eine Filterzeile: «Alle» ist die Übersicht, die Menschen
-   stehen als kleine Punkte ohne Namen in ihren Gruppen (je Gruppe ein transparenter Knopf, Tipp wählt
-   die Art). Eine Art zeigt nur ihre Menschen, gross und mit Namen, gleichmässig rund um «Ich», ohne
-   Bögen. Der Filter folgt der Auswahl: Pfeile und Slider laufen durch alle Menschen, und wechselt man
-   in eine andere Art, springt der Filter mit. Ab 520 px (wide) gibt es keinen Filter, das Bild zeigt
-   alle mit Namen. Wird das Element breiter oder schmaler, baut sich das Bild neu auf, die Auswahl bleibt.
+   Der farbige Rand um einen Menschen zeigt eure Mischung aus vier Tönen: Vertrautheit, Freiraum, Anregung und
+   Ergänzung (mischung.js). Kein Ton ist besser als ein anderer. Gestrichelt heisst: Es fehlen noch Antworten.
+   Ein grauer gestrichelter Kreis heisst: Es ist noch keine Rechnung möglich.
 
-   Die Filterzeile bleibt einzeilig und lässt sich waagrecht wischen (die Zeile scrollt, nicht die Seite). Passt alles hinein,
-   steht sie mittig. Die gewählte Pille rollt in den sichtbaren Bereich, ein weicher Rand zeigt, dass es weitergeht.
+   Zwei Ansichten: «Gruppen» ist das Bild mit den Formen, «Mischung» zeigt alle Menschen in einem Feld zwischen den vier
+   Tönen. Je näher bei einer Ecke, desto mehr davon steckt in der Verbindung. Die Legende nennt die vier Töne als Knöpfe:
+   Gedrückt treten alle Menschen ohne diesen Ton zurück.
 
-   API: ElanumUmfeld.mount(root, { link: 'pfad/zum/beziehungsraum/', heading: 'h3', people: [...], kinds: [...] })
-        people: Array { name, kind, proximity (0 bis 100), resonance (0 bis 100), note }. Fehlt es, gelten die Beispielmenschen
-        (window.ElanumUmfeld.people). Namen und Notizen werden als Text gesetzt, nie als HTML.
-        kinds: Reihenfolge der Arten als Array von Strings (Vorgabe window.ElanumUmfeld.kinds). Arten, die nur in people vorkommen,
-        hängen hinten an (Reihenfolge des ersten Auftretens), Arten ohne Menschen entfallen. Gibt es weniger als zwei Arten, gibt es
-        keine Bögen, Wörter und keinen Filter, und die Menschen stehen gleichmässig verteilt. Wer in einem Umfeld mit mehreren Arten
-        keine hat, steht in der Gruppe «Weitere». Null Menschen: nur «Ich», kein Panel. Ein Mensch: keine Pfeile.
-        gibt { select(i), parts } zurück. select(i) wählt den Menschen i (läuft um).
-        parts.people: je sichtbarem Menschen { index, person, disc, contour, rings, name (nur mit Namen), from, at, width },
-        parts.groups: die Gruppen-Knöpfe der Übersicht, parts.view: 'wide', 'all' oder 'kind'.
+   Feste Plätze: Wer zuerst eingetragen ist, steht am Ausgangspunkt seiner Form. Die Form wächst im
+   Wabenraster Ring um Ring um ihn, ein neuer Mensch kommt an den Rand, niemand wechselt den Platz.
+   Jede Art hat eine feste Richtung (RICHTUNG). Die Formen rücken auseinander, bis sich weder Formen
+   noch Wörter berühren. Das Ich steht waagrecht in der Mitte, das Bild endet dort, wo der Inhalt endet.
+
+   Mobile-first: Ist der Baustein schmaler als 520 px, steht über dem Bild eine Filterzeile. «Alle» ist die Übersicht:
+   Kreise mit ihrem Rand, ohne Namen, je Form ein Knopf. Eine Art zeigt nur ihre Menschen, gross, mit Initialen
+   und dem Vornamen darunter. Partnerschaft zeigt den Beziehungsraum, wenn sein Skript geladen ist. Ab
+   520 px zeigt das Bild alle mit Initialen. Zwei Knöpfe vergrössern das Bild bis auf das Vierfache, es
+   lässt sich dann schieben. Die Wörter messen am Bildschirm mindestens 15 px.
+
+   Zuerst ist niemand gewählt. Ein Tipp auf einen Menschen öffnet das Panel: der Name links, rechts die
+   Pfeile und das Kreuz, darunter Art und Rolle, «Eure Mischung» mit Titel, Sätzen und Rat und der Weg in den Beziehungsraum.
+
+   Sandwellen gehen vom Ich aus und laufen vor jeder Form und jedem Wort aus (Maske aus dem Bild gerechnet).
+
+   API: ElanumUmfeld.mount(root, { link: 'pfad/zum/beziehungsraum/', heading: 'h3', people: [...], kinds: [...],
+                                   action: { label: 'Einen Menschen eintragen', href: '…' } })
+        people: Array { name, kind, role, mischung (Format in mischung.js, fehlt sie: noch keine Rechnung), note (steht nur
+        ohne Mischung), resonance, proximity, openness (0 bis 100) und complete (nur für den Beziehungsraum) }. Fehlt es, gelten die Beispielmenschen
+        (window.ElanumUmfeld.people). Namen und Sätze werden als Text gesetzt, nie als HTML.
+        kinds: Reihenfolge der Arten als Array von Strings (Vorgabe window.ElanumUmfeld.kinds). Arten, die nur in people
+        vorkommen, hängen hinten an, Arten ohne Menschen entfallen. Gibt es weniger als zwei Arten, gibt es weder Wörter
+        noch Filter. Wer in einem Umfeld mit mehreren Arten keine hat, steht in der Gruppe «Weitere».
+        action: der nächste Schritt unter dem Bild, solange niemand gewählt ist.
+        gibt { select(i), close(), unmount(), parts } zurück. select(i) wählt den Menschen i (läuft um).
+        parts: { me, forms, people: [{ index, person, contour, rand, name }], view: 'wide' | 'all' | 'kind' | 'raum' | 'feld' }.
+   Braucht mischung.js, für die Partnerschaft am Telefon beziehungsraum.js.
    ============================================================ */
 (function () {
   'use strict';
   var NS = 'http://www.w3.org/2000/svg';
-  /* ring: Abstand der Linien um die Person. In der Übersicht enger, damit sie im Bild bleiben.
-     out: Radius der Bögen, fs0: Grundgrösse der Bogenwörter in Bildeinheiten, px0: Breite der Bühne, falls noch nicht messbar. */
+  /* Masse in Einheiten des Bildes. Ein Mensch misst R + 5 mal ring im Radius, das ist sein Platz mit Rand. fs0: Grundgrösse der Wörter, px0: Breite, falls noch nicht messbar. */
   var LAYOUTS = {
-    wide: { W: 760, H: 760, CX: 380, CY: 380, ME: 58, R: 40, base: 150, k: 1.15, edge: 340, ring: 7, out: 345, fs0: 17, px0: 640 },
-    /* Übersicht auf dem Telefon: Menschen als kleine Punkte ohne Namen. */
-    all: { W: 400, H: 400, CX: 200, CY: 200, ME: 38, R: 12, base: 92, k: 0.5, edge: 168, ring: 3, out: 172, fs0: 15, px0: 358 },
-    /* Eine Art auf dem Telefon: gross, mit Namen, gleichmässig rund um «Ich», keine Bögen. */
-    kind: { W: 400, H: 400, CX: 200, CY: 200, ME: 52, R: 44, base: 120, k: 0.8, edge: 200, ring: 6, out: 172, fs0: 15, px0: 358 }
+    wide: { W: 760, ME: 58, R: 40, ring: 7, fs0: 17, px0: 640 },
+    /* Übersicht am Telefon */
+    all: { W: 400, ME: 38, R: 6, ring: 5, fs0: 15, px0: 358 },
+    /* Dieselbe Übersicht vergrössert, mit Initialen: gleicher Platz, darum bewegt sich nichts. */
+    nah: { W: 400, ME: 38, R: 14, ring: 3.4, fs0: 15, px0: 358 },
+    kind: { W: 400, ME: 52, R: 44, ring: 6, fs0: 15, px0: 358 }
   };
-  /* Der Winkel sagt die Art. Die Reihenfolge der Arten läuft im Uhrzeigersinn, die erste steht oben.
-     Vorgabe, wenn die App keine eigenen Arten (opts.kinds) und Menschen (opts.people) mitgibt. */
+  var MI = window.ElanumMischung;
   var DEFAULT_KINDS = ['Partnerschaft', 'Familie', 'Freundschaft', 'Innerer Weg', 'Arbeit'];
-  var GAP = 10, MIN_WORD = 15;
+  /* Richtung der Form je Art in Grad: 0 rechts, 90 unten. Andere Arten nehmen den nächsten freien Platz. */
+  var RICHTUNG = { 'Partnerschaft': -90, 'Familie': 0, 'Arbeit': 45, 'Freundschaft': 90, 'Innerer Weg': 135, 'Früher': 180, 'Weitere': -135 };
+  function fest(kind) { return Object.prototype.hasOwnProperty.call(RICHTUNG, kind); }
+  var FREI = [180, -135, -45, 157, -157, 22, -22];
+  /* Der farbige Rand nimmt 0,3 des Radius, in der kleinen Übersicht 0,5, sonst wäre er dort nicht zu erkennen. */
+  var RAND_BREITE = .3, RAND_KLEIN = .5, RINGE = 5, MIN_WORD = 15, WABE = 2.15, FORM_RAND = 1.35, FORM_LUFT = .9, RAND = 16, ZOOM_MAX = 4, ZOOM_SCHRITT = 1.5;
+  var RAUM_ART = 'Partnerschaft';
   var SAMPLE = [
-    { name: 'Mara', kind: 'Partnerschaft', proximity: 84, resonance: 86, note: 'Ihr teilt viel, ohne dasselbe zu brauchen.' },
-    { name: 'Lea', kind: 'Familie', proximity: 24, resonance: 64, note: 'Weit weg im Alltag, trotzdem spürbar verbunden.' },
-    { name: 'Tom', kind: 'Familie', proximity: 62, resonance: 30, note: 'Ihr seht euch oft. Die Verbindung ist leise.' },
-    { name: 'Ana', kind: 'Familie', proximity: 80, resonance: 72, note: 'Sehr nah, und es schwingt spürbar.' },
-    { name: 'Jonas', kind: 'Freundschaft', proximity: 52, resonance: 34, note: 'Ein ruhiger Kontakt. Die Verbindung ist leise, aber da.' },
-    { name: 'Sam', kind: 'Freundschaft', proximity: 72, resonance: 0, note: 'Oft nah, im Moment ohne aktive Resonanz.' },
-    { name: 'Nia', kind: 'Innerer Weg', proximity: 38, resonance: 88, note: 'Selten da, und doch die stärkste Resonanz.' },
-    { name: 'Ben', kind: 'Arbeit', proximity: 28, resonance: 20, note: 'Ihr arbeitet zusammen. Mehr ist es im Moment nicht.' },
-    { name: 'Ida', kind: 'Arbeit', proximity: 58, resonance: 0, note: 'Nah im Alltag, ohne aktive Resonanz.' }
-  ].sort(function (a, b) { return DEFAULT_KINDS.indexOf(a.kind) - DEFAULT_KINDS.indexOf(b.kind); });
+    { name: 'Mara', kind: 'Partnerschaft', role: 'Partnerin', resonance: 80, proximity: 84,
+      mischung: { rand: [{ ton: 'vertrautheit', teil: 4 }, { ton: 'ergaenzung', teil: 2 }], stark: ['vertrautheit'], dazu: ['ergaenzung'], ort: { x: 0, y: 1 }, genau: true } },
+    { name: 'Lea', kind: 'Familie', role: 'Schwester', resonance: 60, proximity: 24,
+      mischung: { rand: [{ ton: 'vertrautheit', teil: 2 }, { ton: 'freiraum', teil: 4 }], stark: ['freiraum'], dazu: ['vertrautheit'], ort: { x: 3, y: 0 }, genau: true } },
+    { name: 'Tom', kind: 'Familie', role: 'Bruder', resonance: 35, proximity: 62,
+      mischung: { rand: [{ ton: 'freiraum', teil: 1 }, { ton: 'anregung', teil: 4 }], stark: ['anregung'], dazu: ['freiraum'], ort: { x: 4, y: 3 }, genau: true } },
+    { name: 'Ana', kind: 'Familie', role: 'Mutter', resonance: 80, proximity: 80,
+      mischung: { rand: [{ ton: 'vertrautheit', teil: 4 }, { ton: 'freiraum', teil: 4 }], stark: ['vertrautheit', 'freiraum'], dazu: [], ort: { x: 2, y: 0 }, genau: true } },
+    { name: 'Jonas', kind: 'Freundschaft', role: 'Freund', resonance: 35, proximity: 52,
+      mischung: { rand: [{ ton: 'anregung', teil: 2 }, { ton: 'ergaenzung', teil: 4 }], stark: ['ergaenzung'], dazu: ['anregung'], ort: { x: 1, y: 3 }, genau: true } },
+    { name: 'Sam', kind: 'Freundschaft', role: 'Freund', resonance: 60, proximity: 72, complete: false,
+      mischung: { rand: [{ ton: 'freiraum', teil: 1 }, { ton: 'anregung', teil: 4 }, { ton: 'ergaenzung', teil: 1 }], stark: ['anregung'], dazu: ['freiraum', 'ergaenzung'], ort: { x: 3, y: 3 }, genau: false } },
+    { name: 'Nia', kind: 'Innerer Weg', role: 'Begleiterin', resonance: 100, proximity: 38,
+      mischung: { rand: [{ ton: 'ergaenzung', teil: 4 }], stark: ['ergaenzung'], dazu: [], ort: { x: 0, y: 4 }, genau: true } },
+    { name: 'Ben', kind: 'Arbeit', role: 'Kollege', resonance: 20, proximity: 28,
+      mischung: { rand: [{ ton: 'vertrautheit', teil: 4 }, { ton: 'freiraum', teil: 4 }, { ton: 'anregung', teil: 4 }, { ton: 'ergaenzung', teil: 4 }], stark: ['vertrautheit', 'freiraum', 'anregung', 'ergaenzung'], dazu: [], ort: { x: 2, y: 2 }, genau: true } },
+    { name: 'Ida', kind: 'Arbeit', role: 'Kollegin', proximity: 58, note: 'Für Ida fehlt noch das Geburtsdatum. Danach steht hier eure Mischung.' }
+  ];
   function num(v, fallback) { v = Number(v); return isFinite(v) ? Math.max(0, Math.min(100, v)) : fallback; }
-  /* Menschen und Arten der App ordnen: Werte säubern, Arten in die Reihenfolge von opts.kinds bringen.
-     Arten, die nur in den Menschen vorkommen, hängen hinten (Reihenfolge ihres ersten Auftretens), Arten ohne Menschen entfallen.
-     Gibt es weniger als zwei Arten, gibt es keine Gruppen: grouped ist false und das Bild verteilt die Menschen gleichmässig. */
+  function f2(n) { return Math.round(n * 100) / 100; }
+  /* Menschen und Arten der App ordnen: Werte säubern, Arten in die Reihenfolge von opts.kinds bringen. Innerhalb einer Art
+     bleibt die Folge des Eintrags. */
   function prepare(opts) {
     var raw = opts.people === undefined ? SAMPLE : Array.isArray(opts.people) ? opts.people : [];
     var list = [];
-    raw.forEach(function (src) {
+    raw.forEach(function (src, nr) {
       if (!src || typeof src !== 'object') return;
-      var p = {}, k;
-      for (k in src) p[k] = src[k];
-      p.name = src.name == null ? '' : String(src.name);
-      p.kind = src.kind == null ? '' : String(src.kind).trim();
-      p.proximity = num(src.proximity, 50); p.resonance = num(src.resonance, 0);
-      p.note = src.note == null ? '' : String(src.note);
-      list.push(p);
+      list.push({
+        nr: nr, name: src.name == null || !String(src.name).trim() ? 'Ohne Namen' : String(src.name), kind: src.kind == null ? '' : String(src.kind).trim(), role: src.role == null ? '' : String(src.role),
+        resonance: num(src.resonance, 0), proximity: num(src.proximity, 50), openness: num(src.openness, 34),
+        complete: src.complete !== false, mischung: MI.pruefe(src.mischung), note: src.note == null ? '' : String(src.note)
+      });
     });
     var order = [];
     (Array.isArray(opts.kinds) ? opts.kinds : DEFAULT_KINDS).concat(list.map(function (p) { return p.kind; })).forEach(function (k) {
@@ -94,123 +104,223 @@
     var present = order.filter(function (k) { return list.some(function (p) { return p.kind === k; }); });
     var grouped = present.length >= 2;
     if (grouped) {
-      /* Wer keine Art hat, steht in einer letzten Gruppe «Weitere». */
       if (list.some(function (p) { return !p.kind; })) { list.forEach(function (p) { if (!p.kind) p.kind = 'Weitere'; }); if (present.indexOf('Weitere') < 0) present.push('Weitere'); }
       list = list.map(function (p, i) { return { p: p, i: i }; }).sort(function (a, b) { return (present.indexOf(a.p.kind) - present.indexOf(b.p.kind)) || (a.i - b.i); }).map(function (e) { return e.p; });
     }
     return { people: list, kinds: grouped ? present : [], grouped: grouped };
   }
-  function near(p) { return p.proximity < 34 ? 'weit' : p.proximity < 75 ? 'nah' : 'sehr nah'; }
-  function res(p) { return p.resonance === 0 ? 'keine Resonanz' : p.resonance < 40 ? 'leise Resonanz' : p.resonance < 80 ? 'spürbare Resonanz' : 'starke Resonanz'; }
-  function words(p) { return (p.kind ? p.kind + ', ' : '') + near(p) + ', ' + res(p); }
-  function el(name, attrs) { var n = document.createElementNS(NS, name); for (var k in attrs) n.setAttribute(k, attrs[k]); return n; }
+  /* Ein Ring je Stufe im Beziehungsraum, Stufe mal 20 ergibt den Wert. */
+  function stufe(p) { return p.resonance < .5 ? 0 : Math.max(1, Math.min(RINGE, Math.round(p.resonance / 20))); }
+  function words(p) {
+    return [p.kind, p.role, p.mischung ? MI.titel(p.mischung) : 'noch keine Rechnung möglich', p.mischung && !p.mischung.genau ? 'es fehlen noch Antworten' : ''].filter(Boolean).join(', ');
+  }
+  function initialen(name) { return name.trim().split(/[\s-]+/).filter(Boolean).slice(0, 2).map(function (w) { return Array.from(w)[0]; }).join('').toLocaleUpperCase('de'); }
+  function vorname(name) { return name.trim().split(/\s+/)[0] || ''; }
+  function el(name, attrs, cls) { var n = document.createElementNS(NS, name); for (var k in attrs) n.setAttribute(k, attrs[k]); if (cls) n.setAttribute('class', cls); return n; }
+  function tag(name, cls, text) { var n = document.createElement(name); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+
+  /* ---------- Die Rechnung der Formen ---------- */
+  /* Wabenplätze um (0,0), Ring um Ring, je Ring ab der Richtung start im Uhrzeigersinn. */
+  function waben(n, abstand, start) {
+    var roh = [], k = Math.ceil(Math.sqrt(n)) + 2, q, r;
+    for (q = -k; q <= k; q++) for (r = -k; r <= k; r++) roh.push({ x: abstand * (q + r / 2), y: abstand * r * Math.sqrt(3) / 2 });
+    var ring = function (p) { return Math.round(Math.hypot(p.x, p.y) / (abstand * .5)); };
+    var winkel = function (p) {
+      var d = Math.atan2(p.y, p.x) - start;
+      while (d < -1e-6) d += 2 * Math.PI;
+      while (d >= 2 * Math.PI - 1e-6) d -= 2 * Math.PI;
+      return d;
+    };
+    return roh.sort(function (a, b) { return ring(a) - ring(b) || winkel(a) - winkel(b); }).slice(0, n);
+  }
+  /* Konvexe Hülle (monotone Kette). */
+  function huelle(pts) {
+    var p = pts.slice().sort(function (a, b) { return a.x - b.x || a.y - b.y; });
+    if (p.length < 3) return p;
+    var kreuz = function (o, a, b) { return (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x); };
+    var kette = function (liste) {
+      var out = [];
+      liste.forEach(function (q) { while (out.length >= 2 && kreuz(out[out.length - 2], out[out.length - 1], q) <= 0) out.pop(); out.push(q); });
+      return out.slice(0, -1);
+    };
+    return kette(p).concat(kette(p.slice().reverse()));
+  }
+  /* Formen nach aussen schieben (feste Schritte, ohne Zufall), bis nichts mehr aneinanderstösst. Im breiten Bild (gleich)
+     beginnt jede Form gleich weit vom Ich, am Telefon rücken sie so nah ans Ich, wie es geht. */
+  function verteilen(haufen, R, fs, mitWort, gleich) {
+    var mitte = function (h) { return { x: Math.cos(h.w) * h.d, y: Math.sin(h.w) * h.d }; };
+    var wort = function (h) {
+      if (!mitWort || !h.kind) return null;
+      var c = mitte(h), ys = h.lokal.map(function (p) { return p.y; }), unten = c.y > R;
+      var y = unten ? c.y + Math.max.apply(null, ys) + R * 1.6 + fs * 1.15 : c.y + Math.min.apply(null, ys) - R * 1.6 - fs * .45;
+      var halb = h.kind.length * fs * .3 + R * .3;
+      return { x: c.x, y: y, x0: c.x - halb, x1: c.x + halb, y0: y - fs * .8, y1: y + fs * .35 };
+    };
+    var kasten = function (p, q) { return p && q && p.x0 < q.x1 && q.x0 < p.x1 && p.y0 < q.y1 && q.y0 < p.y1; };
+    var kreis = function (b, c, r) { return b && Math.hypot(Math.max(b.x0, Math.min(c.x, b.x1)) - c.x, Math.max(b.y0, Math.min(c.y, b.y1)) - c.y) < r; };
+    var runde = function (alle) {
+      for (var schritt = 0; schritt < 400; schritt++) {
+        var bewegt = false;
+        for (var i = 0; i < haufen.length; i++) for (var j = i + 1; j < haufen.length; j++) {
+          var A = haufen[i], B = haufen[j], a = mitte(A), b = mitte(B), ta = wort(A), tb = wort(B);
+          if (Math.hypot(a.x - b.x, a.y - b.y) < A.cr + B.cr + R * FORM_LUFT || kasten(ta, tb) || kreis(ta, b, B.cr) || kreis(tb, a, A.cr)) {
+            (alle ? haufen : [A, B]).forEach(function (h) { h.d += R * .1; });
+            bewegt = true;
+          }
+        }
+        if (!bewegt) break;
+      }
+    };
+    haufen.forEach(function (h) { h.d = h.d0; });
+    runde(false);
+    if (gleich && haufen.length > 1) {
+      var innen = Math.max.apply(null, haufen.map(function (h) { return h.d - h.cr; }));
+      haufen.forEach(function (h) { h.d = innen + h.cr; });
+      runde(true);
+    }
+    haufen.forEach(function (h) { h.c = mitte(h); h.wort = wort(h); });
+  }
+  /* Rahmen des Bildes um Ich, Formen und Wörter, mindestens W breit, damit wenige Menschen nicht riesig werden. */
+  function rahmen(haufen, ME, R, W, px, mittig, unten) {
+    var x0 = -ME, x1 = ME, y0 = -ME, y1 = ME, rand = R * FORM_RAND + 4;
+    haufen.forEach(function (h) {
+      h.lokal.forEach(function (p) {
+        x0 = Math.min(x0, h.c.x + p.x - rand); x1 = Math.max(x1, h.c.x + p.x + rand);
+        y0 = Math.min(y0, h.c.y + p.y - rand); y1 = Math.max(y1, h.c.y + p.y + rand + unten);
+      });
+      if (h.wort) { x0 = Math.min(x0, h.wort.x0); x1 = Math.max(x1, h.wort.x1); y0 = Math.min(y0, h.wort.y0); y1 = Math.max(y1, h.wort.y1); }
+    });
+    if (mittig) { x1 = Math.max(-x0, x1); x0 = -x1; }
+    if (x1 - x0 + 2 * RAND < W) { var m = (x0 + x1) / 2; x0 = m - W / 2 + RAND; x1 = m + W / 2 - RAND; }
+    var x = Math.floor(x0 - RAND), y = Math.floor(y0 - RAND);
+    return { x: x, y: y, w: Math.ceil(x1 + RAND) - x, h: Math.ceil(y1 + RAND) - y };
+  }
+  /* Das ganze Bild: Lage von Ich, Formen, Menschen und Wörtern. Das Ich steht auf (0,0). */
+  function bild(liste, view, kinds, px, nah) {
+    var L = LAYOUTS[view === 'all' && nah ? 'nah' : view], aussen = L.R + L.ring * RINGE, R = aussen + 6;
+    var mitWort = kinds.length > 0 && view !== 'kind', folge = mitWort ? kinds : [''], frei = FREI.slice(), belegt = {};
+    folge.forEach(function (k) { if (fest(k)) belegt[RICHTUNG[k]] = 1; });
+    var einzeln = folge.length === 1, dicht = einzeln && view === 'kind', ME = dicht ? L.R : Math.min(L.ME, R * 1.3);
+    /* Mehr eigene Arten, als es freie Plätze gibt: Dann stehen alle gleichmässig rundum. */
+    var rundum = folge.filter(function (k) { return !fest(k); }).length > FREI.filter(function (g) { return !belegt[g]; }).length;
+    var haufen = folge.map(function (kind, nr) {
+      var ms = kind ? liste.filter(function (e) { return e.p.kind === kind; }) : liste, grad = 90;
+      if (!einzeln) { if (rundum) grad = nr * 360 / folge.length - 90; else if (fest(kind)) grad = RICHTUNG[kind]; else { while (frei.length > 1 && belegt[frei[0]]) frei.shift(); grad = frei.length > 1 ? frei.shift() : frei[0]; } }
+      var w = grad * Math.PI / 180, lokal = waben(ms.length, R * WABE, w + Math.PI);
+      if (dicht && lokal.length) {
+        var xs = lokal.map(function (p) { return p.x; }), oben = Math.min.apply(null, lokal.map(function (p) { return p.y; }));
+        var mx = (Math.min.apply(null, xs) + Math.max.apply(null, xs)) / 2;
+        lokal = lokal.map(function (p) { return { x: p.x - mx, y: p.y - oben }; });
+      }
+      var cr = Math.max.apply(null, [0].concat(lokal.map(function (p) { return Math.hypot(p.x, p.y); }))) + R * FORM_RAND;
+      return { kind: kind, ms: ms, w: w, lokal: lokal, cr: cr, d0: dicht ? ME + R * .55 + R * FORM_RAND : ME + R * 1.6 + cr };
+    }).filter(function (h) { return h.ms.length; });
+    /* Die Schrift hängt an der Breite des Bildes und die Breite an den Wörtern: sechs Durchgänge genügen.
+       Eine Art gross: Unter jedem Kreis steht der Vorname, die Reihen rücken dafür um eine Zeile auseinander. */
+    var fs = L.fs0, vb = { x: -L.W / 2, y: -L.W / 2, w: L.W, h: L.W }, unten = 0, enge = dicht && haufen[0] ? haufen[0].lokal : [];
+    for (var pass = 0; pass < 6; pass++) {
+      fs = Math.max(L.fs0, MIN_WORD * vb.w / px);
+      if (dicht && haufen[0]) {
+        var zeile = fs * 1.45, strecken = Math.max(1, (2 * aussen + zeile + 4) / (R * WABE * Math.sqrt(3) / 2));
+        haufen[0].lokal = enge.map(function (p) { return { x: p.x, y: p.y * strecken }; });
+        unten = Math.max(0, aussen + zeile + 8 - R * FORM_RAND);
+      }
+      verteilen(haufen, R, fs, mitWort, view === 'wide');
+      vb = rahmen(haufen, ME, R, L.W, px, !dicht, unten);
+    }
+    var menschen = [], formen = haufen.map(function (h) {
+      var mitten = h.lokal.map(function (p) { return { x: h.c.x + p.x, y: h.c.y + p.y }; });
+      h.ms.forEach(function (e, i) { menschen.push({ i: e.i, p: e.p, x: f2(mitten[i].x), y: f2(mitten[i].y) }); });
+      var pts = huelle(unten ? mitten.concat(mitten.map(function (q) { return { x: q.x, y: q.y + unten }; })) : mitten);
+      var xs = mitten.map(function (q) { return q.x; }), ys = mitten.map(function (q) { return q.y; });
+      return { kind: h.kind, n: h.ms.length, wort: h.wort, breite: f2(R * 2.7),
+        d: 'M' + pts.map(function (q) { return f2(q.x) + ' ' + f2(q.y); }).join('L') + (pts.length > 2 ? 'Z' : pts.length === 1 ? 'L' + f2(pts[0].x + .1) + ' ' + f2(pts[0].y) : ''),
+        box: [Math.min.apply(null, xs) - R * 1.4, Math.min.apply(null, ys) - R * 1.4, Math.max.apply(null, xs) + R * 1.4, Math.max.apply(null, ys) + R * 1.4] };
+    });
+    return { L: L, ME: ME, R: R, aussen: aussen, fs: fs, vb: vb, dicht: dicht, menschen: menschen, formen: formen };
+  }
+
+  /* ---------- Der Hang ----------
+     Eine Erhebung ohne Rand und ohne Fläche: Licht fällt von links oben auf den weichen Hang, rechts unten liegt er im
+     Halbschatten. Der Sand scheint durch. s ist die Breite des Hangs, beide Masse in Einheiten des Bildes. */
+  function hang(id, vb, s) {
+    var f = el('filter', { id: id, filterUnits: 'userSpaceOnUse', primitiveUnits: 'userSpaceOnUse', x: vb.x - 40, y: vb.y - 40, width: vb.w + 80, height: vb.h + 80, 'color-interpolation-filters': 'sRGB' });
+    f.appendChild(el('feGaussianBlur', { in: 'SourceAlpha', stdDeviation: f2(s), result: 'weich' }));
+    f.appendChild(el('feOffset', { in: 'weich', dx: f2(s * .8), dy: f2(s * .95), result: 'unten' }));
+    f.appendChild(el('feOffset', { in: 'weich', dx: f2(-s * .8), dy: f2(-s * .8), result: 'oben' }));
+    [['oben', 'unten', 'licht'], ['unten', 'oben', 'schatten']].forEach(function (z) {
+      f.appendChild(el('feComposite', { in: z[0], in2: z[1], operator: 'arithmetic', k1: 0, k2: 1.4, k3: -1.4, k4: 0, result: z[2] }));
+      f.appendChild(el('feFlood', { result: z[2] + '-farbe' }, 'umfeld__' + z[2]));
+      f.appendChild(el('feComposite', { in: z[2] + '-farbe', in2: z[2], operator: 'in', result: z[2] + '-hang' }));
+    });
+    var m = el('feMerge', {}); m.appendChild(el('feMergeNode', { in: 'schatten-hang' })); m.appendChild(el('feMergeNode', { in: 'licht-hang' })); f.appendChild(m);
+    return f;
+  }
+
+  var ICON = { prev: 'M14.5 6l-6 6 6 6', next: 'M9.5 6l6 6-6 6', close: 'M6.5 6.5l11 11M17.5 6.5l-11 11', minus: 'M6 12h12', plus: 'M6 12h12M12 6v12', go: 'M5 12h13M13 6.5l5.5 5.5-5.5 5.5' };
+  function icon(name) { var s = el('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, 'icon'); s.appendChild(el('path', { d: ICON[name] })); return s; }
+  function iconButton(name, label, fn) {
+    var b = tag('button', 'button button--secondary button--icon glow-edge'); b.type = 'button'; b.setAttribute('aria-label', label); b.appendChild(icon(name)); b.addEventListener('click', fn); return b;
+  }
+  /* Legende: die vier Töne als Knöpfe, ein Druck hebt einen Ton hervor. Die zwei Zeilen zum Strich stehen nur, wenn das Bild
+     sie zeigt. Worte statt Zahlen. */
+  function legende(waehlen) {
+    var box = tag('div', 'umfeld__legende'), toene = tag('div', 'umfeld__toene'), zeilen = {};
+    toene.setAttribute('role', 'group'); toene.setAttribute('aria-label', 'Was die Farben bedeuten');
+    box.appendChild(tag('p', '', 'Jede Verbindung ist eine eigene Mischung. Mehr Farbe heisst mehr davon.'));
+    var knoepfe = MI.toene.map(function (t) {
+      var b = tag('button', 'umfeld__ton glow-edge'); b.type = 'button'; b.setAttribute('data-ton', t.ton); b.setAttribute('aria-pressed', 'false'); b.title = t.name + ' hervorheben';
+      b.appendChild(punkt(t.ton)); b.appendChild(document.createTextNode(t.name)); b.addEventListener('click', function () { waehlen(t.ton); });
+      toene.appendChild(b); return b;
+    });
+    box.appendChild(toene);
+    [['strich', 'Ein gestrichelter Rand heisst, dass noch Antworten fehlen.'], ['offen', 'Ein grauer gestrichelter Kreis heisst, dass noch keine Rechnung möglich ist.']].forEach(function (z) { box.appendChild(zeilen[z[0]] = tag('p', '', z[1])); });
+    return { box: box, knoepfe: knoepfe, zeilen: zeilen };
+  }
+  function punkt(ton) { var p = tag('span', 'umfeld__punkt'); p.setAttribute('aria-hidden', 'true'); p.style.setProperty('--punkt', 'var(--ton-' + ton + ')'); return p; }
 
   var count = 0;
   function mount(root, opts) {
     opts = opts || {};
     var uid = 'uf' + (++count), heading = /^h[1-6]$/.test(opts.heading) ? opts.heading : 'h2', link = opts.link || '../beziehungsraum/';
-    var data = prepare(opts), PEOPLE = data.people, KINDS_IN = data.kinds, GROUPED = data.grouped;
-    root.classList.add('umfeld');
-    var ARROW_PREV = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg>';
-    var ARROW_NEXT = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg>';
-    root.innerHTML = '<div class="umfeld__stage"><div class="umfeld__filter segmented" role="group" aria-label="Gruppe wählen" hidden></div><div class="umfeld__scene"></div></div>' +
-      '<div class="umfeld__panel" role="group" aria-roledescription="Karussell" aria-label="Menschen in deinem Umfeld">' +
-        '<div class="umfeld__nav">' +
-          '<button class="button button--secondary button--icon glow-edge" type="button" data-nav="prev" aria-label="Vorheriger Mensch">' + ARROW_PREV + '</button>' +
-          '<' + heading + ' class="umfeld__current"></' + heading + '>' +
-          '<button class="button button--secondary button--icon glow-edge" type="button" data-nav="next" aria-label="Nächster Mensch">' + ARROW_NEXT + '</button>' +
-        '</div>' +
-        '<div class="umfeld__reader">' +
-          '<div class="umfeld__slides"></div>' +
-        '</div>' +
-        '<p class="umfeld__live" aria-live="polite"></p>' +
-      '</div>';
-    var stage = root.querySelector('.umfeld__scene'), filterBar = root.querySelector('.umfeld__filter'), slider = root.querySelector('.umfeld__slides');
-    var current = root.querySelector('.umfeld__current'), live = root.querySelector('.umfeld__live');
-    var selected = 0, layoutName = '', filter = 'all', api = { parts: {} };
+    var data = prepare(opts), PEOPLE = data.people, KINDS = data.kinds, GROUPED = data.grouped;
+    var selected = -1, filter = 'all', ansicht = 'gruppen', ton = null, wieOffen = false, view = '', tall = false, zoom = 1, lastW = -1, masse = '', vorW = -1, api = { parts: {} };
     var calm = function () { return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; };
+    if (root._umfeld) root._umfeld.unmount();
+    root.classList.add('umfeld'); root.textContent = '';
 
-    /* Namen und Notizen gelangen nur als Text ins Dokument (textContent), nie als HTML. */
-    var chip = function (text, cls) { var c = document.createElement('span'); c.className = 'element-chip ' + (cls || '') + 'umfeld__pill'; c.textContent = text; return c; };
-    var slides = PEOPLE.map(function (p) {
-      var href = link + '?person=' + encodeURIComponent(p.name) + '&proximity=' + p.proximity + '&resonance=' + p.resonance;
-      var s = document.createElement('div');
-      s.className = 'umfeld__slide'; s.setAttribute('role', 'group'); s.setAttribute('aria-roledescription', 'Folie');
-      var pills = document.createElement('div'); pills.className = 'umfeld__pills';
-      if (p.kind) pills.appendChild(chip(p.kind));
-      pills.appendChild(chip(near(p))); pills.appendChild(chip(res(p), 'area '));
-      s.appendChild(pills);
-      if (p.note) { var note = document.createElement('p'); note.className = 'secondary'; note.textContent = p.note; s.appendChild(note); }
-      var a = document.createElement('a'); a.className = 'button button--secondary glow-edge'; a.href = href;
-      a.appendChild(document.createTextNode('Beziehungsraum öffnen '));
-      var svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'icon'); svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('aria-hidden', 'true');
-      svg.appendChild(el('path', { d: 'M5 12h13M13 6.5l5.5 5.5-5.5 5.5' })); a.appendChild(svg);
-      s.appendChild(a);
-      slider.appendChild(s);
-      return s;
+    /* Aufbau: Bühne mit Umschalter, Filter, Bild, Zoom, nächstem Schritt und Legende, daneben oder darunter das Panel. */
+    var stage = tag('div', 'umfeld__stage'), filterBar = tag('div', 'umfeld__filter segmented'), scene = tag('div', 'umfeld__scene'), blatt = tag('div', 'umfeld__blatt');
+    filterBar.setAttribute('role', 'group'); filterBar.setAttribute('aria-label', 'Gruppe wählen'); filterBar.hidden = true;
+    var kleiner = iconButton('minus', 'Bild verkleinern', function () { zoomTo(zoom / ZOOM_SCHRITT); }), groesser = iconButton('plus', 'Bild vergrössern', function () { zoomTo(zoom * ZOOM_SCHRITT); });
+    var zoomBar = tag('div', 'umfeld__zoom'); zoomBar.setAttribute('role', 'group'); zoomBar.setAttribute('aria-label', 'Bildgrösse'); zoomBar.appendChild(kleiner); zoomBar.appendChild(groesser);
+    var ansichtBar = tag('div', 'umfeld__ansicht segmented'); ansichtBar.setAttribute('role', 'group'); ansichtBar.setAttribute('aria-label', 'Ansicht wählen'); ansichtBar.hidden = !PEOPLE.length;
+    var ansichten = [['gruppen', 'Gruppen'], ['mischung', 'Mischung']].map(function (a) {
+      var b = tag('button', '', a[1]); b.type = 'button'; b.setAttribute('data-ansicht', a[0]); b.addEventListener('click', function () { setAnsicht(a[0]); }); ansichtBar.appendChild(b); return b;
     });
-    slides.forEach(function (s, i) { s.setAttribute('aria-label', (i + 1) + ' von ' + PEOPLE.length); });
-    /* Ohne Menschen gibt es kein Panel, mit einem Menschen keine Pfeile. */
-    var panel = root.querySelector('.umfeld__panel');
-    panel.hidden = !PEOPLE.length;
-    root.querySelectorAll('[data-nav]').forEach(function (b) {
-      b.hidden = PEOPLE.length < 2;
-      b.addEventListener('click', function () { select(selected + (b.getAttribute('data-nav') === 'next' ? 1 : -1)); });
-    });
-
-    /* Abstand von Slide zu Slide (Breite eines Slides). */
-    function pitch() { return slides[0] ? slides[0].offsetWidth || slider.clientWidth : 0; }
-    function slideTo(i, smooth) {
-      var left = i * pitch();
-      if (Math.abs(slider.scrollLeft - left) < 1) return;
-      slider.scrollTo({ left: left, behavior: smooth && !calm() ? 'smooth' : 'auto' });
+    scene.appendChild(blatt); stage.appendChild(ansichtBar); stage.appendChild(filterBar); stage.appendChild(scene); stage.appendChild(zoomBar);
+    var action = null;
+    if (opts.action && opts.action.label) {
+      action = tag(opts.action.href ? 'a' : 'button', 'button umfeld__action', opts.action.label);
+      if (opts.action.href) action.href = opts.action.href; else action.type = 'button';
+      stage.appendChild(action);
     }
-    /* Von Hand gescrollt: nach dem Einrasten den passenden Menschen wählen. */
-    var settleTimer = 0, dragging = false;
-    function settle() {
-      clearTimeout(settleTimer);
-      if (dragging) return;
-      var w = pitch(); if (!w) return;
-      var i = Math.max(0, Math.min(PEOPLE.length - 1, Math.round(slider.scrollLeft / w)));
-      if (i !== selected) select(i, true);
-    }
-    slider.addEventListener('scroll', function () { clearTimeout(settleTimer); settleTimer = setTimeout(settle, 140); });
-    slider.addEventListener('scrollend', settle);
+    var leg = legende(function (t) { ton = ton === t ? null : t; mark(); }); if (PEOPLE.length) stage.appendChild(leg.box);
+    var panel = tag('div', 'umfeld__panel'), nav = tag('div', 'umfeld__nav'), current = tag(heading, 'umfeld__current'), knoepfe = tag('div', 'umfeld__knoepfe');
+    var prev = iconButton('prev', '', function () { step(-1); }), next = iconButton('next', '', function () { step(1); }), zu = iconButton('close', '', function () { close(true); });
+    zu.classList.add('umfeld__zu'); current.tabIndex = -1;
+    [prev, next, zu].forEach(function (b) { b.classList.add('button--compact'); knoepfe.appendChild(b); }); prev.hidden = next.hidden = PEOPLE.length < 2;
+    nav.appendChild(current); nav.appendChild(knoepfe);
+    var pills = tag('div', 'umfeld__pills'), mix = tag('div', 'umfeld__mischung'), note = tag('p', 'secondary'), open = tag('a', 'button', 'Beziehungsraum öffnen ');
+    open.appendChild(icon('go'));
+    [nav, pills, mix, note, open].forEach(function (n) { panel.appendChild(n); });
+    var live = tag('p', 'umfeld__live'); live.setAttribute('aria-live', 'polite');
+    root.appendChild(stage); root.appendChild(panel); root.appendChild(live);
 
-    /* Ziehen mit der Maus. Berührung scrollt von selbst. */
-    var drag = null, suppress = false;
-    slider.addEventListener('pointerdown', function (e) {
-      if (e.pointerType !== 'mouse' || e.button !== 0) return;
-      drag = { x: e.clientX, left: slider.scrollLeft, moved: 0 };
-    });
-    document.addEventListener('pointermove', function (e) {
-      if (!drag) return;
-      var dx = e.clientX - drag.x;
-      drag.moved = Math.max(drag.moved, Math.abs(dx));
-      if (!dragging && drag.moved > 6) { dragging = true; slider.classList.add('is-dragging'); }
-      if (dragging) slider.scrollLeft = drag.left - dx;
-    });
-    function release() {
-      if (!drag) return;
-      var was = dragging; drag = null; dragging = false;
-      slider.classList.remove('is-dragging');
-      if (was) {
-        suppress = true; setTimeout(function () { suppress = false; }, 0);
-        var i = Math.max(0, Math.min(PEOPLE.length - 1, Math.round(slider.scrollLeft / pitch())));
-        if (i !== selected) select(i); else slideTo(i, true);
-      }
-    }
-    document.addEventListener('pointerup', release);
-    document.addEventListener('pointercancel', release);
-    slider.addEventListener('click', function (e) { if (suppress) { e.preventDefault(); e.stopPropagation(); } }, true);
-    slider.addEventListener('dragstart', function (e) { e.preventDefault(); });
-
-    /* Filterzeile (nur im Hochformat und nur mit mindestens zwei Arten): «Alle» und je eine vorhandene Art.
-       Sie bleibt einzeilig und lässt sich wischen. Passt alles hinein, steht sie mittig. */
-    var filterButtons = (GROUPED ? ['Alle'].concat(KINDS_IN) : []).map(function (label) {
-      var b = document.createElement('button'); b.type = 'button'; b.textContent = label;
-      b.setAttribute('aria-pressed', 'false'); b.setAttribute('data-filter', label === 'Alle' ? 'all' : label);
-      b.addEventListener('click', function () { setFilter(label === 'Alle' ? 'all' : label); });
+    /* Filterzeile: «Alle» und je eine vorhandene Art, einzeilig und wischbar. */
+    var filterButtons = (GROUPED ? ['Alle'].concat(KINDS) : []).map(function (label, n) {
+      var b = tag('button', '', label), key = n ? label : 'all'; b.type = 'button'; b.setAttribute('data-filter', key);
+      b.addEventListener('click', function () { setFilter(key); });
       filterBar.appendChild(b); return b;
     });
     /* Weicher Rand als Hinweis, dass die Zeile weitergeht (Maske, keine Farbe). */
@@ -220,274 +330,322 @@
       filterBar.style.setProperty('--fade-r', left < max - 1 ? '28px' : '0px');
     }
     filterBar.addEventListener('scroll', fadeFilter, { passive: true });
-    /* Die gewählte Pille rollt in den sichtbaren Bereich der Zeile. Nur die Zeile scrollt (scrollLeft), nie die Seite. */
-    function showFilter(smooth) {
+    /* Die gewählte Pille rollt in den sichtbaren Bereich der Zeile. Nur die Zeile scrollt, nie die Seite. */
+    function markFilter() {
+      filterBar.hidden = !tall || !GROUPED;
+      filterButtons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-filter') === filter)); });
       var b = filterButtons.filter(function (x) { return x.getAttribute('aria-pressed') === 'true'; })[0];
       if (b && !filterBar.hidden) {
         var pad = 12, l = b.offsetLeft, r = l + b.offsetWidth, v0 = filterBar.scrollLeft, w = filterBar.clientWidth, to = v0;
         if (l - pad < v0) to = Math.max(0, l - pad); else if (r + pad > v0 + w) to = r + pad - w;
-        if (Math.abs(to - v0) >= 1) { if (smooth && !calm()) filterBar.scrollTo({ left: to, behavior: 'smooth' }); else filterBar.scrollLeft = to; }
+        if (Math.abs(to - v0) >= 1) { if (api.ready && !calm()) filterBar.scrollTo({ left: to, behavior: 'smooth' }); else filterBar.scrollLeft = to; }
       }
       fadeFilter();
     }
-    function markFilter() {
-      filterBar.hidden = layoutName === 'wide' || !GROUPED;
-      filterButtons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-filter') === filter)); });
-      showFilter(api.ready);
-    }
-    function firstOf(kind) { for (var i = 0; i < PEOPLE.length; i++) if (PEOPLE[i].kind === kind) return i; return 0; }
     function setFilter(f) {
       if (f === filter) return;
-      filter = f;
-      if (f !== 'all' && PEOPLE[selected] && PEOPLE[selected].kind !== f) select(firstOf(f));
-      render(true);
+      filter = f; zoom = 1;
+      /* Das Panel folgt dem Filter, wie in der App: «Alle» schliesst es, steht nur ein Mensch in der Gruppe, ist er gleich offen. */
+      var gruppe = PEOPLE.filter(function (p) { return p.kind === f; });
+      if (selected >= 0 && PEOPLE[selected].kind !== f) close();
+      draw(true);
+      if (gruppe.length === 1 && selected < 0) select(PEOPLE.indexOf(gruppe[0]));
     }
 
-    /* Das Bild: aus einem Layout berechnet, bei Bedarf neu gezeichnet.
-       name: 'wide' oder 'tall'. Im Hochformat gilt je nach Filter die Übersicht ('all') oder eine Art ('kind'). */
-    var lastW = -1;
-    function render(fade) {
-      draw(layoutName);
-      if (fade && !calm()) { stage.classList.remove('is-fresh'); void stage.offsetWidth; stage.classList.add('is-fresh'); }
+    /* Ansicht wechseln: Das Bild steht danach wieder ganz da. Die Übersicht am Telefon zeigt niemanden einzeln, ist jemand
+       offen, steht darum seine Art da. */
+    function setAnsicht(a) {
+      if (a === ansicht) return;
+      ansicht = a; zoom = 1;
+      if (a === 'gruppen' && tall && GROUPED && filter === 'all' && selected >= 0) filter = PEOPLE[selected].kind;
+      draw(true);
     }
-    function draw(name) {
-      /* Der Filter folgt der Auswahl: nach einem Wechsel von wide auf tall passt er sich an. */
-      if (name === 'tall' && filter !== 'all' && PEOPLE[selected] && PEOPLE[selected].kind !== filter) filter = PEOPLE[selected].kind;
-      /* Ohne Gruppen gibt es auf dem Telefon keine Übersicht aus Punkten: alle stehen gross mit Namen. */
-      var mode = name === 'wide' ? 'wide' : !GROUPED || filter !== 'all' ? 'kind' : 'all';
-      var L = LAYOUTS[mode];
-      var hadFocus = stage.contains(document.activeElement);
-      layoutName = name;
-      var px = stage.getBoundingClientRect().width; lastW = px;
-      /* Wer wird gezeichnet: alle, oder nur die gewählte Art. */
-      var list = [];
-      PEOPLE.forEach(function (p, i) { if (mode !== 'kind' || !GROUPED || p.kind === filter) list.push({ p: p, i: i }); });
-      /* Gruppen: Arten ohne Menschen bekommen keinen Platz. Jede Gruppe hat ihren Platz (slot), die Menschen stehen darin gleichmässig. */
-      var kinds = mode === 'kind' ? [] : KINDS_IN;
-      var per = (360 - GAP * kinds.length) / Math.max(1, PEOPLE.length), at = 0;
-      var groups = kinds.map(function (k, gi) {
-        var n = PEOPLE.filter(function (p) { return p.kind === k; }).length;
-        if (gi === 0) at = -per * n / 2;
-        var g = { kind: k, a0: at, a1: at + per * n, mid: at + per * n / 2, n: n };
-        at = g.a1 + GAP; return g;
-      });
-      var pos = function (a, d) { var r = a * Math.PI / 180; return [L.CX + d * Math.sin(r), L.CY - d * Math.cos(r)]; };
-      var first = {};
-      /* Lage aller Menschen zuerst: daraus wird das Bild auf den Inhalt beschnitten. */
-      /* Gleichmässig verteilt (eine Art oder keine Gruppen): Bei vielen Menschen rückt der ganze Ring nach aussen, damit die Kreise sich nicht berühren. */
-      var even = mode === 'kind' || !GROUPED, extra = 0;
-      if (even && list.length > 1) extra = Math.max(0, list.length * (2 * (L.R + L.ring * 3) + 10) / (2 * Math.PI) - L.base);
-      var geo = list.map(function (e, n) {
-        var p = e.p, ang;
-        if (even) ang = 360 / list.length * n;
-        else { var gr = groups[kinds.indexOf(p.kind)], idx = first[p.kind] = (first[p.kind] === undefined ? 0 : first[p.kind] + 1); ang = gr.a0 + per * (idx + 0.5); }
-        var dist = L.base + extra + (100 - p.proximity) * L.k, xy = pos(ang, dist);
-        var level = p.resonance === 0 ? 0 : p.resonance < 40 ? 1 : p.resonance < 80 ? 2 : 3;
-        return { dist: dist, level: level, x: xy[0], y: xy[1] };
-      });
-      /* Wörter: Schriftgrösse so, dass sie am Bildschirm mindestens MIN_WORD px misst. Sie hängt an der Breite des Bildes,
-         und die Breite an den Wörtern: wenige Durchgänge genügen. */
-      var vbX = 0, vbW = L.W, fs = L.fs0, vbY = 0, vbH = L.H, items = [];
-      for (var pass = 0; pass < 4; pass++) {
-        fs = Math.max(L.fs0, MIN_WORD * vbW / (px || L.px0));
-        var minX = L.CX - L.ME, maxX = L.CX + L.ME, minY = L.CY - L.ME, maxY = L.CY + L.ME;
-        var grow = function (x, y) { minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); maxY = Math.max(maxY, y); };
-        geo.forEach(function (g) { var r = L.R + L.ring * g.level; grow(g.x - r, g.y - r); grow(g.x + r, g.y + r); });
-        items = groups.map(function (gr) {
-          var m = ((gr.mid % 360) + 360) % 360, bottom = m > 100 && m < 260;
-          var tr = L.out + (bottom ? fs + 4 : 8), outer = bottom ? tr : tr + fs * 0.8;
-          var b0 = gr.a0 + 4, b1 = gr.a1 - 4;
-          var half = Math.min(40, (gr.kind.length * fs * 0.62 / 2 / tr) * 180 / Math.PI);
-          [[b0, L.out], [gr.mid, L.out], [b1, L.out], [gr.mid - half, outer], [gr.mid, outer], [gr.mid + half, outer]].forEach(function (q) { var c = pos(q[0], q[1]); grow(c[0], c[1]); });
-          /* Die Bögen dicht abtasten, damit auch die Achsenpunkte (oben, rechts, unten, links) zählen. */
-          [[b0, b1, L.out], [gr.mid - half, gr.mid + half, outer]].forEach(function (r) {
-            for (var a = r[0]; a <= r[1]; a += 1) { var c = pos(a, r[2]); grow(c[0], c[1]); }
-          });
-          /* Rechteck des Wortes (für den Gruppen-Knopf der Übersicht). */
-          var lo = bottom ? tr - fs * 0.8 : tr, hi = bottom ? tr : tr + fs * 0.8, wx0 = 1e9, wx1 = -1e9, wy0 = 1e9, wy1 = -1e9;
-          for (var wa = gr.mid - half; wa <= gr.mid + half; wa += 1) [lo, hi].forEach(function (d) { var c = pos(wa, d); wx0 = Math.min(wx0, c[0]); wx1 = Math.max(wx1, c[0]); wy0 = Math.min(wy0, c[1]); wy1 = Math.max(wy1, c[1]); });
-          return { gr: gr, bottom: bottom, tr: tr, b0: b0, b1: b1, word: [wx0, wy0, wx1, wy1] };
-        });
-        var halfW = Math.max(L.W / 2, L.CX - minX + 8, maxX - L.CX + 8);
-        vbX = L.CX - halfW; vbW = 2 * halfW;
-        vbY = Math.floor(minY - 16); vbH = Math.ceil(maxY + 16) - vbY;
-      }
-      vbX = Math.floor(vbX * 10) / 10; vbW = Math.ceil(vbW * 10) / 10;
-      var fx = function (x) { return (x - vbX) / vbW * 100; };
-      var fy = function (y) { return (y - vbY) / vbH * 100; };
-      stage.innerHTML = '<svg class="umfeld__svg" viewBox="' + vbX + ' ' + vbY + ' ' + vbW + ' ' + vbH + '" aria-hidden="true"><defs></defs></svg>';
-      stage.dataset.layout = name; stage.dataset.view = mode;
-      var svg = stage.firstChild, defs = svg.firstChild;
-      var relief = el('linearGradient', { id: uid + '-relief', x1: '0%', y1: '0%', x2: '100%', y2: '100%' });
-      relief.appendChild(el('stop', { offset: 0, 'stop-color': '#FCF9F0' })); relief.appendChild(el('stop', { offset: 1, 'stop-color': '#E2DBCD' }));
-      defs.appendChild(relief);
-      /* Bögen mit dem Wort der Art: unter allem anderen. Das Wort läuft in der unteren Hälfte andersherum, damit es nicht auf dem Kopf steht. */
-      var arcG = el('g', { class: 'umfeld__arcs' }), arcs = [];
-      svg.appendChild(arcG);
-      items.forEach(function (it, gi) {
-        var gr = it.gr, p0 = pos(it.b0, L.out), p1 = pos(it.b1, L.out);
-        var arc = el('path', { class: 'umfeld__arc', d: 'M' + p0[0] + ' ' + p0[1] + 'A' + L.out + ' ' + L.out + ' 0 ' + (it.b1 - it.b0 > 180 ? 1 : 0) + ' 1 ' + p1[0] + ' ' + p1[1] });
-        var w0 = pos(gr.mid - 40, it.tr), w1 = pos(gr.mid + 40, it.tr), id = uid + '-k' + gi;
-        defs.appendChild(el('path', { id: id, d: it.bottom ? 'M' + w1[0] + ' ' + w1[1] + 'A' + it.tr + ' ' + it.tr + ' 0 0 0 ' + w0[0] + ' ' + w0[1] : 'M' + w0[0] + ' ' + w0[1] + 'A' + it.tr + ' ' + it.tr + ' 0 0 1 ' + w1[0] + ' ' + w1[1] }));
-        var word = el('text', { class: 'umfeld__kind', 'font-size': fs });
-        var tp = el('textPath', { href: '#' + id, startOffset: '50%', 'text-anchor': 'middle' }); tp.textContent = gr.kind;
-        word.appendChild(tp); arcG.appendChild(arc); arcG.appendChild(word); arcs.push(arc, word);
-      });
-      var rings = el('g', { class: 'umfeld__rings' }), discs = el('g', {}), lines = el('g', { class: 'umfeld__contours' });
-      svg.appendChild(rings); svg.appendChild(discs); svg.appendChild(lines);
-      discs.appendChild(el('circle', { cx: L.CX, cy: L.CY, r: L.ME - 5, fill: 'url(#' + uid + '-relief)', class: 'relief-disc' }));
-      var me = el('circle', { cx: L.CX, cy: L.CY, r: L.ME, class: 'umfeld__contour umfeld__me', 'data-contour': '' });
-      lines.appendChild(me);
-      /* Name im Bild („Ich“, ruht): eingemittet über `translate`. */
-      var label = function (text, x, y, cls) {
-        var s = document.createElement('span'); s.className = 'umfeld__name' + (cls ? ' ' + cls : ''); s.textContent = text;
-        s.style.left = fx(x) + '%'; s.style.top = fy(y) + '%'; stage.appendChild(s); return s;
-      };
-      /* Lange Namen: der volle Name, wenn er in den Kreis passt, sonst der Vorname, sonst gekürzt mit Auslassung
-         (dieselbe Regel wie in der App). Der volle Name steht immer in der Pfeilzeile und im aria-label. */
-      var fitName = function (b, label, name) {
-        var room = b.clientWidth - 8;
-        if (room <= 0 || label.offsetWidth <= room) return;
-        var first = name.split(/\s+/)[0];
-        label.textContent = first;
-        if (label.offsetWidth <= room) return;
-        for (var n = first.length - 1; n > 1; n--) {
-          label.textContent = first.slice(0, n) + '…';
-          if (label.offsetWidth <= room) return;
-        }
-      };
-      /* Mensch: Knopf über dem ganzen Kreis. Er sitzt über left/top und Grösse genau auf dem Kreis, ohne Verschiebung:
-         GSAP schreibt `translate` beim ersten Tween in `transform` um und verlöre die Einmittung. */
-      var pick = function (p, i, x, y) {
-        var b = document.createElement('button'); b.type = 'button'; b.className = 'umfeld__name umfeld__pick';
-        var label = document.createElement('span'); label.textContent = p.name; b.appendChild(label);
-        b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', p.name + ', ' + words(p));
-        b.style.left = fx(x - L.R) + '%'; b.style.top = fy(y - L.R) + '%';
-        b.style.width = 2 * L.R / vbW * 100 + '%'; b.style.height = 2 * L.R / vbH * 100 + '%';
-        b.addEventListener('click', function () { select(i); });
-        b.addEventListener('keydown', function (e) {
-          var d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
-          if (!d) return;
-          e.preventDefault(); select(i + d); focusSelected();
-        });
-        stage.appendChild(b); fitName(b, label, p.name); return b;
-      };
-      label('Ich', L.CX, L.CY, 'umfeld__name--me');
 
-      var people = list.map(function (e, n) {
-        var p = e.p, i = e.i, g = geo[n], dist = g.dist, x = g.x, y = g.y, level = g.level;
-        var ux = (x - L.CX) / dist, uy = (y - L.CY) / dist;
-        var stroke = null, ringList = [];
-        if (level) {
-          stroke = el('linearGradient', { id: uid + '-g' + i, gradientUnits: 'userSpaceOnUse', x1: x - (L.R + 24), y1: y, x2: x + (L.R + 24), y2: y });
-          [[0, '#6756D9'], [.3, '#4D7FE8'], [.55, '#9466DF'], [1, '#F0719A']].forEach(function (st) { stroke.appendChild(el('stop', { offset: st[0], 'stop-color': st[1] })); });
-          defs.appendChild(stroke);
-        }
-        for (var k = 1; k <= level; k++) {
-          var ring = el('circle', { cx: x, cy: y, r: L.R + L.ring * k, class: 'umfeld__ring', stroke: 'url(#' + uid + '-g' + i + ')', 'stroke-width': 1.8, 'data-ring': '' });
-          rings.appendChild(ring); ringList.push(ring);
-        }
-        var disc = el('circle', { cx: x, cy: y, r: L.R - (mode === 'all' ? 2 : 4), fill: 'url(#' + uid + '-relief)', class: 'relief-disc' });
-        discs.appendChild(disc);
-        var contour = el('circle', { cx: x, cy: y, r: L.R, class: 'umfeld__contour', 'data-contour': '' });
-        lines.appendChild(contour);
-        return { index: i, person: p, rings: ringList, disc: disc, contour: contour, name: mode === 'all' ? null : pick(p, i, x, y),
-          from: { x: L.CX + ux * L.edge, y: L.CY + uy * L.edge }, at: { x: x, y: y }, width: vbW, r: L.R + L.ring * level };
-      });
+    /* Zoom: Das Blatt wird wirklich breiter gezeichnet, Linien und Schrift bleiben scharf. Die Mitte des Fensters bleibt stehen. */
+    function zoomTo(wunsch) {
+      var neu = wunsch < 1.05 ? 1 : Math.min(ZOOM_MAX, wunsch), alt = zoom;
+      if (neu === alt) return;
+      var mx = scene.clientWidth / 2, my = scene.clientHeight / 2, x = (scene.scrollLeft + mx) * neu / alt - mx, y = (scene.scrollTop + my) * neu / alt - my;
+      zoom = neu; draw(); scene.scrollLeft = x; scene.scrollTop = y;
+    }
 
-      /* Übersicht: über jeder Gruppe ein transparenter Knopf. Fläche = Punkte samt Ringen plus Wort, mindestens 44 px.
-         Schneiden sich zwei Flächen, gilt für diese nur die Fläche der Punkte samt Ringen. */
-      var groupBtns = [];
-      if (mode === 'all') {
-        var minU = 44 / ((px || L.px0) / vbW), minV = 44 / ((px || L.px0) / vbH);
-        var boxes = items.map(function (it) {
-          var d = [1e9, 1e9, -1e9, -1e9];
-          people.forEach(function (q) {
-            if (q.person.kind !== it.gr.kind) return;
-            d = [Math.min(d[0], q.at.x - q.r), Math.min(d[1], q.at.y - q.r), Math.max(d[2], q.at.x + q.r), Math.max(d[3], q.at.y + q.r)];
-          });
-          return { dots: d, full: [Math.min(d[0], it.word[0]), Math.min(d[1], it.word[1]), Math.max(d[2], it.word[2]), Math.max(d[3], it.word[3])] };
-        });
-        var atLeast = function (b) {
-          var cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2, w = Math.max(b[2] - b[0], minU), h = Math.max(b[3] - b[1], minV);
-          return [cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2];
-        };
-        var cut = function (a, b) { return a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3]; };
-        var rect = boxes.map(function (b) { return atLeast(b.full); }), mode2 = rect.map(function () { return 'wort'; });
-        rect.forEach(function (a, x) { rect.forEach(function (b, y) { if (x < y && cut(a, b)) mode2[x] = mode2[y] = 'punkte'; }); });
-        rect = boxes.map(function (b, x) { return atLeast(mode2[x] === 'wort' ? b.full : b.dots); });
-        items.forEach(function (it, gi) {
-          var r = rect[gi], b = document.createElement('button'), n = it.gr.n;
-          b.type = 'button'; b.className = 'umfeld__group'; b.setAttribute('data-kind', it.gr.kind); b.setAttribute('data-fit', mode2[gi]);
-          b.setAttribute('aria-label', it.gr.kind + ', ' + n + (n === 1 ? ' Mensch' : ' Menschen') + ', öffnen');
-          b.style.left = fx(r[0]) + '%'; b.style.top = fy(r[1]) + '%';
-          b.style.width = (r[2] - r[0]) / vbW * 100 + '%'; b.style.height = (r[3] - r[1]) / vbH * 100 + '%';
-          b.addEventListener('click', function () { setFilter(it.gr.kind); });
-          stage.appendChild(b); groupBtns.push(b);
-        });
-      }
-      api.parts = { svg: svg, me: me, people: people, arcs: arcs, groups: groupBtns, view: mode, width: vbW, top: vbY, height: vbH };
+    function draw(fade, nachziehen) {
+      vorW = nachziehen ? lastW : -1;
+      var fokus = blatt.contains(document.activeElement) ? document.activeElement.getAttribute('data-key') : null;
+      view = !tall ? 'wide' : !GROUPED || filter !== 'all' ? 'kind' : 'all';
+      if (view === 'kind' && PEOPLE.length && window.ElanumBeziehung && (GROUPED ? filter === RAUM_ART : PEOPLE.every(function (p) { return p.kind === RAUM_ART; }))) view = 'raum';
+      if (ansicht === 'mischung' && PEOPLE.length) view = 'feld';
+      scene.dataset.layout = tall ? 'tall' : 'wide'; scene.dataset.view = view;
+      /* Die Höhe bleibt, bis das neue Bild steht: sonst springt die Seite an den Anfang. */
+      blatt.style.minHeight = blatt.offsetHeight + 'px'; raeumeAus(); blatt.textContent = '';
+      var liste = [];
+      PEOPLE.forEach(function (p, i) { if (!tall || filter === 'all' || p.kind === filter) liste.push({ p: p, i: i }); });
+      if (view === 'raum') raum(liste); else if (view === 'feld') feld(liste); else zeichne(liste);
+      blatt.style.minHeight = '';
+      zoomBar.hidden = view === 'raum' || view === 'feld' || !PEOPLE.length;
+      ansichten.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-ansicht') === ansicht)); });
+      /* Der Beziehungsraum zeigt keinen Ton, darum steht dort keine Legende. Das Feld erklärt den Strich selbst. */
+      leg.box.hidden = view === 'raum';
+      leg.zeilen.strich.hidden = view === 'feld' || !liste.some(function (e) { return e.p.mischung && !e.p.mischung.genau; });
+      leg.zeilen.offen.hidden = view === 'feld' || !liste.some(function (e) { return !e.p.mischung; });
+      kleiner.setAttribute('aria-disabled', String(zoom === 1)); groesser.setAttribute('aria-disabled', String(zoom === ZOOM_MAX));
+      if (zoom > 1) { scene.dataset.zoom = ''; scene.tabIndex = 0; scene.setAttribute('role', 'region'); scene.setAttribute('aria-label', 'Vergrössertes Bild, mit den Pfeiltasten verschieben'); }
+      else { delete scene.dataset.zoom; ['tabindex', 'role', 'aria-label'].forEach(function (a) { scene.removeAttribute(a); }); }
+      if (fade && !calm()) { scene.classList.remove('is-fresh'); void scene.offsetWidth; scene.classList.add('is-fresh'); }
       mark(); markFilter();
-      /* Fokus geht beim Neuzeichnen nicht verloren. */
-      if (hadFocus) focusSelected();
+      if (fokus) { var z = Array.prototype.filter.call(blatt.querySelectorAll('[data-key]'), function (n) { return n.getAttribute('data-key') === fokus; })[0]; if (z) z.focus({ preventScroll: true }); }
     }
 
-    /* Fokus auf den Knopf des gewählten Menschen, in der Übersicht auf den Knopf seiner Gruppe. */
-    function focusSelected() {
-      var q = (api.parts.people || []).filter(function (x) { return x.index === selected; })[0];
-      if (q && q.name) { q.name.focus(); return; }
-      var g = PEOPLE[selected] && (api.parts.groups || []).filter(function (x) { return x.getAttribute('data-kind') === PEOPLE[selected].kind; })[0];
-      if (g) g.focus();
+    function raeumeAus() { if (window.ElanumBeziehung) (api.parts.people || []).forEach(function (q) { if (q.frame) window.ElanumBeziehung.unmount(q.frame); }); }
+    /* Partnerschaft am Telefon: je Mensch ein Beziehungsraum. Der Knopf darüber trägt den Namen für Vorleser. */
+    function raum(liste) {
+      blatt.style.width = ''; scene.style.removeProperty('--umfeld-seite');
+      api.parts = { view: 'raum', me: null, forms: [], people: liste.map(function (e) {
+        var box = tag('div', 'umfeld__raum'), frame = tag('div', 'relationship-frame');
+        frame.setAttribute('data-beziehung', ''); frame.setAttribute('aria-hidden', 'true'); frame.setAttribute('data-freiraum', 'aus');
+        if (!e.p.complete) frame.setAttribute('data-offen', '');
+        frame.appendChild(el('svg', { viewBox: '0 0 720 400', 'aria-hidden': 'true' }));
+        [['a', 'Du'], ['b', vorname(e.p.name)]].forEach(function (z) { var l = tag('div', 'relationship-label', z[1]); l.setAttribute('data-person', z[0]); frame.appendChild(l); });
+        var b = knopf(e, 'umfeld__raum-knopf');
+        box.appendChild(frame); box.appendChild(b); blatt.appendChild(box);
+        window.ElanumBeziehung.mount(frame);
+        window.ElanumBeziehung.set(frame, { proximity: e.p.proximity, resonance: stufe(e.p) * 20, openness: e.p.openness }, true);
+        return { index: e.i, person: e.p, frame: frame, rand: null, contour: null, name: b };
+      }) };
+    }
+    function knopf(e, cls) {
+      var b = tag('button', cls); b.type = 'button'; b.setAttribute('data-key', 'm' + e.i); b.setAttribute('aria-expanded', 'false');
+      b.setAttribute('aria-label', e.p.name + ', ' + words(e.p));
+      b.addEventListener('click', function () { if (selected === e.i) close(); else select(e.i); });
+      return b;
+    }
+
+    /* Der Kreis eines Menschen: aussen der farbige Sand seiner Mischung, darin die Erhebung mit der Initiale. */
+    function scheibe(p, breite) {
+      var s = tag('span', 'umfeld__scheibe'); s.setAttribute('aria-hidden', 'true');
+      if (p.mischung) s.appendChild(MI.rand(p.mischung, breite));
+      var kern = tag('span', 'umfeld__kern'); kern.style.setProperty('--kern', f2((1 - breite) * 100) + '%'); s.appendChild(kern);
+      return s;
+    }
+
+    /* «Mischung»: alle Menschen im Feld zwischen den vier Tönen, in der Reihenfolge des Eintrags. So verschiebt ein neuer
+       Mensch niemanden. Unter «Alle» ist am Telefon nur für Initialen Platz. */
+    function feld(liste) {
+      blatt.style.width = '';
+      var rem = (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16) / 16, breit = lastW = scene.getBoundingClientRect().width;
+      var kurz = tall && GROUPED && filter === 'all', drin = liste.filter(function (e) { return e.p.mischung; }).sort(function (a, b) { return a.p.nr - b.p.nr; }), ohne = liste.filter(function (e) { return !e.p.mischung; });
+      var B = MI.feld(drin.map(function (e) { return { text: vorname(e.p.name), ort: e.p.mischung.ort }; }), { breite: (breit || 358) / rem, kurz: kurz });
+      var box = tag('div', 'umfeld__feld'), sand = tag('div', 'umfeld__sand'); sand.style.setProperty('--seite', f2(B.breite / B.hoehe * 1000) / 1000);
+      var korn = tag('span', 'umfeld__korn'); korn.setAttribute('aria-hidden', 'true'); sand.appendChild(korn);
+      box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Deine Menschen zwischen Vertrautheit, Freiraum, Anregung und Ergänzung');
+      var ecken = function (y) {
+        var z = tag('div', 'umfeld__ecken');
+        MI.toene.filter(function (t) { return t.y === y; }).sort(function (a, b) { return a.x - b.x; }).forEach(function (t) { var e = tag('span', 'umfeld__ecke'); e.appendChild(punkt(t.ton)); e.appendChild(document.createTextNode(t.name)); z.appendChild(e); });
+        return z;
+      };
+      var people = drin.map(function (e, n) {
+        var b = knopf(e, 'umfeld__schild' + (kurz ? ' umfeld__schild--kurz' : '')), o = B.plaetze[n];
+        b.style.left = f2(o.x) + '%'; b.style.top = f2(o.y) + '%'; b.style.width = f2(o.w / 16) + 'rem';
+        b.appendChild(scheibe(e.p, RAND_BREITE)); b.appendChild(tag('span', kurz ? 'umfeld__initiale' : 'umfeld__rufname', kurz ? initialen(e.p.name) : vorname(e.p.name)));
+        sand.appendChild(b); return { index: e.i, person: e.p, rand: b, contour: null, name: b };
+      });
+      box.appendChild(ecken(0)); box.appendChild(sand); box.appendChild(ecken(4)); blatt.appendChild(box);
+      var saetze = tag('div', 'umfeld__saetze'); blatt.appendChild(saetze);
+      saetze.appendChild(tag('p', '', 'Je näher bei einer Ecke, desto mehr davon steckt in eurer Verbindung. Die meisten liegen dazwischen.'));
+      if (drin.some(function (e) { return !e.p.mischung.genau; })) saetze.appendChild(tag('p', '', 'Bei einem gestrichelten Rand fehlen noch Antworten. Der Platz kann sich ändern.'));
+      if (ohne.length) {
+        var o = tag('p', '', 'Noch ohne Platz im Feld: ');
+        ohne.forEach(function (e, n) {
+          if (n) o.appendChild(document.createTextNode(n === ohne.length - 1 ? ' und ' : ', '));
+          var b = knopf(e, 'umfeld__ohne'); b.textContent = e.p.name; o.appendChild(b); people.push({ index: e.i, person: e.p, rand: null, contour: null, name: b });
+        });
+        saetze.appendChild(o);
+      }
+      var wie = tag('details', 'umfeld__wie'), kopf = tag('summary', '', 'So entsteht der Platz '); kopf.setAttribute('data-key', 'wie'); kopf.appendChild(icon('next')); wie.appendChild(kopf);
+      ['Links stehen Menschen, mit denen dich eine gemeinsame Richtung verbindet, rechts solche mit eigenen Zielen. Dafür zählen Werte, Persönlichkeit und Lebensrichtung.',
+        'Oben stehen Menschen, mit denen du ähnlich umgehst, unten solche, die es auf ihre Art tun. Dafür zählen Astrologie, Human Design, Numerologie, Bindungsstil, Nähe & Zuneigung und Konfliktstil.',
+        'Gezählt wird nur, was ihr beide ausgefüllt habt. Deine Einschätzung zählt halb.'].forEach(function (t) { wie.appendChild(tag('p', '', t)); });
+      wie.open = wieOffen; wie.addEventListener('toggle', function () { wieOffen = wie.open; });
+      saetze.appendChild(wie);
+      api.parts = { me: null, forms: [box], people: people, view: 'feld' };
+    }
+
+    function zeichne(liste) {
+      /* lastW bleibt 0, solange der Baustein verborgen ist: Er zeichnet sich neu, sobald er sichtbar wird. */
+      var breit = lastW = scene.getBoundingClientRect().width; breit = breit || LAYOUTS[view].px0;
+      var gross = zoom >= 2, B = bild(liste, view, view === 'kind' ? [] : KINDS, breit, gross), vb = B.vb, L = B.L, px = breit * zoom / vb.w, e1 = 1 / px;   /* e1: ein Pixel in Einheiten des Bildes */
+      var punkte = view === 'all' && !gross;
+      var fx = function (x) { return f2((x - vb.x) / vb.w * 100) + '%'; }, fy = function (y) { return f2((y - vb.y) / vb.h * 100) + '%'; };
+      var setz = function (n, x, y, w, h) { n.style.left = fx(x); n.style.top = fy(y); if (w) n.style.width = f2(w / vb.w * 100) + '%'; if (h) n.style.height = f2(h / vb.h * 100) + '%'; blatt.appendChild(n); return n; };
+      blatt.style.width = zoom * 100 + '%'; scene.style.setProperty('--umfeld-seite', f2(vb.w / vb.h * 100) / 100);
+      /* So breit muss das Bild sein, damit die Mitten zweier Nachbarn 44 px auseinander stehen. */
+      scene.style.setProperty('--umfeld-min', Math.ceil(44 * vb.w / (B.R * WABE)) + 'px');
+      /* Vergrössert wachsen die Wörter nur wenig mit. */
+      var fsWort = B.fs * Math.min(zoom, 1.3) / zoom;
+
+      var svg = el('svg', { viewBox: [vb.x, vb.y, vb.w, vb.h].join(' '), 'aria-hidden': 'true' }, 'umfeld__svg'), defs = el('defs', {});
+      svg.appendChild(defs);
+      defs.appendChild(hang(uid + '-form', vb, Math.min(7 * e1, B.R * .24)));
+      defs.appendChild(hang(uid + '-ich', vb, Math.min(7 * e1, B.ME * .2)));
+      /* Formen: eine Spur heller als der Sand, der Hang ringsum. */
+      var hell = el('g', {}, 'umfeld__flaechen'), rand = el('g', { filter: 'url(#' + uid + '-form)' }, 'umfeld__formen'), woerter = el('g', {}, 'umfeld__woerter');
+      B.formen.forEach(function (w) {
+        hell.appendChild(el('path', { d: w.d, 'stroke-width': w.breite })); rand.appendChild(el('path', { d: w.d, 'stroke-width': w.breite, style: '--innen:' + f2(w.breite - 3 * e1) + 'px' }));
+        if (w.wort) { var t = el('text', { x: f2(w.wort.x), y: f2(w.wort.y), 'font-size': f2(fsWort), 'text-anchor': 'middle' }, 'umfeld__kind'); t.textContent = w.kind; woerter.appendChild(t); }
+      });
+      svg.appendChild(hell); svg.appendChild(rand); svg.appendChild(woerter);
+      var linien = el('g', {}, 'umfeld__contours'), breite = punkte ? RAND_KLEIN : RAND_BREITE;
+      var ichG = el('g', { filter: 'url(#' + uid + '-ich)' }, 'umfeld__hoehen'), me = el('circle', { cx: 0, cy: 0, r: f2(B.ME * .94) }, 'umfeld__me');
+      ichG.appendChild(me); svg.appendChild(ichG); svg.appendChild(linien);
+
+      /* Eine Linie steht nur ohne Rechnung (grau, gestrichelt) und um den gewählten Menschen, ausserhalb seines Rands. */
+      var people = B.menschen.map(function (m) {
+        var offen = null, contour = el('circle', { cx: m.x, cy: m.y, r: f2(B.aussen + 4) }, 'umfeld__contour');
+        if (!m.p.mischung) { offen = el('circle', { cx: m.x, cy: m.y, r: f2(B.aussen - 1) }, 'umfeld__contour is-offen'); linien.appendChild(offen); }
+        linien.appendChild(contour);
+        return { index: m.i, person: m.p, rand: offen, contour: contour, x: m.x, y: m.y, name: null };
+      });
+      wellen(B, breit * zoom);
+      blatt.appendChild(svg);
+
+      var ich = setz(tag('span', 'umfeld__name umfeld__name--me', 'Ich'), 0, 0); ich.style.fontSize = f2(Math.max(15, Math.min(28, 2 * B.ME * px * .36))) + 'px';
+      if (punkte) {
+        /* Übersicht am Telefon: je Form ein Knopf über der Form, mindestens 44 px. */
+        var min = 44 * e1;
+        B.formen.forEach(function (w) {
+          if (!w.kind) return;
+          var b = w.box, mx = (b[0] + b[2]) / 2, my = (b[1] + b[3]) / 2, bw = Math.max(min, b[2] - b[0]), bh = Math.max(min, b[3] - b[1]);
+          var n = tag('button', 'umfeld__group'); n.type = 'button'; n.setAttribute('data-kind', w.kind); n.setAttribute('data-key', 'g' + w.kind);
+          n.setAttribute('aria-label', w.kind + ', ' + w.n + (w.n === 1 ? ' Mensch' : ' Menschen') + ', öffnen');
+          n.addEventListener('click', function () { setFilter(w.kind); var b = filterButtons.filter(function (x) { return x.getAttribute('data-filter') === w.kind; })[0]; if (b) b.focus({ preventScroll: true }); });
+          setz(n, mx - bw / 2, my - bh / 2, bw, bh);
+        });
+        people.forEach(function (q) { var s = scheibe(q.person, breite); q.scheibe = setz(s, q.x - B.aussen, q.y - B.aussen, 2 * B.aussen, 2 * B.aussen); });
+      } else people.forEach(function (q) {
+        var b = knopf({ p: q.person, i: q.index }, 'umfeld__name umfeld__pick'), text = initialen(q.person.name), kern = 2 * B.aussen * (1 - breite) * px, g = Math.max(2 * B.aussen, 44 * e1), s = scheibe(q.person, breite);
+        s.style.width = f2(2 * B.aussen / g * 100) + '%'; b.appendChild(s);
+        /* Passt die Initiale nur kleiner als 13 px, steht ein Punkt da. Der Name steht im Knopf und im Panel. */
+        var passt = kern / (text.length > 1 ? 1.9 : 1.12), t = tag('span', passt < 13 ? 'umfeld__klein' : 'umfeld__initiale', passt < 13 ? '' : text);
+        if (passt >= 13) t.style.fontSize = 'min(' + f2(passt) + 'px,max(var(--size-label),' + f2(Math.min(24, kern * .4) / 16) + 'rem))';
+        b.appendChild(t); setz(b, q.x - g / 2, q.y - g / 2, g, g); q.name = b;
+        if (B.dicht) { var v = tag('span', 'umfeld__vorname', vorname(q.person.name)); v.setAttribute('aria-hidden', 'true'); v.style.fontSize = f2(fsWort * px) + 'px'; setz(v, q.x, q.y + B.aussen + B.fs * .15, B.R * WABE - 12); q.label = v; }
+      });
+      api.parts = { svg: svg, me: me, forms: [hell, rand, woerter], people: people, view: view };
+    }
+
+    /* Sandwellen: Sie gehen vom Ich aus. Die Maske lässt sie vor Formen und Wörtern weich auslaufen. Sie ist ein kleines SVG
+       mit denselben Formen, im selben Koordinatensystem wie das Bild. Im CSS stehen Bild, Grösse (--wellen-breite, in
+       Breiten der Szene) und der Rand. */
+    function wellen(B, px) {
+      var w = tag('div', 'umfeld__wellen'); w.setAttribute('aria-hidden', 'true');
+      w.style.left = f2(-B.vb.x / B.vb.w * 100) + '%'; w.style.top = f2(-B.vb.y / B.vb.h * 100) + '%';
+      blatt.appendChild(w);
+      /* Am Telefon laufen die Wellen über den Bildschirm hinaus. Sonst enden sie weich vor dem Rand der Seite: Ihre Fläche
+         wird schmaler, die Zeichnung behält ihre Grösse. */
+      var kasten = w.getBoundingClientRect(), weich = 9 * B.vb.w / px;
+      if (!tall) {
+        var seite = root.getBoundingClientRect(), mx = kasten.left + kasten.width / 2, weit = Math.min(kasten.width / 2, mx - seite.left + 20, seite.right + 20 - mx);
+        w.style.width = Math.max(0, Math.round(2 * weit)) + 'px'; w.style.setProperty('--wellen-bild', Math.round(kasten.width * 2.6) + 'px');
+        kasten = w.getBoundingClientRect();
+      }
+      var kante = kasten.width / px * B.vb.w || B.vb.w * 2;
+      w.style.setProperty('--wellen-oben', f2((.5 + B.vb.y / kante) * 100) + '%');
+      var teile = B.formen.map(function (o) {
+        return '<path d="' + o.d + '" stroke-width="' + f2(o.breite + weich * 2) + '"/>' + (o.wort ? '<rect x="' + f2(o.wort.x0 - weich) + '" y="' + f2(o.wort.y0 - weich) + '" width="' + f2(o.wort.x1 - o.wort.x0 + 2 * weich) + '" height="' + f2(o.wort.y1 - o.wort.y0 + 2 * weich) + '" rx="' + f2(weich * 2) + '"/>' : '');
+      }).join('');
+      var q = f2(-kante / 2), voll = '<rect x="' + q + '" y="' + q + '" width="' + f2(kante) + '" height="' + f2(kante) + '"';
+      var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + [q, q, f2(kante), f2(kante)].join(' ') + '"><defs><filter id="b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="' + f2(weich) + '"/></filter>' +
+        '<mask id="m" maskUnits="userSpaceOnUse" x="' + q + '" y="' + q + '" width="' + f2(kante) + '" height="' + f2(kante) + '">' + voll + ' fill="white"/><g filter="url(#b)" fill="black" stroke="black" stroke-linejoin="round" stroke-linecap="round">' + teile + '</g></mask></defs>' + voll + ' mask="url(#m)"/></svg>';
+      w.style.setProperty('--wellen-frei', 'url("data:image/svg+xml,' + encodeURIComponent(s) + '")');
     }
 
     function mark() {
       (api.parts.people || []).forEach(function (q) {
         var on = q.index === selected;
-        q.contour.classList.toggle('is-active', on);
-        q.rings.forEach(function (r) { r.classList.toggle('is-active', on); });
-        if (q.name) { q.name.classList.toggle('is-active', on); q.name.setAttribute('aria-pressed', String(on)); }
+        [q.contour, q.name, q.label].forEach(function (n) { if (n) n.classList.toggle('is-active', on); });
+        /* Ein Ton ist hervorgehoben: Wer ihn nicht im Rand trägt, tritt zurück. */
+        var leise = !!ton && !(q.person.mischung && q.person.mischung.rand.some(function (e) { return e.ton === ton; }));
+        [q.name, q.label, q.rand, q.scheibe].forEach(function (n) { if (n) n.classList.toggle('is-leise', leise); });
+        if (q.name) q.name.setAttribute('aria-expanded', String(on));
       });
+      root.toggleAttribute('data-ton', !!ton);
+      leg.knoepfe.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-ton') === ton)); });
     }
-    function select(i, fromScroll) {
+    function step(d) { var i = ((selected + d) % PEOPLE.length + PEOPLE.length) % PEOPLE.length; select(i); }
+    function select(i) {
       if (!PEOPLE.length) return;
-      i = ((i % PEOPLE.length) + PEOPLE.length) % PEOPLE.length;
-      var first = !api.ready;
-      selected = i;
-      var p = PEOPLE[i];
-      /* Gehört der Mensch zu einer anderen Art, wechselt der Filter mit (nur im Hochformat). */
-      if (layoutName === 'tall' && filter !== 'all' && p.kind !== filter) { filter = p.kind; render(true); } else mark();
-      slides.forEach(function (s, k) {
-        var on = k === i;
-        if (on) { s.removeAttribute('inert'); s.removeAttribute('aria-hidden'); } else { s.setAttribute('inert', ''); s.setAttribute('aria-hidden', 'true'); }
-        s.querySelector('a').tabIndex = on ? 0 : -1;
-      });
-      current.textContent = p.name;
-      if (!first) live.textContent = 'Du & ' + p.name + ', ' + words(p);
-      if (!fromScroll) slideTo(i, !first);
+      selected = i = ((i % PEOPLE.length) + PEOPLE.length) % PEOPLE.length;
+      var p = PEOPLE[i], n = PEOPLE.length, vor = PEOPLE[(i + n - 1) % n], nach = PEOPLE[(i + 1) % n];
+      current.textContent = p.name; pills.textContent = '';
+      [p.kind, p.role].forEach(function (t) { if (t) pills.appendChild(tag('span', 'element-chip umfeld__pill', t)); });
+      zeigeMischung(p); note.textContent = p.note; note.hidden = !p.note || !!p.mischung;
+      open.href = link + '?person=' + encodeURIComponent(p.name) + '&proximity=' + p.proximity + '&resonance=' + p.resonance + '&openness=' + p.openness;
+      prev.setAttribute('aria-label', 'Vorheriger Mensch: ' + vor.name); next.setAttribute('aria-label', 'Nächster Mensch: ' + nach.name); zu.setAttribute('aria-label', p.name + ' schliessen');
+      /* Gehört der Mensch zu einer anderen Art, wechselt der Filter mit (nur am Telefon). Im Feld steht er unter «Alle» schon einzeln da. */
+      if (tall && GROUPED && filter !== p.kind && !(ansicht === 'mischung' && filter === 'all')) { filter = p.kind; zoom = 1; panelZeigen(true); draw(true); } else { panelZeigen(true); mark(); }
+      if (api.ready) panel.scrollIntoView({ block: 'nearest', behavior: calm() ? 'auto' : 'smooth' });
+      if (api.ready) live.textContent = 'Du und ' + p.name + ', ' + words(p);
     }
-    /* Die Breite der Bühne (Spalte), nicht der Szene: im Hochformat ist die Szene höchstens 440 px breit und käme sonst nie mehr zurück auf wide. */
-    var column = root.querySelector('.umfeld__stage');
-    var pickLayout = function () { var w = column.getBoundingClientRect().width || root.getBoundingClientRect().width; return w && w < 520 ? 'tall' : 'wide'; };
-    /* Zwei Spalten ab 61rem Breite des Bausteins: erst dann ist die Bildspalte mindestens 520 px breit und zeigt die volle Darstellung, gemessen an ihm selbst. */
-    var setCols = function () {
-      var rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-      var two = root.getBoundingClientRect().width >= 61 * rem;
-      if (two !== (root.getAttribute('data-cols') === '2')) { if (two) root.setAttribute('data-cols', '2'); else root.removeAttribute('data-cols'); }
-    };
-    setCols();
-    draw(pickLayout());
-    select(0);
+    /* «Eure Mischung» im Panel: Titel, je Ton ein Satz, zuletzt worauf ihr achten könnt. */
+    function zeigeMischung(p) {
+      var m = p.mischung, t = MI.texte(m), unter = 'h' + Math.min(6, Number(heading.slice(1)) + 1);
+      mix.textContent = ''; mix.hidden = !m; if (!m) return;
+      var kopf = tag('div', 'umfeld__mischung-kopf'), bild = scheibe(p, RAND_BREITE), wort = tag('div', '');
+      bild.appendChild(tag('span', 'umfeld__initiale', initialen(p.name)));
+      wort.appendChild(tag(unter, 'umfeld__etikett', 'Eure Mischung')); wort.appendChild(tag('p', 'umfeld__mischung-titel', MI.titel(m)));
+      kopf.appendChild(bild); kopf.appendChild(wort); mix.appendChild(kopf);
+      if (!m.genau) mix.appendChild(tag('p', 'secondary', 'Ein gestrichelter Rand heisst, dass noch Antworten fehlen.'));
+      if (t.toene.length) {
+        var ul = tag('ul', 'umfeld__saetze-toene'); ul.setAttribute('role', 'list');
+        t.toene.forEach(function (x) { var li = tag('li'), w = tag('span'); li.appendChild(punkt(x.ton)); w.appendChild(tag('strong', '', x.name + ' ')); w.appendChild(document.createTextNode(x.satz)); li.appendChild(w); ul.appendChild(li); });
+        mix.appendChild(ul);
+      }
+      if (t.rat) { mix.appendChild(tag('h' + Math.min(6, Number(unter.slice(1)) + 1), 'umfeld__etikett umfeld__etikett--rat', 'Darauf könnt ihr achten')); mix.appendChild(tag('p', 'secondary', t.rat)); }
+    }
+    function close(fokus) {
+      var i = selected; selected = -1; panelZeigen(false); mark(); live.textContent = '';
+      if (!fokus) return;
+      var q = (api.parts.people || []).filter(function (x) { return x.index === i; })[0], ziel = q && q.name || filterBar.querySelector('[aria-pressed=true]');
+      if (ziel) ziel.focus({ preventScroll: true });
+    }
+    function panelZeigen(an) { panel.hidden = !an; if (action) action.hidden = an; root.toggleAttribute('data-gewaehlt', an); layout(); }
+
+    /* Hochformat, wenn der Baustein schmaler als 520 px ist. Zwei Spalten, sobald der Baustein mindestens 54rem breit ist und jemand gewählt ist,
+       gemessen an ihm selbst: Im Rahmen der App steht daneben die Seitenleiste. */
+    function layout() {
+      var rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16, breite = root.getBoundingClientRect().width;
+      root.toggleAttribute('data-breit', breite >= 54 * rem);
+      return breite > 0 && breite < 520;
+    }
+    panel.hidden = true;
+    tall = layout(); draw();
     api.ready = true;
-    /* Die Namen werden gemessen: nach dem Laden der Schrift einmal neu zeichnen. */
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (layoutName) draw(layoutName); });
-    if (window.ResizeObserver) new ResizeObserver(function () {
-      setCols();
-      var n = pickLayout(), w = stage.getBoundingClientRect().width;
-      /* Neu zeichnen, wenn das Layout wechselt oder die Bühne ihre Breite ändert: die Wörter bleiben so mindestens 15 px gross. */
-      if (n !== layoutName || Math.abs(w - lastW) > 0.5) draw(n);
-      slideTo(selected, false);
-    }).observe(root);
-    api.select = select;
+    /* Die Wellen laufen einmal beim Einstieg, danach liegt der Sand still, auch wenn das Bild neu gezeichnet wird. */
+    function steht(e) { if (e.animationName === 'wellen-lauf') root.setAttribute('data-steht', ''); }
+    root.addEventListener('animationend', steht);
+    var groesse = window.ResizeObserver ? new ResizeObserver(function () {
+      var t = layout(), w = scene.getBoundingClientRect().width, m = [root.clientWidth, window.innerHeight, getComputedStyle(document.documentElement).fontSize].join('/');
+      /* Verborgen, zum Beispiel hinter einem Reiter: Alles bleibt, wie es war. */
+      if (!root.clientWidth) return;
+      if (m !== masse) { masse = m; vorW = -1; }
+      /* Das Seitenverhältnis folgt der Wortgrösse und die Breite dem Seitenverhältnis. Kehrt bei gleichem
+         Platz die vorletzte Breite zurück, bleibt das Bild darum stehen, sonst schaukelten sich beide endlos auf. */
+      if (t !== tall || (view !== 'raum' && Math.abs(w - lastW) > .5 && Math.abs(w - vorW) > .5)) {
+        /* Der Filter bleibt. Nur wenn das hohe Bild den gewählten Menschen sonst nicht zeigte, wechselt er auf dessen Art. */
+        if (t !== tall) { tall = t; zoom = 1; if (t && GROUPED && selected >= 0 && !(ansicht === 'mischung' && filter === 'all')) filter = PEOPLE[selected].kind; }
+        draw(false, true);
+      } else fadeFilter();
+    }) : null;
+    if (groesse) groesse.observe(root);
+    api.select = select; api.close = close;
+    api.unmount = function () {
+      if (groesse) groesse.disconnect();
+      root.removeEventListener('animationend', steht); raeumeAus();
+      if (root._umfeld !== api) return;
+      root.textContent = '';
+      ['data-gewaehlt', 'data-breit', 'data-steht', 'data-ton'].forEach(function (a) { root.removeAttribute(a); });
+      delete root._umfeld;
+    };
     root._umfeld = api;
     return api;
   }
