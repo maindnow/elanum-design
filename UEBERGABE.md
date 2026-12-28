@@ -1,6 +1,6 @@
 # Übergabe: ELANUM Gestaltungsatlas
 
-Stand 27. Dezember 2026. Auf `main` steht **Atlas 6.0** (Paket `@elanum/design` 6.0.0, [PR #34](https://github.com/maindnow/elanum-design/pull/34)), der Tag `v6.0.0` ist gesetzt. Die App pinnt `v5.4.0`. Was sie für 6.0 braucht, steht in «Atlas 6.0 in die App holen». Auf GitHub fehlen die Tags `v4.11.0`, `v4.11.1` und `v4.13.0`, der Push aus der Claude-Session wurde mit HTTP 403 abgelehnt. Mergen macht Chris (`CLAUDE.md`, «Mergen»). Diese Datei fasst alles zusammen, was es zum Weiterarbeiten braucht, auch Entscheide, die bisher nur in Gesprächen mit Claude standen.
+Stand 28. Dezember 2026. Auf `main` steht **Atlas 6.0** (Paket `@elanum/design` 6.0.0, [PR #34](https://github.com/maindnow/elanum-design/pull/34)), der Tag `v6.0.0` ist gesetzt. Die App nutzt ihn seit dem 27. Dezember 2026 und ist damit live. Was sie für 6.1 braucht, steht in «Atlas 6.1 in die App holen». Auf GitHub fehlen die Tags `v4.11.0`, `v4.11.1` und `v4.13.0`, der Push aus der Claude-Session wurde mit HTTP 403 abgelehnt. Mergen macht Chris (`CLAUDE.md`, «Mergen»). Diese Datei fasst alles zusammen, was es zum Weiterarbeiten braucht, auch Entscheide, die bisher nur in Gesprächen mit Claude standen.
 
 **Nachtrag 21. November 2026:** Atlas 5.0 ist auf `main`, der Tag `v5.0.0` steht, die App zeigt in soulresonance.ch PR #81 darauf. Der Entwurfs-PR «Resonanzrad, zweite Runde» bringt **Atlas 5.1** (Paket 5.1.0): Kernsatz am Telefon, «Mehr lesen», zugeklappte Liste, Blatt in zwei Stufen, kleinere Mitte, Tablet hochkant. Nach dem Merge der Tag `v5.1.0`. Offen dazu: `DESIGN-NOTES.md`, „Offen nach 5.1“.
 
@@ -15,6 +15,8 @@ Stand 27. Dezember 2026. Auf `main` steht **Atlas 6.0** (Paket `@elanum/design` 
 **Nachtrag 4. Dezember 2026:** Der Tag `v5.3.1` steht. PR #32 «Lücken der App als Tokens» ist gemergt und bringt **5.4.0** (Minor, nur neue Tokens): `--gemeinsam` (L1, L2), `--button-fill`, `--button-fill-hover`, `--button-shadow`, `--button-shadow-pressed` (L11), `--segmented-inset`, `--radius-segmented` (L62), `--type-metric` (L63), `--mono-font` (L68), `--label-color` (L75). Anlass: Entscheid Chris Beyeler 04.12.2026, Punkt 6A («Lücken ins Design-Repo»). Dazu die Abbildung der App-Namen auf die Paket-Namen. Im selben PR zwei Muster in `base.css`, deren Form Chris am 04.12.2026 entschieden hat: `.segmented--wischbar` mit `assets/segmented.js` für Reiter mit mehr als vier Zielen (L62, App-Frage 249 a vom 19.10.2026) und die Kennzahl-Kachel `.kennzahl` im Raster `.kennzahlen` (L63, Antwort «A A»: Etikett, Zahl, Satz; alle Kacheln gleich, die wichtigste zuerst; nur Portal und Verwaltung). Tag `v5.4.0` auf den Merge `72e8aec` noch offen. Alles in `DESIGN-NOTES.md`, „Lücken der App als Tokens (5.4)“.
 
 **Nachtrag 27. Dezember 2026:** [PR #34](https://github.com/maindnow/elanum-design/pull/34) «Warmer Sand» ist gemergt und bringt **Atlas 6.0** (Paket 6.0.0, Major). Grundlage ist das Brandbook, das Chris Beyeler an diesem Tag in allen 13 Kapiteln angenommen hat. Die Regeln stehen in `MARKE.md`, die Umsetzung, die Tokens und die offenen Entscheide in `DESIGN-NOTES.md`, „Warmer Sand (6.0)“. Das Glossar ist unverändert, zehn Einträge passen nicht mehr ganz und brauchen eine Freigabe von Chris. Umfeld, Entdecken, Ankommen und Aktivitäten folgen dem Stand von `tris` vom 27.12.2026. Chris hat alle Screens am selben Tag am Bild beurteilt und angenommen. Der Tag `v6.0.0` steht. Zwei Fragen zur App hat Chris am selben Tag beantwortet: Das Resonanzrad bleibt beim Ziehen stehen, und die Karte in Entdecken ist Sand. Was die App braucht, steht unten in «Atlas 6.0 in die App holen».
+
+**Nachtrag 28. Dezember 2026:** Der Entwurfs-PR «Brandbook im Atlas» bringt **Atlas 6.1** (Paket 6.1.0, Minor). Das Brandbook steht jetzt im Atlas, die Kapitel in zwei Teilen «Marke» und «System», neu sind «Anwendungen» und «Regeln». Das Resonanzrad füllt am Telefon wieder die Breite, Tageskreis und Beziehungsraum werden so gross, wie es der Knopf darunter erlaubt. Anlass war ein Bild von Chris vom Pixel 10 XL mit einem Rad von halber Breite. Neu im Paket sind die Optionen `zeichen` und `namen` von `ElanumResonanzrad.mini`. Nach dem Merge der Tag `v6.1.0`. Einzelheiten in `DESIGN-NOTES.md`, „Brandbook und grosse Kreise (6.1)“.
 
 ## In zwei Minuten
 
@@ -75,9 +77,18 @@ git log --oneline -1
     2. Im Hauptrepo auf `chris-design` die Zeile `@elanum/design` in `package.json` auf den neuen Tag ändern, dann `npm install`.
     3. `tests/design/elanum-theme.test.js` prüft den Tag, die Ladereihenfolge und dass jedes genannte Token im Paket existiert. Ein entferntes oder umbenanntes Token (Major) fällt dort auf.
     4. Entwurfs-PR mit den angepassten Seiten und Screenshots.
-### Atlas 6.0 in die App holen (für Tris)
+### Atlas 6.1 in die App holen (für Tris)
 
-Gelesen im App-Repo am 27. Dezember 2026. Die App pinnt `v5.4.0`.
+Gemessen in einer Kopie der App am 28. Dezember 2026. Claude setzt die Schritte 2 bis 4 in [App-PR 224](https://github.com/maindnow/elanum/pull/224) um, Schritt 1 folgt dort, sobald der Tag `v6.1.0` steht. Vorher darf der App-PR nicht auf `tris`, das Rad würde mit dem alten Paket kleiner.
+
+1. Tag in `package.json` auf `v6.1.0`, dann `npm install`.
+2. `src/routes/profil/+page.svelte` und `src/routes/werkzeuge/umfeld/[id]/rad/+page.svelte`: `--rad-rest` unter 600 px entfernen, das Paket liest es dort nicht mehr.
+3. `src/routes/heute/+page.svelte`: `--becken` auf die Breite des Bildschirms minus 24 px heben. Der Deckel von 22 rem machte den Tageskreis kleiner als im Atlas. `.heute-kreis` und `.rad-kleber` (`Resonanzrad.svelte`) brauchen `grid-template-columns: minmax(0, 1fr)`, sonst steht der Kreis am Telefon 8 px neben der Mitte.
+4. `tests/signatur/rad-hoehe-computer.test.js` hält die alten Formeln fest und zieht mit.
+
+### Atlas 6.0 in die App holen (erledigt am 27. Dezember 2026)
+
+Gelesen im App-Repo am 27. Dezember 2026, damals pinnte die App `v5.4.0`.
 
 1. Tag in `package.json` auf `v6.0.0`, dann `npm install`. Der Ordner `assets/sand/` muss mit ausgeliefert werden, `base.css` lädt ihn relativ.
 2. `tests/design/elanum-theme.test.js` laufen lassen. Entfallen sind nur `--glow-rose`, `--glow-now` und `--glow-dot`, die App nennt sie nirgends. `--edge-stops`, `--under` und `--glow-line` bleiben bis 7.0 gültig.
@@ -143,6 +154,7 @@ Gelesen im App-Repo am 16. November 2026 (`main`, Commit `4f9662fc`). Die App ba
 | 5.3 / 5.3.1 | Anordnung «Dein Tag» mit Tagesbogen ins Paket; Statusform ohne Balken. Tags `v5.3.0` und `v5.3.1` gesetzt |
 | 5.4 | Lücken der App als Tokens, Reiter wischbar, Kennzahl-Kachel. PR #32 gemergt, Tag `v5.4.0` gesetzt |
 | 6.0 | Warmer Sand: Hang statt Schatten in fünf Höhen, Sandwellen, violetter Sand als Auswahl, Logofarbe für ein Wort je Überschrift, Albert Sans auch in Titeln, Heute, Ich und Umfeld mit gleichem Aufbau. PR #34 gemergt, Tag `v6.0.0` gesetzt |
+| 6.1 | Brandbook im Atlas: Teile «Marke» und «System», neue Kapitel «Anwendungen» und «Regeln». Grosse Kreise am Telefon. Tag `v6.1.0` nach dem Merge |
 
 Das Glossar trägt die Version 5.0.
 
@@ -182,6 +194,8 @@ Die weiteren Entscheide zu Zeichen, Bewegung und App (zum Beispiel: Farbatem ver
 - **Lehre aus der Arbeit:** Chris sah lange einen alten Stand, weil sein lokaler Ordner nicht nachgezogen war. Deshalb gibt es `tools/serve.py` (ohne Browser-Cache), und nach jedem Merge gehört der Block für `main` in die Antwort.
 
 ## Was gebaut ist
+
+**6.1 Brandbook und grosse Kreise:** Der Atlas zeigt die Marke und ihre Anwendungen, die Kreise sind am Telefon wieder gross. Einzelheiten in `DESIGN-NOTES.md`, „Brandbook und grosse Kreise (6.1)“.
 
 **6.0 Warmer Sand:** Tokens, Basis, alle Bausteine, alle App-Screens und der Atlas selbst stehen im neuen Stil. Regeln in `MARKE.md`, Einzelheiten in `DESIGN-NOTES.md`, „Warmer Sand (6.0)“. Umfeld und Beziehungsraum folgen darin dem Stand der App (Formen je Art, vier Töne im Umfeld, fünf Ringe im Beziehungsraum), der Abschnitt 5.0 unten ist überholt.
 

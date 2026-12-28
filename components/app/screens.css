@@ -27,7 +27,8 @@
 .note-paper textarea{min-height:120px;resize:vertical}
 
 /* ---------- Ich ---------- */
-.ich-rad{margin-bottom:clamp(64px,10vw,112px);--rad-rest:30rem;--rad-rand:var(--app-pad)}   /* Kopf der App, Seitenkopf, Element mit Kernsatz, Knopf und Leiste unten: gemessen 480 px */
+.ich-rad{margin-bottom:clamp(64px,10vw,112px);--rad-rand:var(--app-pad)}
+@media(max-width:599.98px){.ich-rad{margin-top:-16px}}   /* Oben links und rechts ist das Rad rund: Es darf näher an den Titel. */
 @media(min-width:600px) and (max-width:899.98px){.ich-rad{--rad-rest:39.5rem}}   /* Tablet hochkant: gemessen 624 px */
 .ich-weg .track{margin-top:16px}
 
@@ -93,19 +94,21 @@ body[data-motion=off] :is(.vp-kern__zeile,.vp-rad .v-sektor){transition:none}
 .mensch,.zwischen,.mensch__handlungen{width:100%;max-width:34rem;margin-inline:auto}
 [data-screen=entdecken] .app-pagehead{padding-bottom:var(--space-3)}
 [data-screen=entdecken] .app-main{padding-bottom:calc(var(--app-bottom) + 8px)}
-.mensch,.zwischen{--mensch-rest:11.75rem;--mensch-bild:36.5rem;position:relative;isolation:isolate}
+.mensch,.zwischen{--mensch-rest:10.875rem;--mensch-bild:38.25rem;position:relative;isolation:isolate}
 @media(min-width:600px){.mensch,.zwischen{--mensch-rest:14.75rem;--mensch-bild:39.5rem}}
 .mensch{display:grid;grid-template-rows:auto 1fr;gap:var(--space-3);min-height:calc(100dvh - var(--app-head) - var(--safe-top) - var(--app-bottom) - var(--mensch-rest));touch-action:pan-y}
 .mensch__kopf{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 var(--space-3);margin-right:-10px}
 .mensch__blaettern{grid-column:1 / -1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;margin-left:-10px}
 .mensch__blaettern [aria-disabled=true]{opacity:.35;cursor:default}
 .mensch__station{font:var(--type-label);font-weight:600;text-align:center}
-.mensch__inhalt{display:grid;align-content:center;justify-items:center;gap:var(--space-4);min-width:0;text-align:center}
+.mensch__inhalt{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;justify-items:center;gap:var(--space-4);min-width:0;text-align:center}
 /* Fortschritt in Rillen: jede erreichte ist gefüllt. Dieselbe Farbe wie der Weg (.app-steps). */
 .striche{display:flex;gap:var(--space-2)}
 .striche i{flex:1;height:6px;border-radius:var(--radius-round);background:var(--mulde);box-shadow:var(--rille-schatten)}
 .striche i.ist-da{background:url(../../assets/sand/koernung.png) 0 0/256px,var(--sterne-sand)}
-.mensch__becken{--becken:clamp(12rem,(100dvh - var(--mensch-bild)) / .56,min(100cqi - 2 * var(--app-pad),21rem));--becken-bild:1.9;--becken-luft:0;z-index:-1;justify-self:stretch;width:auto;margin-bottom:0}
+.mensch__becken{--becken:clamp(12rem,(100dvh - var(--mensch-bild)) / .56,min(100cqi + 2 * var(--app-pad) - 24px,27rem));--becken-bild:1.75;--becken-luft:0;z-index:-1;justify-self:stretch;width:auto;margin-bottom:0}
+/* Am Telefon rückt das Bild unter die Zeile mit den Pfeilen, damit die Verbindung gross bleibt. */
+@media(max-width:599.98px){.mensch__becken{margin-top:-28px}}
 .mensch__becken .relationship-frame{margin:0;width:100%}
 /* Der Name steht gross darunter. Im Bild genügen die Anfangsbuchstaben in den Kreisen. */
 .mensch__becken .relationship-label{display:none}
@@ -242,7 +245,7 @@ body[data-motion=off] :is(.vp-kern__zeile,.vp-rad .v-sektor){transition:none}
 .schritt :is(.schritt__titel,.schritt__thema,.app-flip__question,h3):focus{outline:none}
 .schritt--mitte .schritt__inhalt{align-content:center;justify-items:center;text-align:center}
 .schritt--mitte .secondary{max-width:28rem}
-.schritt__becken{--becken:clamp(9rem,100dvh - 40rem,14rem);--becken-luft:0;justify-self:stretch;margin-bottom:0;z-index:-1}
+.schritt__becken{--becken:clamp(9rem,100dvh - 36.5rem,18rem);--becken-luft:0;justify-self:stretch;margin-bottom:0;z-index:-1}
 .schritt--mitte{position:relative;isolation:isolate}
 .schritt__thema{font:var(--type-heading)}
 .schritt__satz{font:var(--type-title);letter-spacing:var(--tracking-title);text-wrap:balance}
@@ -300,7 +303,7 @@ div.app-flip{cursor:default}
   .schritt .app-actions::before{display:none}
   .schritt--mitte .app-actions{justify-content:center}
   .schritt--mitte .app-actions .button{flex:0 1 20rem}
-  .schritt__becken{--becken:clamp(9rem,100dvh - 38rem,15rem)}
+  .schritt__becken{--becken:clamp(9rem,100dvh - 36rem,18rem)}
 }
 
 /* ---------- Folgt ---------- */

@@ -1,6 +1,6 @@
 'use strict';
 /* ============================================================
-   ELANUM Gestaltungsatlas 6.0 · Bedienlogik
+   ELANUM Gestaltungsatlas 6.1 · Bedienlogik
    Elemente (Beziehungsraum, Resonanzrad, Umfeld, Zeichen, App-Rahmen, Fliesstext) liegen
    unter components/ und werden hier nur eingebunden. Bewegung steuert
    assets/motion.js; dieses Skript meldet Pause und Layoutwechsel.
@@ -67,17 +67,22 @@ const navLinks = $$('.sidebar nav a');
 navLinks.forEach(link => link.addEventListener('click', () => setMenu(false)));
 const sections = $$('main > section[id]');
 function updateNavigation() {
-  let id = 'intro';
+  let id = 'intro', vorher = $('.sidebar a.active');
   for (const section of sections) if (section.getBoundingClientRect().top <= 180) id = section.id;
   navLinks.forEach(link => {
     const active = link.hash === '#' + id;
     link.classList.toggle('active', active);
     if (active) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current');
   });
+  // Das aktive Kapitel bleibt in der Leiste sichtbar. Sie rollt für sich, die Seite steht.
+  const jetzt = $('.sidebar a.active'), leiste = $('#sidebar');
+  if (!jetzt || jetzt === vorher) return;
+  const a = jetzt.getBoundingClientRect(), b = leiste.getBoundingClientRect();
+  if (a.top < b.top + 24 || a.bottom > b.bottom - 24) leiste.scrollTop += a.top - b.top - b.height / 2;
 }
 addEventListener('scroll', updateNavigation, { passive: true }); updateNavigation();
 
-/* ---------- 03 Beziehung ---------- */
+/* ---------- Beziehung ---------- */
 window.ElanumBeziehung.mountAll();
 const lab = $('#lab');
 let labMode = 'spectrum';
@@ -99,7 +104,7 @@ $$('[data-lab-mode]').forEach(button => button.addEventListener('click', () => {
 updateLab();
 window.ElanumBeziehung.onPhase(text => { $('#breathPhase').textContent = text; });
 
-/* ---------- 02 Zeichen: geprüfte Dateien aus tools/build_logo_circles.py, nie eine zur Laufzeit erzeugte Form ---------- */
+/* ---------- Zeichen: geprüfte Dateien aus tools/build_logo_circles.py, nie eine zur Laufzeit erzeugte Form ---------- */
 /* Relief-Maske eingebettet, damit die Prägung auch unter file:// funktioniert (python3 tools/build_logo_circles.py --masks) */
 const RELIEF_MASK = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5NjAiIGhlaWdodD0iOTYwIiB2aWV3Qm94PSIxNDQgMTMyIDk2MCA5NjAiPjxkZWZzPjxjbGlwUGF0aCBpZD0iaS1zeXN0ZW0tbGltaXQiPjxwYXRoIGQ9Ik0gMTA3OS44NjU2IDU0My40NDI2IEEgNDYwLjU0IDQ2MC41NCAwIDEgMCAxMDg1LjE4OTkgNjEzLjU4MzkgQSAxOTguMzk4OCAxOTguMzk4OCAwIDAgMSA4MDkgNTQwIEEgMTU1Ljk3MTUgMTU1Ljk3MTUgMCAwIDAgMTA3OS44NjU2IDU0My40NDI2IFogTSA2NTMuNzY3MiA2MzIuOTggQSAxMjIuNjE3MiAxMjIuNjE3MiAwIDEgMSA0MDguNTMyOCA2MzIuOTggQSAxMjIuNjE3MiAxMjIuNjE3MiAwIDEgMSA2NTMuNzY3MiA2MzIuOTggWiIgY2xpcC1ydWxlPSJldmVub2RkIi8+PC9jbGlwUGF0aD48L2RlZnM+PHBhdGggZD0iTSAxMDc5Ljg2NTYgNTQzLjQ0MjYgQSA0NjAuNTQgNDYwLjU0IDAgMSAwIDEwODUuMTg5OSA2MTMuNTgzOSBBIDE5OC4zOTg4IDE5OC4zOTg4IDAgMCAxIDgwOSA1NDAgQSAxNTUuOTcxNSAxNTUuOTcxNSAwIDAgMCAxMDc5Ljg2NTYgNTQzLjQ0MjYgWiBNIDY1My43NjcyIDYzMi45OCBBIDEyMi42MTcyIDEyMi42MTcyIDAgMSAxIDQwOC41MzI4IDYzMi45OCBBIDEyMi42MTcyIDEyMi42MTcyIDAgMSAxIDY1My43NjcyIDYzMi45OCBaIE0gNjUzLjc2NzIgNjMyLjk4IEEgMTM0LjY4NDYgMTM0LjY4NDYgMCAwIDEgNTQ3Ljk0NyA3NjQuNTM1MyBBIDE3Mi45MTA2IDE3Mi45MTA2IDAgMCAxIDM1MS43MjUyIDUyOC4wODA2IEEgMjIwLjc2MTggMjIwLjc2MTggMCAwIDEgNDUzLjQxMjIgNDE4LjMwNzUgQSAyNDkuMzY3MSAyNDkuMzY3MSAwIDAgMSA2NzIuMjk2MyA0MTMuMTg4NSBBIDI5OS4yOTgxIDI5OS4yOTgxIDAgMCAxIDgwOSA1NDAgQSAzNzUuNjA4MSAzNzUuNjA4MSAwIDAgMCA3NTQuMTUyIDQ2NC44Mjc2IEEgMjU1LjM2NzEgMjU1LjM2NzEgMCAwIDAgNDUwLjY1MjggNDEyLjk3OTcgQSAyMjYuNzYxOCAyMjYuNzYxOCAwIDAgMCAzNDYuMjAyMiA1MjUuNzM2MiBBIDE3OC45MTA2IDE3OC45MTA2IDAgMCAwIDUxNy4yNDgyIDc3NC40Mzk4IEEgMTQxLjU0OTIgMTQxLjU0OTIgMCAwIDAgNjUzLjc2NzIgNjMyLjk4IFogTSA0ODEuODY0MyA1MjAuNzA0IEEgMjM1Ljk4MTkgMjM1Ljk4MTkgMCAwIDEgNjM0LjMzMzggNTA3Ljk0MzkgQSAxOTUuODk4OCAxOTUuODk4OCAwIDAgMSA3NjIuNDI1OSA2MTEuNzMwMyBBIDIyMS4yNjE4IDIyMS4yNjE4IDAgMCAxIDY5MC45NTM0IDg5MC4wOTcyIEEgMjgyLjEyOTQgMjgyLjEyOTQgMCAwIDEgNTUzLjM4NTcgOTQwLjMyMjkgQSAzMDkuODY3MSAzMDkuODY3MSAwIDAgMSAzMjMuNDIwNiA4NjUuODU1NyBBIDM0Ni41NTQzIDM0Ni41NTQzIDAgMCAwIDQyNC4zNzg1IDkyNi43NyBBIDI4Ny4xMjk0IDI4Ny4xMjk0IDAgMCAwIDY5My44Mjg0IDg5NC4xODggQSAyMjYuMjYxOCAyMjYuMjYxOCAwIDAgMCA3NjYuOTE2IDYwOS41MzA2IEEgMjAwLjg5ODggMjAwLjg5ODggMCAwIDAgNTU5LjEwNjcgNDk4Ljg5MTkgQSAyOTAuODQ3MyAyOTAuODQ3MyAwIDAgMCA0ODEuODY0MyA1MjAuNzA0IFoiIGZpbGw9IiMxNjM2M0IiIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1wYXRoPSJ1cmwoI2ktc3lzdGVtLWxpbWl0KSIvPjwvc3ZnPgo=';
 let signatureMode = 'master';
@@ -127,11 +132,30 @@ $$('[data-zeichen-nochmals]').forEach(button => button.addEventListener('click',
   $$('[data-zeichen=aufbau]', button.closest('.bewegung')).forEach(node => node._zeichen.play());
 }));
 
-/* ---------- 04 Resonanzrad ---------- */
+/* ---------- Resonanzrad ---------- */
 const rad = window.ElanumResonanzrad;
 rad.mount($('[data-resonanzrad]'), { heading: 'h3' });
 
-/* ---------- 05 Farbe: Werte kommen live aus tokens.css ---------- */
+/* Räder als Bild: in Haltung und Anwendungen. data-rad-bild leer = Ausschnitt, zeichen = mit Zeichen, namen = dazu die Bereiche */
+const ALLE = rad.items.map(item => item.id);
+$$('[data-rad-bild]').forEach(node => rad.mini(node, { done: ALLE, zeichen: node.dataset.radBild === 'zeichen', namen: node.dataset.radBild === 'namen' }));
+/* Die neun Elemente nach Bereichen, mit ihren kurzen Namen */
+$$('[data-bereiche]').forEach(node => {
+  node.innerHTML = rad.groups.map(group => `<div class="area" data-area="${group.id}"><b>${group.label.replace('&', '&amp;')}</b><ul>` +
+    rad.items.filter(item => item.group === group.id).map(item => `<li>${rad.iconSvg(item.id)}${item.label.replace('&', '&amp;')}</li>`).join('') + '</ul></div>').join('');
+});
+
+/* ---------- Farbe: Werte kommen live aus tokens.css ---------- */
+/* Anteile: die Breite ist der Platz auf einer Seite (MARKE.md) */
+[['Sand', '--canvas', 'Grund', 44], ['Licht', '--paper-light', 'Papier, E-Mail, Druck', 16], ['Tinte', '--ink', 'Schrift und Hauptknopf', 16], ['Violett', '--sterne-sand', 'Sterne &amp; Ursprung', 7],
+  ['Koralle', '--ich-sand', 'Ich &amp; Orientierung', 7], ['Petrol', '--bezug-sand', 'Beziehung &amp; Verbindung', 7], ['Logofarbe', '--logofarbe-stops', 'ein Wort je Überschrift', 5]].forEach(([name, token, aufgabe, anteil]) => {
+  const wert = css(token), verlauf = token === '--logofarbe-stops', button = document.createElement('button');
+  button.type = 'button'; button.className = 'anteil glow-edge'; button.style.setProperty('--anteil', anteil);
+  button.style.setProperty('--flaeche', verlauf ? `linear-gradient(${wert})` : `linear-gradient(${wert},${wert})`);
+  button.innerHTML = `<span class="anteil__flaeche"></span><strong>${name}</strong> <span class="anteil__wert">${verlauf ? 'Verlauf' : wert}</span> <span class="anteil__aufgabe">${aufgabe}</span> <span class="visually-hidden">${anteil} Prozent, Wert kopieren</span>`;
+  button.addEventListener('click', () => copyText(wert, name + ' kopiert'));
+  $('#anteile').append(button);
+});
 function swatch(name, token, dark) {
   const hex = css(token), button = document.createElement('button');
   button.className = 'swatch glow-edge'; button.style.setProperty('--swatch', hex);
@@ -204,7 +228,7 @@ Object.entries(STATUS).forEach(([key, item]) => {
   $('#statusPalette').append(button);
 });
 
-/* ---------- 08 Bedienung: alles bleibt in diesem Dokument ---------- */
+/* ---------- Bedienung: alles bleibt in diesem Dokument ---------- */
 $('#demoContinue').addEventListener('click', () => notify('Primäraktion ausgelöst · lokale Vorschau'));
 $('#demoLater').addEventListener('click', () => notify('Sekundäraktion ausgelöst · lokale Vorschau'));
 $('#choiceButton').addEventListener('click', event => { const b = event.currentTarget; b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); });
@@ -261,7 +285,7 @@ $$('.kennzahl[data-reiter]').forEach(link => link.addEventListener('click', even
   event.preventDefault(); waehleReiter(tab); tab.focus();
 }));
 
-/* ---------- 09 Produkt ---------- */
+/* ---------- Produkt ---------- */
 window.ElanumUmfeld.mount($('[data-umfeld]'), { link: 'components/beziehungsraum/', heading: 'h3' });
 const tabs = $$('.product-tab');
 function selectProduct(tab) {
@@ -285,7 +309,7 @@ tabs.forEach((tab, index) => {
   });
 });
 
-/* ---------- 10 In der App: Screens in Rahmen, Ziele je Kosmos aus dem App-Rahmen ---------- */
+/* ---------- In der App: Screens in Rahmen, Ziele je Kosmos aus dem App-Rahmen ---------- */
 window.ElanumVorschau.mount($('[data-vorschau]'), { base: 'components/app/' });
 const appNav = window.ElanumApp;
 appNav.kosmen.forEach(kosmos => {
@@ -297,7 +321,7 @@ appNav.kosmen.forEach(kosmos => {
   $('#kosmosNav').append(card);
 });
 
-/* ---------- 11 Bausteine: Icon-Set ---------- */
+/* ---------- Bausteine: Icon-Set ---------- */
 rad.items.forEach(item => {
   const li = document.createElement('li');
   li.className = 'area'; li.dataset.area = item.group;
@@ -305,13 +329,13 @@ rad.items.forEach(item => {
   $('#iconSet').append(li);
 });
 
-/* ---------- 13 Sprache: Fliesstext, jede Aussage mit ihrer Quelle ---------- */
+/* ---------- Sprache: Fliesstext, jede Aussage mit ihrer Quelle ---------- */
 ElanumFliesstext.mount($('.atlas-fliesstext'), { quellen: {
   'human-design': { text: 'Profil 4/6: deine bewusste und unbewusste Linie sowie die Art, wie du auf Situationen reagierst.', href: 'components/fliesstext/' },
   'astrology': { text: 'Relevante Stellungen und Häuser aus Geburtsort, Geburtszeit und Planetenkonstellation.', href: 'components/fliesstext/' }
 } });
 
-/* ---------- 14 Prüfung ---------- */
+/* ---------- Prüfung ---------- */
 const RULES = [
   ['Das Zeichen bleibt', 'Grundform, Linien und Proportionen bleiben. Seine Form bewegt sich nie, nur Licht und Farbe.'],
   ['Kreise bleiben rund', 'Auch in Bewegung und auf kleinen Bildschirmen.'],
@@ -338,7 +362,7 @@ $$('#checklist input').forEach(input => input.addEventListener('change', () => {
   $('#scoreMessage').textContent = count === RULES.length ? 'Alle ' + RULES.length + ' Regeln bestätigt. Die visuelle Freigabe erfolgt separat.' : count + ' von ' + RULES.length + ' Regeln bestätigt. Eine Checkliste ersetzt kein visuelles Review.';
 }));
 
-/* ---------- 15 Glossar: verbindliche Begriffe aus assets/glossar.js ---------- */
+/* ---------- Glossar: verbindliche Begriffe aus assets/glossar.js ---------- */
 const G = window.ELANUM_GLOSSAR;
 $('#glossarRule').textContent = G.rule;
 $('#glossarRule').innerHTML = $('#glossarRule').innerHTML.replace(/(\S+ \S+)$/, '<span class="zusammen">$1</span>');
@@ -372,7 +396,7 @@ function filterGlossar() {
 $('#glossarSearch').addEventListener('input', filterGlossar);
 filterGlossar();
 
-/* ---------- 16 Tokens: der Block liest die Werte aus tokens.css ---------- */
+/* ---------- Tokens: der Block liest die Werte aus tokens.css ---------- */
 const TOKEN_GROUPS = [
   ['Fläche und Schrift', ['--canvas', '--sand-hell', '--sand', '--sand-deep', '--paper', '--paper-light', '--ink', '--ink-2', '--ink-soft', '--on-dark', '--line', '--line-control', '--white', '--black', '--label-color']],
   ['Auswahl und Logofarbe', ['--auswahl', '--auf-auswahl', '--logofarbe-stops', '--logofarbe', '--logofarbe-auf-tinte-stops', '--logofarbe-auf-tinte']],

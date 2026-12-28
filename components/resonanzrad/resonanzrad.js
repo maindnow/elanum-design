@@ -47,6 +47,8 @@
          motion.js. select wählt beim Start ein Element vor (sonst keines).
          ElanumResonanzrad.mini(root, { done: [ids], focus: id, label })
          zeichnet ein kleines Rad für Karten, gibt { done, total } zurück.
+         zeichen: true setzt die neun Zeichen und «Ich» dazu, namen: true auch die Namen der Bereiche.
+         So steht das ganze Rad als Bild, ohne Bedienung.
    Klassisches Skript, damit es auch unter file:// lädt.
    ============================================================ */
 (function () {
@@ -160,7 +162,7 @@
   function liftPath(a) { return ringPath(a - 17.6, a + 17.6, CFG.innerRadius + 5, CFG.segmentRadius - 3.5); }
   function iconSvg(id, cls) { return '<svg class="' + (cls || 'icon') + '" viewBox="0 0 24 24" aria-hidden="true">' + ICONS[id] + '</svg>'; }
 
-  var count = 0;
+  var count = 0, bilder = 0;
   function mount(root, opts) {
     opts = opts || {};
     var uid = 'rr' + (++count), heading = opts.heading || 'h2';
@@ -452,16 +454,30 @@
      des Elements, das als Nächstes wartet; seine Kontur steht im tiefen Ton. */
   function mini(root, opts) {
     opts = opts || {};
-    var count = 0, farben = '', konturen = '';
+    var count = 0, farben = '', konturen = '', zeichen = '', namen = '', bahnen = '';
     var isDone = opts.done ? function (it) { return opts.done.indexOf(it.id) >= 0; } : function (it) { return it.done; };
     ITEMS.forEach(function (item, i) {
       var a = segAngle(i), focus = opts.focus === item.id;
+      if (opts.zeichen || opts.namen) {
+        var m = pt(CFG.iconRadius, a), h = CFG.iconSize / 2;
+        zeichen += '<g class="rad__icon" style="color:' + tone(item, 'tief') + '" transform="translate(' + r2(m[0] - h) + ' ' + r2(m[1] - h) + ') scale(' + r2(CFG.iconSize / 24) + ')">' + ICONS[item.id] + '</g>';
+      }
       if (isDone(item)) { count++; farben += farbeHtml(i); return; }
       konturen += '<path class="rad__contour' + (focus ? ' is-focus' : '') + '"' + (focus ? ' style="--kontur:' + tone(item, 'tief') + '"' : '') + ' d="' + arcPath(CFG.contourRadius, a - CFG.contourDeg, a + CFG.contourDeg) + '"/>';
     });
+    if (opts.namen) {
+      var uid = 'rm' + (++bilder);
+      GROUPS.forEach(function (g, gi) {
+        /* Der Name in der unteren Hälfte läuft gegen den Uhrzeigersinn, so steht er nie auf dem Kopf. */
+        var mitte = segAngle(gi * 3 + 1), a0 = mitte - 56, a1 = mitte + 56, unten = mitte > 90 && mitte < 270;
+        bahnen += '<path id="' + uid + '-' + g.id + '" d="' + (unten ? arcPathRev(CFG.labelOuter, a1, a0) : arcPath(CFG.labelOuter, a0, a1)) + '"/>';
+        namen += '<text class="rad__ring-label" dominant-baseline="central" style="--band:var(--' + g.id + '-tief)"><textPath href="#' + uid + '-' + g.id + '" startOffset="50%" text-anchor="middle">' + g.label.replace('&', '&amp;') + '</textPath></text>';
+      });
+    }
     var label = opts.label || 'Resonanzrad: ' + count + ' von ' + ITEMS.length + ' Elementen ausgefüllt';
     root.innerHTML = '<div class="rad-mini" role="img" aria-label="' + label + '"><div class="rad__bild"></div>' + farben +
-      '<svg class="rad__svg" viewBox="0 0 320 320" aria-hidden="true" focusable="false"><path class="rad__linien" d="' + linienPath() + '"/>' + konturen + '</svg></div>';
+      '<svg class="rad__svg" viewBox="0 0 320 320" aria-hidden="true" focusable="false">' + (bahnen ? '<defs>' + bahnen + '</defs>' : '') + '<path class="rad__linien" d="' + linienPath() + '"/>' + konturen + zeichen + namen + '</svg>' +
+      (zeichen ? '<div class="rad__center" aria-hidden="true"><span>Ich</span></div>' : '') + '</div>';
     return { done: count, total: ITEMS.length };
   }
 

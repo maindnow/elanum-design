@@ -1,6 +1,6 @@
 # Marke ELANUM
 
-Stand: 27.12.2026, aus dem Brandbook, Entwurf 4. Chris Beyeler hat alle 13 Kapitel angenommen.
+Stand: 27.12.2026, aus dem Brandbook, Entwurf 4. Chris Beyeler hat alle 13 Kapitel angenommen. Gezeigt wird es im Atlas, Teil «Marke».
 
 Diese Datei sagt, wie ELANUM aussieht und spricht. Die Werte für Code stehen in [tokens.css](tokens.css), die Umsetzung in [DESIGN-NOTES.md](https://github.com/maindnow/elanum-design/blob/main/DESIGN-NOTES.md), „Warmer Sand (6.0)“. Dort steht auch, wo der Atlas davon abweicht: kleinste Schrift 15 px statt 13, Namen der Farben. Für Begriffe gilt das [Glossar](GLOSSAR.md).
 
@@ -35,6 +35,7 @@ Diese kurzen Namen gelten überall: App, Website, Texte (Chris, 27.12.2026).
 - Jedes Element hat ein eigenes Strichsymbol, Strichbreite 1.7 bei 24 Pixeln. Die neun Symbole zeichnet `components/resonanzrad/resonanzrad.js`.
 - In der Mitte steht «Ich» auf einem leicht erhobenen Kreis.
 - Das Rad zeichnet sich beim Einstieg einmal, danach steht es still.
+- Am Telefon füllt es die Breite, bis 12 px vor den Rand des Bildschirms.
 - Als Ausschnitt darf es gross über den Rand laufen, dann ohne Symbole und Namen.
 
 ## Sand

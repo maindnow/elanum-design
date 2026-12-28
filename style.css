@@ -1,5 +1,5 @@
 /* ============================================================
-   ELANUM Gestaltungsatlas 6.0 · Layout
+   ELANUM Gestaltungsatlas 6.1 · Layout
    Setzt tokens.css und base.css voraus. Alle Schriften laufen über die
    fünf Stufen aus tokens.css. Linien trennen nur Kapitel.
    ============================================================ */
@@ -10,6 +10,8 @@
 .sidebar{position:fixed;inset:0 auto 0 0;z-index:calc(var(--layer-head) - 1);width:var(--rail);display:flex;flex-direction:column;gap:40px;padding:32px 28px 28px;background:url(assets/sand/koernung.png) 0 0/256px,var(--canvas);border-right:1px solid var(--line);overflow:auto}
 .sidebar nav{display:grid}
 .sidebar nav a{display:flex;align-items:center;min-height:var(--target);margin:0 -12px;padding:0 12px;border-radius:var(--radius-control);font:var(--type-label);color:var(--ink-2);text-decoration:none;transition:color var(--motion-ui) var(--ease-out),background var(--motion-ui) var(--ease-out)}
+.sidebar nav ul{display:grid}
+.sidebar__teil{margin:20px 0 4px;font:var(--type-label);font-weight:600}
 .sidebar nav a.active{background:url(assets/sand/koernung.png) 0 0/256px,var(--auswahl);color:var(--auf-auswahl);font-weight:600}
 .rail-bottom{margin-top:auto;display:grid;gap:12px;padding-top:20px;border-top:1px solid var(--line);font:var(--type-label);color:var(--ink-2)}
 .motion-toggle{display:flex;align-items:center;gap:12px;min-height:var(--target);margin-left:-12px;padding:0 12px;border:0;border-radius:var(--radius-control);background:transparent;font:var(--type-label);text-align:left;color:var(--ink)}
@@ -50,12 +52,21 @@ h3.block-title[data-anim]{margin-bottom:36px}
 .hero__visual .wellen{--wellen-r:59cqi;--wellen-maske:radial-gradient(closest-side,var(--black) 24%,transparent 34%)}
 .hero__visual img{width:100%;height:auto;aspect-ratio:1}
 
-/* ---------- 01 Haltung ---------- */
+/* ---------- Haltung ---------- */
 .haltung{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(48px,8vw,128px);align-items:start}
 .statement{font:var(--type-title);letter-spacing:var(--tracking-title);text-wrap:balance}
 .principles{display:grid;grid-template-columns:1fr 1fr;gap:48px 40px}
 .principles h3{font:var(--type-heading);margin-bottom:8px}
 .principles p{color:var(--ink-2)}
+/* Idee: das Rad als Ausschnitt, gross über den linken Rand der Seite */
+.idee{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;margin-top:clamp(72px,9vw,120px);min-height:clamp(26rem,46vw,40rem)}
+.idee__rad{--rad:clamp(26rem,46vw,40rem);position:absolute;z-index:-1;top:50%;right:calc(100% - 36%);width:var(--rad);translate:0 -50%}
+.idee__rad .wellen{--wellen-r:calc(var(--rad) * .43);--wellen-maske:radial-gradient(closest-side,var(--black) 25%,transparent 33%)}
+.idee__text{grid-column:2;display:grid;gap:28px}
+.idee__text p{max-width:34ch}
+.wirkung{display:grid;grid-template-columns:1fr 1fr;gap:32px clamp(40px,6vw,96px);margin-top:clamp(40px,5vw,64px)}
+.wirkung dt{font:var(--type-label);font-weight:600}
+.wirkung dd{margin:8px 0 0;font:var(--type-title);font-size:clamp(1.5rem,2.5vw,2.125rem);line-height:1.25;letter-spacing:-.025em;text-wrap:balance}
 .kosmen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;counter-reset:none}
 .kosmen li:first-child{grid-column:1/-1}
 .kosmen li{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-content:start;min-width:0;padding:28px;border-radius:var(--radius-surface);background:var(--erhoben);box-shadow:var(--raised-sm)}
@@ -65,7 +76,7 @@ h3.block-title[data-anim]{margin-bottom:36px}
 .kosmen__parts{font:var(--type-label);color:var(--sterne-tief)!important}
 .element-card__kosmos{font:var(--type-label);color:var(--tone)}
 
-/* ---------- 02 Zeichen ---------- */
+/* ---------- Zeichen ---------- */
 .signature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,112px);align-items:center}
 .signature__stage{position:relative;display:grid;place-items:center;aspect-ratio:1;padding:clamp(32px,5vw,56px);border-radius:var(--radius-surface);background:var(--erhoben);box-shadow:var(--raised)}
 .signature__stage img{width:100%;height:auto;aspect-ratio:1;object-fit:contain}
@@ -79,6 +90,20 @@ h3.block-title[data-anim]{margin-bottom:36px}
 .construction div{display:grid;grid-template-columns:110px 1fr;gap:16px}
 .construction dt{font:var(--type-label);font-weight:600}
 .construction dd{margin:0;color:var(--ink-2)}
+/* Auf Sand und auf Tinte. Die gestrichelte Linie ist der Schutzraum: rundum eine Öffnung breit (26,6 % des Zeichens). */
+.zeichen-grund{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.zeichen-grund__flaeche{container-type:inline-size;display:grid;place-items:center;aspect-ratio:4/3;border-radius:var(--radius-surface);background:var(--erhoben);box-shadow:var(--raised-sm)}
+.zeichen-grund__flaeche[data-grund=tinte]{background:url(assets/sand/koernung.png) 0 0/256px,linear-gradient(145deg,var(--ink-soft),var(--ink) 72%);background-blend-mode:soft-light;box-shadow:var(--cast);color:var(--on-dark)}
+.schutzraum{--raum:min(75cqi - 32px,20rem);display:block;width:var(--raum);padding:calc(var(--raum) * .174);border:1px dashed color-mix(in srgb,currentColor 55%,transparent);border-radius:50%}
+.schutzraum img{width:100%;height:auto}
+.zeichen-regeln{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:36px}
+.zeichen-regeln dt{font:var(--type-heading)}
+.zeichen-regeln dd{margin:8px 0 0;color:var(--ink-2)}
+.marke{display:inline-flex;align-items:center;gap:.7em;font:500 var(--size-label)/1 var(--ui-font);letter-spacing:.14em;white-space:nowrap}
+.marke img{flex:none;width:2em;height:2em}
+.marke--gross{font-size:1.75rem}
+.marke--mittel{font-size:1.25rem}
+.marken{display:flex;flex-wrap:wrap;align-items:center;gap:24px 48px;margin-top:40px}
 /* Das Zeichen in Bewegung: Zeichenaufbau und Lichtlauf, gross und klein (Baustein components/zeichen) */
 .bewegungen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .bewegung{display:grid;gap:14px;align-content:start;justify-items:start;padding:28px;border-radius:var(--radius-surface);background:var(--erhoben);box-shadow:var(--raised-sm)}
@@ -87,7 +112,7 @@ h3.block-title[data-anim]{margin-bottom:36px}
 .bewegung__klein{display:flex;flex-wrap:wrap;align-items:center;gap:24px;min-height:64px;margin-bottom:8px}
 .bewegung__klein>.zeichen:nth-child(1){width:64px}
 .bewegung__klein>.zeichen:nth-child(2){width:40px}
-.bewegung__marke{display:inline-flex;align-items:center;gap:12px;font:var(--type-label);font-weight:600;letter-spacing:.18em}
+.bewegung__marke{display:inline-flex;align-items:center;gap:12px;font:var(--type-label);letter-spacing:.14em}
 .bewegung__marke .zeichen{width:30px}
 .bewegung__name{font:var(--type-heading)}
 .bewegung__takt{font:var(--type-label);color:var(--sterne-tief)}
@@ -103,7 +128,7 @@ h3.block-title[data-anim]{margin-bottom:36px}
 .logo-compare img{width:min(100%,320px);margin:0 auto}
 .logo-compare figcaption{margin-top:16px;text-align:center;font:var(--type-label);color:var(--ink-2)}
 
-/* ---------- 03 Beziehung, dunkel ---------- */
+/* ---------- Beziehung, dunkel ---------- */
 .chapter--dark{--ink-2:var(--on-dark);--line:color-mix(in srgb,var(--on-dark) 35%,var(--ink));margin:12px clamp(10px,2vw,28px);border:0;border-radius:var(--radius-surface);background:url(assets/sand/koernung.png) 0 0/256px,linear-gradient(145deg,var(--ink-soft),var(--ink) 72%);background-blend-mode:soft-light;color:var(--canvas);box-shadow:var(--cast)}
 .chapter--dark :focus-visible{outline-color:var(--focus-color-dark)}
 .chapter--dark+.chapter{border-top:0}
@@ -123,7 +148,7 @@ input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;
 input[type=range]::-moz-range-track{height:6px;border-radius:var(--radius-round);background:var(--rille)}
 input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:var(--paper-light);box-shadow:0 0 0 3px var(--sterne-sand)}
 
-/* ---------- 04 Resonanzrad ---------- */
+/* ---------- Resonanzrad ---------- */
 .rr-scene{position:relative}
 .rr-steps{position:absolute;z-index:2;display:grid;pointer-events:none}
 .rr-steps>li{grid-area:1/1;display:grid;gap:16px;align-content:start}
@@ -131,7 +156,21 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 .rr-steps__title{font:var(--type-title);letter-spacing:var(--tracking-title)}
 .rr-steps__areas{display:grid;gap:14px;margin-top:8px}
 
-/* ---------- 05 Farbe ---------- */
+/* ---------- Farbe ---------- */
+/* Anteile: Die Breite einer Farbe ist ihr Platz auf der Seite. Auf schmalen Schirmen wird daraus die Höhe. */
+.anteile{display:flex}
+.anteil{flex:var(--anteil) 1 0;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;min-width:0;padding:0;border:0;background:none;color:var(--ink-2);font:var(--type-label);text-align:left;white-space:nowrap}
+.anteil__flaeche{height:clamp(16rem,30vw,25rem);margin-bottom:14px;background:url(assets/sand/koernung.png) 0 0/256px,var(--flaeche);forced-color-adjust:none}
+.anteil:first-child .anteil__flaeche{border-radius:var(--radius-surface) 0 0 var(--radius-surface);box-shadow:inset 0 0 0 1px var(--line)}
+.anteil:last-child .anteil__flaeche{border-radius:0 var(--radius-surface) var(--radius-surface) 0}
+.anteil strong{font-weight:600;color:var(--ink)}
+.anteil__aufgabe{padding-right:12px;white-space:normal}
+.anteil:nth-child(n+4){min-width:max-content}
+.anteil:nth-child(n+4):not(:last-child) :is(strong,.anteil__wert){padding-right:10px}
+.anteil:nth-child(n+4) .anteil__aufgabe{display:none}
+.anteil:nth-child(n+3) .anteil__flaeche{background-blend-mode:soft-light}
+@media(max-width:1520px){.anteil:nth-child(n+4) .anteil__wert{display:none}}
+.anteile__satz{margin-top:32px}
 .neutrals{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .swatch{display:flex;flex-direction:column;justify-content:space-between;gap:48px;min-height:180px;padding:24px;border:0;border-radius:var(--radius-surface);background:var(--swatch);color:var(--ink);text-align:left;box-shadow:var(--raised-sm);font:var(--type-label)}
 /* Ton einer Verbindung: farbiger Sand in einem Kreis, Name und Wert daneben, denn auf den Tönen steht keine Schrift. */
@@ -169,18 +208,42 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 .statuses .status{border:0;cursor:pointer;text-align:left;font:inherit}
 .status__hex{display:block;margin-top:6px;font:var(--type-label);color:var(--ink-2)}
 
-/* ---------- 06 Typografie ---------- */
+/* ---------- Typografie ---------- */
 .type-scale{display:grid;gap:48px}
 .type-scale li{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:32px;align-items:baseline}
 .type-scale__spec{font:var(--type-label);color:var(--ink-2)}
+/* Ein farbiges Wort: richtig und zweimal falsch */
+.wortregel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,48px)}
+.wortregel figure{display:grid;align-content:space-between;gap:28px;padding-top:20px;border-top:2px solid var(--success)}
+.wortregel [data-gilt=nein]{border-color:var(--error)}
+.wortregel__satz{font:var(--type-title);font-size:2rem;letter-spacing:var(--tracking-title);text-wrap:balance}
+.wortregel figcaption{font:var(--type-label);font-weight:600;color:var(--success)}
+.wortregel [data-gilt=nein] figcaption{color:var(--error)}
 .type-test{display:grid;gap:16px;margin-top:clamp(72px,9vw,120px)}
 .type-test textarea{min-height:150px;padding:24px 28px;font:var(--type-title);resize:vertical}
 
-/* ---------- 07 Material ---------- */
+/* ---------- Material ---------- */
 .material{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,112px);align-items:center}
 .material__copy{display:grid;gap:20px;color:var(--ink-2);max-width:var(--measure)}
 .material__copy p+p{margin:0}
 .paper{display:grid;gap:28px;padding:clamp(32px,4vw,48px);border-radius:var(--radius-surface);background:var(--erhoben);box-shadow:var(--paper-shadow)}
+/* Schnitt durch eine Fläche: flacher Sand, weicher Hang, ebene Fläche. Er läuft über die ganze Breite der Seite. */
+.chapter>.schnitt{position:relative;max-width:none;margin:0 calc(-1 * var(--gutter)) clamp(56px,7vw,96px);padding-top:5.5rem;font:var(--type-label)}
+.schnitt>svg{width:100%;height:clamp(9rem,17vw,14rem)}
+.schnitt__oben{stop-color:color-mix(in srgb,var(--sand) 72%,var(--sand-deep))}
+.schnitt__unten{stop-color:color-mix(in srgb,var(--sand) 40%,var(--sand-deep))}
+.schnitt__hell{stop-color:var(--hang-licht)}
+.schnitt__dunkel{stop-color:var(--hang-schatten)}
+.schnitt__hang{fill:none;stroke-width:9;vector-effect:non-scaling-stroke}
+.schnitt>span{position:absolute;translate:-50% 0;white-space:nowrap}
+.schnitt__licht{left:17%;top:0;display:inline-flex;align-items:flex-end;gap:6px}
+.schnitt__licht .icon{width:44px;height:44px;margin-bottom:-26px;stroke-width:1}
+.schnitt__flaeche{left:50%;top:4rem}
+.schnitt__links{left:26.5%;bottom:1.25rem}
+.schnitt__rechts{left:73.5%;bottom:1.25rem}
+.koernung{display:grid;grid-template-columns:auto minmax(0,30rem);justify-content:start;align-items:center;gap:clamp(28px,4vw,56px);margin-top:clamp(72px,9vw,120px)}
+.koernung p{margin-top:8px}
+.koernung__lupe{width:clamp(11rem,22vw,17rem);aspect-ratio:1;border-radius:50%;background:url(assets/sand/koernung.png) 0 0/2560px,var(--sand);image-rendering:pixelated}
 /* Die fünf Höhen, von der Mulde bis zum Knopf */
 .hoehen{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px;margin-bottom:clamp(72px,9vw,120px)}
 .hoehen li{display:grid;gap:4px;align-content:start}
@@ -194,7 +257,138 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 .wellen-buehne .wellen{--wellen-r:clamp(76px,10vw,114px)}
 .paper blockquote{font:var(--type-title);letter-spacing:var(--tracking-title)}
 
-/* ---------- 08 Bedienung ---------- */
+/* ---------- Anwendungen ----------
+   Jedes Bild ist aus denselben Bausteinen gebaut wie der Atlas: Rad, Sandwellen, Zeichen, Knopf. Alle Masse
+   hängen an der Breite des Bilds (cqi), so bleibt es in jeder Grösse dieselbe Gestaltung.
+   Das Rad: --x und --y sind sein Mittelpunkt im Bild, --rad sein Durchmesser. */
+.block-head--erst{margin-top:0}
+.anws{display:grid;gap:36px 24px;align-items:start}
+.anws--beitrag{grid-template-columns:1fr .8fr .5625fr}
+.anws--folie,.anws--visite{grid-template-columns:repeat(2,minmax(0,1fr))}
+.anws--druck{grid-template-columns:repeat(3,minmax(0,1fr))}
+.anws--visite{margin-top:44px}
+.anws__stapel{display:grid;align-content:space-between;align-self:stretch;gap:36px}
+.anw{min-width:0}
+.anw figcaption,.webseiten figcaption{margin-top:12px;font:var(--type-label);color:var(--ink-2)}
+.anw__bild{position:relative;isolation:isolate;overflow:clip;container-type:inline-size;border-radius:calc(var(--radius-control) / 2);background:url(assets/sand/koernung.png) 0 0/256px,radial-gradient(120% 90% at 26% 12%,var(--sand-hell),var(--canvas) 55%,var(--sand));box-shadow:0 0 0 1px var(--line);line-height:1.4}
+.anw__bild>*{position:absolute;margin:0}
+.anw__titel{left:8cqi;top:8cqi;max-width:84cqi;font:var(--weight-display) 9.6cqi/1.1 var(--display-font);letter-spacing:var(--tracking-title);text-wrap:balance}
+.anw__satz,.anw__netz{left:8cqi;font-size:4.2cqi;color:var(--ink-2)}
+.anw__satz b{display:block;font-size:1.25em;font-weight:600;color:var(--ink)}
+.anw .marke{left:8cqi;bottom:7.4cqi;font-size:3.6cqi}
+.anw__rad{z-index:-1;left:var(--x,50%);top:var(--y,50%);width:var(--rad);translate:-50% -50%}
+.anw .wellen,.seite .wellen{animation:none;--wellen-r:calc(var(--rad) * .43);--wellen-maske:radial-gradient(closest-side,var(--black) 26%,transparent 34%)}
+.anw--post .anw__bild{aspect-ratio:1}
+.anw--post .anw__rad{--x:100%;--y:102%;--rad:122cqi}
+.anw--hoch .anw__bild{aspect-ratio:4/5}
+.anw--hoch .anw__titel{font-size:10cqi}
+.anw--hoch .anw__rad{--x:100%;--y:101%;--rad:88cqi}
+.anw--story .anw__bild{aspect-ratio:9/16}
+.anw--story .marke{bottom:auto;top:8cqi;font-size:4.8cqi}
+.anw--story .anw__rad{--y:40.5%;--rad:84cqi}
+.anw--story .anw__titel{top:122cqi;font-size:12cqi}
+.anw--story .anw__satz{bottom:9cqi;font-size:5cqi}
+.anw--folie .anw__bild,.anw--innen .anw__bild{aspect-ratio:16/9}
+:is(.anw--folie,.anw--innen) .anw__titel{left:6cqi;top:6cqi;max-width:88cqi;font-size:6.6cqi}
+:is(.anw--folie,.anw--innen) .marke{left:6cqi;bottom:5cqi;font-size:2.1cqi}
+.anw__dazwischen{right:7cqi;bottom:8cqi;width:44cqi}
+.anw__paar{width:100%;overflow:visible}
+.paar__1{stop-color:var(--violet)}.paar__2{stop-color:var(--rose)}
+.anw__person{position:absolute;top:50%;display:grid;place-items:center;width:29%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:var(--erhoben);box-shadow:var(--hoehe-sanft);font-size:2.4cqi;font-weight:500}
+.anw__person--a{left:31%}.anw__person--b{left:69%}
+.anw--innen .anw__titel{font-size:5.4cqi}
+.anw--innen .bereiche{left:6cqi;right:4cqi;top:19cqi;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:2cqi;font-size:2.2cqi;white-space:nowrap}
+.anw--innen .bereiche ul{gap:.8em}
+.bereiche{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;font:var(--type-label)}
+.bereiche b{display:block;margin-bottom:.6em;font-size:1.15em;font-weight:600;color:var(--tone)}
+.bereiche ul{display:grid;gap:.6em}
+.bereiche li{display:flex;align-items:center;gap:.6em;color:var(--ink)}
+.bereiche .icon{flex:none;width:1.6em;height:1.6em;color:var(--tone)}
+.anw--plakat .anw__bild,.anw--dossier .anw__bild{aspect-ratio:5/7}
+:is(.anw--plakat,.anw--dossier) .marke{bottom:auto;top:7cqi}
+.anw--plakat .anw__satz{left:auto;right:8cqi;top:8.2cqi;font-size:3.6cqi}
+.anw--plakat .anw__titel{top:20cqi;font-size:16cqi;line-height:1.02}
+.anw--plakat .anw__rad{--x:66%;--y:103%;--rad:134cqi}
+.anw--dossier .anw__titel{top:19cqi;font-size:11.4cqi}
+.anw--dossier .anw__rad{--y:66%;--rad:78cqi}
+/* Die Wellen laufen vor Titel und Logo aus, darum liegt die Maske neben der Mitte. */
+.anw__dazwischen .wellen{--wellen-r:21cqi;--wellen-maske:radial-gradient(36% 36% at 59% 60%,var(--black) 45%,transparent)}
+.anw--innen .wellen{--wellen-x:100%;--wellen-y:108%;--wellen-r:17cqi;--wellen-maske:radial-gradient(closest-side,var(--black) 26%,transparent 40%)}
+.anw--zahl .wellen{--wellen-x:80%;--wellen-r:20cqi;--wellen-maske:radial-gradient(closest-side,var(--black) 26%,transparent 40%)}
+.anw--nacht .wellen{--wellen-x:88%;--wellen-y:112%;--wellen-r:34cqi;mix-blend-mode:soft-light}
+.anw--dossier .wellen{--wellen-maske:radial-gradient(closest-side,var(--black) 24%,transparent 31%)}
+.anw--dossier .anw__satz{bottom:7cqi}
+.anw--karte .anw__bild{aspect-ratio:3/2}
+.anw--karte .anw__titel{top:7.4cqi;font-size:10.4cqi}
+.anw--karte .anw__satz{top:33cqi;max-width:42cqi;font-size:4cqi}
+.anw--karte .anw__rad{--x:104%;--rad:72cqi}
+.anw--zahl .anw__bild{aspect-ratio:7/4}
+.anw__dach{left:8cqi;top:7cqi;font-size:3.6cqi;font-weight:600;color:var(--sterne-tief)}
+.anw--zahl .anw__satz{top:13cqi;max-width:9em;font-size:5.4cqi;line-height:1.15;color:var(--ink)}
+.anw__zahl{left:80%;top:48%;translate:-50% -50%;font:var(--weight-display) 34cqi/1 var(--display-font)}
+.anw--nacht .anw__bild{aspect-ratio:1;background:url(assets/sand/koernung.png) 0 0/256px,linear-gradient(150deg,var(--ink-soft),var(--ink));background-blend-mode:soft-light;box-shadow:none;color:var(--paper-light)}
+.anw--nacht .anw__titel{font-size:10.6cqi}
+.anw__linie{inset:0;width:100%;height:100%}
+.linie__1{stop-color:var(--auswahl)}.linie__2{stop-color:var(--rose)}.linie__3{stop-color:var(--ich-sand)}
+.anw--mail .anw__bild,.anw--sign .anw__bild{display:grid;justify-items:start;background:var(--paper-light)}
+.anw--mail .anw__bild{grid-template-columns:minmax(0,1fr);align-content:start;gap:1rem;min-height:100%;padding:2rem 1.75rem}
+:is(.anw--mail,.anw--sign,.anw--symbol) .anw__bild>*{position:relative;inset:auto}
+.anw--mail .marke{font-size:var(--size-label)}
+.anw--mail .anw__titel{margin-top:1.25rem;max-width:none;font-size:min(2rem,14cqi)}
+.anw--mail .anw__satz{font-size:1rem}
+.anw--mail .button{margin-top:.5rem}
+.anw--sign .anw__bild{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:1.125rem;padding:1.5rem}
+.anw--sign img{width:3.5rem;height:3.5rem}
+.anw--sign .anw__satz{font-size:1rem}
+.anw--symbol .anw__bild{display:flex;align-items:end;gap:1.75rem;overflow:visible;background:none;box-shadow:none}
+.symbol{display:grid;place-items:center;width:7.5rem;aspect-ratio:1;border-radius:var(--radius-surface);background:url(assets/sand/koernung.png) 0 0/256px,radial-gradient(110% 100% at 25% 10%,var(--sand-hell),var(--sand));box-shadow:0 0 0 1px var(--line)}
+.symbol+.symbol{width:4.5rem;border-radius:var(--radius-button)}
+.symbol+.symbol+.symbol{width:2.75rem;border-radius:calc(var(--radius-control) * .8)}
+.symbol img{width:66%;height:auto}
+:is(.anw--visite-vorn,.anw--visite-hinten) .anw__bild{aspect-ratio:85/55}
+.anw--visite-vorn .anw__rad{--rad:26cqi}
+.anw--visite-vorn .anw__rad .wellen{--wellen-r:15.4cqi;--wellen-maske:radial-gradient(closest-side,var(--black) 30%,transparent 62%)}
+.anw--visite-vorn img{width:100%;height:auto}
+.anw--visite-hinten .anw__bild{background:var(--paper-light)}
+.anw--visite-hinten .anw__satz{top:7cqi;font-size:3.6cqi}
+.anw--visite-hinten .marke{font-size:3cqi}
+.anw--visite-hinten .anw__netz{left:auto;right:8cqi;bottom:8.6cqi;font-size:3.6cqi}
+/* Die Startseite: im Fenster nebeneinander, am Telefon untereinander. Der Platz im Rahmen entscheidet. */
+.webseiten{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;align-items:start}
+.webseiten figure{min-width:0}
+.seite{position:relative;isolation:isolate;overflow:clip;container-type:inline-size;border:9px solid var(--paper-light);border-radius:var(--radius-surface);background:url(assets/sand/koernung.png) 0 0/256px,radial-gradient(120% 70% at 26% 8%,var(--sand-hell),var(--canvas) 55%,var(--sand));box-shadow:0 0 0 1px var(--line);font:var(--type-label)}
+.seite__kopf{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 32px}
+.seite__kopf b{font-weight:600}
+.seite__ziele{display:flex;gap:22px;margin-left:auto;color:var(--ink-2)}
+.seite__held{position:relative;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;min-height:30rem;padding:0 32px}
+.seite__held .anw__rad{--x:75.5%;--y:47%;--rad:43cqi;position:absolute}
+.seite .anw__titel{max-width:none;font-size:clamp(1.8125rem,4.6cqi,3rem)}
+.seite__text{display:grid;gap:18px;width:54%}
+.seite__satz{max-width:17em;font-size:1.0625rem;line-height:1.5;color:var(--ink-2)}
+.seite__form{display:flex;flex-wrap:wrap;gap:12px}
+.seite__form .field{flex:0 0 9rem;width:auto;padding:16px;color:var(--ink-2);line-height:1.35}
+.seite__teil{padding:16px 32px 44px}
+.seite__teil .anw__titel{max-width:17em;margin-bottom:28px;font-size:clamp(1.75rem,4.6cqi,2.25rem)}
+@container (max-width:560px){
+  .seite__kopf{padding:20px 18px 8px}
+  .seite__ziele{display:none}
+  .seite__held{min-height:0;padding:0 18px 32px}
+  .seite__held .anw__rad{position:relative;inset:auto;translate:none;justify-self:center;margin:18px 0 26px;--rad:92cqi}
+  .seite__text{width:auto;gap:12px}
+  .seite__form{display:grid}
+  .seite__form .field{width:100%}
+  .seite__teil{padding:8px 18px 36px}
+  .seite__teil .bereiche{grid-template-columns:1fr}
+}
+.webseiten__telefon .seite{border-radius:calc(var(--radius-surface) * 1.5)}
+
+/* ---------- Regeln ---------- */
+.nie{columns:2;column-gap:clamp(32px,5vw,80px)}
+.nie li{position:relative;break-inside:avoid;padding:16px 0 16px 36px;border-top:1px solid var(--line)}
+.nie li::before,.nie li::after{content:"";position:absolute;left:4px;top:calc(16px + .75em);width:16px;height:2px;border-radius:var(--radius-round);background:var(--error);rotate:45deg}
+.nie li::after{rotate:-45deg}
+
+/* ---------- Bedienung ---------- */
 .components{display:grid;grid-template-columns:1fr 1fr;gap:clamp(56px,7vw,96px) clamp(40px,6vw,96px)}
 .component{display:grid;gap:24px;align-content:start}
 .component h3{font:var(--type-heading)}
@@ -213,7 +407,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 .choice[aria-pressed=true] span span{color:var(--auf-auswahl)}
 .choice[aria-pressed=true]::before{border-color:var(--auf-auswahl);background:var(--auf-auswahl);box-shadow:inset 0 0 0 4px var(--auswahl)}
 
-/* ---------- 09 Produkt ---------- */
+/* ---------- Produkt ---------- */
 .product-tabs{display:flex;width:max-content;max-width:100%;margin-left:max(0px,(100% - var(--content)) / 2);margin-bottom:clamp(48px,6vw,72px)}
 .product-tabs .product-tab{min-width:96px}
 .product-panel{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,7vw,112px);align-items:start}
@@ -221,7 +415,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 .product-copy{display:grid;gap:20px;max-width:var(--measure)}
 #panel-weg .product-copy{margin-bottom:24px}
 
-/* ---------- 10 In der App ---------- */
+/* ---------- In der App ---------- */
 .nav-forms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
 .nav-forms li{display:grid;gap:8px;align-content:start}
 .nav-forms h4{font:var(--type-heading);margin-top:16px}
@@ -256,7 +450,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 .migration dd span{font:var(--type-label);font-weight:600}
 .app-glossar{margin-top:40px;max-width:var(--measure)}
 
-/* ---------- 11 Bausteine ---------- */
+/* ---------- Bausteine ---------- */
 .element-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .element-card{display:grid;gap:12px;align-content:start;height:100%;padding:28px;border-radius:var(--radius-surface);background:var(--erhoben);box-shadow:var(--raised-sm);text-decoration:none;transition:background-color var(--motion-ui) var(--ease-out)}
 .element-card__mark{display:grid;place-items:center;width:72px;height:72px;margin-bottom:12px;border-radius:50%;background:var(--tint);color:var(--tone)}
@@ -280,7 +474,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 .icon-set li{display:grid;justify-items:center;gap:14px;padding:24px 12px;border-radius:var(--radius-surface);background:var(--erhoben);box-shadow:var(--hoehe-hauch);font:var(--type-label);text-align:center}
 .icon-set .icon{width:40px;height:40px;stroke-width:1.6;color:var(--tone)}
 
-/* ---------- 11 Bewegung ---------- */
+/* ---------- Bewegung ---------- */
 .motion{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(40px,6vw,96px);align-items:center}
 .motion__visual{padding:28px 16px;border-radius:var(--radius-surface);background:var(--mulde);box-shadow:var(--pressed)}
 .motion__phase{text-align:center;color:var(--ink-2);min-height:22px}
@@ -290,12 +484,12 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 .motion__spec dd{margin:0;color:var(--ink-2)}
 .motion__actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;margin-top:48px}
 
-/* ---------- 12 Sprache ---------- */
+/* ---------- Sprache ---------- */
 .voice{display:grid;gap:clamp(48px,6vw,80px)}
 .voice article{display:grid;gap:14px;max-width:var(--measure)}
 .voice blockquote{font:var(--type-title);letter-spacing:var(--tracking-title)}
 
-/* ---------- 13 Prüfung ---------- */
+/* ---------- Prüfung ---------- */
 .review{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(40px,7vw,112px)}
 .review__count{font:var(--type-display);letter-spacing:var(--tracking-display);margin-bottom:20px}
 .checklist{display:grid;gap:8px}
@@ -306,7 +500,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 .checklist strong{display:block;font:var(--type-heading);text-wrap:balance}
 .checklist span{display:block;color:var(--ink-2)}
 
-/* ---------- 14 Glossar ---------- */
+/* ---------- Glossar ---------- */
 .glossary__sentence{font:var(--type-title);letter-spacing:var(--tracking-title);margin-bottom:56px;text-wrap:balance}
 .glossar-freigabe{margin-bottom:56px}
 .glossary__sentence,.glossary__search{max-width:var(--content)}
@@ -328,7 +522,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 @media(hover:hover) and (pointer:fine){.glossary__row:hover{background:var(--erhoben-hell)}}
 @media(max-width:640px){.glossary__row,.glossary__avoid div{grid-template-columns:minmax(0,1fr);gap:6px}}
 
-/* ---------- 15 Tokens ---------- */
+/* ---------- Tokens ---------- */
 .tokens{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(40px,6vw,96px);align-items:start}
 .downloads{display:grid;gap:4px}
 .downloads a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:52px;padding:0 16px;border-radius:var(--radius-control);font:var(--type-label);font-weight:600;text-decoration:none;transition:background var(--motion-ui) var(--ease-out)}
@@ -362,6 +556,16 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 @media(max-width:1180px){
   :root{--rail:200px}
   .neutrals{grid-template-columns:repeat(2,1fr)}
+  .webseiten{grid-template-columns:1fr}
+  .webseiten__telefon{width:min(100%,340px)}
+  .anteile{display:grid;gap:10px}
+  .anteil{grid-template-columns:min(34%,12rem) minmax(0,1fr);column-gap:18px;align-content:center;white-space:normal}
+  .anteile .anteil:nth-child(n) .anteil__flaeche{grid-row:1/6;height:calc(4rem + var(--anteil) * .15rem);margin:0;border-radius:var(--radius-button);box-shadow:none}
+  .anteile .anteil:nth-child(1) .anteil__flaeche{box-shadow:inset 0 0 0 1px var(--line)}
+  .anteile .anteil:nth-child(n){min-width:0}
+  .anteil strong{grid-row:2}
+  .anteile .anteil:nth-child(n) .anteil__aufgabe{display:block;grid-row:3}
+  .anteile .anteil:nth-child(n) .anteil__wert{display:block;grid-row:4}
   .learned,.kosmos-nav{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hoehen{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
@@ -382,6 +586,8 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
   .haltung,.signature,.material,.review,.tokens,.motion,.product-panel,.bewegungen{grid-template-columns:1fr}
   .bewegung__buehne{justify-self:start;width:min(100%,360px)}
   .areas{grid-template-columns:1fr}
+  .anw--sign .anw__bild{gap:.75rem;padding:1rem}
+  .anw--sign img{width:2.75rem;height:2.75rem}
   .lab__controls{grid-template-columns:1fr}
   .nav-forms,.app-rules{grid-template-columns:1fr}
   .nav-forms li{grid-template-columns:150px minmax(0,1fr);column-gap:24px}
@@ -392,6 +598,17 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
   .hero{grid-template-columns:1fr;min-height:0}
   .hero__visual{max-width:220px;justify-self:center;margin-block:var(--space-10) var(--space-4)}
   .hero__visual .wellen{--wellen-maske:radial-gradient(closest-side,var(--black) 21%,transparent 31%)}
+  .idee{grid-template-columns:1fr;min-height:0;padding-top:97vw}
+  .idee__rad{--rad:104vw;top:42vw;right:auto;left:-42vw}
+  .idee__rad .wellen{--wellen-maske:radial-gradient(closest-side,var(--black) 23%,transparent 29%)}
+  .idee__text{grid-column:1}
+  .wirkung,.zeichen-regeln,.wortregel,.koernung,.anws--folie,.anws--druck,.anws--visite{grid-template-columns:1fr}
+  .zeichen-grund{grid-template-columns:1fr}
+  .koernung{justify-items:start}
+  .anws--beitrag{grid-template-columns:1fr}
+  .anw--story{width:min(100%,17rem)}
+  .webseiten__fenster{display:none}
+  .nie{columns:1}
   .principles,.components,.statuses,.line-system,.kosmen{grid-template-columns:1fr}
   .element-cards,.neutrals,.learned,.kosmos-nav{grid-template-columns:1fr}
   .hoehen{grid-template-columns:repeat(2,minmax(0,1fr))}

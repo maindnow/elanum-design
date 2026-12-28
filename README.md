@@ -1,4 +1,4 @@
-# ELANUM Gestaltungsatlas 6.0
+# ELANUM Gestaltungsatlas 6.1
 
 ![Gestaltungsatlas: Einstieg mit dem ELANUM-Zeichen im Goldenen Schnitt](docs/screenshots/atlas-desktop.png)
 
@@ -113,7 +113,7 @@ In der `package.json` der App:
 
 ```json
 "dependencies": {
-  "@elanum/design": "github:maindnow/elanum-design#v6.0.0"
+  "@elanum/design": "github:maindnow/elanum-design#v6.1.0"
 }
 ```
 
@@ -210,8 +210,8 @@ Jeder Baustein ist ein klassisches Skript und legt ein Objekt auf `window`. Mit 
 **Resonanzrad** · `components/resonanzrad/` · `window.ElanumResonanzrad`
 
 - `mount(root, { heading, select, next })` baut das Rad in `root` und gibt `{ select(i), open(), close(), parts }` zurück. `heading` ist `'h2'` (Standard) oder `'h3'` und gilt für den Titel der Liste. Beim Start ist nichts gewählt; `select` (id oder Zahl) wählt ein Element vor. `next` (id) nennt das Element, das als Nächstes kommt: Ohne Auswahl steht es unter dem Rad als «Nächster Schritt» mit Knopf. `select(i)` wählt nur, `open()` öffnet das Blatt zum gewählten Element. Das Rad steht, das Detail öffnet sich als `dialog` (Telefon von unten, ab 600 px in der Mitte).
-- Am Telefon richtet sich das Rad nach der Höhe des Fensters. Eine Seite mit längerem Kopf setzt `--rad-rest` an der Hülle des Rads (Vorgabe 24,75 rem): die Höhe von allem, was neben dem Rad ins Bild muss.
-- `mini(root, { done, focus, label })` zeichnet ein kleines Rad für Karten (ohne Schrift, ohne Bedienung) und gibt `{ done, total }` zurück. `done` ist die Liste der ausgefüllten Element-ids, `focus` das Element, das als Nächstes wartet: sein Stück hebt sich leicht ab.
+- Am Telefon füllt das Rad die Breite bis 12 px vor den Rand des Bildschirms. `--rad-rand` ist der Seitenrand der Hülle (Vorgabe 20 px). Hochkant auf dem Tablet (600 bis 899 px) misst es sich an der Höhe des Fensters, mindestens 28 rem: `--rad-rest` ist die Höhe von allem, was neben dem Rad ins Bild muss (Vorgabe 37,5 rem).
+- `mini(root, { done, focus, label, zeichen, namen })` zeichnet ein kleines Rad für Karten (ohne Bedienung) und gibt `{ done, total }` zurück. `zeichen: true` setzt die Zeichen der Elemente und «Ich» ein, `namen: true` die Namen der Bereiche, beide wachsen mit dem Rad. So steht es auf Website, Dossier und Story. `done` ist die Liste der ausgefüllten Element-ids, `focus` das Element, das als Nächstes wartet: sein Stück hebt sich leicht ab.
 - `groups`, `items`, `icons`, `iconSvg(id)`: Bereiche, Elemente und ihre Icons.
 
 ```html
@@ -481,6 +481,8 @@ Zusätzlich im Browser, für den Atlas und jede Seite unter `components/`:
 - Assets: keine fehlenden Dateien oder Konsolenfehler, auch unter `file://`.
 
 ## Stand und Historie
+
+6.1 baut das Brandbook in den Atlas ein (Chris Beyeler, 28.12.2026): Die Kapitel stehen in zwei Teilen, «Marke» und «System», neu sind «Anwendungen» und «Regeln». Das Resonanzrad füllt am Telefon wieder die Breite, Tageskreis und Beziehungsraum werden so gross, wie es der Knopf darunter erlaubt. `--rad-rest` wirkt am Telefon nicht mehr, nur noch von 600 bis 899 px.
 
 6.0 legt alles auf warmen Sand (Chris Beyeler, 27.12.2026, Brandbook in allen 13 Kapiteln angenommen). Flächen wachsen mit einem weichen Hang aus dem Grund statt als Karten darüber zu liegen, in fünf Höhen mit dem Knopf als höchster. Der Knopf sinkt beim Antippen in den Sand. Die Auswahl ist violetter Sand statt Glührand. Im Resonanzrad liegt farbiger Sand, offene Elemente tragen eine punktierte Linie. Albert Sans ersetzt Yrsa in den Titeln, ein Wort je Überschrift trägt die Logofarbe. Heute, Ich und Umfeld haben denselben Aufbau: Titel, Kreis, nächster Schritt, Navigation. Neue Hauptversion, weil `--glow-rose`, `--glow-now` und `--glow-dot` entfallen und sich das Aussehen jedes Bausteins ändert. Neu sind `assets/sand/` und [MARKE.md](MARKE.md). Einzelheiten in `DESIGN-NOTES.md`, „Warmer Sand (6.0)“.
 
