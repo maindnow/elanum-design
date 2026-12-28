@@ -4,7 +4,7 @@ Zuerst [UEBERGABE.md](UEBERGABE.md) lesen: Stand, offene Punkte, Entscheide zur 
 
 ## Mergen
 
-Mergen darf nur Tris (Chris Beyeler, 15.11.2026). Weder Chris noch Claude mergen einen PR, auch nicht auf Zuruf. Jede Änderung geht als Entwurfs-PR an Tris, mit einem Abschnitt «Für Tris»: Aufgabe, nötige Inputs, offene Fragen.
+Mergen macht Chris (Chris Beyeler, 27.12.2026: «Das Repo gehört mir, ich mach das»). Das hebt «Mergen darf nur Tris» vom 15.11.2026 auf. Claude merged nie, auch nicht auf Zuruf. Jede Änderung geht als Entwurfs-PR an Chris. Berührt sie die App, steht im PR ein Abschnitt «Für Tris»: Aufgabe, nötige Inputs, offene Fragen.
 
 Commit ist nicht Merge: Auf dem eigenen Branch `claude/…` darf Claude alles, committen und pushen eingeschlossen. Von `main` lässt Claude die Finger: kein Merge, kein Push (Chris Beyeler, 15.11.2026).
 
