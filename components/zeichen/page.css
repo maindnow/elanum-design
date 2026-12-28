@@ -6,7 +6,7 @@
 .bewegung__klein{display:flex;flex-wrap:wrap;align-items:center;gap:24px;min-height:64px;margin-bottom:8px}
 .bewegung__klein>.zeichen:nth-child(1){width:64px}
 .bewegung__klein>.zeichen:nth-child(2){width:40px}
-.bewegung__marke{display:inline-flex;align-items:center;gap:12px;font:var(--type-label);font-weight:600;letter-spacing:.18em}
+.bewegung__marke{display:inline-flex;align-items:center;gap:12px;font:var(--type-label);letter-spacing:.14em}
 .bewegung__marke .zeichen{width:30px}
 .bewegung__name{font:var(--type-heading)}
 .bewegung__takt{font:var(--type-label);color:var(--sterne-tief)}

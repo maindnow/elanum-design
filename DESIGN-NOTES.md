@@ -1,4 +1,6 @@
-# ELANUM — Gestaltungsatlas 6.0
+# ELANUM Gestaltungsatlas 6.1
+
+6.1 baut das Brandbook in den Atlas ein und macht die Kreise am Telefon wieder gross. Auftrag von Chris Beyeler, 28.12.2026: «Bau das Brandbook in den Designatlas ein. Und dann stelle sicher, dass die Elemente richtig gebaut werden.» Einzelheiten unten, „Brandbook und grosse Kreise (6.1)“.
 
 6.0 legt alles auf warmen Sand. Flächen wachsen mit einem weichen Hang aus dem Grund, die Auswahl ist violetter Sand, ein Wort je Überschrift trägt die Logofarbe, und Albert Sans steht jetzt auch in den Titeln. Grundlage ist das Brandbook, das Chris Beyeler am 27.12.2026 in allen 13 Kapiteln angenommen hat. Regeln in [MARKE.md](MARKE.md), Entscheide und Folgen unten, „Warmer Sand (6.0)“.
 
@@ -19,6 +21,45 @@
 4.6 benennt die drei Phasen neu. Sie heissen jetzt Kosmen: Resonanzkosmos, Datingkosmos, Erlebniskosmos. Gestaltung und Werte bleiben wie in 4.5.
 
 4.5 beruhigt den Atlas: weniger Schriftwechsel, mehr Raum, mehr Kontrast. Die Farben folgen jetzt den drei Bereichen des Resonanzrads. Das Rad, das Umfeld, der Beziehungsraum und der Weg sind echte Bausteine mit eigenen Seiten. Die neun Teile des Resonanzrads heissen Elemente. Die Bewegung erklärt, wie etwas funktioniert, statt nur einzublenden. Eine Quelle für alle Werte ist `tokens.css`.
+
+## Brandbook und grosse Kreise (6.1)
+
+### Kapitel
+
+Der Atlas hat zwei Teile. **Marke** sagt, wie ELANUM aussieht und spricht: Haltung, Das Zeichen, Farbe, Typografie, Material, Resonanzrad, Beziehung, Bewegung, Sprache, Anwendungen, Regeln. **System** sagt, wie es gebaut ist: Bedienung, Im Produkt, In der App, Bausteine, Prüfung, Glossar, Assets & Tokens. Die Anker der Kapitel sind dieselben wie vorher.
+
+| Aus dem Brandbook | Wo im Atlas |
+|---|---|
+| Idee und Wirkung | Haltung |
+| Zeichen auf Sand und Tinte, Schutzraum, drei Grössen | Das Zeichen |
+| Anteile der Farben | Farbe, «So viel Platz bekommt jede Farbe» |
+| Ein farbiges Wort: richtig, zu viel, zu klein | Typografie |
+| Schnitt durch eine Fläche, Körnung unter der Lupe | Material |
+| Website, Beiträge, Story, Folien, Plakat, Dossier, Karten, E-Mail, Signatur, App-Symbol, Visitenkarte | Anwendungen (neu) |
+| Was ELANUM nie macht | Regeln (neu) |
+
+Der Schutzraum ist die Öffnung in der Mitte des Zeichens, gemessen 26,6 % seiner Breite. Die Anwendungen sind HTML mit den Bausteinen des Pakets, keine Bilder: Ändert sich ein Token, ändern sie sich mit.
+
+### Kreise
+
+6.0 band die Kreise am Telefon an die Höhe des Fensters. Mit der grösseren Grundschrift der App blieb vom Resonanzrad auf einem Pixel 10 XL 221 px, die Hälfte der Breite. Chris hatte am 28.11.2026 anders entschieden: «Rad so gross wie am 14.11. (füllt die Breite), Karte beginnt am unteren Rand der ersten Ansicht». Das gilt wieder.
+
+| Kreis | Telefon | Ab 600 px |
+|---|---|---|
+| Resonanzrad (`.rad--blatt`) | Breite des Bildschirms minus 24 px | hochkant nach der Höhe, 28 rem bis 560 px, daneben wie bisher bis 520 px |
+| Tageskreis (`.becken`) | bis Breite minus 24 px, der Knopf des nächsten Schritts bleibt über der Navigation | nach der Höhe, 22 bis 30 rem |
+| Beziehungsraum in Entdecken (`.mensch__becken`) | bis Breite minus 24 px, Name und Knöpfe bleiben im Bild | bis 27 rem |
+
+Gemessen in Chromium, in px:
+
+| Fenster | Resonanzrad | Tageskreis | Beziehungsraum |
+|---|---|---|---|
+| 360 × 740 | 336 | 300 | 229 |
+| 390 × 844 | 366 | 366 | 366 |
+| 412 × 915 | 388 | 388 | 388 |
+| 448 × 820 | 424 | 380 | 371 |
+
+Jede Hülle eines solchen Kreises ist ein Raster mit der Spalte `minmax(0, 1fr)`. Ohne sie wächst die Spalte mit dem Kreis und er steht 8 px neben der Mitte.
 
 ## Warmer Sand (6.0)
 
@@ -44,7 +85,7 @@ Auftrag von Chris Beyeler, 27.12.2026: «Warmer Sand ist das Gefühl, wo dabei e
 
 ### App
 
-- **Derselbe Aufbau:** Titel, Kreis, nächster Schritt, Navigation. Am Telefon richtet sich der Kreis nach der Fensterhöhe, damit der Knopf des nächsten Schritts ohne Scrollen über der Navigation steht (gemessen ab 360 × 640 px auf Heute und Ich). So stehen Heute (Tageskreis), Ich (Resonanzrad) und Umfeld (Menschen). Weg, Entdecken, Chats, Aktivitäten, Ankommen und Astrologie tragen denselben Titelkopf, dieselbe Navigation und dieselben Flächen, ihre Mitte ist aber eine Linie, eine Liste oder ein Text statt eines Kreises.
+- **Derselbe Aufbau:** Titel, Kreis, nächster Schritt, Navigation. Am Telefon füllt der Kreis die Breite, soweit die Höhe reicht. Auf Heute steht der Knopf des nächsten Schritts ohne Scrollen über der Navigation (gemessen ab 360 × 640 px), auf Ich beginnt dort das Element (seit 6.1). So stehen Heute (Tageskreis), Ich (Resonanzrad) und Umfeld (Menschen). Weg, Entdecken, Chats, Aktivitäten, Ankommen und Astrologie tragen denselben Titelkopf, dieselbe Navigation und dieselben Flächen, ihre Mitte ist aber eine Linie, eine Liste oder ein Text statt eines Kreises.
 - **Becken:** Der Kreis liegt in einer Mulde (`.becken`), darunter steigt der Sand an und trägt Text und Knopf, mittig und ohne Karte.
 - **Seitentitel** stehen wieder gross, in der Stufe Titel. Das hebt die Regel aus 4.12 auf (Seitentitel in der Stufe Überschrift). Beim Rollen steht der Name klein in der Kopfleiste. Die Kopfleiste ist oben auf der Seite unsichtbar.
 - **Handlungsleiste:** kein Kasten mehr. Der Inhalt läuft unter Sand, der nach oben weich ausläuft.
@@ -228,7 +269,7 @@ Anlass war die Rückmeldung von Chris zum Live-Stand der App vom 15.11.2026: «M
 | Die Liste ist der zweite Weg | Zugeklappt zu einer Zeile «Alle neun Elemente», ohne Linien, in normaler Stärke. Rad und Element tragen die Seite. | `.rad-liste-klappe`, natives `details` |
 | Erst das Wesentliche | Das Blatt zeigt zuerst Name, Wort und Kernsatz. «Alle Details» zeigt Fachzeile und Text im selben Blatt, der Fokus geht auf den neuen Teil. | `renderDetail`, `.rad-detail-stufe` |
 | Die Mitte tritt zurück | «Ich» in der Mitte misst 1,25 rem statt 2 rem. Die grösste Schrift im Bild ist das gewählte Wort. | `.rad--blatt .rad__center` |
-| Die Handlung steht im Bild | Das Rad richtet sich nach der Höhe des Fensters, neu auch auf dem Tablet hochkant (600 bis 899 px). Vorgabe für `--rad-rest`: 30 rem am Telefon, 26,25 rem bis 700 px Höhe, 37,5 rem auf dem Tablet. Mindestens 13 rem. | `.rad--blatt .rad__wheel` |
+| Die Handlung steht im Bild (am Telefon seit 6.1 aufgehoben) | Das Rad richtet sich nach der Höhe des Fensters, neu auch auf dem Tablet hochkant (600 bis 899 px). Vorgabe für `--rad-rest`: 30 rem am Telefon, 26,25 rem bis 700 px Höhe, 37,5 rem auf dem Tablet. Mindestens 13 rem. | `.rad--blatt .rad__wheel` |
 
 ### Offen nach 5.1
 
@@ -298,7 +339,7 @@ Chris wollte am 15.11.2026 mehr Regeln im Design und alles auf dem neusten Stand
 - Das Sheet steht ab 1024 px am rechten Rand. In der App steht es in der Mitte (Lücke L52).
 - `screens.css` liegt nicht im Paket (Lücke L25). Ein eigener Baustein für Meldung, Auswahlfeld, Tabelle und Fortschritt fehlt (Lücke L16).
 - Die Schrift im Resonanzrad und im Umfeld ist Teil der Zeichnung und wächst nicht mit (Lücke L60).
-- Resonanzrad auf dem Screen Ich, gemessen am Telefon: «Lesen» ist ohne Scrollen sichtbar ab 360 × 780 px (14 px Luft zur Leiste), bei 375 × 667 und 390 × 844 px mit 41 px. Bei 320 × 640 px liegt der Knopf 2 px unter der Kante der Leiste, das Rad hat dort schon sein Minimum von 10 rem.
+- (Stand 5.1, überholt mit 6.1) Resonanzrad auf dem Screen Ich, gemessen am Telefon: «Lesen» ist ohne Scrollen sichtbar ab 360 × 780 px (14 px Luft zur Leiste), bei 375 × 667 und 390 × 844 px mit 41 px. Bei 320 × 640 px liegt der Knopf 2 px unter der Kante der Leiste, das Rad hat dort schon sein Minimum von 10 rem.
 - Das Detail im Blatt zeigt im Atlas Beispieltext. Die Wege der App (Einzelbefund, Profil der Lehre, «Alle Details») und der Fragebogen sind nicht nachgebaut.
 - Die Wörter der Bedienung im Resonanzrad kommen aus der App («Element wählen», «Lesen», «Ausfüllen», «Noch offen», «Deine neun Elemente») und stehen noch nicht im Glossar.
 - Bei 125 % Schrift bleiben im Atlas selbst 7 Funde (gemessen): 8 px Überlauf auf der Bausteinseite Fliesstext bei 320 px, 25 px Überlauf im Atlas und auf der Übersicht der App bei 360 px, und die Titel der drei Kosmen brechen bei 320 und 360 px mitten im Wort. In den App-Screens bleibt keiner.

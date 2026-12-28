@@ -68,7 +68,7 @@
 }
 @media(min-width:1024px){
   .app-nav{top:16px;bottom:16px;left:16px;width:calc(var(--app-side) - 32px);align-items:stretch;gap:32px;padding:24px 14px calc(20px + var(--safe-bottom))}
-  .app-nav__brand{display:flex;flex:none;align-items:center;gap:12px;width:auto;height:48px;padding:0 8px;border-radius:var(--radius-control);font:var(--type-label);font-weight:600;letter-spacing:.18em}
+  .app-nav__brand{display:flex;flex:none;align-items:center;gap:12px;width:auto;height:48px;padding:0 8px;border-radius:var(--radius-control);font:var(--type-label);letter-spacing:.14em}
   .app-nav__brand img,.app-nav__brand .zeichen{width:32px;height:32px;flex:none}
   .app-nav__brand span{display:inline}
   .app-nav__list{gap:2px}
@@ -148,9 +148,9 @@
    der Sand weich an. Darauf, unter der hellen Rampe, steht der nächste Schritt, mittig und ohne Karte.
    Aufbau: section.becken > (div.becken__kreis + div.app-next). Der Kreis ist ein Tagesbogen, ein Rad oder das
    Umfeld. --becken ist die Breite des Kreises, eine Länge. Das Bild (becken.webp) ist mit dem Zeichner des
-   Markenbuchs gerechnet; --becken-bild ist seine Breite im Verhältnis zum Kreis, --becken-luft der Platz, den
-   die Rampe unter dem Kreis braucht. */
-.becken{--becken:min(100cqi,22rem);--becken-bild:2.24;--becken-luft:.19;position:relative;isolation:isolate;display:grid;justify-items:center;gap:calc(var(--becken) * var(--becken-luft));margin:0 calc(-1 * var(--app-pad)) 72px;padding:0 var(--app-pad);overflow-x:clip}
+   Markenbuchs gerechnet; --becken-bild ist seine Breite im Verhältnis zum Kreis, --becken-luft der Platz
+   bis zum nächsten Schritt. Der Kreis ist das Grösste im Bild, der Sand rundum bleibt schmal (6.1). */
+.becken{--becken:min(100cqi,clamp(22rem,100dvh - 24rem,30rem));--becken-bild:1.8;--becken-luft:0;position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:calc(var(--becken) * var(--becken-luft));margin:0 calc(-1 * var(--app-pad)) 72px;padding:0 var(--app-pad);overflow-x:clip}
 .becken__kreis{position:relative;width:var(--becken)}
 .becken__kreis::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:calc(var(--becken) * var(--becken-bild));aspect-ratio:1;translate:-50% -50%;pointer-events:none;background:url(../../assets/sand/becken.webp) center/100% 100% no-repeat;
   --wellen-lauf:radial-gradient(closest-side,var(--black) calc(var(--lauf) * 125% - 25%),transparent calc(var(--lauf) * 125%));--wellen-oben:linear-gradient(transparent 21%,var(--black) 38%);
@@ -161,12 +161,12 @@
 .app-next__text{color:var(--ink-2)}
 .app-next__actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 20px;margin-top:12px}
 .app-next__actions .app-more{margin:0}
-/* Am Telefon richtet sich der Kreis nach der Höhe des Fensters: Der Knopf des nächsten Schritts steht ohne
-   Scrollen über der Navigation. Auf niedrigen Telefonen rücken Titel, Kreis und Schritt zusammen. */
-@media(max-width:599.98px){.becken{--becken:clamp(15rem,calc((100dvh - 27.5rem) / 1.19),min(100cqi,22rem))}}
+/* Am Telefon füllt der Kreis die Breite bis 12 px vor dem Rand. Nur auf niedrigen Telefonen gibt er so viel nach,
+   dass der Knopf des nächsten Schritts über der Navigation steht, mindestens 17 rem. Der Rand der Mulde liegt
+   knapp ausserhalb des Bildschirms: Der Kreis trägt das Bild, nicht der Sand rundum. */
+@media(max-width:599.98px){.becken{--becken:min(100vw - 24px,max(17rem,100dvh - 27.5rem));margin-top:-16px}}
 @media(max-width:599.98px) and (max-height:700px){
   .app-pagehead{gap:4px;padding:0 0 12px}
-  .becken{--becken:clamp(14rem,calc((100dvh - 23.75rem) / 1.1),min(100cqi,22rem));--becken-bild:1.95;--becken-luft:.1}
   .app-next{gap:4px}
   .app-next__title{font-size:1.5rem}
   .app-next__actions{margin-top:4px}

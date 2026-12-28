@@ -4,7 +4,8 @@
    ============================================================ */
 
 .rad{--turn:var(--motion-enter);display:grid;gap:clamp(40px,6vw,72px);align-items:start}
-.rad__stage{display:grid;gap:24px;justify-items:center}
+/* Die Spalte bleibt so breit wie die Seite. Ohne das Mass wüchse sie am Telefon mit dem breiteren Rad und das Rad stünde schief. */
+.rad__stage{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;justify-items:center}
 
 .rad__wheel{position:relative;isolation:isolate;width:min(100%,520px);aspect-ratio:1}
 /* Stille Sandwellen gehen vom Rad aus. Der erste Ring liegt ausserhalb der Namen, sie laufen weich aus,
@@ -90,7 +91,8 @@ body[data-motion=off] :is(.rad__wellen,.rad__bild,.rad__farbe,.rad__icons,.rad__
 .rad__item:active{background:var(--tint);transform:scale(.985);transition-duration:var(--motion-press)}
 
 @media(min-width:900px){
-  .rad{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);column-gap:clamp(48px,6vw,96px)}
+  .rad{grid-template-columns:minmax(0,1.2fr) minmax(0,.9fr);column-gap:clamp(48px,5vw,64px)}
+  .rad__wellen{width:126%}
   .rad__overview{grid-column:1 / -1}
   .rad__list{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px}
 }
@@ -169,15 +171,15 @@ body[data-motion=off] .rad-liste-kopf .icon{transition:none}
   .rad--blatt .rad__wheel{position:sticky;top:calc(var(--app-head,0px) + var(--space-6))}
 }
 
-/* ---------- Am Telefon passt alles ins Bild ----------
-   Das Rad richtet sich nach der Höhe des Fensters: Was Kopf, Element und die Leiste unten brauchen
-   (--rad-rest, Vorgabe 27 rem), geht ab, der Rest gehört dem Rad und dem Platz für die helle Rampe
-   darunter, mindestens 13 rem. Eine Seite mit längerem Kopf setzt --rad-rest an ihrer Hülle. Das gewählte
-   Element steht ohne Rahmen direkt auf dem Grund, die Pfeile links und rechts neben Name und Wort. Der
-   Kernsatz steht darunter, zwei Zeilen fest, damit beim Durchtippen nichts springt. */
+/* ---------- Am Telefon füllt das Rad die Breite ----------
+   Das Rad reicht bis 12 px vor den Rand des Bildschirms (Chris Beyeler, 28.11. und 28.12.2026: «füllt die Breite,
+   Karte beginnt am unteren Rand der ersten Ansicht»). Die Höhe des Fensters begrenzt es nur, wenn das Fenster fast
+   quadratisch ist, etwa auf einem Klapptelefon. Das gewählte Element steht ohne Rahmen direkt auf dem Grund, die
+   Pfeile links und rechts neben Name und Wort. Der Kernsatz steht darunter, zwei Zeilen fest, damit beim
+   Durchtippen nichts springt. */
 @media(max-width:599.98px){
-  .rad--blatt{--rad-breite:clamp(13rem,calc((100dvh - var(--rad-rest,27rem)) / 1.17),21.875rem);gap:calc(var(--rad-breite) * .17)}
-  .rad--blatt .rad__wheel{width:min(var(--rad-breite),100%)}
+  .rad--blatt{--rad-breite:min(100vw - 24px,max(17rem,100dvh - 12rem));gap:var(--space-2)}
+  .rad--blatt .rad__wheel{width:min(var(--rad-breite),100% + 2 * var(--rad-rand,20px) - 24px)}
   .rad--blatt .rad-karte{position:relative;z-index:1;grid-template-columns:var(--target) minmax(0,1fr) var(--target);column-gap:var(--space-2);align-items:center;padding:0;border-radius:0;background:none;box-shadow:none}
   .rad--blatt .rad-karte__kopf{display:contents}
   .rad--blatt .rad-karte__pfeil{grid-row:1 / span 2;align-self:center}
@@ -187,21 +189,20 @@ body[data-motion=off] .rad-liste-kopf .icon{transition:none}
   .rad--blatt .rad-karte__wort{grid-column:2;grid-row:2;height:2.2em;margin:var(--space-1) 0 0;font-size:1.75rem}
   .rad--blatt .rad-karte__satz{grid-column:1 / -1;justify-self:center;max-width:none;height:3.2em;-webkit-line-clamp:2;line-clamp:2}
   .rad--blatt .rad-karte--leer .rad-karte__satz{display:-webkit-box;height:3.2em}
-  .rad--blatt .rad-karte__knopf{grid-column:1 / -1;justify-self:center;margin-top:var(--space-2)}
-  /* Am Telefon liegt das Rad in der Mulde: Unter ihm steigt der Sand weich an, darauf steht das Element. */
-  .rad__wellen{width:225%;background:url(../../assets/sand/becken.webp) center/100% 100% no-repeat;--wellen-rand:linear-gradient(transparent 21%,var(--black) 38%)}
+  .rad--blatt .rad-karte__knopf{grid-column:1 / -1;justify-self:center;margin-top:var(--space-3)}
+  /* Am Telefon liegt das Rad in der Mulde: Ihr Rand steht knapp ausserhalb des Bildschirms, unter dem Rad
+     steigt der Sand weich an, darauf steht das Element. */
+  .rad__wellen{width:185%;background:url(../../assets/sand/becken.webp) center/100% 100% no-repeat;--wellen-rand:linear-gradient(transparent 21%,var(--black) 38%)}
 }
 /* Niedrige Telefone: Kopf und Element rücken zusammen. */
 @media(max-width:599.98px) and (max-height:700px){
-  .rad--blatt{--rad-breite:clamp(13rem,calc((100dvh - var(--rad-rest,27rem) + 4.5rem) / 1.1),21.875rem);gap:calc(var(--rad-breite) * .1)}
-  .rad__wellen{width:196%}
   .rad--blatt .rad-karte__wort{height:1.4em;margin-top:0;font-size:1.5rem}
   .rad--blatt .rad-karte__knopf{margin-top:var(--space-2)}
 }
-/* Tablet hochkant (eine Spalte): Auch hier richtet sich das Rad nach der Höhe, damit die Handlung
-   ohne Scrollen im Bild steht. Ab 900 px steht das Element neben dem Rad. */
+/* Tablet hochkant (eine Spalte): Das Rad misst mindestens 28 rem. Ist das Fenster hoch genug, wächst es bis
+   560 px, solange die Handlung ohne Scrollen im Bild steht. Ab 900 px steht das Element neben dem Rad. */
 @media(min-width:600px) and (max-width:899.98px){
-  .rad--blatt .rad__wheel{width:clamp(13rem,calc(100dvh - var(--rad-rest,37.5rem)),min(100%,520px))}
+  .rad--blatt .rad__wheel{width:clamp(min(100%,28rem),calc(100dvh - var(--rad-rest,37.5rem)),min(100%,560px))}
 }
 
 /* ---------- Blatt ----------
@@ -251,6 +252,10 @@ body[data-motion=off] .rad-blatt[open],body[data-motion=off] .rad-blatt[open]::b
 
 /* Kleines Rad für Karten (ElanumResonanzrad.mini): ohne Schrift, ohne Bedienung */
 .rad-mini{position:relative;display:block;width:100%;aspect-ratio:1}
+/* Als ganzes Bild (opts.zeichen, opts.namen) wachsen «Ich» und die Namen mit dem Rad. */
+.rad-mini{container-type:inline-size}
+.rad-mini .rad__center{font-size:6.2cqi}
+.rad-mini .rad__ring-label{--rad-schrift:.9rem}
 /* Das Stück, das als Nächstes wartet (opts.focus), trägt seine Kontur im tiefen Ton des Bereichs. */
 .rad-mini .rad__contour.is-focus{stroke-width:3;stroke-dasharray:none;opacity:1}
 
