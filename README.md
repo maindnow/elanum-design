@@ -1,4 +1,4 @@
-# ELANUM Gestaltungsatlas 6.1
+# ELANUM Gestaltungsatlas 6.2
 
 ![Gestaltungsatlas: Einstieg mit dem ELANUM-Zeichen im Goldenen Schnitt](docs/screenshots/atlas-desktop.png)
 
@@ -28,6 +28,19 @@
 
 <table>
   <tr>
+    <td width="66%"><img src="docs/screenshots/app-zu-zweit-desktop.png" alt="Zu zweit am Desktop: links zwei Fächer um das Resonanzrad, rechts Titel, Frage und Karte"></td>
+    <td width="17%"><img src="docs/screenshots/app-umfeld-telefon.png" alt="Umfeld auf dem Telefon: du in der Mitte, darum ein Fächer je Gruppe"></td>
+    <td width="17%"><img src="docs/screenshots/app-zu-zweit-telefon.png" alt="Zu zweit auf dem Telefon: zwei Fächer liegen aufeinander"></td>
+  </tr>
+  <tr>
+    <td>Der Fächer zu zweit</td>
+    <td>Umfeld</td>
+    <td>Zu zweit</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
     <td width="66%"><img src="docs/screenshots/fliesstext-desktop.png" alt="Fliesstext am Desktop: markierte Aussage, darunter die Quellenkarte mit Human Design und Astrologie"></td>
     <td width="34%"><img src="docs/screenshots/fliesstext-telefon.png" alt="Fliesstext auf dem Telefon: Quellenkarte von unten, die Aussage bleibt darüber sichtbar"></td>
   </tr>
@@ -37,7 +50,7 @@
   </tr>
 </table>
 
-Der interaktive ELANUM-Gestaltungsatlas auf **warmem Sand**, mit den Bausteinen Resonanzrad, Umfeld, Beziehungsraum, Weg und Tageslinie, dem Zeichen in Bewegung, dem App-Rahmen und dem Fliesstext. Im Zentrum steht das Resonanzrad mit seinen neun Elementen. Seit 4.10 zeigt der Atlas, wie die App aussieht: mobile zuerst, in jeder Breite.
+Der interaktive ELANUM-Gestaltungsatlas auf **warmem Sand**, mit den Bausteinen Resonanzrad, Fächer, Umfeld, Beziehungsraum, Weg und Tageslinie, dem Zeichen in Bewegung, dem App-Rahmen und dem Fliesstext. Im Zentrum steht das Resonanzrad mit seinen neun Elementen. Seit 4.10 zeigt der Atlas, wie die App aussieht: mobile zuerst, in jeder Breite.
 
 [Atlas öffnen](index.html) · [App-Screens](components/app/) · [Marke](MARKE.md) · [Gestaltungsnotizen](DESIGN-NOTES.md) · [Bausteine](components/) · [Übergabe](UEBERGABE.md)
 
@@ -47,10 +60,11 @@ Der interaktive ELANUM-Gestaltungsatlas auf **warmem Sand**, mit den Bausteinen 
 
 - **Zeichen:** das ELANUM-Zeichen, vollständig aus Kreisbögen konstruiert, alle Radien im Goldenen Schnitt. Spektrum, Ink, Invers, Papierrelief und Blueprint. Seine Form bewegt sich nie, nur Licht und Farbe bewegen sich darin: einmal im Zeichenaufbau oder dauernd im Lichtlauf, gross wie klein.
 - **Typografie:** fünf Stufen, eine Familie. Albert Sans steht in Titeln gross und leicht, in der Bedienung klein und ruhig. Genau ein Wort je Überschrift trägt die Logofarbe. Kein Kursiv, nichts unter 15 px.
-- **Farbe:** warmer Sand als Grund, drei Bereichsfarben des Resonanzrads (Violett, Koralle, Petrol) in vier Tönen, vier Töne für die Verbindung im Umfeld, violetter Sand für die Auswahl, das Markenspektrum für Zeichen und Verbindung, Statusfarben mit Zeichen und Text.
+- **Farbe:** warmer Sand als Grund, drei Bereichsfarben des Resonanzrads (Violett, Koralle, Petrol) in vier Tönen, zwei Verläufe für dich und andere im Fächer, violetter Sand für die Auswahl, das Markenspektrum für Zeichen und Verbindung, Statusfarben mit Zeichen und Text.
 - **Material:** Flächen wachsen mit einem weichen Hang aus dem Sand, das Licht kommt von links oben. Fünf Höhen, der Knopf ist die höchste. Eingaben und Umschalter liegen vertieft. Sandwellen gehen von einem Kreis aus und liegen still.
-- **Bausteine:** Resonanzrad, Umfeld, Beziehungsraum, Weg und Tageslinie, Zeichen in Bewegung, App-Rahmen, Fliesstext, je als eigene Seite unter `components/` und im Atlas eingebunden.
-- **In der App:** neun Screens als echte, responsive Seiten (Heute, Ich, Astrologie, Umfeld, Weg, Entdecken, Chats, Aktivitäten, Ankommen). Im Atlas in Telefon- und Desktop-Rahmen nebeneinander oder in freier Breite von 320 bis 1440 px. Dazu die Navigation in drei Formen, acht Regeln für mobile zuerst, was von vergleichbaren Plattformen übernommen wurde und was sich gegenüber der heutigen App ändert.
+- **Bausteine:** Resonanzrad, Fächer, Umfeld (wird vom Fächer abgelöst), Beziehungsraum, Weg und Tageslinie, Zeichen in Bewegung, App-Rahmen, Fliesstext, je als eigene Seite unter `components/` und im Atlas eingebunden.
+- **Fächer:** ein Bild für jeden Menschen, mit acht Eigenschaften um das Resonanzrad. Zu zweit liegen zwei Fächer aufeinander. Dasselbe Bild steht im Profil, im Umfeld, bei der Arbeit, mit einem Kind und im Dating.
+- **In der App:** zwölf Screens als echte, responsive Seiten (Heute, Ich, So bist du, Astrologie, Umfeld, Zu zweit, Weg, Entdecken, Chats, Dating-Profil, Aktivitäten, Ankommen). «Zu zweit» zeigt auch Arbeit, Kind und die Seite nach dem Match. Im Atlas in Telefon- und Desktop-Rahmen nebeneinander oder in freier Breite von 320 bis 1440 px. Dazu die Navigation in drei Formen, acht Regeln für mobile zuerst, was von vergleichbaren Plattformen übernommen wurde und was sich gegenüber der heutigen App ändert.
 - **Fliesstext:** ein Text, der zu dir spricht und bei jeder Kernaussage zeigt, woher sie kommt. Die Aussage ist leise unterstrichen, am Satzende steht für jedes Element eine runde Quelle mit seinem Icon, Antippen öffnet die Quellenkarte „Woher kommt diese Aussage?“. Als Stimme für dein erstes Muster, leise in den Karten der App.
 - **Bewegung:** erklärend statt nur einblendend. Das Zeichen baut sich im Einstieg aus seiner Konstruktion auf, das Resonanzrad beim Scrollen, Kreise rücken zusammen, Spuren zeichnen sich. Pause und reduzierte Bewegung wirken überall.
 
@@ -80,8 +94,8 @@ Kein Paketmanager, Build oder Backend erforderlich. Schriften und SVG-Assets lie
 | [base.css](base.css) | Gemeinsame Bausteine: Schriftstufen, Buttons, Status, Element-Chip, Stationslinie, Seitenrahmen |
 | [style.css](style.css) | Layout des Atlas |
 | [app.js](app.js) | Bedienlogik des Atlas |
-| [components/](components/) | Bausteine als eigene Seiten: `resonanzrad`, `umfeld`, `beziehungsraum`, `weg`, `zeichen`, `app`, `fliesstext` |
-| [components/app/](components/app/) | App-Rahmen (`app.css`, `app.js`), die Screens als Beispielseiten (`heute.html` …, `screens.css`, `screens.js`) und die Gerätevorschau (`vorschau.css`, `vorschau.js`) |
+| [components/](components/) | Bausteine als eigene Seiten: `resonanzrad`, `faecher`, `umfeld`, `beziehungsraum`, `weg`, `zeichen`, `app`, `fliesstext` |
+| [components/app/](components/app/) | App-Rahmen (`app.css`, `app.js`), die Screens als Beispielseiten (`heute.html` …, `screens.css`, `screens.js`, für die Seiten mit dem Fächer `menschen.js`) und die Gerätevorschau (`vorschau.css`, `vorschau.js`) |
 | [assets/boot.js](assets/boot.js) | Versteck-Guard, Schriften unter `file://`, GSAP nach dem ersten Paint |
 | [assets/motion.js](assets/motion.js) | Alle Bewegung, deklarativ über `data-anim` |
 | [assets/button.js](assets/button.js) | Der Knopf sinkt beim Antippen in den Sand, dazu die Zustände «läuft» und «bestätigt» |
@@ -113,7 +127,7 @@ In der `package.json` der App:
 
 ```json
 "dependencies": {
-  "@elanum/design": "github:maindnow/elanum-design#v6.1.0"
+  "@elanum/design": "github:maindnow/elanum-design#v6.2.0"
 }
 ```
 
@@ -125,7 +139,7 @@ Ausgeliefert wird nur, was die App braucht (`files` in [package.json](package.js
 | --- | --- |
 | `tokens.css`, `base.css` | Alle Werte und die gemeinsamen Grundlagen, auch Weg und Tageslinie (`.track`) |
 | `tokens.json` | Die Werte aus `tokens.css` als Liste: Name, Wert, Gruppe, Notiz |
-| `components/<name>/<name>.css` und `.js` | Resonanzrad, Umfeld, Beziehungsraum, Zeichen, App-Rahmen (`components/app/app.css`, `app.js`), Fliesstext |
+| `components/<name>/<name>.css` und `.js` | Resonanzrad, Fächer, Umfeld, Beziehungsraum, Zeichen, App-Rahmen (`components/app/app.css`, `app.js`), Fliesstext |
 | `assets/ELANUM-*-Harmonic.svg` | ELANUM-Zeichen: Spektrum, Ink, Blueprint |
 | `assets/fonts/` | Albert Sans mit OFL-Lizenz, dazu die eingebetteten Schriften für `file://`. Yrsa bleibt bis 7.0, weil die App sie noch nennt |
 | `assets/sand/` | Körnung, Sandwellen und Sand am Knopf. `base.css` und die Bausteine laden sie relativ, der Ordner muss mitkommen |
@@ -135,7 +149,7 @@ Ausgeliefert wird nur, was die App braucht (`files` in [package.json](package.js
 | `assets/glossar.js`, `GLOSSAR.md` | Glossar |
 | `MARKE.md` | Regelwerk der Marke |
 
-Atlas (`index.html`, `style.css`, `app.js`), die Demoseiten der Bausteine (`index.html`, `page.css`, `page.js`, `weg.css`), die App-Screens mit ihren Daten (`components/app/*.html`, `screens.css`, `screens.js`, `vorschau.*`), frühere Fassungen des Zeichens, `docs/` und `tools/` bleiben im Repository, aber ausserhalb des Pakets.
+Atlas (`index.html`, `style.css`, `app.js`), die Demoseiten der Bausteine (`index.html`, `page.css`, `page.js`, `weg.css`), die Beispielmenschen zum Fächer (`components/faecher/beispiel.js`), die App-Screens mit ihren Daten (`components/app/*.html`, `screens.css`, `screens.js`, `menschen.js`, `vorschau.*`), frühere Fassungen des Zeichens, `docs/` und `tools/` bleiben im Repository, aber ausserhalb des Pakets.
 
 Einstiege (`exports`) für Bundler und `require.resolve`: `@elanum/design/tokens.css`, `/tokens.json`, `/base.css`, `/components/*`, `/assets/*`, `/glossar` (`assets/glossar.js`) und `/package.json`.
 
@@ -169,12 +183,14 @@ Die Dateien verweisen relativ aufeinander: `tokens.css` lädt die Schriften aus 
   <link rel="stylesheet" href="/elanum/components/umfeld/umfeld.css">
   <link rel="stylesheet" href="/elanum/components/zeichen/zeichen.css">
   <link rel="stylesheet" href="/elanum/components/app/app.css">
+  <link rel="stylesheet" href="/elanum/components/faecher/faecher.css">
   <link rel="stylesheet" href="/app.css">
 </head>
 <body>
   …
   <script src="/elanum/components/beziehungsraum/beziehungsraum.js"></script>
   <script src="/elanum/components/resonanzrad/resonanzrad.js"></script>
+  <script src="/elanum/components/faecher/faecher.js"></script>
   <script src="/elanum/components/umfeld/mischung.js"></script>
   <script src="/elanum/components/umfeld/umfeld.js"></script>
   <script src="/elanum/components/zeichen/zeichen.js"></script>
@@ -187,7 +203,7 @@ Die Dateien verweisen relativ aufeinander: `tokens.css` lädt die Schriften aus 
 1. `boot.js` synchron im `<head>`, vor allen Stylesheets. Es setzt den Versteck-Guard und lädt GSAP und `motion.js` nach dem ersten Paint selbst.
 2. `tokens.css`: alle Werte und die Schriften.
 3. `base.css`: setzt `tokens.css` voraus.
-4. Stylesheets der Bausteine, nur die gebrauchten. `umfeld.css` braucht `beziehungsraum.css` (Hang der Kreise). `app.css` ist der Rahmen jeder Seite der App.
+4. Stylesheets der Bausteine, nur die gebrauchten. `umfeld.css` braucht `beziehungsraum.css` (Hang der Kreise). `faecher.css` braucht `resonanzrad.css`, für ganze Seiten auch `app.css`. `app.css` ist der Rahmen jeder Seite der App.
 5. Eigene Stylesheets der App zuletzt.
 
 Die Skripte der Bausteine stehen am Ende von `<body>`, die App montiert die Bausteine gleich beim Laden. `motion.js` liest das Markup einmal nach `document.fonts.ready`; was später erscheint, steht ohne Auftritt da, aber nie versteckt.
@@ -223,7 +239,16 @@ Jeder Baustein ist ein klassisches Skript und legt ein Objekt auf `window`. Mit 
 </script>
 ```
 
-**Umfeld** · `components/umfeld/`, dazu `beziehungsraum.css` · `window.ElanumUmfeld`, `window.ElanumMischung`
+**Fächer** · `components/faecher/`, dazu `resonanzrad.css` und `resonanzrad.js` · `window.ElanumFaecher`
+
+- `mount(el, { waehlen, klein })` setzt Rad und Fächer in `el` und gibt `{ set(zustand), el }` zurück. `waehlen(id)` meldet die getippte Eigenschaft. Mit `klein: true` stehen nur Rad und dein Fächer da, ohne Wörter und Bedienung.
+- `set({ du, andere, name, gewaehlt, quelle, elemente, fern, grund, wechsel })` zeichnet den Stand. `du` und `andere` sind Fächer, einer genügt. `gewaehlt` ist die id einer Eigenschaft, `quelle: true` lässt im Rad nur ihre Elemente kräftig. `elemente` nennt die ausgefüllten Elemente im Rad. `fern` sind Eigenschaften, die an diesem Ort nicht zählen, `grund` ist der Satz dazu. `wechsel` ist `'sofort'`, `'ruecken'` oder `'oeffnen'`.
+- Ein Fächer ist eine Liste mit acht Einträgen `{ stand, stufe }` in der Reihenfolge von `eigenschaften`. `stand` ist `'antwort'`, `'geburt'`, `'leer'` oder `'zu'` (hier nicht gezeigt), `stufe` geht von 0 bis 8. Der Baustein rechnet keine Eigenschaft aus, das macht der Server der App.
+- `zeichen(faecher, { name, gruppe, wer })` gibt den kleinen Fächer als HTML zurück, `gruppe([faecher, …])` den mittleren Fächer mehrerer Menschen, `legende({ du, andere, name, abstand })` die Legende und `marke(wer)` Punkt oder Quadrat.
+- `eigenschaften`, `wort(id, stufe)`, `lage(stufe)`: Namen, Wörter und Elemente der acht Eigenschaften.
+- Den Aufbau einer ganzen Seite zeigt `components/app/menschen.js`. Es gehört nicht zum Paket, die Klassen dazu (`.faecher-seite`, `.faecher-karte`, `.faecher-umfeld`, `.faecher-frage`) stehen in `faecher.css`.
+
+**Umfeld** (wird vom Fächer abgelöst) · `components/umfeld/`, dazu `beziehungsraum.css` · `window.ElanumUmfeld`, `window.ElanumMischung`
 
 - `mount(root, { link, heading, people, kinds, action })` zeichnet Ich und die Menschen darum und gibt `{ select(i), close(), unmount(), parts }` zurück. `link` führt zum Beziehungsraum, ergänzt um `?person=…&proximity=…&resonance=…`. `action: { label, href }` setzt den nächsten Schritt unter das Bild.
 - `people` ist ein Array `{ name, kind, role, mischung, note, proximity, resonance, openness, complete }`. `mischung` hat das Format der App (`{ rand, stark, dazu, ort, richtung, genau, nurTitel }`, beschrieben in `mischung.js`) und zeichnet den farbigen Rand. `genau: false` strichelt ihn (es fehlen noch Antworten). Ohne `mischung` steht ein grauer gestrichelter Kreis (noch keine Rechnung möglich) und im Panel die `note`. `proximity`, `resonance`, `openness` und `complete` gelten nur für den Beziehungsraum. Null Menschen zeigen nur «Ich».
@@ -481,6 +506,8 @@ Zusätzlich im Browser, für den Atlas und jede Seite unter `components/`:
 - Assets: keine fehlenden Dateien oder Konsolenfehler, auch unter `file://`.
 
 ## Stand und Historie
+
+6.2 bringt den Fächer (Chris Beyeler, 30.12.2026): ein Bild für jeden Menschen, mit acht Eigenschaften um das Resonanzrad, an jedem Ort gleich. Neu sind der Baustein `components/faecher/`, acht Farb-Tokens `--faecher-…` und die Screens «So bist du», «Zu zweit» und «Dating-Profil». Umfeld, Ich, Entdecken und Chats folgen dem Fächer. Die Zeichen im Resonanzrad stehen mittiger und sind knapp 40 Prozent grösser. Zwei Elemente heissen neu «Vertrauen» und «Zuneigung». Der Baustein Umfeld mit den vier Tönen bleibt im Paket, bis der Fächer ihn in der App ablöst. Einzelheiten in `DESIGN-NOTES.md`, „Fächer (6.2)“.
 
 6.1 baut das Brandbook in den Atlas ein (Chris Beyeler, 28.12.2026): Die Kapitel stehen in zwei Teilen, «Marke» und «System», neu sind «Anwendungen» und «Regeln». Das Resonanzrad füllt am Telefon wieder die Breite, Tageskreis und Beziehungsraum werden so gross, wie es der Knopf darunter erlaubt. `--rad-rest` wirkt am Telefon nicht mehr, nur noch von 600 bis 899 px.
 

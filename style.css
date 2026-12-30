@@ -1,5 +1,5 @@
 /* ============================================================
-   ELANUM Gestaltungsatlas 6.1 · Layout
+   ELANUM Gestaltungsatlas 6.2 · Layout
    Setzt tokens.css und base.css voraus. Alle Schriften laufen über die
    fünf Stufen aus tokens.css. Linien trennen nur Kapitel.
    ============================================================ */
@@ -183,8 +183,10 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 .swatch strong{font:var(--type-heading)}
 .swatch[data-dark]{color:var(--white);box-shadow:var(--cast)}
 .areas{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.areas--zwei{grid-template-columns:repeat(2,1fr)}
 .area-card{display:grid;gap:24px;align-content:start;min-width:0;padding:28px;border-radius:var(--radius-surface);background:var(--erhoben);box-shadow:var(--raised-sm)}
 .area-card__name{font:var(--type-heading);color:var(--tone)}
+.area-card__name .faecher-marke{margin-right:6px}
 .ramp{display:grid;gap:6px}
 .ramp button{display:grid;grid-template-columns:72px minmax(0,1fr);align-items:center;column-gap:14px;min-height:60px;padding:4px 10px 4px 0;border:0;border-radius:var(--radius-control);background:transparent;color:var(--ink);font:var(--type-label);text-align:left}
 .ramp__bar{grid-row:span 2;height:48px;border-radius:var(--radius-control);background:var(--swatch);transform-origin:left center}
@@ -585,7 +587,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
   .toast{left:50%}
   .haltung,.signature,.material,.review,.tokens,.motion,.product-panel,.bewegungen{grid-template-columns:1fr}
   .bewegung__buehne{justify-self:start;width:min(100%,360px)}
-  .areas{grid-template-columns:1fr}
+  .areas,.areas--zwei{grid-template-columns:1fr}
   .anw--sign .anw__bild{gap:.75rem;padding:1rem}
   .anw--sign img{width:2.75rem;height:2.75rem}
   .lab__controls{grid-template-columns:1fr}

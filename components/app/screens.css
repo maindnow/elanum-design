@@ -30,6 +30,9 @@
 .ich-rad{margin-bottom:clamp(64px,10vw,112px);--rad-rand:var(--app-pad)}
 @media(max-width:599.98px){.ich-rad{margin-top:-16px}}   /* Oben links und rechts ist das Rad rund: Es darf näher an den Titel. */
 @media(min-width:600px) and (max-width:899.98px){.ich-rad{--rad-rest:39.5rem}}   /* Tablet hochkant: gemessen 624 px */
+/* So bist du: dein kleiner Fächer führt zu deinen acht Eigenschaften */
+.ich-bist .app-row{grid-template-columns:auto minmax(0,1fr) auto}
+.ich-bist .faecher-zeichen{width:5rem}
 .ich-weg .track{margin-top:16px}
 
 /* ---------- Astrologie: das Profil eines Elements (5.2) ----------
@@ -89,72 +92,33 @@ body[data-motion=off] :is(.vp-kern__zeile,.vp-rad .v-sektor){transition:none}
 .paper-card blockquote{font:var(--type-title);font-size:clamp(1.5rem,9.5cqi,2.25rem);line-height:1.2;letter-spacing:var(--tracking-title)}
 
 /* ---------- Entdecken ----------
-   Ein Mensch je Ansicht. Am Telefon füllen Mensch und Handlungen den Raum bis zur Navigation, ohne Scrollen.
-   Kein Kasten: Der Mensch steht im Sand, nur Station 1 hat einen Kreis, weil er dort etwas zeigt. */
-.mensch,.zwischen,.mensch__handlungen{width:100%;max-width:34rem;margin-inline:auto}
-[data-screen=entdecken] .app-pagehead{padding-bottom:var(--space-3)}
+   Ein Mensch je Ansicht, dieselbe Seite wie im Umfeld (faecher.css). Statt eines Menschen stehen die Themen und das Ende
+   der Liste mittig im Raum bis zur Navigation. */
 [data-screen=entdecken] .app-main{padding-bottom:calc(var(--app-bottom) + 8px)}
-.mensch,.zwischen{--mensch-rest:10.875rem;--mensch-bild:38.25rem;position:relative;isolation:isolate}
-@media(min-width:600px){.mensch,.zwischen{--mensch-rest:14.75rem;--mensch-bild:39.5rem}}
-.mensch{display:grid;grid-template-rows:auto 1fr;gap:var(--space-3);min-height:calc(100dvh - var(--app-head) - var(--safe-top) - var(--app-bottom) - var(--mensch-rest));touch-action:pan-y}
-.mensch__kopf{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 var(--space-3);margin-right:-10px}
-.mensch__blaettern{grid-column:1 / -1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;margin-left:-10px}
-.mensch__blaettern [aria-disabled=true]{opacity:.35;cursor:default}
-.mensch__station{font:var(--type-label);font-weight:600;text-align:center}
-.mensch__inhalt{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;justify-items:center;gap:var(--space-4);min-width:0;text-align:center}
-/* Fortschritt in Rillen: jede erreichte ist gefüllt. Dieselbe Farbe wie der Weg (.app-steps). */
-.striche{display:flex;gap:var(--space-2)}
-.striche i{flex:1;height:6px;border-radius:var(--radius-round);background:var(--mulde);box-shadow:var(--rille-schatten)}
-.striche i.ist-da{background:url(../../assets/sand/koernung.png) 0 0/256px,var(--sterne-sand)}
-.mensch__becken{--becken:clamp(12rem,(100dvh - var(--mensch-bild)) / .56,min(100cqi + 2 * var(--app-pad) - 24px,27rem));--becken-bild:1.75;--becken-luft:0;z-index:-1;justify-self:stretch;width:auto;margin-bottom:0}
-/* Am Telefon rückt das Bild unter die Zeile mit den Pfeilen, damit die Verbindung gross bleibt. */
-@media(max-width:599.98px){.mensch__becken{margin-top:-28px}}
-.mensch__becken .relationship-frame{margin:0;width:100%}
-/* Der Name steht gross darunter. Im Bild genügen die Anfangsbuchstaben in den Kreisen. */
-.mensch__becken .relationship-label{display:none}
-.mensch__text{display:grid;justify-items:center;gap:var(--space-2);max-width:26rem}
-.mensch__staerke{font:var(--type-label);font-weight:600}
-.mensch__name{font:var(--type-title);letter-spacing:var(--tracking-title);text-wrap:balance}
-:is(.mensch__name,.zwischen__titel,.ankommen__titel):focus{outline:none}
-.mensch__geprueft{display:inline-flex;align-items:center;gap:6px;font:var(--type-label);color:var(--ink-2)}
+.mensch{touch-action:pan-y}
+.mensch__geprueft{display:inline-flex;align-items:center;gap:6px;margin-left:var(--space-2);vertical-align:bottom;font:var(--type-label);color:var(--ink-2)}
 .mensch__geprueft .icon{width:20px;height:20px;color:var(--success)}
-.mensch__grund{margin-top:var(--space-2);text-wrap:balance}
-.mensch__herkunft{display:inline-block;vertical-align:-.25em;color:var(--tone)}
-.mensch__herkunft .icon{width:20px;height:20px}
-.mensch__fakten{display:flex;flex-wrap:wrap;gap:var(--space-1) var(--space-5);justify-content:inherit}
-.mensch__text .mensch__fakten,.mensch__text .marken{justify-content:center}
-.marken{display:flex;flex-wrap:wrap;gap:var(--space-2);margin:var(--space-2) 0}
-.marken li{padding:6px 14px;border-radius:var(--radius-round);background:var(--erhoben);box-shadow:var(--hoehe-hauch);font:var(--type-label);font-weight:600}
-.mensch__bilder{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--space-2);max-width:24rem;margin:var(--space-2) 0;font:var(--type-label);color:var(--ink-2);text-align:left}
-.mensch__bilder .icon{width:20px;height:20px}
+.tiefe__stand .mensch__geprueft{margin-left:0}
+.mensch .app-next .mensch__fakten,.mensch .app-next .marken{justify-content:center}
+@media(min-width:900px){.mensch .app-next .mensch__fakten,.mensch .app-next .marken{justify-content:start}}
 /* Worte eines Menschen: die Frage klein, die Antwort gross. */
 .worte{display:grid;gap:var(--space-3);margin:0}
 .worte figcaption{font:var(--type-label);color:var(--ink-2)}
 .worte blockquote{font:var(--type-title);font-size:clamp(1.625rem,2.4vw,2rem);line-height:1.2;letter-spacing:var(--tracking-title);text-wrap:balance}
-.zwischen{display:grid;align-content:center;justify-items:center;gap:var(--space-3);min-height:calc(100dvh - var(--app-head) - var(--safe-top) - var(--app-bottom) - var(--mensch-rest));text-align:center}
+.zwischen{--mensch-rest:10.875rem;display:grid;align-content:center;justify-items:center;gap:var(--space-3);width:100%;max-width:34rem;min-height:calc(100dvh - var(--app-head) - var(--safe-top) - var(--app-bottom) - var(--mensch-rest));margin-inline:auto;text-align:center}
+@media(min-width:600px){.zwischen{--mensch-rest:14.75rem}}
 .zwischen__titel{font:var(--type-title);letter-spacing:var(--tracking-title);text-wrap:balance}
+:is(.zwischen__titel,.ankommen__titel):focus{outline:none}
 .zwischen .secondary{max-width:26rem}
-.einer{position:relative;display:grid;place-items:center;width:min(100%,15rem);margin-inline:auto;aspect-ratio:1}
-.einer>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.einer .person{width:54%;height:54%}
-.einer circle{fill:none;stroke-width:1px;vector-effect:non-scaling-stroke}
-.einer circle:not(.ist-da){stroke:color-mix(in srgb,var(--line-control) 55%,transparent)}
-.einer circle.ist-da{stroke-width:2px}
-.mensch__handlungen{flex-wrap:wrap}
-.mensch__handlungen .button{text-align:center}
-.mensch__handlungen .button--icon{flex:none;padding:0}
 .mensch__handlungen [data-bei=themen]{flex:1 0 auto}
-/* Schmal und gross geschrieben: Die Knöpfe stehen übereinander. Dann liegen sie im Fluss, sonst decken sie den halben Schirm. */
-/* Wie in der App: «Kennenlernen» ist die breitere Handlung. */
-.mensch__handlungen>[data-kennenlernen]{flex-grow:1.6}
-@container app-main (max-width:16rem){:is(.mensch__handlungen,.schritt .app-actions){position:relative;bottom:auto}:is(.mensch__handlungen,.schritt .app-actions)::before{display:none}}
+/* Schmal und gross geschrieben: Die Knöpfe stehen übereinander. Dann liegen sie im Fluss. */
+@container app-main (max-width:16rem){.schritt .app-actions{position:relative;bottom:auto}.schritt .app-actions::before{display:none}}
 .tiefe{display:grid;gap:var(--space-8)}
 .tiefe__stand{display:flex;flex-wrap:wrap;gap:var(--space-1) var(--space-4);font:var(--type-label);font-weight:600}
 .tiefe__teil{display:grid;gap:var(--space-2)}
 .tiefe__handlungen{display:flex;gap:var(--space-3)}
 .tiefe__handlungen .button{flex:1;padding-inline:var(--space-4)}
 #tiefeTitel:focus{outline:none}
-.app-row--schlicht{grid-template-columns:minmax(0,1fr)}
 
 /* ---------- Chats ---------- */
 .thread{display:flex;flex-direction:column;gap:20px;min-height:60vh}
@@ -264,16 +228,11 @@ div.app-flip{cursor:default}
 .schritt__code{font-variant-numeric:tabular-nums;letter-spacing:.24em}
 /* Datum und Uhrzeit in Segmenten: jedes ein eigenes Feld, der Punkt dazwischen gehört zur Schreibweise. */
 .segmente{display:flex;align-items:center;gap:var(--space-2);min-width:0;margin:0;padding:0;border:0}
-.segmente legend,.wahl legend{margin-bottom:10px;padding:0;font:var(--type-label);font-weight:600}
+.segmente legend{margin-bottom:10px;padding:0;font:var(--type-label);font-weight:600}
 .schritt--mitte .segmente legend{margin-inline:auto}
 .segmente .field{width:4.5rem}
 .segmente .segmente__jahr{width:6rem}
 .segmente input{padding-inline:4px;text-align:center;font-variant-numeric:tabular-nums}
-.wahl{display:flex;flex-wrap:wrap;gap:var(--space-3);min-width:0;margin:0;padding:0;border:0}
-.wahl__punkt{position:relative;display:grid;place-items:center;min-height:56px;padding:0 var(--space-5);border-radius:var(--radius-button);background:var(--erhoben);box-shadow:var(--hoehe-leicht);font:var(--type-body);cursor:pointer}
-.wahl__punkt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.wahl__punkt:has(:checked){background:url(../../assets/sand/koernung.png) 0 0/256px,var(--auswahl);color:var(--auf-auswahl);font-weight:600}
-.wahl__punkt:has(:focus-visible){outline:var(--focus-width) solid var(--focus-color);outline-offset:var(--focus-offset)}
 .schritt__paar{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:var(--space-5)}
 .schritt__rad{width:6.5rem}
 .schritt__rad--gross{width:min(100%,13rem)}

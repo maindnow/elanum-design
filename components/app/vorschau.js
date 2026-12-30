@@ -14,11 +14,17 @@
   var SCREENS = [
     { id: 'heute', label: 'Heute', kosmos: 'Resonanzkosmos' },
     { id: 'ich', label: 'Ich', kosmos: 'Resonanzkosmos' },
+    { id: 'so-bist-du', label: 'So bist du', kosmos: 'Resonanzkosmos' },
     { id: 'astrologie', label: 'Astrologie', kosmos: 'Resonanzkosmos' },
     { id: 'umfeld', label: 'Umfeld', kosmos: 'Resonanzkosmos' },
+    { id: 'zwei', label: 'Zu zweit', kosmos: 'Resonanzkosmos' },
+    { id: 'arbeit', label: 'Bei der Arbeit', kosmos: 'Resonanzkosmos', seite: 'zwei.html?wer=Dan' },
+    { id: 'kind', label: 'Mit einem Kind', kosmos: 'Resonanzkosmos', seite: 'zwei.html?wer=Mia' },
     { id: 'weg', label: 'Weg', kosmos: 'Resonanzkosmos' },
     { id: 'entdecken', label: 'Entdecken', kosmos: 'Datingkosmos' },
+    { id: 'match', label: 'Nach dem Match', kosmos: 'Datingkosmos', seite: 'zwei.html?wer=Noah' },
     { id: 'chats', label: 'Chats', kosmos: 'Datingkosmos' },
+    { id: 'profil', label: 'Dating-Profil', kosmos: 'Datingkosmos' },
     { id: 'aktivitaeten', label: 'Aktivitäten', kosmos: 'Erlebniskosmos' },
     { id: 'ankommen', label: 'Ankommen', kosmos: 'Erster Start' }
   ];
@@ -27,14 +33,17 @@
   function heightFor(w) { return w < 600 ? 844 : w < 1024 ? 1112 : 800; }
   function formFor(w) { return w < 600 ? 'Leiste unten' : w < 1024 ? 'Schiene' : 'Seitenleiste'; }
   function send(frame) { try { frame.contentWindow.postMessage({ elanum: 'motion', off: motionOff }, '*'); } catch (e) { /* Rahmen noch leer */ } }
-  function screenOf(id) { return SCREENS.filter(function (x) { return x.id === id; })[0]; }
+  /* «Zu zweit» ist eine Seite für viele Menschen: Zuerst zählt die ganze Adresse, dann der Name der Datei. */
+  function screenOf(page) {
+    var id = page.split(/[?#]/)[0].replace(/\.html$/, '');
+    return SCREENS.filter(function (x) { return x.seite === page; })[0] || SCREENS.filter(function (x) { return x.id === id; })[0];
+  }
 
   var count = 0;
   function mount(root, opts) {
     opts = opts || {};
     var base = opts.base || '', uid = 'vs' + (++count);
     var state = { page: 'heute.html', mode: 'pair', width: 390 };
-    var idOf = function (page) { return page.split(/[?#]/)[0].replace(/\.html$/, ''); };
 
     /* Eine Segmentleiste wie überall im Atlas. Die Kosmen trennt nur Abstand. */
     var buttons = '', last = '';
@@ -62,7 +71,7 @@
     var hint = root.querySelector('.vorschau__hint');
 
     function describe() {
-      var s = screenOf(idOf(state.page));
+      var s = screenOf(state.page);
       root.querySelectorAll('[data-screen]').forEach(function (b) { b.setAttribute('aria-pressed', String(!!s && b.dataset.screen === s.id)); });
       var where = s ? '<strong>' + s.label + '</strong> im ' + s.kosmos : '<strong>Noch nicht gestaltet</strong>';
       if (s && s.id === 'ankommen') where = '<strong>Ankommen</strong> beim ersten Start';
@@ -133,7 +142,8 @@
     }
     root.querySelector('.vorschau__screens').addEventListener('click', function (e) {
       var b = e.target.closest('[data-screen]'); if (!b) return;
-      state.page = b.dataset.screen + '.html';
+      var s = SCREENS.filter(function (x) { return x.id === b.dataset.screen; })[0];
+      state.page = s.seite || s.id + '.html';
       frames.forEach(function (f) { if (f.isConnected) f.src = base + state.page; });
       describe();
     });

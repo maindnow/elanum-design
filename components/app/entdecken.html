@@ -9,10 +9,10 @@
 <script src="../../assets/boot.js" data-base="../../"></script>
 <link rel="stylesheet" href="../../tokens.css">
 <link rel="stylesheet" href="../../base.css">
-<link rel="stylesheet" href="../beziehungsraum/beziehungsraum.css">
 <link rel="stylesheet" href="../resonanzrad/resonanzrad.css">
 <link rel="stylesheet" href="../zeichen/zeichen.css">
 <link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="../faecher/faecher.css">
 <link rel="stylesheet" href="screens.css">
 </head>
 <body class="app" data-screen="entdecken">
@@ -23,34 +23,23 @@
   <p class="app-head__title" aria-hidden="true"></p>
   <div class="app-head__actions">
     <button class="app-icon-button glow-edge" type="button" aria-label="Wen du suchst"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" data-icon="filter"></svg></button>
+    <button class="app-icon-button glow-edge" type="button" data-menue aria-haspopup="dialog" aria-label="Blockieren und Melden"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12h.01M12 12h.01M18.5 12h.01" stroke-width="3.2"/></svg></button>
   </div>
 </header>
 
 <main class="app-main" id="main" tabindex="-1">
+  <!-- Ein Mensch je Ansicht, dieselbe Seite wie im Umfeld. Drei Stationen je Mensch: Ihr zwei, Zum Anhören, Aus dem Leben.
+       Das Bild und die Handlungen bleiben stehen, nur der Text darunter wechselt. -->
   <header class="app-pagehead">
-    <h1 class="app-title"><em class="wort">Entdecken</em>.</h1>
-    <p class="app-lead">Menschen, deren Art zu dir passt.</p>
+    <p class="app-kicker" data-kicker></p>
+    <h1 class="app-title" id="menschName" tabindex="-1"><em class="wort">Entdecken</em>.</h1>
   </header>
+  <article class="mensch" aria-labelledby="menschName" data-mensch></article>
 
-  <!-- Ein Mensch je Ansicht, drei Stationen je Mensch: Ihr zwei, In Noahs Worten, Noahs Leben.
-       Der Kopf mit den Pfeilen und die Handlungen bleiben stehen, nur der Inhalt wechselt: So bleibt der Fokus, wo er ist. -->
-  <article class="mensch" aria-labelledby="menschName" data-mensch>
-    <div class="mensch__kopf">
-      <span class="striche" aria-hidden="true" data-striche><i></i><i></i><i></i></span>
-      <button class="app-icon-button glow-edge" type="button" data-menue aria-haspopup="dialog" aria-label="Blockieren und Melden"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12h.01M12 12h.01M18.5 12h.01" stroke-width="3.2"/></svg></button>
-      <div class="mensch__blaettern">
-        <button class="app-icon-button glow-edge" type="button" data-blatt="-1" aria-label="Vorige Ansicht"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" data-icon="zurueck"></svg></button>
-        <p class="mensch__station" role="status" data-station></p>
-        <button class="app-icon-button glow-edge" type="button" data-blatt="1" aria-label="Nächste Ansicht"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" data-icon="weiter"></svg></button>
-      </div>
-    </div>
-    <div class="mensch__inhalt" data-inhalt></div>
-  </article>
-
-  <!-- Statt eines Menschen: der Moment nach «Kennenlernen», die Themen und das Ende der Liste. -->
+  <!-- Statt eines Menschen: die Themen und das Ende der Liste. -->
   <section class="zwischen" aria-labelledby="zwischenTitel" data-zwischen hidden></section>
 
-  <div class="app-actions mensch__handlungen">
+  <div class="app-actions mensch__handlungen" data-taten>
     <button class="button button--secondary button--icon glow-edge" type="button" data-bei="mensch" data-zurueckholen hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
     <button class="button button--secondary glow-edge" type="button" data-bei="mensch" data-weiter>Weiter</button>
     <button class="button" type="button" data-bei="mensch" data-kennenlernen>Kennenlernen</button>
@@ -85,11 +74,13 @@
   </div>
 </dialog>
 
-<script src="../beziehungsraum/beziehungsraum.js"></script>
 <script src="../resonanzrad/resonanzrad.js"></script>
+<script src="../faecher/faecher.js"></script>
+<script src="../faecher/beispiel.js"></script>
 <script src="../zeichen/zeichen.js"></script>
 <script src="../../assets/button.js"></script>
 <script src="app.js"></script>
+<script src="menschen.js"></script>
 <script src="screens.js"></script>
 </body>
 </html>

@@ -1,4 +1,6 @@
-# ELANUM Gestaltungsatlas 6.1
+# ELANUM Gestaltungsatlas 6.2
+
+6.2 bringt den Fächer. Jeder Mensch hat ein Bild aus acht Eigenschaften, das an jedem Ort gleich aussieht. Auftrag von Chris Beyeler, 30.12.2026: «Bau alles ins elanum-design ein.» Einzelheiten unten, „Fächer (6.2)“.
 
 6.1 baut das Brandbook in den Atlas ein und macht die Kreise am Telefon wieder gross. Auftrag von Chris Beyeler, 28.12.2026: «Bau das Brandbook in den Designatlas ein. Und dann stelle sicher, dass die Elemente richtig gebaut werden.» Einzelheiten unten, „Brandbook und grosse Kreise (6.1)“.
 
@@ -21,6 +23,105 @@
 4.6 benennt die drei Phasen neu. Sie heissen jetzt Kosmen: Resonanzkosmos, Datingkosmos, Erlebniskosmos. Gestaltung und Werte bleiben wie in 4.5.
 
 4.5 beruhigt den Atlas: weniger Schriftwechsel, mehr Raum, mehr Kontrast. Die Farben folgen jetzt den drei Bereichen des Resonanzrads. Das Rad, das Umfeld, der Beziehungsraum und der Weg sind echte Bausteine mit eigenen Seiten. Die neun Teile des Resonanzrads heissen Elemente. Die Bewegung erklärt, wie etwas funktioniert, statt nur einzublenden. Eine Quelle für alle Werte ist `tokens.css`.
+
+## Fächer (6.2)
+
+Anlass war Chris am 27.12.2026: «Als User von Elanum möchte ich sehen, wie die Verbindung und Resonanz mit einer Person in meinem Umfeld habe. All das basierend auf dem Resonanzrad.» Er hat das Konzept am 30.12.2026 freigegeben. Rechenregeln, Fragebögen und Etappen für die App stehen im [Konzept in PR 225 der App](https://github.com/maindnow/elanum/blob/claude/relaxed-cerf-zqm7mm/.planning/bausteine/faecher-2026-12-30/KONZEPT.md). Hier steht, wie der Fächer aussieht und sich bedient.
+
+### Was gilt
+
+- **Ein Bild an jedem Ort.** Im Profil, im Umfeld, zu zweit, bei der Arbeit, mit einem Kind und im Dating liegt in der Mitte das Resonanzrad und darum der Fächer. Chris, 29.12.2026: «Soll alles gleich aussehen, sonst verwirrt es.»
+- **Rad und Fächer sagen Verschiedenes.** Das Rad zeigt neun Elemente und was davon ausgefüllt ist. Der Fächer zeigt acht Eigenschaften, die daraus entstehen.
+- **Acht Bäuche, alle gleich breit.** Die Breite sagt nichts aus, weil allein das Gegenüber fehlt. Erst zu zweit zählt der Abstand der beiden Fächer. Eng heisst ähnlich, weit heisst verschieden. Kein Ende ist besser.
+- **Drei Stände.** Beantwortet ist der Bauch offen. Ist erst die Geburt bekannt, liegt dort eine feine Linie. Ohne Angabe stehen Punkte innen am Rad. Punkte stehen auch, wo ein Ort eine Eigenschaft nicht zeigt. Die Legende sagt dann «hier nicht gezeigt», ohne Grund.
+- **Aussen heisst nie «mehr».** Bei Austausch, Neugier, Tatkraft und Richtung liegt das andere Wort aussen. So stehen innen und aussen gleich starke Wörter.
+- **Keine Zahl, keine Rangfolge.** Die Übersicht ordnet von A bis Z, der Platz im Kreis sagt nichts aus.
+
+### Farben
+
+Zwei Farben trennen dich und andere, je mit einem Verlauf von hell nach dunkel. Dein Fächer ist blau bis violett, der aller anderen rosa bis pink. Helle und dunkle Bäuche wechseln sich ab. Ein heller läuft von Licht über Hell nach Mitte, ein dunkler von Mitte über Tief nach Hell. Die vier Stufen sind aus dem Markenspektrum abgeleitet.
+
+| Token | Wert | Aus dem Spektrum |
+|---|---|---|
+| `--faecher-du-licht` | `#CDE8FF` | `oklch(from var(--blue) .92 .05 calc(h - 12))` |
+| `--faecher-du-hell` | `#88C3FF` | `oklch(from var(--blue) .8 .105 calc(h - 14))` |
+| `--faecher-du-mitte` | `#4D7FE8` | `--blue` |
+| `--faecher-du-tief` | `#6756D9` | `--violet` |
+| `--faecher-andere-licht` | `#FFDCE6` | `oklch(from var(--pink) .93 .045 h)` |
+| `--faecher-andere-hell` | `#FDA7BF` | `oklch(from var(--pink) .82 .105 h)` |
+| `--faecher-andere-mitte` | `#D7488F` | `oklch(from var(--pink) .62 .19 calc(h - 8))` |
+| `--faecher-andere-tief` | `#BD307D` | `oklch(from var(--rose) .55 .19 calc(h + 7))` |
+
+- Mitte und Tief tragen die Randlinien. Auf Sand haben sie 3,1 und 4,4 (du) sowie 3,3 und 4,4 (andere) zu 1.
+- Die Werte stehen als Hex, weil die App-Vorschau in Kotlin die CSS-Ableitung nicht lesen kann.
+- Farbe trägt nie allein. In Legende, Auswahl und Text steht für dich ein Punkt und für andere ein Quadrat. Bei hohem Kontrast und in den Farben des Systems wechseln beide auf dunkle, klar verschiedene Töne.
+- Die Regel «Markenspektrum: keine Fläche, keine Kategorie» bekommt damit eine Ausnahme. Im Fächer heissen die Töne «du» und «andere», sonst nirgends.
+
+### Masse
+
+Fläche 340 × 340, Mitte 170. Das kleine Zeichen nutzt dieselben Verhältnisse auf 96 × 96.
+
+| Teil | Gross | Klein |
+|---|---|---|
+| Resonanzrad, Radius | 90 | ohne Rad, in der Mitte Initiale oder Foto |
+| Bahn des Fächers | 97 bis 144 | 29,9 bis 44,4 |
+| Bauch an der dicksten Stelle | 13 | 5,6 |
+| Randlinie | 1,7 | 1,36 |
+| Feine Linien im Bauch | 5 zu 0,8 | 2 zu 0,64 |
+
+Die Mitte eines Bauchs liegt bei 0,1 + 0,85 × Stufe ÷ 8 der Bahn, die Stufe geht von 0 bis 8. Ohne Angabe liegt sie bei 0,03. Durch die acht Lagen läuft eine geschlossene Kurve, die nie über einen Wert hinausschwingt.
+
+**Zeichen im Resonanzrad.** Sie sassen nahe am «Ich» und stehen jetzt in der Mitte ihres Felds, knapp 40 Prozent grösser. `iconRadius` steigt von 66 auf 80, `iconSize` von 26 auf 36. Der Kontrast auf dem Feld bleibt bei mindestens 3,1:1. Chris hat das am 30.12.2026 entschieden. Es gilt für jedes Rad im Paket.
+
+### Aufbau einer Seite mit einem Menschen
+
+Etikett, Name, Bild, Legende, Titel, zweiter Satz, Frage, Karte mit Tipp. Danach kommt, was nur dieser Ort braucht.
+
+- Am Telefon steht alles untereinander. Bis 700 px Höhe ist das Bild 280 px breit, damit der Titel ohne Scrollen zu lesen ist.
+- Ab 900 px steht das Bild links und bleibt beim Scrollen stehen, der Text steht rechts.
+- Tippst du auf eine Eigenschaft, rückt ihre Karte am Telefon direkt unter die Legende. Ein zweites Tippen bringt den Titel zurück.
+- Ist im Rad etwas kräftig, sind es die Elemente, aus denen die gewählte Eigenschaft entsteht.
+
+### Screens
+
+| Screen | Was er zeigt |
+|---|---|
+| Ich | Resonanzrad wie bisher, darunter neu die Zeile «So bist du» mit deinem kleinen Fächer |
+| So bist du (neu) | dein Fächer allein, je Eigenschaft «So entsteht das Ergebnis» |
+| Umfeld | du in der Mitte, darum ein Fächer je Gruppe oder höchstens sechs Menschen. Bei höchstens sechs Kontakten stehen sie direkt da (`?wenige=1`) |
+| Zu zweit (neu) | zwei Fächer aufeinander, dazu «Im Streit», «Vertrauen» und «Zuneigung» |
+| Bei der Arbeit | dieselbe Seite mit fünf Eigenschaften, ohne Nähe, Richtung und Gelassenheit |
+| Mit einem Kind | sieben Fragen an dich. Das Kind beantwortet nichts. Mit jeder Antwort öffnet sich ein Bauch, ein Tipp im Bild führt zur Frage dieser Eigenschaft |
+| Entdecken | drei Eigenschaften vor dem Match, danach öffnet sich der ganze Fächer an derselben Stelle |
+| Dating-Profil (neu) | was andere vor dem Match sehen, «Zeigen» oder «Nicht zeigen» |
+| Chats | der Link über dem Verlauf heisst «Eure Fächer ansehen» |
+
+In Entdecken entfallen die Ringe, das Wort zur Resonanz und der Abschnitt «Das sieht ELANUM zwischen euch». Vor dem Match sind drei Eigenschaften sichtbar, mehr kann ELANUM dort nicht vergleichen. «Mehr lesen» zeigt nur noch, was ein Mensch über sich schreibt.
+
+### Bewegung
+
+Das erste Bild steht sofort. Wechselt der Inhalt, rückt der Fächer in `--motion-move` an seinen neuen Platz. Nach einem Match öffnet er sich in zweimal `--motion-reveal`. Bei reduzierter Bewegung steht immer sofort der Endzustand.
+
+### Im Paket: neu und geändert
+
+- Neu: `components/faecher/` mit Skript und Stylesheet, dazu acht Tokens `--faecher-…`.
+- Neu in `app.css`: Rückweg im Kopf (`.app-head__zurueck`), schlichte Zeile (`.app-row--schlicht`), Fortschritt (`.striche`), Auswahl (`fieldset.wahl`) und Interessen (`ul.marken`). Die Teile eines Menschen (`.mensch__…`) lagen bis 6.1 nur in der Vorschau.
+- `html` bekommt unter 900 px unten Scroll-Abstand. So bleibt ein Knopf mit Fokus über der festen Leiste sichtbar.
+- Zwei Elemente heissen neu: «Vertrauen» statt «Bindungsstil» und «Zuneigung» statt «Nähe & Zuneigung». So meint «Nähe» immer dasselbe, nämlich die Eigenschaft im Fächer. Die ids `attachment` und `closeness` bleiben.
+- Behoben: In einer wischbaren Segmentleiste rückte ein angeschnittener Reiter beim Drücken weg, der Klick traf ihn nicht. `segmented.js` holt ihn jetzt nur noch bei Tastatur ins Bild.
+
+### Was der Fächer ablöst
+
+Chris will die vier Töne im Umfeld ersetzen (28.12.2026). Für die App fehlt dazu noch das Ja von Tris. Darum bleiben der Baustein `components/umfeld/` und die Tokens `--ton-…` im Paket. Atlas und App-Screens nutzen sie nicht mehr, der Atlas zeigt die Töne als «werden abgelöst». Entfernt werden sie erst mit einer Major-Version. Der Beziehungsraum bleibt als Bild der Marke im Atlas und auf Heute.
+
+### Offen nach 6.2
+
+- **Zugang.** Geprüft in Chromium mit axe, Tastatur und 125 Prozent Schrift. Safari, Firefox, echte Telefone und Screenreader fehlen.
+- **Englisch.** Die Wörter der acht Eigenschaften gibt es im Baustein nur auf Deutsch. Eine englische Fassung liegt im Konzept, sie braucht jemanden mit Englisch als Muttersprache.
+- **Rad und Fächer im Beispiel.** Auf «Ich» sind fünf von neun Elementen ausgefüllt, der Fächer rechnet mit allen neun. So zeigt der Atlas offene Elemente im Rad und einen vollständigen Fächer. In der App kommen beide aus denselben Angaben.
+- **Echte Menschen.** Alle Fächer im Atlas sind erfunden. Ob sich die acht Eigenschaften richtig anfühlen, zeigt erst ein Test.
+- **Rückweg.** Die Seite Astrologie hat noch ihren eigenen Rückweg im Kopf. Sie kann auf `.app-head__zurueck` wechseln.
+- **Glossar.** «Fächer» und «Eigenschaft» sind neu, «Umfeld», «Art» und «Markenspektrum» angepasst. Der Wortlaut gilt mit der Freigabe des PR durch Chris.
 
 ## Brandbook und grosse Kreise (6.1)
 
@@ -482,15 +583,15 @@ Zweite Rückmeldung (14.10.2026): Die Auswahl über der Vorschau entsprach nicht
 ### Screens
 
 - **Heute:** Begrüssung, dunkler Tag mit Satz, Herkunft (Element-Chips) und Tagesbogen, nächster Schritt, Tageslinie, Notiz auf Papier. Begleitspalte: Diese Woche, Umfeld.
-- **Ich:** das Resonanzrad als Baustein, darunter der Weg bis jetzt.
-- **Umfeld:** der Baustein Umfeld, verlinkt zum Beziehungsraum.
+- **Ich:** das Resonanzrad als Baustein, darunter «So bist du» (6.2) und der Weg bis jetzt.
+- **Umfeld** (6.2): du in der Mitte, darum ein Fächer je Gruppe oder Mensch, verlinkt zur Seite «Zu zweit».
 - **Weg:** das aktuelle Kapitel zuerst, dann Zeitstufe (Monat, Jahr, Leben) und die Spur, daneben ein gespeicherter Gedanke auf Papier.
-- **Entdecken** (6.0, Stand der App): ein Mensch je Ansicht, ohne Tagesgrenze. Drei Stationen: „Ihr zwei“ mit Beziehungsraum, Stärkewort, Name und einem Grund, dann seine Worte, dann sein Leben. Blättern mit Pfeil, Pfeiltaste oder Wischen. Handlungen „Weiter“ und „Kennenlernen“ in der Daumenzone, nach „Weiter“ holt „Noah zurückholen“ den letzten zurück. Bilder sehen beide erst, wenn beide Ja gesagt haben.
-- **Chats:** Liste und Verlauf, ab 1024 px nebeneinander. Auf dem Telefon ersetzt der Kopf des Verlaufs (Zurück, Person, Beziehungsraum) Kopf und Leiste. Gesprächsideen, solange es still ist, in einer Zeile zum Wischen.
+- **Entdecken** (6.0, Stand der App): ein Mensch je Ansicht, ohne Tagesgrenze. Drei Stationen: „Ihr zwei“, „Zum Anhören“ und „Aus dem Leben“, seit 6.2 mit dem Fächer, der über allen drei stehen bleibt. Blättern mit Pfeil, Pfeiltaste oder Wischen. Handlungen „Weiter“ und „Kennenlernen“ in der Daumenzone, nach „Weiter“ holt „Noah zurückholen“ den letzten zurück. Bilder sehen beide erst, wenn beide Ja gesagt haben.
+- **Chats:** Liste und Verlauf, ab 1024 px nebeneinander. Auf dem Telefon ersetzt der Kopf des Verlaufs (Zurück, Person, eure Fächer) Kopf und Leiste. Gesprächsideen, solange es still ist, in einer Zeile zum Wischen.
 - **Aktivitäten** (6.0, Stand der App): ein hervorgehobenes Erlebnis, darunter Karten mit Datum als Kreis, Gruppengrösse 2 bis 8 und fester Termin. Das Team prüft jede Aktivität. Das Sheet fragt „Möchtest du mitkommen?“ mit „Anfrage senden“, die Teilnehmenden sieht man erst nach der Zusage.
 - **Ankommen** (6.0, Stand der App): eine Frage je Bildschirm, ohne Navigation. Geburtsdatum, drei Sätze, E-Mail und Code, sechs Fragen, Willkommen mit drei Schritten. Jeder Bildschirm hat eine eigene Adresse (`ankommen.html#ort`), Zurück im Browser geht.
 
-Alle Ziele ohne eigene Vorschau (Likes, Profil, Events, Meine, Wissen, Konto, Hilfe) zeigen einen ruhigen Platzhalter mit derselben Navigation.
+Alle Ziele ohne eigene Vorschau (Likes, Events, Meine, Wissen, Konto, Hilfe) zeigen einen ruhigen Platzhalter mit derselben Navigation.
 
 ### Recherche
 
@@ -546,7 +647,9 @@ Sekundärtext ist `#3D5055` (6,9:1 auf Sand). Im Rad werden Ringschrift und Icon
 | Ich & Orientierung · Koralle | `#8E3931` | `#E98A7B` | `#EEAF9C` | `#F6D8C6` |
 | Beziehung & Verbindung · Petrol | `#006868` | `#54AEAD` | `#94C5BA` | `#DAE2CF` |
 
-**Vier Töne einer Verbindung:** Vertrautheit `#A65176`, Freiraum `#E3BE7B`, Anregung `#7F9A5D`, Ergänzung `#5082C4`. Sie färben im Umfeld Rand, Feld und Punkt, nie Schrift. Keiner kommt im Resonanzrad vor, damit eine Farbe nur eine Bedeutung hat.
+**Du und andere im Fächer:** zwei Verläufe in vier Stufen, Werte und Kontraste oben unter „Fächer (6.2)“. Sie stehen nur im Fächer.
+
+**Vier Töne einer Verbindung (werden vom Fächer abgelöst):** Vertrautheit `#A65176`, Freiraum `#E3BE7B`, Anregung `#7F9A5D`, Ergänzung `#5082C4`. Sie färben im Umfeld Rand, Feld und Punkt, nie Schrift. Keiner kommt im Resonanzrad vor, damit eine Farbe nur eine Bedeutung hat.
 
 Offene Elemente bleiben Sand (`--offen`).
 
@@ -558,7 +661,7 @@ Regeln: Weisse Schrift nur auf Tief. Tief als Schriftfarbe auf Sand (mindestens 
 
 **Auswahl:** violetter Sand `#D3C3F2`, Schrift darauf `#1F1A4A` (9,9:1).
 
-**Markenspektrum** Violet → Blue → Orchid → Rose → Pink: für das Zeichen und die Verbindung zwischen zwei Menschen. Keine Fläche, keine Kategorie.
+**Markenspektrum** Violet → Blue → Orchid → Rose → Pink: für das Zeichen und die Verbindung zwischen zwei Menschen. Keine Fläche, keine Kategorie. Einzige Ausnahme ist der Fächer (6.2): Seine Töne sind aus Blue, Violet, Rose und Pink abgeleitet und heissen dort «du» und «andere».
 
 **Logofarbe:** ein dunklerer Verlauf für genau ein Wort je Überschrift, ab 28 px. Auf Sand 4,0 bis 6,1:1.
 
@@ -566,6 +669,8 @@ Regeln: Weisse Schrift nur auf Tief. Tief als Schriftfarbe auf Sand (mindestens 
 
 - Markenspektrum: `#6756D9, #4D7FE8, #9466DF, #D85BA9, #F0719A`
 - Verbindung: `#6756D9, #D85BA9`
+- Fächer, du: `#CDE8FF, #88C3FF, #4D7FE8, #6756D9`
+- Fächer, andere: `#FFDCE6, #FDA7BF, #D7488F, #BD307D`
 - Logofarbe: `#4A3FC4, #7A3FC4 38%, #B8357F 74%, #C4473A`
 - Logofarbe auf Ink: `#B7A6FF, #E19BF0 42%, #FF9FB8 74%, #FFB58E`
 - Sterne & Ursprung, tief bis Hauch: `#59479A, #9681E2, #BCAADA, #E8DAE2`
@@ -642,7 +747,9 @@ Im Zentrum steht das Resonanzrad mit neun Elementen: den Grundlagen, aus denen R
 - Der Ring zeigt die drei Bereiche gleich stark und hebt nichts hervor. Icons, Konturen und Auswahlbogen sind Ink.
 - Seit 4.11.1 steht das Rad still: Ein Tipp wählt das Stück an seinem Platz, nichts dreht und nichts lässt sich ziehen. Seit 4.13 hat der Baustein den Aufbau der App (dort live seit dem 15.11.2026): Beim Öffnen ist nichts gewählt. Rad und Pfeile wählen nur. Unter dem Rad steht das gewählte Element mit den Pfeilen neben dem Namen, dem eigenen Wort in der Stufe Titel, einem Satz und «Lesen» oder «Ausfüllen». «Lesen» und die Liste öffnen das Detail als Blatt (`dialog`, Telefon von unten, ab 600 px in der Mitte). Im Blatt stehen Name klein, Wort gross, Fachzeile, Kernsatz und Text. Am Telefon steht das Element ohne Rahmen, und das Rad richtet sich nach der Höhe des Fensters (`--rad-rest`), damit «Lesen» ohne Scrollen sichtbar ist. Die Liste trägt kein Farbfeld und keine Legende mehr, das Zeichen in der Bereichsfarbe genügt. Die Regeln der früheren Form (`.rad__nav`, `.rad__current`, `.rad__swatch`, `.rad__legend`, `.rad__result`) bleiben im Stylesheet gültig.
 
-**Umfeld** (`components/umfeld/`), neu in 6.0 nach dem Stand der App (`umfeldWolke.js`, gelesen am 27.12.2026). Anlass: Chris am 27.12.2026, «die Übersicht entspricht nicht der aktuellen Übersicht».
+**Fächer** (`components/faecher/`), neu in 6.2: acht Eigenschaften als schwingende Saite um das Resonanzrad, ein Fächer je Mensch. Masse, Farben und Regeln oben unter „Fächer (6.2)“. Der Baustein zeichnet nur, die Rechnung gehört auf den Server der App.
+
+**Umfeld** (`components/umfeld/`), wird vom Fächer abgelöst. Neu in 6.0 nach dem Stand der App (`umfeldWolke.js`, gelesen am 27.12.2026). Anlass: Chris am 27.12.2026, «die Übersicht entspricht nicht der aktuellen Übersicht».
 - Du stehst in der Mitte. Die Richtung ist die Art (Partnerschaft oben, dann im Uhrzeigersinn Familie, Arbeit, Freundschaft, Innerer Weg).
 - Wer zusammengehört, liegt in derselben Form aus Sand. Ein Wort je Art steht aussen daran.
 - Der farbige Rand um einen Menschen zeigt eure Mischung aus vier Tönen: Vertrautheit, Freiraum, Anregung und Ergänzung. Er ersetzt die fünf Ringe der Resonanz (Entscheid von Chris und Tris, 27.12.2026, [PR 216 der App](https://github.com/maindnow/elanum/pull/216)). Der stärkste Ton liegt oben in der Mitte, die übrigen folgen im Uhrzeigersinn, die Übergänge sind in OKLab gemischt. Gestrichelt heisst: Es fehlen noch Antworten. Ein grauer gestrichelter Kreis heisst: noch keine Rechnung möglich.

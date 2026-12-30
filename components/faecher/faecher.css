@@ -1,0 +1,174 @@
+/* ============================================================
+   ELANUM Fächer · Darstellung
+   Setzt tokens.css, base.css, resonanzrad.css und components/app/app.css voraus. Mobile-first.
+   Reihenfolge: das Bild, die Legende, die Seite eines Menschen, die Übersicht mit vielen Menschen.
+   Bedeutung, Masse und API stehen im Kopf von faecher.js.
+   ============================================================ */
+
+/* ---------- Zwei Menschen, je vier Töne ----------
+   data-wer="du" ist blau bis violett, data-wer="andere" rosa bis pink. Licht und Hell sind nur Fläche, Mitte und Tief
+   tragen jede Linie. Punkt oder Quadrat steht immer dabei, nie die Farbe allein. */
+.faecher-marke,:is(.faecher,.faecher-zeichen,.faecher-legende) [data-wer]{--licht:var(--faecher-du-licht);--hell:var(--faecher-du-hell);--mitte:var(--faecher-du-mitte);--tief:var(--faecher-du-tief)}
+.faecher-marke[data-wer=andere],:is(.faecher,.faecher-zeichen,.faecher-legende) [data-wer=andere]{--licht:var(--faecher-andere-licht);--hell:var(--faecher-andere-hell);--mitte:var(--faecher-andere-mitte);--tief:var(--faecher-andere-tief)}
+.faecher__ton-licht{stop-color:var(--licht)}
+.faecher__ton-hell{stop-color:var(--hell)}
+.faecher__ton-mitte{stop-color:var(--mitte)}
+.faecher__ton-tief{stop-color:var(--tief)}
+
+/* ---------- Das Bild ---------- */
+.faecher{position:relative;width:100%;aspect-ratio:1}
+/* Das Rad ohne seinen äusseren Bogen: Dort beginnt der Fächer (Radius 90 von 170). */
+.faecher__rad{position:absolute;inset:14.25%;clip-path:circle(37%)}
+.faecher--klein .faecher__rad{inset:8.4%}
+.faecher__rad .rad__center{font:var(--type-label);letter-spacing:0}
+.faecher__rad :is(.rad__bild,.rad__farbe,.rad__contours){animation:none}
+/* Tippst du auf eine Eigenschaft, treten die Elemente zurück, die nichts dazu beitragen. */
+.faecher__rad :is(.rad__farbe,.rad__icon){transition:opacity var(--motion-ui) var(--ease-out)}
+.faecher__rad .ist-matt{opacity:.3}
+.faecher>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+/* Offener Bauch: Fläche, feine helle Linien, zwei Randlinien */
+.faecher__faden{fill:none;stroke:var(--sand-hell);opacity:.75}
+:is(.faecher__rand,.faecher__hof,.faecher__geburt){fill:none;stroke-linecap:round}
+/* Erst die Geburt ist bekannt: eine feine, blasse Linie auf einem hellen Hof */
+.faecher__hof{stroke:var(--sand-hell);opacity:.85}
+.faecher__geburt{opacity:.75}
+/* Ohne Angabe oder hier nicht gezeigt: Punkte */
+.faecher__offen circle{stroke:var(--sand-hell);stroke-width:1.2;paint-order:stroke}
+.faecher__name{font:500 var(--faecher-schrift,var(--size-label)) var(--ui-font);fill:var(--ink-2)}
+.faecher__name.ist-gewaehlt{fill:var(--ink);font-weight:700}
+.faecher__punkt{fill:var(--tief);stroke:var(--sand-hell);stroke-width:2}
+/* Acht Tippflächen über Bahn und Wort */
+.faecher__knoepfe button{position:absolute;width:27%;min-width:var(--target);aspect-ratio:1;padding:0;border:0;border-radius:50%;background:none;translate:-50% -50%;cursor:pointer;-webkit-tap-highlight-color:transparent}
+
+/* ---------- Legende ---------- */
+.faecher-legende{display:grid;justify-items:center;gap:var(--space-1);font:var(--type-label);color:var(--ink-2)}
+.faecher-legende p{display:flex;flex-wrap:wrap;justify-content:center;gap:0 var(--space-5);margin:0}
+.faecher-legende span{display:inline-flex;align-items:center;gap:var(--space-2);white-space:nowrap}
+.faecher-legende svg{flex:none;width:1.875rem;height:.8125rem;overflow:visible}
+.faecher-legende path[data-wer]{fill:none;stroke:var(--mitte);stroke-width:2.6;stroke-linecap:round}
+/* Der Punkt steht für dich, das Quadrat für den anderen Menschen. */
+.faecher-marke{display:inline-block;flex:none;width:.8125rem;aspect-ratio:1;border-radius:50%;background:linear-gradient(135deg,var(--mitte),var(--tief))}
+.faecher-marke[data-wer=andere]{border-radius:calc(var(--radius-control) / 4)}
+@media(max-width:359.98px){.faecher-legende p{gap:2px var(--space-3)}.faecher-legende svg{width:1.375rem}}
+
+/* ---------- Die Seite eines Menschen ----------
+   Derselbe Aufbau wie «Ich»: <div class="rad rad--blatt faecher-seite">, darin .rad__stage mit Bild und Legende und
+   .faecher-seite__text mit Titel, Frage und Karte. Bis 899 px untereinander, darüber Bild links und Text rechts. */
+.faecher-seite{--rad-rand:var(--app-pad,20px)}
+.rad--blatt.faecher-seite .rad__stage{gap:var(--space-2)}
+.faecher-seite .faecher-legende{position:relative;z-index:1}
+.faecher-seite__text{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-6);align-content:start;min-width:0}
+.faecher-seite__text .app-next{justify-self:center}
+.faecher-seite__frage{font:var(--type-heading);color:var(--ink);text-wrap:balance}
+.faecher-seite__falten{display:grid}
+/* Die Handlungen stehen am Rechner und auf niedrigen Telefonen unter dem Titel, sonst kleben sie über der Navigation. */
+.faecher-seite__text .app-actions{position:static;max-width:none;padding:0}
+.faecher-seite__text .app-actions::before{display:none}
+:is(.app-pagehead .app-title,.app-next__title):focus{outline:none}
+@media(max-width:599.98px){.faecher-seite{margin-top:calc(-1 * var(--space-4))}}
+/* Niedrige Telefone: Das Bild ist kleiner, so bleibt der Titel im Blick. */
+@media(max-width:899.98px) and (max-height:700px){
+  .faecher-seite{margin-top:0}
+  .rad--blatt.faecher-seite .rad__wheel{width:17.5rem;justify-self:center}
+}
+@media(min-width:900px){
+  .faecher-seite .faecher-seite__text{grid-column:2;grid-row:1 / span 2;padding-top:var(--space-10)}
+  .faecher-seite__text .app-next{justify-self:start;justify-items:start;text-align:left}
+  .faecher-seite__text .app-next__title{font-size:2.125rem}
+  .faecher-seite .rad__wellen{width:140%}
+  /* Bild und Legende bleiben beim Scrollen zusammen stehen. */
+  .rad--blatt.faecher-seite .rad__stage{position:sticky;top:calc(var(--app-head,0px) + var(--space-6));align-self:start}
+  .rad--blatt.faecher-seite .rad__wheel{position:relative;top:auto}
+}
+
+/* ---------- Die Karte zu einer Eigenschaft ----------
+   Oben der Name mit zwei Pfeilen durch alle acht, dann was innen und aussen bedeutet, dann je Mensch ein Satz. */
+.faecher-karte{gap:var(--space-2)}
+.faecher-karte__kopf{display:grid;grid-template-columns:var(--target) minmax(0,1fr) var(--target);align-items:center;margin-inline:calc(-1 * var(--space-3))}
+.faecher-karte .faecher-karte__kopf .rad-karte__pfeil{grid-area:1 / 1;align-self:center;margin:0}
+.faecher-karte .faecher-karte__kopf .rad-karte__pfeil:last-child{grid-column:3}
+.faecher-karte__kopf .faecher-karte__name{grid-area:1 / 2}
+.faecher-karte__name{font:var(--type-heading);color:var(--ink);text-align:center}
+.faecher-karte__lage{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 var(--space-4);font:var(--type-label);color:var(--ink-2)}
+.faecher-satz{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--space-1) var(--space-3)}
+.faecher-satz .faecher-marke{margin-top:.5em}
+.faecher-satz small{grid-column:2;font:var(--type-label);color:var(--ink-2)}
+
+/* ---------- Stationen und Fragen ----------
+   Dating: drei Stationen, die Pfeile stehen links und rechts vom Titel wie auf «Ich».
+   Kind: eine Frage nach der anderen, über den Antworten die Rillen .striche. */
+.faecher-stationen{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;width:100%}
+.faecher-stationen>div{display:grid;justify-items:center;gap:2px}
+.faecher-stationen .striche{width:6rem;margin-bottom:var(--space-1)}
+.faecher-stationen [aria-disabled=true]{opacity:.35;cursor:default}
+.faecher-frage{display:grid;gap:var(--space-4);align-content:start}
+.faecher-frage .striche{width:min(100%,16rem);margin:0 auto}
+.faecher-frage fieldset.wahl{justify-content:center;margin-top:var(--space-2)}
+.faecher-frage .wahl__punkt{min-height:var(--button-height);padding:var(--space-2) var(--space-4);text-align:center}
+.faecher-frage__weg{display:flex;flex-wrap:wrap;justify-content:center;gap:0 var(--space-5)}
+.faecher-frage__weg .app-more{margin:0}
+@media(min-width:900px){
+  .faecher-stationen{grid-template-columns:minmax(0,1fr) auto auto}
+  .faecher-stationen>div{grid-row:1;grid-column:1;justify-items:start}
+  .faecher-frage .app-next{width:100%}
+  .faecher-frage .striche{margin:0}
+  .faecher-frage fieldset.wahl,.faecher-frage__weg{justify-content:start}
+}
+
+/* ---------- Die Übersicht ----------
+   Du in der Mitte, darum die Gruppen oder höchstens sechs Menschen. Der Platz (--x, --y) sagt nichts aus. */
+.faecher-umfeld{--rand:var(--faecher-rand,var(--app-pad,20px));position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:var(--space-4);margin-inline:calc(-1 * var(--rand));padding-inline:var(--rand);overflow-x:clip}
+.faecher-umfeld>.segmented{justify-self:center;scroll-margin-top:calc(var(--app-head,0px) + var(--safe-top,0px) + var(--space-4))}
+.faecher-kreis{position:relative;isolation:isolate;width:min(100%,24rem);height:33rem}
+/* Der Sand läuft wie auf «Ich» bis an den Rand der Seite und sinkt zur Mitte hin ab. */
+.faecher-kreis__wellen{position:absolute;z-index:-1;left:50%;top:50%;width:195%;aspect-ratio:1;translate:-50% -50%;pointer-events:none;background:url(../../assets/sand/becken.webp) center/100% 100% no-repeat}
+.faecher-kreis>.faecher{position:absolute;left:50%;top:50%;width:9.5rem;translate:-50% -50%}
+.faecher-ort{position:absolute;left:var(--x);top:var(--y);width:7.25rem;translate:-50% 0;display:grid;justify-items:center;gap:0;padding:0;border:0;border-radius:var(--radius-surface);background:none;color:var(--ink);font:var(--type-label);text-align:center;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.faecher-ort b{font-weight:600}
+.faecher-ort>span:last-child{color:var(--ink-2);line-height:1.3;text-wrap:balance}
+@media(hover:hover) and (pointer:fine){.faecher-ort:hover b{color:var(--sterne-tief)}}
+.faecher-ort:active .faecher-zeichen{transform:scale(.97)}
+/* Der kleine Fächer eines Menschen. In der Mitte die Initiale oder das Foto, bei einer Gruppe drei Punkte. */
+.faecher-zeichen{position:relative;display:grid;place-items:center;width:6rem;aspect-ratio:1;transition:transform var(--motion-press) var(--ease-out)}
+.faecher-zeichen>*{grid-area:1/1}
+.faecher-zeichen svg{width:100%;height:100%}
+.faecher-zeichen__kern{display:flex;justify-content:center;align-items:center;gap:3px;width:46%;aspect-ratio:1;border-radius:50%;background:url(../../assets/sand/koernung.png) 0 0/256px,var(--paper);box-shadow:var(--hoehe-klein);font-size:1.0625rem;font-weight:600;line-height:1;letter-spacing:-.02em}
+.faecher-zeichen__kern img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.faecher-zeichen__kern i{width:5px;height:5px;border-radius:50%;background:var(--ink-2)}
+.faecher-zeichen__kern i:nth-child(2){translate:0 -5px}
+@media(max-width:359.98px){
+  .faecher-kreis>.faecher{width:8rem}
+  .faecher-zeichen{width:5rem}
+  .faecher-ort{width:6.25rem}
+}
+@media(min-width:900px){
+  .faecher-kreis{width:min(100%,40rem);height:39rem}
+  .faecher-kreis__wellen{width:140%}
+  .faecher-kreis>.faecher{width:11.5rem}
+  .faecher-zeichen{width:7rem}
+  .faecher-ort{width:9rem}
+}
+/* Blättern von A bis Z und deine Wörter als Filter */
+.faecher-blatt{display:flex;align-items:center;gap:var(--space-2);font:var(--type-label);font-weight:600}
+.faecher-blatt p{min-width:9rem;text-align:center}
+.faecher-worte{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:var(--space-2);max-width:32rem;text-align:center}
+.faecher-worte p{font:var(--type-label);color:var(--ink-2)}
+.faecher-worte .segmented{justify-self:center}
+
+/* ---------- Weniger Bewegung, mehr Kontrast ---------- */
+body[data-motion=off] :is(.faecher-zeichen,.faecher__rad .rad__farbe,.faecher__rad .rad__icon){transition:none}
+@media(prefers-contrast:more){
+  .faecher-marke,:is(.faecher,.faecher-zeichen,.faecher-legende) [data-wer]{--mitte:var(--sterne-tief);--tief:var(--sterne-tief)}
+  .faecher-marke[data-wer=andere],:is(.faecher,.faecher-zeichen,.faecher-legende) [data-wer=andere]{--mitte:var(--ich-tief);--tief:var(--ich-tief)}
+  :is(.faecher__faden,.faecher__geburt){opacity:1}
+}
+/* Im Kontrastmodus des Systems tragen zwei Systemfarben den Unterschied, dazu Punkt und Quadrat. */
+@media(forced-colors:active){
+  .faecher-marke,:is(.faecher,.faecher-zeichen,.faecher-legende) [data-wer]{--licht:CanvasText;--hell:CanvasText;--mitte:CanvasText;--tief:CanvasText}
+  .faecher-marke[data-wer=andere],:is(.faecher,.faecher-zeichen,.faecher-legende) [data-wer=andere]{--licht:Highlight;--hell:Highlight;--mitte:Highlight;--tief:Highlight}
+  .faecher__flaeche{fill-opacity:.25}
+  :is(.faecher__hof,.faecher__offen circle,.faecher__faden,.faecher__punkt){stroke:Canvas}
+  :is(.faecher__name,.faecher__name.ist-gewaehlt){fill:CanvasText}
+  .faecher-marke{forced-color-adjust:none;background-color:var(--tief)}
+  .faecher-zeichen__kern{background:Canvas;border:1px solid CanvasText}
+}

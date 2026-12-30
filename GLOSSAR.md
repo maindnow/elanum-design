@@ -39,7 +39,7 @@ Die drei Räume von ELANUM. Der Resonanzkosmos ist der Einstieg, Datingkosmos un
 | **Bereich** | Eine der drei Gruppen im Resonanzrad mit je drei Elementen und einer eigenen Farbe. | `sterne · ich · bezug` |
 | **Sterne & Ursprung** | Bereich in Violett: Astrologie, Numerologie, Human Design. Alle drei gehen von deiner Geburt aus. | `sterne` |
 | **Ich & Orientierung** | Bereich in Koralle: Lebensrichtung, Persönlichkeit, Werte. | `ich` |
-| **Beziehung & Verbindung** | Bereich in Petrol: Bindungsstil, Nähe & Zuneigung, Konfliktstil. | `bezug` |
+| **Beziehung & Verbindung** | Bereich in Petrol: Vertrauen, Zuneigung, Konfliktstil. | `bezug` |
 | **Ergebnis** | Was ein ausgefülltes Element über dich sagt, zum Beispiel „Jungfrau“ oder „Sicher“. |  |
 | **ausgefüllt · offen** | Zustand eines Elements. Ausgefüllt: Fläche in der Farbe seines Bereichs. Offen: grau, gestrichelt umrandet, mit einem Plus zum Ausfüllen. | `done · --offen` |
 
@@ -54,10 +54,12 @@ Gestaltete Darstellungen mit eigener Seite und gleichem Code im Atlas.
 | **Tageslinie** | Momente eines Tages als Stationen, ohne Feed. | `.track` |
 | **Weg** | Deine Entwicklung als Stationen bis jetzt, danach eine Unterbrechung. | `components/weg` |
 | **Station** | Ein Punkt auf Weg oder Tageslinie: erledigt (gefüllt), jetzt (Ring), offen (Kontur mit Öffnung). | `data-state="done · now · open"` |
-| **Umfeld** | Ich in der Mitte, Menschen als eigene Kreise. Wer zusammengehört, steht beieinander. Der Abstand zeigt die Nähe, Linien um den Kreis die Resonanz. | `components/umfeld` |
-| **Art** | Wie ein Mensch zu dir steht: Partnerschaft, Familie, Freundschaft, Innerer Weg oder Arbeit. Im Umfeld stehen Menschen derselben Art beieinander. | `kind` |
+| **Fächer** | Das Bild eines Menschen: acht Eigenschaften als schwingende Saite um das Resonanzrad. Zu zweit liegen zwei Fächer aufeinander. Eng heisst ähnlich, weit heisst verschieden. | `components/faecher` |
+| **Eigenschaft** | Eine von acht Stellen im Fächer: Nähe, Mitgefühl, Austausch, Neugier, Tatkraft, Richtung, Beständigkeit und Gelassenheit. Sie entsteht aus mehreren Elementen des Resonanzrads. Kein Ende ist besser. | `ElanumFaecher.eigenschaften` |
+| **Umfeld** | Du in der Mitte, darum die Menschen in deinem Leben, jeder mit seinem Fächer. Zuerst siehst du die Gruppen, dann höchstens sechs Menschen von A bis Z. | `components/app/umfeld.html` |
+| **Art** | Wie ein Mensch zu dir steht: Partnerschaft, Familie, Freundschaft, Innerer Weg oder Arbeit. Im Umfeld ist jede Art eine Gruppe. | `kind` |
 | **Beziehungsraum** | Zwei Menschen: der Abstand zwischen ihnen, der Platz um jeden und das Feld um beide. | `components/beziehungsraum` |
-| **Feld** | Die Linien im Spektrum um zwei Menschen im Beziehungsraum und um einen Menschen im Umfeld. Null bis drei zeigen die Resonanz. |  |
+| **Feld** | Die Linien im Spektrum um zwei Menschen im Beziehungsraum. Null bis fünf zeigen die Resonanz. |  |
 | **Nähe · Resonanz · Freiraum** | Die drei Werte einer Beziehung: Abstand der zwei Kreise, Feld um beide, Platz um jeden. Gestaltungswerte, keine Messung. | `proximity · resonance · openness` |
 | **Atmung** | Der gemeinsame Bewegungstakt im Beziehungsraum: 3,4 s Raum geben, 4,4 s zur Ruhe kommen. Es atmet der Freiraum. |  |
 
@@ -67,7 +69,7 @@ Gestaltete Darstellungen mit eigener Seite und gleichem Code im Atlas.
 |---|---|---|
 | **Canvas · Papier · Ink** | Grundfläche, warme Fläche für Persönliches, Schriftfarbe. | `--canvas · --paper · --ink` |
 | **Bereichsfarbe** | Die Farbe eines Bereichs in drei Stufen: Tief (Schrift), Fläche (ausgefüllte Elemente, eine Farbe für alle drei Elemente des Bereichs), Hauch (Ring, Flächen hinter Text). | `--sterne-tief · --sterne-flaeche · --sterne-hauch` |
-| **Markenspektrum** | Violett bis Pink. Nur für das ELANUM-Zeichen, die Verbindung und den Glührand. | `--spectrum-stops` |
+| **Markenspektrum** | Violett bis Pink. Nur für das ELANUM-Zeichen, die Verbindung und den Glührand. Der Fächer nimmt daraus eigene Töne für dich und andere. | `--spectrum-stops` |
 | **Glührand** | Rand im Markenspektrum, der bei Hover, Fokus und Auswahl im Kreis wandert, dazu ein weiches Glühen. | `.glow-edge · --edge-stops` |
 | **Status** | Info, Hinweis, Fehler, Erfolg. Immer mit Zeichen, Balken und Text, nie nur Farbe. | `data-role` |
 | **Relief** | Licht von links oben. Bedienbares ist angehoben, Eingaben sind vertieft. | `--raised · --pressed` |
@@ -90,3 +92,6 @@ Gestaltete Darstellungen mit eigener Seite und gleichem Code im Atlas.
 | ~~Grundtöne~~ | **Sterne & Ursprung** |
 | ~~Felder, Stücke~~ | **Elemente** |
 | ~~Kategorie, Gruppe A–C~~ | **Bereich** |
+| ~~Bindungsstil~~ | **Vertrauen** |
+| ~~Nähe & Zuneigung (als Element)~~ | **Zuneigung** |
+| ~~Netz, Blume, Saite (für das Bild eines Menschen)~~ | **Fächer** |

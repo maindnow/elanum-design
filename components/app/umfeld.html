@@ -9,10 +9,10 @@
 <script src="../../assets/boot.js" data-base="../../"></script>
 <link rel="stylesheet" href="../../tokens.css">
 <link rel="stylesheet" href="../../base.css">
-<link rel="stylesheet" href="../beziehungsraum/beziehungsraum.css">
-<link rel="stylesheet" href="../umfeld/umfeld.css">
+<link rel="stylesheet" href="../resonanzrad/resonanzrad.css">
 <link rel="stylesheet" href="../zeichen/zeichen.css">
 <link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="../faecher/faecher.css">
 <link rel="stylesheet" href="screens.css">
 </head>
 <body class="app" data-screen="umfeld">
@@ -29,16 +29,19 @@
 <main class="app-main" id="main" tabindex="-1">
   <header class="app-pagehead">
     <h1 class="app-title">Dein <em class="wort">Umfeld</em>.</h1>
-    <p class="app-kicker">Tippe auf einen Menschen</p>
+    <p class="app-kicker" data-kicker>Tippe auf eine Gruppe</p>
   </header>
-  <div data-umfeld data-anim="umfeld"></div>
+  <!-- Ein Fächer je Gruppe. Bei höchstens sechs Menschen stehen sie direkt da: umfeld.html?wenige=1 -->
+  <div data-uebersicht></div>
 </main>
 
-<script src="../beziehungsraum/beziehungsraum.js"></script>
-<script src="../umfeld/mischung.js"></script>
-<script src="../umfeld/umfeld.js"></script>
+<script src="../resonanzrad/resonanzrad.js"></script>
+<script src="../faecher/faecher.js"></script>
+<script src="../faecher/beispiel.js"></script>
 <script src="../zeichen/zeichen.js"></script>
+<script src="../../assets/segmented.js"></script>
 <script src="app.js"></script>
+<script src="menschen.js"></script>
 <script src="screens.js"></script>
 </body>
 </html>

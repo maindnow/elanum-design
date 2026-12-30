@@ -58,7 +58,7 @@
     size: 320, cx: 160, cy: 160,
     centerRadius: 34,      /* erhobene Mitte */
     innerRadius: 37,       /* hier beginnen die Stücke */
-    iconRadius: 66, iconSize: 26,
+    iconRadius: 80, iconSize: 36,
     contourRadius: 103, contourDeg: 14,
     segmentRadius: 117,
     activeRadius: 122.5,
@@ -99,11 +99,11 @@
       lead: 'Woran du misst, was zählt.',
       text: 'Die wenigen Dinge, für die du Unbequemes in Kauf nimmst. Werte zeigen sich weniger im Reden als in dem, was du wirklich wählst.',
       rows: [['Zuerst', 'Ehrlichkeit, auch wenn sie kostet'], ['Dann', 'Eigenständigkeit'], ['Dann', 'Verlässlichkeit']] },
-    { id: 'attachment', group: 'bezug', label: 'Bindungsstil', done: true, result: 'Sicher',
+    { id: 'attachment', group: 'bezug', label: 'Vertrauen', done: true, result: 'Sicher',
       lead: 'Wie du Nähe und Abstand regelst.',
       text: 'Was in dir passiert, wenn jemand näher kommt, und was, wenn jemand geht. Bindung ist ein Muster, kein Urteil.',
       rows: [['Grundmuster', 'Sicher'], ['Unter Stress', 'Leicht vermeidend']] },
-    { id: 'closeness', group: 'bezug', label: 'Nähe & Zuneigung', done: false,
+    { id: 'closeness', group: 'bezug', label: 'Zuneigung', done: false,
       lead: 'Wie du Zuneigung zeigst und annimmst.',
       text: 'Worin du Zuwendung ausdrückst und woran du sie erkennst. Zwei Menschen meinen oft dasselbe und zeigen es völlig verschieden.' },
     { id: 'conflict', group: 'bezug', label: 'Konfliktstil', done: false,
