@@ -1,0 +1,12 @@
+/* Nur für die Seite des Bausteins, nicht Teil des Pakets. */
+.faecher-stand{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-6)}
+.faecher-stand>.segmented{justify-self:start}
+#element:focus{outline:none}
+.faecher-abschnitt{display:grid;gap:var(--space-3);margin-top:var(--section)}
+.faecher-abschnitt>p{max-width:var(--measure)}
+.faecher-reihe{display:flex;flex-wrap:wrap;gap:var(--space-6);margin:var(--space-4) 0 0;padding:0;list-style:none}
+.faecher-reihe li{display:grid;justify-items:center;width:7.25rem;font:var(--type-label);text-align:center}
+.faecher-reihe b{font-weight:600}
+.faecher-reihe small{font-size:inherit;color:var(--ink-2)}
+.faecher-orte{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,14rem),1fr));gap:var(--space-2);margin:var(--space-4) 0 0;padding:0;list-style:none}
+.faecher-orte .app-row{grid-template-columns:minmax(0,1fr) auto;padding-left:14px}

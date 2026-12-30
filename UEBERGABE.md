@@ -1,6 +1,6 @@
 # Übergabe: ELANUM Gestaltungsatlas
 
-Stand 28. Dezember 2026. Auf `main` steht **Atlas 6.0** (Paket `@elanum/design` 6.0.0, [PR #34](https://github.com/maindnow/elanum-design/pull/34)), der Tag `v6.0.0` ist gesetzt. Die App nutzt ihn seit dem 27. Dezember 2026 und ist damit live. Was sie für 6.1 braucht, steht in «Atlas 6.1 in die App holen». Auf GitHub fehlen die Tags `v4.11.0`, `v4.11.1` und `v4.13.0`, der Push aus der Claude-Session wurde mit HTTP 403 abgelehnt. Mergen macht Chris (`CLAUDE.md`, «Mergen»). Diese Datei fasst alles zusammen, was es zum Weiterarbeiten braucht, auch Entscheide, die bisher nur in Gesprächen mit Claude standen.
+Stand 30. Dezember 2026. Auf `main` steht **Atlas 6.1** (Paket `@elanum/design` 6.1.0, [PR #36](https://github.com/maindnow/elanum-design/pull/36)), der Tag `v6.1.0` ist gesetzt. Der Entwurfs-PR «Fächer» bringt 6.2. Was die App dafür braucht, steht in «Atlas 6.2 in die App holen». Auf GitHub fehlen die Tags `v4.11.0`, `v4.11.1` und `v4.13.0`, der Push aus der Claude-Session wurde mit HTTP 403 abgelehnt. Mergen macht Chris (`CLAUDE.md`, «Mergen»). Diese Datei fasst alles zusammen, was es zum Weiterarbeiten braucht, auch Entscheide, die bisher nur in Gesprächen mit Claude standen.
 
 **Nachtrag 21. November 2026:** Atlas 5.0 ist auf `main`, der Tag `v5.0.0` steht, die App zeigt in soulresonance.ch PR #81 darauf. Der Entwurfs-PR «Resonanzrad, zweite Runde» bringt **Atlas 5.1** (Paket 5.1.0): Kernsatz am Telefon, «Mehr lesen», zugeklappte Liste, Blatt in zwei Stufen, kleinere Mitte, Tablet hochkant. Nach dem Merge der Tag `v5.1.0`. Offen dazu: `DESIGN-NOTES.md`, „Offen nach 5.1“.
 
@@ -18,9 +18,11 @@ Stand 28. Dezember 2026. Auf `main` steht **Atlas 6.0** (Paket `@elanum/design` 
 
 **Nachtrag 28. Dezember 2026:** Der Entwurfs-PR «Brandbook im Atlas» bringt **Atlas 6.1** (Paket 6.1.0, Minor). Das Brandbook steht jetzt im Atlas, die Kapitel in zwei Teilen «Marke» und «System», neu sind «Anwendungen» und «Regeln». Das Resonanzrad füllt am Telefon wieder die Breite, Tageskreis und Beziehungsraum werden so gross, wie es der Knopf darunter erlaubt. Anlass war ein Bild von Chris vom Pixel 10 XL mit einem Rad von halber Breite. Neu im Paket sind die Optionen `zeichen` und `namen` von `ElanumResonanzrad.mini`. Nach dem Merge der Tag `v6.1.0`. Einzelheiten in `DESIGN-NOTES.md`, „Brandbook und grosse Kreise (6.1)“.
 
+**Nachtrag 30. Dezember 2026:** Der Entwurfs-PR «Fächer» bringt **Atlas 6.2** (Paket 6.2.0, Minor). Jeder Mensch hat ein Bild aus acht Eigenschaften um das Resonanzrad, an jedem Ort gleich. Auftrag Chris Beyeler, 30.12.2026: «Bau alles ins elanum-design ein.» Neu sind der Baustein `components/faecher/`, acht Farb-Tokens und die Screens «So bist du», «Zu zweit» und «Dating-Profil». Umfeld, Ich, Entdecken und Chats folgen. Der alte Baustein Umfeld mit den vier Tönen bleibt im Paket, bis Tris zustimmt. Einzelheiten in `DESIGN-NOTES.md`, „Fächer (6.2)“, die Rechenregeln im [Konzept in PR 225 der App](https://github.com/maindnow/elanum/blob/claude/relaxed-cerf-zqm7mm/.planning/bausteine/faecher-2026-12-30/KONZEPT.md). Nach dem Merge der Tag `v6.2.0`.
+
 ## In zwei Minuten
 
-- **Was:** der interaktive Gestaltungsatlas der App ELANUM (Stil warmer Sand). Er ist die einzige Designquelle der App: Tokens, Bausteine, Zeichen, Glossar und acht App-Screens.
+- **Was:** der interaktive Gestaltungsatlas der App ELANUM (Stil warmer Sand). Er ist die einzige Designquelle der App: Tokens, Bausteine, Zeichen, Glossar und zwölf App-Screens.
 - **Wo:** dieses Repository `github.com/maindnow/elanum-design`. Die App liegt in `maindnow/soulresonance.ch` und bindet den Atlas als Paket über einen Tag ein (siehe README, „In der App verwenden“).
 - **Ohne Build:** reines HTML, CSS und JavaScript. Zum Ansehen genügt `python3 tools/serve.py` im Repo-Ordner, dann http://127.0.0.1:4173.
 - **Verbindlich:** die Begriffe im Glossar (`assets/glossar.js`, daraus `GLOSSAR.md`) und die Werte in `tokens.css`. Begründungen stehen in `DESIGN-NOTES.md`, Arbeitsregeln in `CLAUDE.md`.
@@ -77,6 +79,21 @@ git log --oneline -1
     2. Im Hauptrepo auf `chris-design` die Zeile `@elanum/design` in `package.json` auf den neuen Tag ändern, dann `npm install`.
     3. `tests/design/elanum-theme.test.js` prüft den Tag, die Ladereihenfolge und dass jedes genannte Token im Paket existiert. Ein entferntes oder umbenanntes Token (Major) fällt dort auf.
     4. Entwurfs-PR mit den angepassten Seiten und Screenshots.
+### Atlas 6.2 in die App holen (für Tris)
+
+Zwei Schritte, die nichts miteinander zu tun haben müssen. Zuerst die neue Version, später der Fächer.
+
+**Version anheben.** Sie ändert in der App nur Rad und Namen.
+
+1. Tag in `package.json` auf `v6.2.0`, dann `npm install`.
+2. Die Zeichen im Rad sitzen neu auf Radius 80 und sind 36 gross. Die App zeichnet das Rad selbst, darum dieselben Werte in `src/lib/components/elanum/resonanzrad.js` und in `ElanumResonanceWheel.kt` setzen. `elanum-resonanzrad-dom.test.js` und `ElanumRadTest` halten die alten Werte fest und ziehen mit.
+3. `elanum-theme.test.js` vergleicht die Tokens. Die acht neuen `--faecher-…` dort ergänzen.
+4. Zwei Elemente heissen neu «Vertrauen» und «Zuneigung». Die ids `attachment` und `closeness` bleiben, es ändern sich nur Texte, auch auf Englisch.
+5. `app.css` setzt neu unter 900 px `scroll-padding-bottom` auf `html`. `V2Shell.svelte` hat dafür schon einen eigenen Wert. Einer von beiden genügt.
+6. In `DESIGN.md` der App dieselbe Ausnahme bei der Farbregel eintragen: Das Markenspektrum färbt sonst keine Kategorie, im Fächer heissen seine Töne «du» und «andere».
+
+**Fächer bauen.** Reihenfolge, Rechenregeln, neue Fragen und Schutzregeln stehen im [Konzept](https://github.com/maindnow/elanum/blob/claude/relaxed-cerf-zqm7mm/.planning/bausteine/faecher-2026-12-30/KONZEPT.md), Abschnitte 5 bis 12. Das Aussehen kommt aus `faecher.css` und `faecher.js`, den Seitenaufbau zeigt `components/app/menschen.js`.
+
 ### Atlas 6.1 in die App holen (für Tris)
 
 Gemessen in einer Kopie der App am 28. Dezember 2026. Claude setzt die Schritte 2 bis 4 in [App-PR 224](https://github.com/maindnow/elanum/pull/224) um, Schritt 1 folgt dort, sobald der Tag `v6.1.0` steht. Vorher darf der App-PR nicht auf `tris`, das Rad würde mit dem alten Paket kleiner.
@@ -154,7 +171,8 @@ Gelesen im App-Repo am 16. November 2026 (`main`, Commit `4f9662fc`). Die App ba
 | 5.3 / 5.3.1 | Anordnung «Dein Tag» mit Tagesbogen ins Paket; Statusform ohne Balken. Tags `v5.3.0` und `v5.3.1` gesetzt |
 | 5.4 | Lücken der App als Tokens, Reiter wischbar, Kennzahl-Kachel. PR #32 gemergt, Tag `v5.4.0` gesetzt |
 | 6.0 | Warmer Sand: Hang statt Schatten in fünf Höhen, Sandwellen, violetter Sand als Auswahl, Logofarbe für ein Wort je Überschrift, Albert Sans auch in Titeln, Heute, Ich und Umfeld mit gleichem Aufbau. PR #34 gemergt, Tag `v6.0.0` gesetzt |
-| 6.1 | Brandbook im Atlas: Teile «Marke» und «System», neue Kapitel «Anwendungen» und «Regeln». Grosse Kreise am Telefon. Tag `v6.1.0` nach dem Merge |
+| 6.1 | Brandbook im Atlas: Teile «Marke» und «System», neue Kapitel «Anwendungen» und «Regeln». Grosse Kreise am Telefon. PR #36 gemergt, Tag `v6.1.0` gesetzt |
+| 6.2 | Fächer: ein Bild je Mensch mit acht Eigenschaften, zu zweit aufeinander. Neue Screens «So bist du», «Zu zweit» und «Dating-Profil». Grössere Zeichen im Rad. Tag `v6.2.0` nach dem Merge |
 
 Das Glossar trägt die Version 5.0.
 
@@ -194,6 +212,8 @@ Die weiteren Entscheide zu Zeichen, Bewegung und App (zum Beispiel: Farbatem ver
 - **Lehre aus der Arbeit:** Chris sah lange einen alten Stand, weil sein lokaler Ordner nicht nachgezogen war. Deshalb gibt es `tools/serve.py` (ohne Browser-Cache), und nach jedem Merge gehört der Block für `main` in die Antwort.
 
 ## Was gebaut ist
+
+**6.2 Fächer:** Jeder Mensch hat ein Bild aus acht Eigenschaften um das Resonanzrad, an jedem Ort gleich. Einzelheiten in `DESIGN-NOTES.md`, „Fächer (6.2)“.
 
 **6.1 Brandbook und grosse Kreise:** Der Atlas zeigt die Marke und ihre Anwendungen, die Kreise sind am Telefon wieder gross. Einzelheiten in `DESIGN-NOTES.md`, „Brandbook und grosse Kreise (6.1)“.
 

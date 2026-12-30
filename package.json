@@ -1,6 +1,6 @@
 {
   "name": "@elanum/design",
-  "version": "6.1.0",
+  "version": "6.2.0",
   "private": true,
   "description": "ELANUM Gestaltungsatlas: Tokens, Basis, Bausteine und Assets der App ELANUM",
   "repository": {
@@ -15,6 +15,8 @@
     "components/beziehungsraum/beziehungsraum.js",
     "components/resonanzrad/resonanzrad.css",
     "components/resonanzrad/resonanzrad.js",
+    "components/faecher/faecher.css",
+    "components/faecher/faecher.js",
     "components/umfeld/mischung.js",
     "components/umfeld/umfeld.css",
     "components/umfeld/umfeld.js",

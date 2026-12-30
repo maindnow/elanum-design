@@ -25,7 +25,7 @@ Das zweite Erkennungsmerkmal. Neun Elemente in drei Bereichen, je drei nebeneina
 |---|---|
 | Sterne & Ursprung | Astrologie, Numerologie, Human Design |
 | Ich & Orientierung | Lebensrichtung, Persönlichkeit, Werte |
-| Beziehung & Verbindung | Bindungsstil, Nähe & Zuneigung, Konfliktstil |
+| Beziehung & Verbindung | Vertrauen, Zuneigung, Konfliktstil |
 
 Diese kurzen Namen gelten überall: App, Website, Texte (Chris, 27.12.2026).
 
@@ -77,7 +77,8 @@ Diese kurzen Namen gelten überall: App, Website, Texte (Chris, 27.12.2026).
 - Schrift in einer Bereichsfarbe nimmt den tiefen Ton: #59479A, #8E3931, #006868.
 - Logofarbe auf Tinte: #B7A6FF, #E19BF0, #FF9FB8, #FFB58E.
 - Eine Bereichsfarbe steht nie für einen ganzen Menschen.
-- Vier Töne zeigen im Umfeld, woraus eine Verbindung besteht: Vertrautheit #A65176, Freiraum #E3BE7B, Anregung #7F9A5D, Ergänzung #5082C4. Sie färben nur Sand, nie Schrift, und der Name steht immer dabei. Kein Ton ist besser als ein anderer. Entscheid von Chris Beyeler und Tris vom 27.12.2026, [PR 216 der App](https://github.com/maindnow/elanum/pull/216).
+- Im Fächer ist dein Verlauf blau bis violett (#CDE8FF, #88C3FF, #4D7FE8, #6756D9), der aller anderen rosa bis pink (#FFDCE6, #FDA7BF, #D7488F, #BD307D). Für dich steht dazu ein Punkt, für andere ein Quadrat. Diese Töne stehen nur im Fächer. Entscheid von Chris Beyeler vom 30.12.2026.
+- Vier Töne zeigen in der heutigen App im Umfeld, woraus eine Verbindung besteht. Der Fächer löst sie ab, sobald er gebaut ist: Vertrautheit #A65176, Freiraum #E3BE7B, Anregung #7F9A5D, Ergänzung #5082C4. Sie färben nur Sand, nie Schrift, und der Name steht immer dabei. Kein Ton ist besser als ein anderer. Entscheid von Chris Beyeler und Tris vom 27.12.2026, [PR 216 der App](https://github.com/maindnow/elanum/pull/216).
 - Gemessener Kontrast auf Sand: Tinte 10.6, Text zweiter Ordnung 6.9, tiefe Töne 5.4 bis 6.2, Logofarbe 4.0 bis 6.1 (nur ab 28 Pixel). Weiss auf dem Knopf: 12.5.
 
 ## Schrift
@@ -142,7 +143,7 @@ Schreibweise: echte Umlaute, ss, Datum TT.MM.JJJJ, kein Gedankenstrich.
 | Heute | Neu |
 |---|---|
 | Yrsa für Titel, Albert Sans für Bedienung | Albert Sans für alles, Titel leicht |
-| Markenspektrum nur für Zeichen, Verbindung und Glührand | Logofarbe für ein Wort je Überschrift |
+| Markenspektrum nur für Zeichen, Verbindung und Glührand | Logofarbe für ein Wort je Überschrift, abgeleitete Töne im Fächer |
 | Glührand zeigt die Auswahl | Violetter Sand zeigt die Auswahl |
 | Schatten heben Flächen ab | Ein Hang aus Sand |
 | Offene Elemente grau | Offene Elemente Sand |

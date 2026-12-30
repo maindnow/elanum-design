@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="../resonanzrad/resonanzrad.css">
 <link rel="stylesheet" href="../zeichen/zeichen.css">
 <link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="../faecher/faecher.css">
 <link rel="stylesheet" href="screens.css">
 </head>
 <body class="app" data-screen="ich">
@@ -33,11 +34,16 @@
 
   <div class="ich-rad" data-anim="resonanzrad"><div data-resonanzrad></div></div>
 
+  <section class="app-section ich-bist" aria-labelledby="bistTitle">
+    <h2 class="app-section__title" id="bistTitle">So bist du</h2>
+    <a class="app-row glow-edge" href="so-bist-du.html"><span data-mein-faecher></span><span class="app-row__body"><span class="app-row__title">Deine acht Eigenschaften</span><span class="app-row__text">Von Nähe bis Gelassenheit</span></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" data-icon="weiter"></svg></a>
+  </section>
+
   <section class="app-section ich-weg" aria-labelledby="wegTitle">
     <div class="app-section__head"><h2 class="app-section__title" id="wegTitle">Dein Weg bis jetzt</h2><a class="app-more glow-edge" href="weg.html">Ganzen Weg ansehen <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" data-icon="pfeil"></svg></a></div>
     <ol class="track track--horizontal" data-anim="track">
       <li class="track__station" data-state="done"><span class="track__marker"></span><span class="track__seg"></span><div><span class="track__when">März</span><h3 class="track__title">Erkennen</h3><p class="track__text">Sterne &amp; Ursprung ausgefüllt.</p></div></li>
-      <li class="track__station" data-state="done"><span class="track__marker"></span><span class="track__seg"></span><div><span class="track__when">Juni</span><h3 class="track__title">Benennen</h3><p class="track__text">Werte und Bindungsstil.</p></div></li>
+      <li class="track__station" data-state="done"><span class="track__marker"></span><span class="track__seg"></span><div><span class="track__when">Juni</span><h3 class="track__title">Benennen</h3><p class="track__text">Werte und Vertrauen.</p></div></li>
       <li class="track__station" data-state="now"><span class="track__marker"></span><span class="track__seg"></span><div><span class="track__when">Jetzt</span><h3 class="track__title">Hier bist du</h3><p class="track__text">Vier Elemente warten auf dich.</p></div></li>
       <li class="track__station" data-state="open"><span class="track__marker"></span><span class="track__seg"></span><div><span class="track__when">Später</span><h3 class="track__title">Noch offen</h3><p class="track__text">Der nächste Schritt entsteht unterwegs.</p></div></li>
     </ol>
@@ -45,6 +51,8 @@
 </main>
 
 <script src="../resonanzrad/resonanzrad.js"></script>
+<script src="../faecher/faecher.js"></script>
+<script src="../faecher/beispiel.js"></script>
 <script src="../zeichen/zeichen.js"></script>
 <script src="app.js"></script>
 <script src="screens.js"></script>

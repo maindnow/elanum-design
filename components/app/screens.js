@@ -27,10 +27,9 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function icon(id) { return A.iconSvg(id); }
   function radIcon(id) { return R ? R.iconSvg(id) : ''; }
-  function item(id) { return R ? R.items.filter(function (it) { return it.id === id; })[0] : null; }
 
   /* Seiten, die es als Vorschau gibt. Alle anderen Ziele zeigen „Folgt“. */
-  var PAGES = ['heute', 'ich', 'umfeld', 'weg', 'entdecken', 'chats', 'aktivitaeten', 'ankommen'];
+  var PAGES = ['heute', 'ich', 'umfeld', 'weg', 'entdecken', 'chats', 'profil', 'aktivitaeten', 'ankommen'];
   var href = function (id) { return PAGES.indexOf(id) >= 0 ? id + '.html' : 'folgt.html?s=' + id; };
   var kosmosOf = function (id) {
     var k = A.kosmen.filter(function (k) { return k.items.some(function (it) { return it.id === id; }); })[0];
@@ -39,7 +38,20 @@
 
   var current = screen;
   if (screen === 'folgt') current = new URLSearchParams(location.search).get('s') || 'likes';
-  if (screen === 'astrologie') current = 'ich';   /* das Profil eines Elements gehört zu Ich */
+  if (screen === 'astrologie' || screen === 'so-bist-du') current = 'ich';   /* beide gehören zu Ich */
+  /* Zu zweit: Der Mensch steht in der Adresse, Titel und Rückweg folgen ihm. Nach dem Match führt der Rückweg zu den Chats. */
+  var wer = new URLSearchParams(location.search).get('wer') || 'Sam', imDating = ['Noah', 'Elias', 'Luca'].indexOf(wer) >= 0;
+  if (screen === 'zwei') {
+    var kreis = window.ElanumFaecherBeispiel.kreisVon(wer);
+    if (!kreis && !imDating) { wer = 'Sam'; kreis = 'Partnerschaft'; }
+    current = imDating ? 'chats' : 'umfeld';
+    $('.app-kicker').textContent = imDating ? 'Euer Chat ist offen' : kreis;
+    $('.app-title .wort').textContent = wer;
+    document.title = 'ELANUM · Du und ' + wer;
+    var zurueck = $('.app-head__zurueck');
+    zurueck.href = imDating ? 'chats.html#' + wer.toLowerCase() : 'umfeld.html#' + kreis.toLowerCase().replace(/ /g, '-');
+    if (imDating) $('span', zurueck).textContent = 'Chats';
+  }
   A.mount({ kosmos: kosmosOf(current), current: current, href: href, base: '../../' });
   $$('svg[data-rad-icon]').forEach(function (s) { s.outerHTML = radIcon(s.getAttribute('data-rad-icon')); });
 
@@ -72,9 +84,6 @@
   /* ---------- Ich ---------- */
   if (screen === 'ich' && R) R.mount($('[data-resonanzrad]'), { heading: 'h2', next: 'personality' });
 
-  /* ---------- Umfeld ---------- */
-  if (screen === 'umfeld' && window.ElanumUmfeld) window.ElanumUmfeld.mount($('[data-umfeld]'), { link: '../beziehungsraum/', heading: 'h2', action: { label: 'Einen Menschen eintragen', href: '#eintragen' } });
-
   /* ---------- Weg: Zeitstufe ---------- */
   if (screen === 'weg') {
     $$('[data-scale]').forEach(function (b) {
@@ -82,139 +91,192 @@
     });
   }
 
+  /* ---------- Fächer: die Seiten, auf denen ein Mensch steht ----------
+     Vorlage und Reihenfolge stehen in menschen.js, die Menschen und Sätze in ../faecher/beispiel.js. */
+  var F = window.ElanumFaecher, B = window.ElanumFaecherBeispiel, M = window.ElanumMenschen;
+  var liste = function (werte, klasse, name) { return '<ul class="' + klasse + '" aria-label="' + name + '">' + werte.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>'; };
+  var rillen = function (n, da) { var s = ''; for (var i = 0; i < n; i++) s += '<i' + (i <= da ? ' class="ist-da"' : '') + '></i>'; return '<span class="striche" aria-hidden="true">' + s + '</span>'; };
+  /* Nach dem Match gilt im Datingkosmos alles ausser Vertrauen. Das teilt ihr dort nie. */
+  var ohneVertrauen = function () { return B.felder.alle.filter(function (f) { return f !== 'attachment'; }); };
+  var nachMatch = function (name) {
+    return { du: B.du, andere: B.zuZweit(name, B.felder.alle, { welt: ohneVertrauen() })[1], name: name, eig: B.zeigt.acht, texte: 'umfeld', dating: true };
+  };
+
+  if (screen === 'ich' && F && B) $('[data-mein-faecher]').innerHTML = F.zeichen(B.faecher(B.du), { name: 'Lina', wer: 'du' });
+
+  if (screen === 'so-bist-du') M.person($('[data-person]'), function () { return { du: B.du, eig: B.zeigt.acht, texte: 'umfeld' }; });
+
+  if (screen === 'umfeld') {
+    var kreisAus = function () { var h = decodeURIComponent(location.hash.slice(1)); return B.kreise.map(function (k) { return k.name; }).filter(function (n) { return n.toLowerCase().replace(/ /g, '-') === h; })[0]; };
+    M.uebersicht($('[data-uebersicht]'), {
+      kreis: kreisAus(), wenige: new URLSearchParams(location.search).has('wenige'),
+      href: function (n) { return 'zwei.html?wer=' + encodeURIComponent(n); },
+      stand: function (s) {
+        $('[data-kicker]').textContent = s.kreis || new URLSearchParams(location.search).has('wenige') ? 'Tippe auf einen Menschen' : 'Tippe auf eine Gruppe';
+        history.replaceState(null, '', s.kreis ? '#' + s.kreis.toLowerCase().replace(/ /g, '-') : location.pathname + location.search);
+      }
+    });
+  }
+
+  if (screen === 'zwei') {
+    if (wer === 'Mia') kind(wer);
+    else M.person($('[data-person]'), function () { return imDating ? nachMatch(wer) : M.umfeldOrt(wer); });
+  }
+
+  /* ---------- Ein Kind: sieben Fragen, eine nach der anderen ----------
+     Die Eltern beobachten, das Kind beantwortet nichts. Das Bild steht, mit jeder Antwort öffnet sich ein Bauch.
+     Tippen beantwortet und geht weiter. Mit den Pfeiltasten wählst du nur, «Weiter» bestätigt. */
+  function kind(name) {
+    var FRAGEN = B.zeigt.kind.map(function (k) { return B.texte.kind.filter(function (e) { return e.id === k; })[0]; });
+    var schritt = 0, antwort = {}, host = $('[data-person]');
+    var ohneName = function (t) { return t.replace('{n} ', '').replace(' {n}', ''); };
+    var fragen = function () {
+      var f = FRAGEN[schritt], a = antwort[f.id];
+      return '<div class="faecher-frage">' + rillen(FRAGEN.length, schritt) + '<div class="app-next"><p class="app-next__kicker">Was hast du zuletzt gesehen?</p><h2 class="app-next__title" tabindex="-1">' + f.anlass + ' …</h2></div>' +
+        '<fieldset class="wahl"><legend class="visually-hidden">' + f.anlass + '</legend>' + [ohneName(f.pol[0]), 'mal so, mal so', ohneName(f.pol[1])].map(function (t, i) {
+          return '<label class="wahl__punkt glow-edge"><input type="radio" name="kind" value="' + i + '"' + (a === i ? ' checked' : '') + '><span>' + t + '</span></label>';
+        }).join('') + '</fieldset><div class="faecher-frage__weg">' + (schritt ? '<button type="button" class="app-more glow-edge" data-frage="zurueck">Zurück</button>' : '') +
+        '<button type="button" class="app-more glow-edge" data-frage="offen">Weiss ich nicht</button><button type="button" class="app-more glow-edge" data-frage="behalten"' + (a == null ? ' hidden' : '') + '>Weiter</button></div></div>';
+    };
+    var ort = function () {
+      var fertig = schritt >= FRAGEN.length;
+      B.beobachte(name, antwort);
+      return { du: B.du, andere: B.zuZweit(name, B.felder.alle, { nur: Object.keys(antwort), welt: B.felder.kind, beobachtet: true }, B.zeigt.kind)[1], name: name, eig: B.zeigt.kind, texte: 'kind',
+        grund: 'Das zählt bei Kindern nicht.', eingeschaetzt: true, herkunft: 'So hast du es beobachtet', ohneFrage: true,
+        gewaehlt: fertig ? '' : FRAGEN[schritt].id, statt: fertig ? '' : fragen(),
+        mehr: fertig ? '<div class="faecher-frage__weg"><button type="button" class="button button--secondary glow-edge" data-frage="vorn">Antworten ändern</button></div>' : '' };
+    };
+    var ansicht = M.person(host, ort);
+    var weiter = function (n) { schritt = n; ansicht.zeige({ neu: true }); ansicht.fokusTitel(); };
+    host.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-frage]'), i = e.target.closest('.wahl__punkt input');
+      if (i && e.detail) { antwort[FRAGEN[schritt].id] = +i.value; weiter(schritt + 1); return; }
+      if (!b) return;
+      if (b.dataset.frage === 'offen') delete antwort[FRAGEN[schritt].id];
+      weiter(b.dataset.frage === 'vorn' ? 0 : b.dataset.frage === 'zurueck' ? schritt - 1 : schritt + 1);
+    });
+    host.addEventListener('change', function (e) {
+      var i = e.target.closest('.wahl__punkt input'), f = FRAGEN[schritt]; if (!i || !f || antwort[f.id] === +i.value) return;
+      antwort[f.id] = +i.value; ansicht.zeichne(); $('[data-frage="behalten"]', host).hidden = false;
+    });
+  }
+
+  /* ---------- Dating-Profil: einmal fragen, jeder entscheidet für sich ----------
+     Du siehst deinen Fächer, wie ihn andere vor dem Match sehen: drei Eigenschaften, nur aus der Persönlichkeit. */
+  if (screen === 'profil') {
+    var FREI = {
+      '': { t: 'Drei Eigenschaften von dir', s: 'Andere sehen sie schon vor dem Match. Danach sehen sie auch Mitgefühl und Gelassenheit. Du kannst das jederzeit ändern.' },
+      ja: { t: 'Andere sehen diese drei', s: 'Nach dem Match sehen sie auch Mitgefühl und Gelassenheit.' },
+      nein: { t: 'Vor dem Match sieht niemand deinen Fächer', s: 'Nach dem Match gilt, was du bei jedem Fragebogen gewählt hast.' }
+    };
+    var frei = '', profil = M.person($('[data-person]'), function () {
+      return { du: B.verdeckt(B.profil('Du', ['personality'], { allein: true }), frei === 'nein' ? [] : B.zeigt.vorher), eig: B.zeigt.vorher, texte: 'umfeld', dating: true, grund: 'Vor dem Match sieht das niemand.', text: FREI[frei], tatenImText: true };
+    }, { taten: $('[data-taten]') });
+    $('[data-taten]').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-frei]'); if (!b) return;
+      frei = b.dataset.frei;
+      $$('[data-frei]').forEach(function (x) { x.hidden = !!frei === !!x.dataset.frei; });
+      $('[data-fertig]').hidden = !frei;
+      profil.zeige({ neu: true }); profil.fokusTitel();
+    });
+  }
+
   /* ---------- Entdecken: ein Mensch je Ansicht, drei Stationen ----------
-     Aufbau und Texte wie in der App (Route /resonanz, FeedKarte.svelte): ohne Tagesgrenze, ohne Foto,
-     ohne Ort und ohne Zahl. Der Grund steht zuerst, der Rest unter «Mehr lesen».
-     resonance ist der Wert des Paars: Er zeichnet die Ringe und wählt das Wort, als Zahl steht er nirgends. */
+     Ohne Tagesgrenze, ohne Foto, ohne Ort und ohne Zahl. Vor dem Match liegen drei Eigenschaften offen, der Rest ist
+     gepunktet. Gibt jemand nichts frei, ist sein ganzer Fächer gepunktet, der Satz verrät nicht warum. Nach dem Match
+     öffnet sich der Fächer an derselben Stelle. */
   var PEOPLE = [
-    { id: 'noah', name: 'Noah', gen: 'Noahs', age: 38, resonance: 76, line: 'Ich höre lieber eine Frage zu viel als eine zu wenig.',
-      notes: [
-        { el: 'values', text: 'Ehrlichkeit steht bei euch beiden zuerst, auch wenn sie etwas kostet.' },
-        { el: 'attachment', text: 'Ihr seid beide sicher gebunden. Nähe und Abstand dürfen sich abwechseln.' },
-        { el: 'conflict', diff: true, text: 'Du sprichst Dinge gleich an. Noah braucht zuerst etwas Abstand.' }
-      ],
+    { id: 'noah', name: 'Noah', age: 38, match: true, line: 'Ich höre lieber eine Frage zu viel als eine zu wenig.',
       prompts: [['Ein guter Sonntag', 'Lange frühstücken, dann irgendwohin, wo man weit sieht.'], ['Was ich gerade lerne', 'Nicht jede Frage sofort zu beantworten.']],
       facts: ['Keine Kinder', 'Raucht nicht'], interests: ['Wandern', 'Kaffee', 'Tiefe Gespräche'] },
-    { id: 'elias', name: 'Elias', gen: 'Elias’', age: 41, resonance: 58, line: 'Am liebsten zu Fuss, egal wohin.',
-      notes: [
-        { el: 'direction', text: 'Ihr seid beide gerade im Aufbruch und probiert Neues aus.' },
-        { el: 'closeness', text: 'Zuneigung zeigt ihr beide eher mit Zeit als mit Worten.' },
-        { el: 'personality', diff: true, text: 'Du tankst allein auf. Elias braucht dafür andere Menschen.' }
-      ],
+    { id: 'elias', name: 'Elias', age: 41, line: 'Am liebsten zu Fuss, egal wohin.',
       prompts: [['Ein perfekter Abend', 'Ein Tisch draussen, zu viel Brot, niemand muss früh weg.'], ['Woran ich glaube', 'Dass man Orte zu Fuss besser kennenlernt.']],
       facts: ['Hat Kinder', 'Raucht nicht'], interests: ['Spazieren', 'Essen gehen', 'Freunde', 'Reisen'] },
-    { id: 'luca', name: 'Luca', gen: 'Lucas', age: 36, resonance: 44, match: true, line: 'Ich koche, du wählst die Musik.',
-      notes: [
-        { el: 'values', text: 'Verlässlichkeit ist euch beiden wichtig.' },
-        { el: 'attachment', diff: true, text: 'Luca braucht mehr Rückversicherung, du mehr eigenen Raum.' }
-      ],
+    { id: 'luca', name: 'Luca', age: 36, match: true, zu: true, line: 'Ich koche, du wählst die Musik.',
       prompts: [['Ein guter Sonntag', 'Markt am Morgen, Kochen am Nachmittag, Gäste am Abend.'], ['Was mich zum Lachen bringt', 'Hunde, die sich für Menschen halten.']],
       facts: ['Offen für Kinder', 'Trinkt gelegentlich'], interests: ['Kochen', 'Märkte', 'Tiere'] }
   ];
 
   if (screen === 'entdecken') {
-    var artikel = $('[data-mensch]'), inhalt = $('[data-inhalt]'), zwischen = $('[data-zwischen]'), ansage = $('[data-ansage]');
-    var warten = PEOPLE.slice(), uebersprungen = [], letzte = null, station = 0, raum = null, themenGezeigt = false;
+    var artikel = $('[data-mensch]'), zwischen = $('[data-zwischen]'), taten = $('[data-taten]'), ansage = $('[data-ansage]');
+    var warten = PEOPLE.slice(), uebersprungen = [], letzte = null, station = 0, themenGezeigt = false;
+    var jetzt = null, stand = 'mensch';   /* mensch: vor deiner Antwort, moment: du hast Ja gesagt, match: ihr beide */
     var tiefe = A.sheet($('#tiefeSheet')), menue = A.sheet($('#menueSheet'));
     var schloss = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
     var haken = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.4 12.3l2.5 2.5 4.8-5.3"/></svg>';
-    /* Fünf Wörter und dieselben Schwellen wie in der App (smc.js, srsLabel). */
-    var stufe = function (r) { return r >= 80 ? 5 : r >= 65 ? 4 : r >= 50 ? 3 : r >= 35 ? 2 : 1; };
-    var staerke = function (p) { return ['Leise', 'Wachsende', 'Spürbare', 'Klare', 'Tiefe'][stufe(p.resonance) - 1] + ' Resonanz'; };
-    var titel = function (p) { return ['Ihr zwei', 'In ' + p.gen + ' Worten', p.gen + ' Leben']; };
     var geprueft = '<span class="mensch__geprueft">' + haken + 'Verifiziert</span>';
     var bilder = function (p) { return '<p class="mensch__bilder">' + schloss + '<span>Eure Bilder seht ihr beide, sobald auch ' + esc(p.name) + ' dich kennenlernen möchte.</span></p>'; };
-    var liste = function (werte, klasse, name) { return '<ul class="' + klasse + '" aria-label="' + name + '">' + werte.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>'; };
     var frage = function (q) { return '<figure class="worte"><figcaption>' + esc(q[0]) + '</figcaption><blockquote>«' + esc(q[1]) + '»</blockquote></figure>'; };
+    var STATIONEN = ['Ihr zwei', 'Zum Anhören', 'Aus dem Leben'];
 
-    /* Zwei Menschen auf dem Sand. Abstand und Freiraum sind für alle gleich, nur die Ringe zeigen etwas. */
-    var zeichneRaum = function (host, p) {
-      if (raum && window.ElanumBeziehung) window.ElanumBeziehung.unmount(raum);
-      raum = null;
-      if (!host || !window.ElanumBeziehung) return;
-      host.innerHTML = '<div class="relationship-frame" data-beziehung role="img" aria-label="Du und ' + esc(p.name) + ', ' + staerke(p) + '."><svg viewBox="0 0 720 400" aria-hidden="true"></svg>' +
-        '<div class="relationship-label" data-person="a">Du</div><div class="relationship-label" data-person="b">' + esc(p.name) + '</div></div>';
-      raum = host.firstChild;
-      window.ElanumBeziehung.mount(raum);
-      window.ElanumBeziehung.set(raum, { proximity: 58, resonance: stufe(p.resonance) * 20, openness: 34 }, true);
+    /* Die Pfeile der drei Stationen stehen links und rechts vom Titel, wie auf «Ich». */
+    var kopf = function (h2) {
+      var pfeil = function (d, name, zu) { return '<button class="app-icon-button glow-edge" type="button" data-blatt="' + d + '" aria-label="' + name + '"' + (zu ? ' aria-disabled="true"' : '') + '>' + icon(d < 0 ? 'zurueck' : 'weiter') + '</button>'; };
+      return '<div class="faecher-stationen">' + pfeil(-1, 'Vorige Ansicht', !station) + '<div>' + rillen(3, station) + '<p class="mensch__station" role="status">' + STATIONEN[station] + '</p>' + h2 + '</div>' + pfeil(1, 'Nächste Ansicht', station === 2) + '</div>';
     };
-    /* Ein Mensch allein: sein Kreis, darum fünf Ringplätze, die erreichten in der Logofarbe. */
-    var einer = function (p) {
-      var n = stufe(p.resonance), ringe = [77, 88, 99, 110, 121].map(function (r, i) {
-        return '<circle cx="130" cy="130" r="' + r + '"' + (i < n ? ' class="ist-da" stroke="url(#einerFarbe)"' : '') + '/>';
-      }).join('');
-      return '<div class="einer" aria-hidden="true"><svg viewBox="0 0 260 260"><defs><linearGradient id="einerFarbe" gradientUnits="userSpaceOnUse" x1="10" y1="130" x2="250" y2="130">' +
-        ['violet', 'blue', 'orchid', 'rose', 'pink'].map(function (f, i) { return '<stop offset="' + [0, .28, .53, .77, 1][i] + '" style="stop-color:var(--' + f + ')"/>'; }).join('') +
-        '</linearGradient></defs>' + ringe + '</svg><span class="person person--xl">' + esc(p.name[0]) + '</span></div>';
+    var klang = function (name) { var s = ''; for (var i = 0; i < 44; i++) s += '<i style="--h:' + (24 + 62 * Math.abs(Math.sin(i * 1.7 + name.length))).toFixed(0) + '%"></i>'; return s; };
+    var anhoeren = function (p) {
+      return '<div class="mensch__stimme"><button class="button button--secondary button--icon glow-edge" type="button" data-stimme aria-pressed="false" aria-label="Stimme anhören"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button><span class="mensch__ton" aria-hidden="true">' + klang(p.name) + '</span></div>' + frage(p.prompts[0]);
     };
+    var leben = function (p) {
+      return liste(p.facts.slice(0, 3), 'mensch__fakten', 'Lebensfakten') + liste(p.interests.slice(0, 4), 'marken', 'Interessen') + bilder(p) +
+        '<button class="button button--secondary button--compact glow-edge" type="button" data-mehr aria-haspopup="dialog">Mehr lesen</button>';
+    };
+    var ort = function () {
+      var p = jetzt;
+      if (stand === 'match') { var n = nachMatch(p.name); n.unterSatz = 'Euer Chat ist offen. Ab jetzt seht ihr auch eure Bilder.'; return n; }
+      var o = { du: B.du, andere: B.zuZweit(p.name, ['personality'], { allein: true }, p.zu ? [] : B.zeigt.vorher)[1], name: p.name, eig: B.zeigt.vorher, texte: 'umfeld', dating: true, grund: 'Das siehst du nach dem Match.', ohneFrage: true };
+      if (stand === 'moment') { o.text = { t: 'Jetzt ist ' + p.name + ' dran', s: 'Sagt ' + p.name + ' auch Ja, öffnet sich euer Chat. Dann seht ihr beide eure Bilder.' }; return o; }
+      if (p.zu) o.text = { t: 'Nach dem Match seht ihr mehr', s: 'Dann liegen eure Fächer aufeinander. Hör dir vorher die Stimme an.' }; else o.unterSatz = 'Mehr öffnet sich nach dem Match.';
+      o.kopf = kopf; if (station) o.inhalt = station === 1 ? anhoeren(p) : leben(p);
+      o.beimWaehlen = function () { if (!station) return false; station = 0; ansicht.zeige(); return true; };
+      return o;
+    };
+    jetzt = warten[0];
+    var ansicht = M.person(artikel, ort, { taten: taten });
 
-    var zeigeStation = function () {
-      var p = warten[0], t = titel(p);
-      artikel.setAttribute('data-station', String(station + 1));
-      $$('[data-striche] i').forEach(function (s, i) { s.classList.toggle('ist-da', i <= station); });
-      $('[data-station]', artikel).innerHTML = '<span aria-hidden="true">' + esc(t[station]) + '</span><span class="visually-hidden">Station ' + (station + 1) + ' von 3, ' + esc(t[station]) + '</span>';
-      $$('[data-blatt]').forEach(function (b) {
-        if (station + (+b.dataset.blatt) < 0 || station + (+b.dataset.blatt) > 2) b.setAttribute('aria-disabled', 'true'); else b.removeAttribute('aria-disabled');
-      });
-      if (station === 0) {
-        var g = p.notes[0], it = item(g.el);
-        inhalt.innerHTML =
-          '<div class="becken mensch__becken"><div class="becken__kreis" data-raum></div></div>' +
-          '<div class="mensch__text"><p class="mensch__staerke" aria-hidden="true">' + staerke(p) + '</p>' +
-          '<h2 class="mensch__name" id="menschName" tabindex="-1">' + esc(p.name) + ', ' + p.age + '</h2>' + geprueft +
-          '<p class="mensch__grund">' + esc(g.text) + ' <span class="mensch__herkunft area" data-area="' + it.group + '">' + radIcon(it.id) + '</span><span class="visually-hidden">Aus euren Antworten.</span></p></div>';
-        zeichneRaum($('[data-raum]', inhalt), p);
-      } else {
-        zeichneRaum(null);
-        inhalt.innerHTML = station === 1
-          ? '<h2 class="visually-hidden" id="menschName" tabindex="-1">' + esc(p.name) + ', ' + p.age + '</h2>' + frage(p.prompts[0])
-          : '<div class="mensch__text"><h2 class="mensch__name" id="menschName" tabindex="-1">' + esc(p.name) + ', ' + p.age + '</h2>' +
-            liste(p.facts.slice(0, 3), 'mensch__fakten', 'Lebensfakten') + liste(p.interests.slice(0, 4), 'marken', 'Interessen') + bilder(p) +
-            '<button class="button button--secondary button--compact glow-edge" type="button" data-mehr aria-haspopup="dialog">Mehr lesen</button></div>';
-      }
+    /* Der Titel der Seite nennt den Menschen. Statt eines Menschen steht dort «Entdecken». */
+    var kopfzeile = function (p) {
+      var k = $('[data-kicker]'), h = $('#menschName');
+      k.innerHTML = !p ? '' : stand === 'match' ? esc(p.name) + ' möchte dich auch kennenlernen' : p.age + ' Jahre ' + geprueft; k.hidden = !p;
+      h.innerHTML = p ? 'Du und <em class="wort">' + esc(p.name) + '</em>.' : '<em class="wort">Entdecken</em>.';
+      $('.app-head__title').textContent = h.textContent; $('[data-menue]').hidden = !p;
     };
-    /* Wechsel zwischen Mensch, Moment, Themen und Ende. Die Leiste unten bleibt, nur ihre Knöpfe wechseln. */
+    /* Wechsel zwischen Mensch, Moment, Match, Themen und Ende. Die Leiste unten bleibt, nur ihre Knöpfe wechseln. */
     var leiste = function (art) {
-      artikel.hidden = art !== 'mensch'; zwischen.hidden = art === 'mensch';
-      $$('.mensch__handlungen [data-bei]').forEach(function (b) { b.hidden = b.dataset.bei !== art; });
+      var mitMensch = art === 'mensch' || art === 'moment' || art === 'match';
+      artikel.hidden = !mitMensch; zwischen.hidden = mitMensch;
+      if (!mitMensch) zwischen.after(taten);
+      $$('[data-bei]', taten).forEach(function (b) { b.hidden = b.dataset.bei !== art; });
       if (art === 'mensch') {
         var z = $('[data-zurueckholen]'); z.hidden = !letzte;
         if (letzte) z.setAttribute('aria-label', letzte.name + ' zurückholen');
       }
     };
     var nachOben = function () { scrollTo({ top: 0, behavior: calm() ? 'auto' : 'smooth' }); };
-    var zeigeMensch = function () {
-      if (!warten.length) {
-        if (!themenGezeigt) { themenGezeigt = true; return zeigeZwischen('themen'); }
-        return zeigeZwischen('ende');
-      }
-      station = 0; zwischen.innerHTML = ''; leiste('mensch'); zeigeStation(); nachOben();
+    var zeige = function (art, p, wechsel) {
+      stand = art; jetzt = p; station = 0; zwischen.innerHTML = ''; leiste(art); kopfzeile(p); ansicht.zeige({ neu: true, wechsel: wechsel }); nachOben();
     };
-    var zeigeZwischen = function (art, p) {
-      zeichneRaum(null);
-      leiste(art);
-      var kopf = function (html) { return '<h2 class="zwischen__titel" id="zwischenTitel" tabindex="-1">' + html + '</h2>'; };
-      if (art === 'moment') zwischen.innerHTML = '<div class="becken mensch__becken"><div class="becken__kreis">' + einer(p) + '</div></div>' +
-        kopf('Jetzt ist <em class="wort">' + esc(p.name) + '</em> dran.') + '<p class="secondary">Sagt ' + esc(p.name) + ' auch Ja, öffnet sich euer Chat. Dann seht ihr beide eure Bilder.</p>';
-      if (art === 'match') {
-        zwischen.innerHTML = '<div class="becken mensch__becken"><div class="becken__kreis" data-raum></div></div>' +
-          kopf('<em class="wort">' + esc(p.name) + '</em> möchte dich auch kennenlernen.') + '<p class="secondary">Euer Chat ist offen. Ab jetzt seht ihr auch eure Bilder.</p>';
-        zeichneRaum($('[data-raum]', zwischen), p);
-        var s = $('[data-schreiben]'); s.textContent = p.name + ' schreiben'; s.href = 'chats.html#' + p.id;
-      }
+    var zeigeMensch = function () {
+      if (warten.length) return zeige('mensch', warten[0]);
+      if (!themenGezeigt) { themenGezeigt = true; return zeigeZwischen('themen'); }
+      zeigeZwischen('ende');
+    };
+    var zeigeZwischen = function (art) {
+      leiste(art); kopfzeile(null);
+      var titel = function (html) { return '<h2 class="zwischen__titel" id="zwischenTitel" tabindex="-1">' + html + '</h2>'; };
       if (art === 'themen') {
-        var offen = R ? R.items.filter(function (it) { return !it.done; }) : [];
-        zwischen.innerHTML = kopf('Mach dein <em class="wort">Bild</em> schärfer.') + '<p class="secondary">Noch ' + offen.length + ' Themen zu dir sind offen. Mit jedem steht bei mehr Menschen, warum ihr zusammenpasst.</p>';
-      }
-      if (art === 'ende') {
+        var offen = R.items.filter(function (it) { return !it.done; });
+        zwischen.innerHTML = titel('Mach dein Bild schärfer.') + '<p class="secondary">Noch ' + offen.length + ' Themen zu dir sind offen. Mit jeder Antwort öffnet sich dein Fächer weiter.</p>';
+      } else {
         var n = uebersprungen.length;
-        zwischen.innerHTML = kopf('Du hast alle Profile <em class="wort">gesehen</em>.') + '<p class="secondary">' + (n === 1 ? 'Du hast 1 Profil übersprungen. Du kannst es dir noch einmal ansehen.' : n ? 'Du hast ' + n + ' Profile übersprungen. Du kannst sie dir noch einmal ansehen.' : 'Den aktuellen Kreis hast du durchgesehen.') + '</p>';
+        zwischen.innerHTML = titel('Du hast alle Profile gesehen.') + '<p class="secondary">' + (n === 1 ? 'Du hast 1 Profil übersprungen. Du kannst es dir noch einmal ansehen.' : n ? 'Du hast ' + n + ' Profile übersprungen. Du kannst sie dir noch einmal ansehen.' : 'Den aktuellen Kreis hast du durchgesehen.') + '</p>';
       }
       nachOben(); $('#zwischenTitel').focus({ preventScroll: true });
     };
     /* Führt ein Knopf im Blatt zum nächsten Menschen, steht der Fokus nach dem Schliessen auf dessen Namen. */
     var gewechselt = false;
-    var fokusTitel = function () { var h = $(artikel.hidden ? '#zwischenTitel' : '#menschName'); if (h) h.focus({ preventScroll: true }); };
+    var fokusTitel = function () { $(artikel.hidden ? '#zwischenTitel' : '#menschName').focus({ preventScroll: true }); };
     [['#tiefeSheet', tiefe], ['#menueSheet', menue]].forEach(function (d) {
       $(d[0]).addEventListener('close', function () { if (gewechselt) { gewechselt = false; fokusTitel(); } });
     });
@@ -227,29 +289,35 @@
       });
     });
     $$('[data-kennenlernen]').forEach(function (b) {
-      b.addEventListener('click', function () { var p = warten.shift(); letzte = null; zeigeZwischen(p.match ? 'match' : 'moment', p); ausSheet(); });
+      b.addEventListener('click', function () {
+        var p = warten.shift(), s = $('[data-schreiben]'); letzte = null;
+        s.textContent = p.name + ' schreiben'; s.href = 'chats.html#' + p.id;
+        zeige(p.match ? 'match' : 'moment', p, p.match ? 'oeffnen' : ''); ausSheet(); fokusTitel();
+      });
     });
     $('[data-zurueckholen]').addEventListener('click', function () {
       warten.unshift(uebersprungen.pop()); letzte = null; zeigeMensch();
-      ansage.textContent = 'Jetzt ' + warten[0].name + ', ' + warten[0].age + '.';
-      $('#menschName').focus({ preventScroll: true });
+      ansage.textContent = 'Jetzt ' + warten[0].name + ', ' + warten[0].age + '.'; fokusTitel();
     });
-    $$('[data-weitere]').forEach(function (b) {
-      b.addEventListener('click', function () { zeigeMensch(); var h = $('#menschName'); if (warten.length && h) h.focus({ preventScroll: true }); });
-    });
+    $$('[data-weitere]').forEach(function (b) { b.addEventListener('click', function () { zeigeMensch(); fokusTitel(); }); });
     $('[data-neu]').addEventListener('click', function () {
-      warten = uebersprungen.length ? uebersprungen : PEOPLE.slice(); uebersprungen = []; letzte = null; themenGezeigt = false; zeigeMensch();
-      $('#menschName').focus({ preventScroll: true });
+      warten = uebersprungen.length ? uebersprungen : PEOPLE.slice(); uebersprungen = []; letzte = null; themenGezeigt = false; zeigeMensch(); fokusTitel();
     });
     $('[data-menue]').addEventListener('click', function () { menue.open(); });
-    $('[data-blockieren]').addEventListener('click', function () { var p = warten.shift(); letzte = null; zeigeMensch(); schliesse(menue, '#menueSheet'); ansage.textContent = p.name + ' blockiert.'; });
+    $('[data-blockieren]').addEventListener('click', function () {
+      var p = jetzt; warten = warten.filter(function (x) { return x !== p; }); letzte = null; zeigeMensch(); schliesse(menue, '#menueSheet'); ansage.textContent = p.name + ' blockiert.';
+    });
 
-    /* Blättern: Pfeile, Pfeiltasten und Wischen mit dem Finger ab 40 px. Der Wechsel steht sofort. */
-    var blaettere = function (d) { if (station + d < 0 || station + d > 2) return; station += d; zeigeStation(); };
-    $$('[data-blatt]').forEach(function (b) { b.addEventListener('click', function () { blaettere(+b.dataset.blatt); }); });
+    /* Blättern: Pfeile, Pfeiltasten und Wischen mit dem Finger ab 40 px. Der Wechsel steht sofort, das Bild bleibt. */
+    var blaettere = function (d) { if (stand !== 'mensch' || station + d < 0 || station + d > 2) return; station += d; ansicht.zeige(); };
+    artikel.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.blatt) { blaettere(+b.dataset.blatt); ansicht.fokus('[data-blatt="' + b.dataset.blatt + '"]'); }
+      if (b.dataset.stimme != null) { var an = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(an)); b.setAttribute('aria-label', an ? 'Stimme anhalten' : 'Stimme anhören'); }
+    });
     artikel.addEventListener('keydown', function (e) {
-      if (e.altKey || e.ctrlKey || e.metaKey) return;
-      if (e.key === 'ArrowRight') { e.preventDefault(); blaettere(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); blaettere(-1); }
+      if (e.altKey || e.ctrlKey || e.metaKey || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') || !e.target.closest('.app-next')) return;
+      e.preventDefault(); blaettere(e.key === 'ArrowRight' ? 1 : -1); ansicht.fokus('[data-blatt="' + (e.key === 'ArrowRight' ? 1 : -1) + '"]');
     });
     var zug = null;
     artikel.addEventListener('pointerdown', function (e) { zug = e.pointerType === 'mouse' ? null : { x: e.clientX, y: e.clientY }; });
@@ -260,22 +328,17 @@
     });
     artikel.addEventListener('pointercancel', function () { zug = null; });
 
-    inhalt.addEventListener('click', function (e) {
+    /* «Mehr lesen» zeigt nur, was der Mensch selbst schreibt. Was ELANUM vergleicht, steht im Fächer. */
+    artikel.addEventListener('click', function (e) {
       var b = e.target.closest('[data-mehr]'); if (!b) return;
-      var p = warten[0];
+      var p = jetzt;
       $('[data-tiefe-titel]').textContent = p.name + ', ' + p.age;
-      $('[data-tiefe]').innerHTML =
-        '<p class="tiefe__stand"><span>' + staerke(p) + '</span>' + geprueft + '</p>' +
+      $('[data-tiefe]').innerHTML = '<p class="tiefe__stand">' + geprueft + '</p>' +
         '<section class="app-section" aria-labelledby="tiefePerson"><h3 class="app-section__title" id="tiefePerson">Das sagt ' + esc(p.name) + ' über sich</h3>' +
           p.prompts.map(frage).join('') +
           '<div class="tiefe__teil"><h4 class="app-kicker">Über ' + esc(p.name) + '</h4><p>' + esc(p.line) + '</p></div>' +
           '<div class="tiefe__teil"><h4 class="app-kicker">Lebensfakten</h4>' + liste(p.facts, 'mensch__fakten', 'Lebensfakten') + '</div>' +
-          '<div class="tiefe__teil"><h4 class="app-kicker">Interessen</h4>' + liste(p.interests, 'marken', 'Interessen') + '</div></section>' +
-        '<section class="app-section app-section--chapter" aria-labelledby="tiefeElanum"><div class="tiefe__teil"><h3 class="app-section__title" id="tiefeElanum">Das sieht ELANUM zwischen euch</h3><p class="app-kicker">Aus euren Profilen gerechnet</p></div>' +
-          '<h4 class="app-kicker">Was euch verbindet</h4><ul class="notes">' + p.notes.map(function (n) {
-            var it = item(n.el);
-            return '<li class="note' + (n.diff ? ' note--diff' : '') + '"><span class="element-chip area" data-area="' + it.group + '">' + radIcon(it.id) + esc(it.label) + '</span><p>' + esc(n.text) + '</p></li>';
-          }).join('') + '</ul></section>' + bilder(p);
+          '<div class="tiefe__teil"><h4 class="app-kicker">Interessen</h4>' + liste(p.interests, 'marken', 'Interessen') + '</div></section>' + bilder(p);
       tiefe.open(b); $('.app-sheet__body', $('#tiefeSheet')).scrollTop = 0; $('#tiefeSheet').scrollTop = 0;
       $('[data-tiefe-titel]').focus({ preventScroll: true });
     });
@@ -310,7 +373,7 @@
       var c = CHATS[active];
       $('[data-thread-name]').textContent = c.name;
       $('[data-thread-initial]').textContent = c.name[0];
-      $('[data-thread-space]').href = '../beziehungsraum/?person=' + encodeURIComponent(c.name);
+      $('[data-thread-space]').href = 'zwei.html?wer=' + encodeURIComponent(c.name);
       $('[data-composer-label]').textContent = 'Nachricht an ' + c.name;
       body.innerHTML = '<p class="app-thread__day">Heute</p>' +
         (c.element ? '<div class="bubble bubble--element"><span class="bubble__resonance">' + icon('likes') + 'Ihr möchtet euch beide kennenlernen</span><strong class="t-heading">' + esc(c.element.label) + '</strong><span>«' + esc(c.element.quote) + '»</span></div>' : '') +

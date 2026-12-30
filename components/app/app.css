@@ -1,5 +1,5 @@
 /* ============================================================
-   ELANUM App-Rahmen 6.0
+   ELANUM App-Rahmen 6.2
    Der Rahmen für jede Seite der App: Navigation, Kopf, Inhalt,
    Karten, Listen, Personen, Gespräch und Sheet. Mobile zuerst,
    jede Breite dazwischen gilt. Setzt tokens.css und base.css voraus.
@@ -30,6 +30,8 @@
   --app-bottom:calc(var(--app-bar) + var(--safe-bottom));   /* was unten frei bleiben muss */
 }
 .app{min-height:100dvh}
+/* Was der Fokus der Tastatur erreicht, rollt über die Navigation und die Handlungsleiste, nie dahinter. */
+@media(max-width:899.98px){html{scroll-padding-bottom:calc(var(--app-bottom) + var(--space-4))}}
 @media(min-width:600px){:root{--app-pad:32px;--app-bottom:0px}.app{padding-left:var(--app-rail)}}
 @media(min-width:1024px){:root{--app-pad:48px}.app{padding-left:var(--app-side)}}
 
@@ -117,6 +119,10 @@
 .app-head__brand img,.app-head__brand .zeichen{width:32px;height:32px}
 .app-head__title{flex:1;min-width:0;font:var(--type-heading);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transform:translateY(6px);transition:opacity var(--motion-ui) var(--ease-out),transform var(--motion-ui) var(--ease-out)}
 .app-head.is-titled .app-head__title{opacity:1;transform:none}
+/* Rückweg auf einer Unterseite: Pfeil und Name des Ziels, <a class="app-more app-head__zurueck"> */
+.app-head__zurueck{flex:none;margin:0;text-decoration:none}
+.app-head__zurueck span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+@media(max-width:599.98px){.app-head__zurueck{margin-left:-4px}}
 .app-head__actions{display:flex;align-items:center;gap:2px;margin-left:auto}
 @media(min-width:600px){.app-head__brand{display:none}.app-head{max-width:calc(var(--app-max) + 2 * var(--app-pad));margin:0 auto}}
 
@@ -295,6 +301,8 @@ a.app-card,button.app-card{border:0;text-align:left;font:inherit;cursor:pointer;
 .app-kosmos[aria-current=true]{background:var(--mulde);box-shadow:var(--pressed)}
 .app-kosmos .app-kosmos__here{margin-top:4px;color:var(--sterne-tief);font-weight:600}
 .app-row--compact{min-height:60px}
+/* Nur Text, ohne Zeichen und Pfeil */
+.app-row--schlicht{grid-template-columns:minmax(0,1fr)}
 /* Auflösen, Blockieren, Löschen: die Zeile in der Fehlerfarbe, vom Rest abgesetzt. */
 .app-row--danger,.app-row--danger>.icon{color:var(--error)}
 .app-row--compact>.icon:last-child{color:var(--ink-2)}
@@ -409,6 +417,44 @@ body[data-motion=off] .app-sheet[open],body[data-motion=off] .app-sheet[open]::b
 .prompt__resonate{position:absolute;right:12px;bottom:12px;display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:50%;background:var(--erhoben);color:var(--ink);box-shadow:var(--raised-sm);transition:transform var(--motion-ui) var(--ease-out)}
 .prompt__resonate[aria-pressed=true]{background:var(--ink);color:var(--white);box-shadow:none}
 .prompt__resonate:active{transform:scale(.94)}
+
+/* ---------- Fortschritt in Rillen ----------
+   Ein Strich je Station oder Frage. Jeder erreichte ist gefüllt, in derselben Farbe wie der Weg (.app-steps).
+   Rein darstellend: Daneben steht, wo du bist, als Text. */
+.striche{display:flex;gap:var(--space-2)}
+.striche i{flex:1;height:6px;border-radius:var(--radius-round);background:var(--mulde);box-shadow:var(--rille-schatten)}
+.striche i.ist-da{background:url(../../assets/sand/koernung.png) 0 0/256px,var(--sterne-sand)}
+
+/* ---------- Eine Frage, wenige Antworten ----------
+   Jede Antwort ist eine eigene Fläche mit einem Radioknopf darin. Gewählt heisst violetter Sand.
+   Nur für <fieldset class="wahl">, darum steht das Element im Selektor. */
+fieldset.wahl{display:flex;flex-wrap:wrap;gap:var(--space-3);min-width:0;margin:0;padding:0;border:0}
+fieldset.wahl legend{margin-bottom:10px;padding:0;font:var(--type-label);font-weight:600}
+.wahl__punkt{position:relative;display:grid;place-items:center;min-height:56px;padding:0 var(--space-5);border-radius:var(--radius-button);background:var(--erhoben);box-shadow:var(--hoehe-leicht);font:var(--type-body);cursor:pointer}
+.wahl__punkt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.wahl__punkt:has(:checked){background:url(../../assets/sand/koernung.png) 0 0/256px,var(--auswahl);color:var(--auf-auswahl);font-weight:600}
+.wahl__punkt:has(:focus-visible){outline:var(--focus-width) solid var(--focus-color);outline-offset:var(--focus-offset)}
+
+/* ---------- Ein Mensch im Datingkosmos ----------
+   Drei Stationen je Mensch: das Bild mit den zwei Fächern, die Stimme, die Lebensdaten. Die zwei Handlungen bleiben stehen. */
+.mensch__station{font:var(--type-label);font-weight:600;text-align:center}
+.mensch__fakten{display:flex;flex-wrap:wrap;gap:var(--space-1) var(--space-5);justify-content:inherit}
+ul.marken{display:flex;flex-wrap:wrap;gap:var(--space-2);margin:var(--space-2) 0}
+ul.marken li{padding:6px 14px;border-radius:var(--radius-round);background:var(--erhoben);box-shadow:var(--hoehe-hauch);font:var(--type-label);font-weight:600}
+.mensch__bilder{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--space-2);max-width:24rem;margin:var(--space-2) 0;font:var(--type-label);color:var(--ink-2);text-align:left}
+.mensch__bilder .icon{width:20px;height:20px}
+/* Stimme anhören: der Knopf, daneben der Klang als stille Striche (--h ist die Höhe) */
+.mensch__stimme{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:var(--space-3);width:100%;text-align:left}
+.mensch__stimme .button{width:var(--button-height)}
+.mensch__ton{display:flex;align-items:center;gap:3px;height:2.25rem;overflow:hidden}
+.mensch__ton i{flex:none;width:3px;height:var(--h);border-radius:var(--radius-round);background:var(--ink-2)}
+.mensch__handlungen{flex-wrap:wrap;width:100%;max-width:34rem;margin-inline:auto}
+.mensch__handlungen .button{text-align:center}
+.mensch__handlungen .button--icon{flex:none;padding:0}
+/* «Kennenlernen» ist die breitere Handlung. */
+.mensch__handlungen>[data-kennenlernen]{flex-grow:1.6}
+/* Schmal und gross geschrieben: Die Knöpfe stehen übereinander. Dann liegen sie im Fluss, sonst decken sie den halben Schirm. */
+@container app-main (max-width:16rem){.mensch__handlungen{position:relative;bottom:auto}.mensch__handlungen::before{display:none}}
 
 /* ---------- Aktivität im Erlebniskosmos ----------
    Datum als Kreis, wer dabei ist als offene Kreise. Plätze sachlich. */

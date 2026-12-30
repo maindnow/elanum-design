@@ -1,7 +1,7 @@
 'use strict';
 /* ============================================================
-   ELANUM Gestaltungsatlas 6.1 · Bedienlogik
-   Elemente (Beziehungsraum, Resonanzrad, Umfeld, Zeichen, App-Rahmen, Fliesstext) liegen
+   ELANUM Gestaltungsatlas 6.2 · Bedienlogik
+   Elemente (Beziehungsraum, Resonanzrad, Fächer, Umfeld, Zeichen, App-Rahmen, Fliesstext) liegen
    unter components/ und werden hier nur eingebunden. Bewegung steuert
    assets/motion.js; dieses Skript meldet Pause und Layoutwechsel.
    ============================================================ */
@@ -173,6 +173,17 @@ window.ElanumMischung.toene.forEach(t => {
   $('#tonePalette').append(card);
 });
 
+[['Du', 'du'], ['Andere', 'andere']].forEach(([name, wer]) => {
+  const card = document.createElement('article');
+  card.className = 'area-card';
+  card.innerHTML = `<h4 class="area-card__name">${window.ElanumFaecher.marke(wer)} ${name}</h4><div class="ramp" data-anim="ramp">` + [['Licht', 'licht'], ['Hell', 'hell'], ['Mitte', 'mitte'], ['Tief', 'tief']].map(([step, n]) => {
+    const hex = css(`--faecher-${wer}-${n}`);
+    return `<button type="button" class="glow-edge" style="--swatch:${hex}" data-copy="${hex}" aria-label="Fächer ${name} ${step} ${hex} kopieren"><span class="ramp__bar"></span><span>${step}</span><span>${hex}</span></button>`;
+  }).join('') + '</div>';
+  $('#faecherPalette').append(card);
+});
+$('#faecherPalette').addEventListener('click', event => { const b = event.target.closest('[data-copy]'); if (b) copyText(b.dataset.copy, b.dataset.copy + ' kopiert'); });
+
 const STEPS = [['Tief', 'tief'], ['Sand', 'sand'], ['Fläche', 'flaeche'], ['Hauch', 'hauch']];
 rad.groups.forEach(group => {
   const card = document.createElement('article');
@@ -198,6 +209,8 @@ $('#spectrumPalette').addEventListener('click', event => { const b = event.targe
 const GRADIENTS = [
   ['Markenspektrum', 'Zeichen und Verbindung', css('--spectrum-stops')],
   ['Verbindung', 'Linie zwischen zwei Menschen', css('--bridge-stops')],
+  ['Fächer, du', 'dein Fächer, von hell nach dunkel', ['licht', 'hell', 'mitte', 'tief'].map(n => css('--faecher-du-' + n)).join(', ')],
+  ['Fächer, andere', 'der Fächer anderer Menschen', ['licht', 'hell', 'mitte', 'tief'].map(n => css('--faecher-andere-' + n)).join(', ')],
   ['Logofarbe', 'ein Wort je Überschrift, ab 28 px', css('--logofarbe-stops')],
   ['Logofarbe auf Ink', 'dasselbe Wort auf dunkler Fläche', css('--logofarbe-auf-tinte-stops')],
   ...rad.groups.map(group => [group.label, 'Tief, Sand, Fläche, Hauch', ['tief', 'sand', 'flaeche', 'hauch'].map(n => css(`--${group.id}-${n}`)).join(', ')])
@@ -286,7 +299,7 @@ $$('.kennzahl[data-reiter]').forEach(link => link.addEventListener('click', even
 }));
 
 /* ---------- Produkt ---------- */
-window.ElanumUmfeld.mount($('[data-umfeld]'), { link: 'components/beziehungsraum/', heading: 'h3' });
+window.ElanumMenschen.uebersicht($('[data-uebersicht]'), { href: name => 'components/app/zwei.html?wer=' + encodeURIComponent(name), ohneBlick: true });
 const tabs = $$('.product-tab');
 function selectProduct(tab) {
   tabs.forEach(item => {

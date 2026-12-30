@@ -14,7 +14,7 @@
     quellen: {
       'astrology': { text: 'Mond in den Fischen. Der Mond wechselt etwa alle zweieinhalb Tage das Zeichen. In den Fischen färbt er, wie du Stimmungen wahrnimmst.', href: rad },
       'values': { text: 'Dein Ergebnis Ehrlichkeit aus dem Element Werte: Was dir am wichtigsten ist, wenn du dich entscheiden musst.', href: rad },
-      'attachment': { text: 'Dein Ergebnis Sicher aus dem Element Bindungsstil: Nähe und Eigenständigkeit dürfen bei dir nebeneinander stehen.', href: rad }
+      'attachment': { text: 'Dein Ergebnis Sicher aus dem Element Vertrauen: Nähe und Eigenständigkeit dürfen bei dir nebeneinander stehen.', href: rad }
     }
   });
 })();

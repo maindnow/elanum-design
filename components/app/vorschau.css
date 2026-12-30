@@ -11,6 +11,8 @@
 .vorschau__screens::-webkit-scrollbar{display:none}
 .vorschau__screens button{flex:none;white-space:nowrap}
 .vorschau__gap{flex:none;width:10px}
+/* Am Rechner stehen alle Screens in zwei Zeilen, am Telefon ist die Zeile wischbar. */
+@media(min-width:900px){.vorschau__screens{flex-wrap:wrap;overflow:visible}}
 .vorschau__mode{flex-wrap:nowrap}
 .vorschau__mode button{white-space:nowrap}
 /* Unter 360 px brechen die beiden Namen im Knopf um, statt die Seite zu verbreitern. */

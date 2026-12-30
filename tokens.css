@@ -1,5 +1,5 @@
 /* ============================================================
-   ELANUM Tokens 6.1
+   ELANUM Tokens 6.2
    Eine Quelle für Atlas und Elemente. Der kopierbare Tokenblock im
    Atlas (Kapitel Assets & Tokens) zeigt dieselben Werte.
    ============================================================ */
@@ -60,6 +60,20 @@
   --violet:#6756D9; --blue:#4D7FE8; --orchid:#9466DF; --rose:#D85BA9; --pink:#F0719A;   /* die fünf Stopps einzeln */
   --spectrum-stops:#6756D9, #4D7FE8, #9466DF, #D85BA9, #F0719A;
   --spectrum:linear-gradient(110deg,var(--spectrum-stops));
+
+  /* Fächer (Chris Beyeler, 30.12.2026): vier Töne für dich, vier für alle anderen, aus dem Markenspektrum abgeleitet.
+     Dein Fächer ist blau bis violett, der andere rosa bis pink. mitte und tief tragen jede Linie und halten auf Sand
+     mind. 3:1. licht und hell sind nur Fläche. Ein Ton steht für einen Menschen, nie für einen Bereich oder eine Wertung.
+     Gerechnet in OKLCH aus --blue, --violet, --pink und --rose, die Formeln stehen in DESIGN-NOTES.md, «Fächer (6.2)». */
+  --faecher-du-licht:#CDE8FF;      /* aus Blue */
+  --faecher-du-hell:#88C3FF;       /* aus Blue */
+  --faecher-du-mitte:#4D7FE8;      /* Blue, 3,1:1 auf Sand */
+  --faecher-du-tief:#6756D9;       /* Violet, 4,4:1 auf Sand */
+  --faecher-andere-licht:#FFDCE6;  /* aus Pink */
+  --faecher-andere-hell:#FDA7BF;   /* aus Pink */
+  --faecher-andere-mitte:#D7488F;  /* aus Pink, 3,3:1 auf Sand */
+  --faecher-andere-tief:#BD307D;   /* aus Rose, 4,4:1 auf Sand */
+
   --bridge-stops:#6756D9, #D85BA9;                                         /* Verbindung zwischen zwei Menschen */
 
   /* Status: immer Zeichen und Text, nie nur Farbe. Die Fläche ist Sand mit einem Hauch der Rolle. */

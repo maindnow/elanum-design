@@ -1,5 +1,5 @@
 /* ============================================================
-   ELANUM Segmentleiste 5.4 · Reiter mit mehr als vier Zielen
+   ELANUM Segmentleiste 6.2 · Reiter mit mehr als vier Zielen
    Zur Klasse .segmented--wischbar in base.css. Die Leiste steht
    in einer Zeile und ist waagrecht wischbar. Dieses Skript
 
@@ -13,6 +13,9 @@
      ElanumSegmented.zeigen(leiste)   den aktiven Reiter neu in den Blick holen
 
    Beim Laden montiert es jede .segmented--wischbar von selbst.
+   Drückt jemand mit Maus oder Finger, rückt die Leiste erst nach
+   dem Klick. Sonst läge beim Loslassen schon ein anderer Reiter
+   unter dem Zeiger und der Klick ginge verloren.
    Die Seite rollt dabei nie senkrecht, nur die Leiste waagrecht.
    Ohne Skript bleibt die Leiste wischbar, der aktive Reiter
    kann dann ausserhalb stehen.
@@ -52,7 +55,11 @@
     leiste._elanumSegmented = true;
     leiste.addEventListener('scroll', function () { rand(leiste); }, { passive: true });
     leiste.addEventListener('click', function () { requestAnimationFrame(function () { zeigen(leiste, true); }); });
-    leiste.addEventListener('focusin', function (e) { if (e.target !== leiste) holen(leiste, e.target, true); });
+    /* Der Fokus kommt schon beim Drücken. Solange der Zeiger unten ist, bleibt die Leiste stehen, nach dem Klick holt
+       der Handler darüber den gewählten Reiter. Mit der Tastatur rückt sie sofort. */
+    var zeiger = false, los = function () { zeiger = false; removeEventListener('pointerup', los, true); removeEventListener('pointercancel', los, true); };
+    leiste.addEventListener('pointerdown', function () { zeiger = true; addEventListener('pointerup', los, true); addEventListener('pointercancel', los, true); });
+    leiste.addEventListener('focusin', function (e) { if (e.target !== leiste && !zeiger) holen(leiste, e.target, true); });
     if (window.ResizeObserver) new ResizeObserver(function () { rand(leiste); }).observe(leiste);
     zeigen(leiste, false);
   }

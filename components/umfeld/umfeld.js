@@ -463,7 +463,7 @@
       }
       var wie = tag('details', 'umfeld__wie'), kopf = tag('summary', '', 'So entsteht der Platz '); kopf.setAttribute('data-key', 'wie'); kopf.appendChild(icon('next')); wie.appendChild(kopf);
       ['Links stehen Menschen, mit denen dich eine gemeinsame Richtung verbindet, rechts solche mit eigenen Zielen. Dafür zählen Werte, Persönlichkeit und Lebensrichtung.',
-        'Oben stehen Menschen, mit denen du ähnlich umgehst, unten solche, die es auf ihre Art tun. Dafür zählen Astrologie, Human Design, Numerologie, Bindungsstil, Nähe & Zuneigung und Konfliktstil.',
+        'Oben stehen Menschen, mit denen du ähnlich umgehst, unten solche, die es auf ihre Art tun. Dafür zählen Astrologie, Human Design, Numerologie, Vertrauen, Zuneigung und Konfliktstil.',
         'Gezählt wird nur, was ihr beide ausgefüllt habt. Deine Einschätzung zählt halb.'].forEach(function (t) { wie.appendChild(tag('p', '', t)); });
       wie.open = wieOffen; wie.addEventListener('toggle', function () { wieOffen = wie.open; });
       saetze.appendChild(wie);
