@@ -66,8 +66,8 @@ Fläche 340 × 340, Mitte 170. Das kleine Zeichen nutzt dieselben Verhältnisse 
 | Resonanzrad, Radius | 90 | ohne Rad, in der Mitte Initiale oder Foto |
 | Bahn des Fächers | 97 bis 144 | 29,9 bis 44,4 |
 | Bauch an der dicksten Stelle | 13 | 5,6 |
-| Randlinie | 1,7 | 0,8 |
-| Feine Linien im Bauch | 5 zu 0,8 | 2 zu 0,8 |
+| Randlinie | 1,7 | 1,36 |
+| Feine Linien im Bauch | 5 zu 0,8 | 2 zu 0,64 |
 
 Die Mitte eines Bauchs liegt bei 0,1 + 0,85 × Stufe ÷ 8 der Bahn, die Stufe geht von 0 bis 8. Ohne Angabe liegt sie bei 0,03. Durch die acht Lagen läuft eine geschlossene Kurve, die nie über einen Wert hinausschwingt.
 
@@ -91,7 +91,7 @@ Etikett, Name, Bild, Legende, Titel, zweiter Satz, Frage, Karte mit Tipp. Danach
 | Umfeld | du in der Mitte, darum ein Fächer je Gruppe oder höchstens sechs Menschen. Bei höchstens sechs Kontakten stehen sie direkt da (`?wenige=1`) |
 | Zu zweit (neu) | zwei Fächer aufeinander, dazu «Im Streit», «Vertrauen» und «Zuneigung» |
 | Bei der Arbeit | dieselbe Seite mit fünf Eigenschaften, ohne Nähe, Richtung und Gelassenheit |
-| Mit einem Kind | sieben Fragen an dich. Das Kind beantwortet nichts. Mit jeder Antwort öffnet sich ein Bauch |
+| Mit einem Kind | sieben Fragen an dich. Das Kind beantwortet nichts. Mit jeder Antwort öffnet sich ein Bauch, ein Tipp im Bild führt zur Frage dieser Eigenschaft |
 | Entdecken | drei Eigenschaften vor dem Match, danach öffnet sich der ganze Fächer an derselben Stelle |
 | Dating-Profil (neu) | was andere vor dem Match sehen, «Zeigen» oder «Nicht zeigen» |
 | Chats | der Link über dem Verlauf heisst «Eure Fächer ansehen» |
@@ -118,6 +118,7 @@ Chris will die vier Töne im Umfeld ersetzen (28.12.2026). Für die App fehlt da
 
 - **Zugang.** Geprüft in Chromium mit axe, Tastatur und 125 Prozent Schrift. Safari, Firefox, echte Telefone und Screenreader fehlen.
 - **Englisch.** Die Wörter der acht Eigenschaften gibt es im Baustein nur auf Deutsch. Eine englische Fassung liegt im Konzept, sie braucht jemanden mit Englisch als Muttersprache.
+- **Rad und Fächer im Beispiel.** Auf «Ich» sind fünf von neun Elementen ausgefüllt, der Fächer rechnet mit allen neun. So zeigt der Atlas offene Elemente im Rad und einen vollständigen Fächer. In der App kommen beide aus denselben Angaben.
 - **Echte Menschen.** Alle Fächer im Atlas sind erfunden. Ob sich die acht Eigenschaften richtig anfühlen, zeigt erst ein Test.
 - **Rückweg.** Die Seite Astrologie hat noch ihren eigenen Rückweg im Kopf. Sie kann auf `.app-head__zurueck` wechseln.
 - **Glossar.** «Fächer» und «Eigenschaft» sind neu, «Umfeld», «Art» und «Markenspektrum» angepasst. Der Wortlaut gilt mit der Freigabe des PR durch Chris.

@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const F = window.ElanumFaecher, B = window.ElanumFaecherBeispiel, M = window.ElanumMenschen;
-  const allein = felder => ({ du: B.profil('Du', felder), eig: B.zeigt.acht, texte: 'umfeld' });
+  const allein = felder => ({ du: B.profil('Du', felder), eig: B.zeigt.acht, texte: 'umfeld', elemente: felder });
   const STAND = { zwei: () => M.umfeldOrt('Sam'), du: () => allein(B.felder.alle), geburt: () => allein(B.felder.geburt), leer: () => allein([]) };
   let stand = 'zwei';
   const ansicht = M.person(document.querySelector('[data-person]'), () => STAND[stand]());

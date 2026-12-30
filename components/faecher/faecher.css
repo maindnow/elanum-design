@@ -118,7 +118,7 @@
 /* ---------- Die Übersicht ----------
    Du in der Mitte, darum die Gruppen oder höchstens sechs Menschen. Der Platz (--x, --y) sagt nichts aus. */
 .faecher-umfeld{--rand:var(--faecher-rand,var(--app-pad,20px));position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:var(--space-4);margin-inline:calc(-1 * var(--rand));padding-inline:var(--rand);overflow-x:clip}
-.faecher-umfeld>.segmented{justify-self:center}
+.faecher-umfeld>.segmented{justify-self:center;scroll-margin-top:calc(var(--app-head,0px) + var(--safe-top,0px) + var(--space-4))}
 .faecher-kreis{position:relative;isolation:isolate;width:min(100%,24rem);height:33rem}
 /* Der Sand läuft wie auf «Ich» bis an den Rand der Seite und sinkt zur Mitte hin ab. */
 .faecher-kreis__wellen{position:absolute;z-index:-1;left:50%;top:50%;width:195%;aspect-ratio:1;translate:-50% -50%;pointer-events:none;background:url(../../assets/sand/becken.webp) center/100% 100% no-repeat}

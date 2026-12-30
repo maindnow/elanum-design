@@ -252,7 +252,7 @@
 
   const KREISE = [
     { name: 'Partnerschaft', leute: 'Sam' },
-    { name: 'Familie', leute: 'Ada Bruno Daniela Felix Ida Jonas Lina Maja Mia Theo Vera' },
+    { name: 'Familie', leute: 'Ada Bruno Daniela Felix Ida Jonas Karin Maja Mia Theo Vera' },
     { name: 'Arbeit', leute: 'Aline Dan Eva Lio Mona Robin Sara Tim' },
     { name: 'Freundschaft', leute: 'Ana Ben Carlo Clara Elif Finn Greta Hannah Iris Jan Kai Lea Leo Mateo Mira Nils Nina Ole Pia Rea Romy Selma Timo Zoe' },
     { name: 'Innerer Weg', leute: 'Alma Liv Ravi Sol' }

@@ -27,7 +27,7 @@ Das zweite Erkennungsmerkmal. Neun Elemente in drei Bereichen, je drei nebeneina
 | Ich & Orientierung | Lebensrichtung, Persönlichkeit, Werte |
 | Beziehung & Verbindung | Vertrauen, Zuneigung, Konfliktstil |
 
-Diese kurzen Namen gelten überall: App, Website, Texte (Chris, 27.12.2026).
+Diese kurzen Namen gelten überall: App, Website, Texte (Chris, 27.12.2026). «Vertrauen» und «Zuneigung» hat Chris am 29.12.2026 bestätigt, vorher hiessen sie «Bindungsstil» und «Nähe & Zuneigung».
 
 - Ausgefüllte Elemente liegen als farbiger Sand im Rad. Die Farbe ist am Rand kräftig und läuft zur Mitte in Sand aus. Feine Rillen trennen die Elemente.
 - Offene Elemente bleiben Sand mit einer punktierten Linie.

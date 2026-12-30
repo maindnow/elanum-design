@@ -37,12 +37,12 @@
     const text = host.querySelector('[data-text]'), legende = host.querySelector('[data-legende]');
     const bild = F.mount(host.querySelector('[data-bild]'), { waehlen: id => {
       /* Ein zweites Tippen auf dieselbe Eigenschaft bringt den Titel zurück. */
-      const zu = hell && gewaehlt === id; gewaehlt = zu ? start : id; hell = !zu;
-      if (o.beimWaehlen && o.beimWaehlen()) return; nurKarte();
+      const zu = hell && gewaehlt === id && !!text.querySelector('[data-karte]'); gewaehlt = zu ? start : id; hell = !zu;
+      if (o.beimWaehlen && o.beimWaehlen(id)) return; nurKarte();
     } });
 
     /* Zählt die Eigenschaft an diesem Ort? Bei der Arbeit und bei Kindern steht sonst nur der Grund. */
-    const zaehlt = id => o.dating || !o.andere || o.eig.includes(id), quelle = id => hell && !o.dating && zaehlt(id);
+    const zaehlt = id => o.dating || !o.andere || o.eig.includes(id), quelle = id => hell && !o.gewaehlt && !o.dating && zaehlt(id);
     function zeichne(wechsel) {
       const id = o.gewaehlt || gewaehlt;
       bild.set({ du: B.faecher(o.du), andere: o.andere && B.faecher(o.andere), name: o.name, gewaehlt: id, quelle: quelle(id), elemente: o.elemente, fern: EIG.map(e => e.id).filter(k => !zaehlt(k)), grund: o.grund, wechsel });
@@ -76,11 +76,14 @@
     /* Am Telefon kleben die Handlungen über der Navigation. Am Rechner und auf niedrigen Bildschirmen stehen sie unter dem
        Titel, damit sie nichts verdecken. Nach dem Tippen steht die Karte am Telefon direkt unter dem Bild. */
     function ordne() {
-      const kopf = text.querySelector(':scope>.app-next'), k = text.querySelector('[data-karte]');
+      const kopf = text.querySelector(':scope>.app-next'), k = text.querySelector('[data-karte]'), aktiv = document.activeElement;
       if (!kopf || !host.isConnected) return;
       if (k) { if (hell && !breit.matches) text.prepend(k); else kopf.after(k); }
       if (taten) { if (breit.matches || niedrig.matches || o.tatenImText) kopf.after(taten); else host.append(taten); }
+      behalte(aktiv);
     }
+    /* Beim Umziehen verliert ein Knopf den Fokus. Er bekommt ihn zurück. */
+    function behalte(knopf) { if (taten && knopf !== document.activeElement && taten.contains(knopf)) knopf.focus({ preventScroll: true, focusVisible: taste }); }
     breit.addEventListener('change', ordne); niedrig.addEventListener('change', ordne);
 
     function nurKarte() { const k = text.querySelector('[data-karte]'); if (k) k.innerHTML = karte(gewaehlt); ordne(); zeichne(); }
@@ -91,14 +94,15 @@
       if (wie.neu) { gewaehlt = ''; hell = false; }
       const T = o.text || (o.andere ? B.titel(o.name, o.du, o.andere, o) : B.titelAllein(o.du));
       start = T.wo || o.eig[0]; if (!gewaehlt) gewaehlt = start;
-      const beide = o.andere && o.andere.some((x, i) => x.antwort && o.du[i].antwort) && !o.kopf;
+      const beide = o.andere && o.andere.some((x, i) => x.antwort && o.du[i].antwort) && o.eig !== B.zeigt.vorher;
       legende.innerHTML = F.legende({ du: B.faecher(o.du), andere: o.andere && B.faecher(o.andere), name: o.name, abstand: beide });
       const h2 = `<h2 class="app-next__title" tabindex="-1">${esc(T.t)}</h2>`, kopf = o.kopf || (x => x);
+      const aktiv = document.activeElement;
       if (taten) host.append(taten);
       text.innerHTML = o.inhalt ? `<div class="app-next">${kopf('')}${o.inhalt}</div>` :
         `<div class="app-next"${o.statt ? ' hidden' : ''}>${kopf(h2)}${T.s ? `<p class="app-next__text">${esc(T.s)}</p>` : ''}${o.herkunft && T.wo ? `<p class="app-kicker">${o.herkunft}</p>` : ''}${o.unterSatz ? `<p class="app-kicker">${o.unterSatz}</p>` : ''}${T.frage && !o.ohneFrage ? `<p class="faecher-seite__frage">${esc(T.frage)}</p>` : ''}</div>` +
         (o.statt || `<div class="app-card faecher-karte" data-karte>${karte(gewaehlt)}</div>`) + (o.mehr || '');
-      ordne(); zeichne(wie.wechsel);
+      ordne(); behalte(aktiv); zeichne(wie.wechsel);
     }
     text.addEventListener('click', ev => {
       const b = ev.target.closest('[data-schritt]'); if (!b) return;
@@ -171,7 +175,7 @@
     }
     host.addEventListener('click', ev => {
       const b = ev.target.closest('button'); if (!b) return; const d = b.dataset;
-      if (d.kreis) { const imReiter = !!b.closest('.segmented'); kreis = +d.kreis; seite = 0; wort = ''; zeige(); fokus(host, `.segmented [data-kreis="${kreis}"]`); if (!imReiter) host.scrollIntoView({ block: 'nearest' }); }
+      if (d.kreis) { const imReiter = !!b.closest('.segmented'); kreis = +d.kreis; seite = 0; wort = ''; zeige(); fokus(host, `.segmented [data-kreis="${kreis}"]`); if (!imReiter) host.querySelector('.segmented').scrollIntoView({ block: 'nearest' }); }
       else if (d.seite) { seite += +d.seite; zeige(); fokus(host, `[data-seite="${d.seite}"]`); }
       else if (d.wort) { wort = wort === d.wort ? '' : d.wort; ende = 'wie'; seite = 0; zeige(); fokus(host, `[data-wort="${d.wort}"]`); }
       else if (d.ende) { ende = d.ende; seite = 0; zeige(); fokus(host, `[data-ende="${d.ende}"]`); }

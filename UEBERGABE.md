@@ -87,7 +87,7 @@ Zwei Schritte, die nichts miteinander zu tun haben müssen. Zuerst die neue Vers
 
 1. Tag in `package.json` auf `v6.2.0`, dann `npm install`.
 2. Die Zeichen im Rad sitzen neu auf Radius 80 und sind 36 gross. Die App zeichnet das Rad selbst, darum dieselben Werte in `src/lib/components/elanum/resonanzrad.js` und in `ElanumResonanceWheel.kt` setzen. `elanum-resonanzrad-dom.test.js` und `ElanumRadTest` halten die alten Werte fest und ziehen mit.
-3. `elanum-theme.test.js` vergleicht die Tokens. Die acht neuen `--faecher-…` dort ergänzen.
+3. `elanum-theme.test.js` laufen lassen. Er liest die Tokens selbst aus dem Paket, auch die acht neuen `--faecher-…`.
 4. Zwei Elemente heissen neu «Vertrauen» und «Zuneigung». Die ids `attachment` und `closeness` bleiben, es ändern sich nur Texte, auch auf Englisch.
 5. `app.css` setzt neu unter 900 px `scroll-padding-bottom` auf `html`. `V2Shell.svelte` hat dafür schon einen eigenen Wert. Einer von beiden genügt.
 6. In `DESIGN.md` der App dieselbe Ausnahme bei der Farbregel eintragen: Das Markenspektrum färbt sonst keine Kategorie, im Fächer heissen seine Töne «du» und «andere».

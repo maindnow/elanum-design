@@ -41,6 +41,7 @@
   if (screen === 'astrologie' || screen === 'so-bist-du') current = 'ich';   /* beide gehören zu Ich */
   /* Zu zweit: Der Mensch steht in der Adresse, Titel und Rückweg folgen ihm. Nach dem Match führt der Rückweg zu den Chats. */
   var wer = new URLSearchParams(location.search).get('wer') || 'Sam', imDating = ['Noah', 'Elias', 'Luca'].indexOf(wer) >= 0;
+  var wenige = new URLSearchParams(location.search).has('wenige');   /* höchstens sechs Kontakte: ohne Gruppen */
   if (screen === 'zwei') {
     var kreis = window.ElanumFaecherBeispiel.kreisVon(wer);
     if (!kreis && !imDating) { wer = 'Sam'; kreis = 'Partnerschaft'; }
@@ -49,7 +50,7 @@
     $('.app-title .wort').textContent = wer;
     document.title = 'ELANUM · Du und ' + wer;
     var zurueck = $('.app-head__zurueck');
-    zurueck.href = imDating ? 'chats.html#' + wer.toLowerCase() : 'umfeld.html#' + kreis.toLowerCase().replace(/ /g, '-');
+    zurueck.href = imDating ? 'chats.html#' + wer.toLowerCase() : wenige ? 'umfeld.html?wenige=1' : 'umfeld.html#' + kreis.toLowerCase().replace(/ /g, '-');
     if (imDating) $('span', zurueck).textContent = 'Chats';
   }
   A.mount({ kosmos: kosmosOf(current), current: current, href: href, base: '../../' });
@@ -109,10 +110,10 @@
   if (screen === 'umfeld') {
     var kreisAus = function () { var h = decodeURIComponent(location.hash.slice(1)); return B.kreise.map(function (k) { return k.name; }).filter(function (n) { return n.toLowerCase().replace(/ /g, '-') === h; })[0]; };
     M.uebersicht($('[data-uebersicht]'), {
-      kreis: kreisAus(), wenige: new URLSearchParams(location.search).has('wenige'),
-      href: function (n) { return 'zwei.html?wer=' + encodeURIComponent(n); },
+      kreis: kreisAus(), wenige: wenige,
+      href: function (n) { return 'zwei.html?wer=' + encodeURIComponent(n) + (wenige ? '&wenige=1' : ''); },
       stand: function (s) {
-        $('[data-kicker]').textContent = s.kreis || new URLSearchParams(location.search).has('wenige') ? 'Tippe auf einen Menschen' : 'Tippe auf eine Gruppe';
+        $('[data-kicker]').textContent = s.kreis || wenige ? 'Tippe auf einen Menschen' : 'Tippe auf eine Gruppe';
         history.replaceState(null, '', s.kreis ? '#' + s.kreis.toLowerCase().replace(/ /g, '-') : location.pathname + location.search);
       }
     });
@@ -144,6 +145,12 @@
       return { du: B.du, andere: B.zuZweit(name, B.felder.alle, { nur: Object.keys(antwort), welt: B.felder.kind, beobachtet: true }, B.zeigt.kind)[1], name: name, eig: B.zeigt.kind, texte: 'kind',
         grund: 'Das zählt bei Kindern nicht.', eingeschaetzt: true, herkunft: 'So hast du es beobachtet', ohneFrage: true,
         gewaehlt: fertig ? '' : FRAGEN[schritt].id, statt: fertig ? '' : fragen(),
+        /* Solange die Fragen laufen, führt ein Tipp im Bild zur Frage dieser Eigenschaft. */
+        beimWaehlen: function (id) {
+          if (fertig) return false;
+          var i = FRAGEN.map(function (f) { return f.id; }).indexOf(id); if (i >= 0) weiter(i);
+          return true;
+        },
         mehr: fertig ? '<div class="faecher-frage__weg"><button type="button" class="button button--secondary glow-edge" data-frage="vorn">Antworten ändern</button></div>' : '' };
     };
     var ansicht = M.person(host, ort);
@@ -267,7 +274,7 @@
       var titel = function (html) { return '<h2 class="zwischen__titel" id="zwischenTitel" tabindex="-1">' + html + '</h2>'; };
       if (art === 'themen') {
         var offen = R.items.filter(function (it) { return !it.done; });
-        zwischen.innerHTML = titel('Mach dein Bild schärfer.') + '<p class="secondary">Noch ' + offen.length + ' Themen zu dir sind offen. Mit jeder Antwort öffnet sich dein Fächer weiter.</p>';
+        zwischen.innerHTML = titel('Mach dein Bild schärfer.') + '<p class="secondary">Noch ' + offen.length + ' Themen zu dir sind offen. Mit jeder Antwort wird dein Fächer genauer.</p>';
       } else {
         var n = uebersprungen.length;
         zwischen.innerHTML = titel('Du hast alle Profile gesehen.') + '<p class="secondary">' + (n === 1 ? 'Du hast 1 Profil übersprungen. Du kannst es dir noch einmal ansehen.' : n ? 'Du hast ' + n + ' Profile übersprungen. Du kannst sie dir noch einmal ansehen.' : 'Den aktuellen Kreis hast du durchgesehen.') + '</p>';
