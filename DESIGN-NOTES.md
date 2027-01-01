@@ -33,23 +33,27 @@ Entscheide von Chris Beyeler, 01.01.2027:
 - **Einsatz:** Der Sand läuft auf der Startseite und auf Ankommen dauernd. Anderswo kommt er 8 Sekunden nach dem Aufbau zur Ruhe.
 - **Startwert:** Aufbau «Aus dem Sand».
 - **Formen:** Fläche, nur Sand und Zeichen, alle im Paket.
-- **Kugel:** in Website und App nur im Sandbild. Als Marke in Kopf, Menü und Druck bleibt das Zeichen flach.
+- **Kugel:** in Website und App nur als Sand im Sandbild. Das Zeichen selbst ist dort flach, wie in Kopf, Menü und Druck.
 - **3D-Körper:** «Versuche, daraus wirklich ein 3D-Objekt zu machen, das effektiv den Sand richtig heruntergleiten lässt.» Gerechnet mit Blender, auf seinen Wunsch.
 - **Form und Material:** «Form passt, nimm Murmel.» Dazu aus der Besprechung am 3D-Modell: Öffnung und Kerbe gehen ganz durch, scharfe und weiche Kanten kombiniert, die Oberfläche glatt wie eine Murmel. Die Farbe wechselt mit Blick und Lichteinfall und geht immer von derselben Farbe aus.
+
+**Web und Kino:** Der Ablauf ist überall derselbe, das Aussehen nicht. Chris, 01.01.2027: «Ich will, dass die Idee vom Kino 1:1 in einer Webversion dargestellt wird … nicht als 3D Rendering oder Video, sondern mit den bestehenden Designelementen.» Und dazu: «Schneller und flüssiger, aber noch genauso episch.»
+
+- **Website und App** (`web.frag`): Die Sandkugel ist ein Hang in den Farben `--hang-licht` und `--hang-schatten` auf `--canvas` mit Körnung. Das Zeichen ist flach, darüber kreist der Lichtlauf in 24 Sekunden. Die Körner nehmen beim Abrieseln die Farben des Zeichens mit. Dauer 4,2 Sekunden mit mehr Schwung am Anfang, 60 Bilder pro Sekunde.
+- **Handy und Mac** (`bild.frag`): Murmel, tiefes Seitenlicht und schwere Schatten. Dauer 6,5 Sekunden.
 
 **Körper:** eine glatte Kugel, in die das Zeichen geschliffen ist (`koerper.py`). Scharf sind Spirale, Schweif und die untere Spitze der Kerbe. Weich sind alle Ausläufe und die obere Lippe der Kerbe, ihre Ecke ist leicht gerundet. Die Schnitte sind bis zu 30 % des Radius tief. Die Linien kommen aus der Kreiskonstruktion, Öffnung und Kerbe aus dem Logo.
 
 **Farbe:** `murmel.png` trägt die Farben des Zeichens ohne gemalte Schatten und Glanzlichter, Licht und Schatten rechnet der Shader. Beim Farbwechsel wandert jede Stelle auf der Palette des Logos: Blau, Violett, Pink, Orange und zurück.
 
-**Sand:** Chris, 01.01.2027: «In meinen Augen müsste aus dem Sand eine Art Kugel geformt kommen … nach unten ablaufen … das müsste herausrieseln … episch und cineastisch.» Der Ablauf dauert darum 6,5 statt 9 Sekunden: Eine geschlossene Kugel aus Sand drückt sich aus dem Boden. Dann reisst ihre Schicht oben auf, und der Sand läuft im Bild nach unten, über die Kugel, durch Schnitte, Öffnung und Kerbe und über den unteren Rand. `rutsch.py` rechnet das in 128 Schritten auf 192 × 192 Zellen, mit einem Gefälle nach unten. Blender Cycles rechnet Licht und Schatten für 32 Bilder, die Sonne steht zuerst tief und steigt mit. Der Shader blendet zwischen den Bildern und zeichnet die rieselnden Körner. Am Telefon läuft keine Simulation, nur das Abspielen.
+**Sand:** Chris, 01.01.2027: «In meinen Augen müsste aus dem Sand eine Art Kugel geformt kommen … nach unten ablaufen … das müsste herausrieseln … episch und cineastisch.» Eine geschlossene Kugel aus Sand drückt sich aus dem Boden. Dann reisst ihre Schicht oben auf, und der Sand läuft im Bild nach unten, über die Kugel, durch Schnitte, Öffnung und Kerbe und über den unteren Rand. `rutsch.py` rechnet das in 128 Schritten auf 192 × 192 Zellen, mit einem Gefälle nach unten. Blender Cycles rechnet Licht und Schatten für 64 Bilder, die Sonne steht zuerst tief und steigt mit. Der Shader blendet zwischen den Bildern und zeichnet die rieselnden Körner. Am Telefon läuft keine Simulation, nur das Abspielen.
 
-**Ruhe im Bild:** Chris, 01.01.2027: «flackert noch zu viel.» Liegende Körner liegen fest und rutschen genau einmal weg. Rieselnde Körner bleiben auf ihrer Bahn, haben das Licht ihrer Umgebung und bewegen sich je Bild weniger weit, als sie lang sind. Dafür läuft der Aufbau mit 60 Bildern pro Sekunde, danach sind es 30. Die farbigen Körner rundherum laufen langsam und Nachbarn fast gleich schnell. Kommt ein Gerät nicht nach, sinkt die Auflösung möglichst in einem einzigen Schritt.
+**Ruhe im Bild:** Chris, 01.01.2027: «flackert noch zu viel.» Liegende Körner liegen fest und rutschen genau einmal weg. Rieselnde Körner bleiben auf ihrer Bahn, haben das Licht ihrer Umgebung und bewegen sich je Bild weniger weit, als sie lang sind. Dafür läuft der Aufbau mit 60 Bildern pro Sekunde. Danach sind es im Web weiter 60, auf Handy und Mac 30. Die farbigen Körner rundherum laufen langsam und Nachbarn fast gleich schnell. Kommt ein Gerät nicht nach, sinkt die Auflösung möglichst in einem einzigen Schritt.
 
-**Nebenwirkung:** Android und Mac nutzen dieselben Shader. Beim nächsten Bau sehen sie gleich aus.
+**Nebenwirkung:** Android und Mac zeigen die Kinofassung nach dem nächsten Bau.
 
 ### Offen nach 6.3
 
-- Chris, 01.01.2027: «Es soll noch wie eine Webanimation aussehen und nicht wie eine 3D Animation … Mach beides als Vorschlag.» Die zweite Fassung mit flachem Zeichen und Blick von der Seite ist ein Entwurf ausserhalb dieses Repos. Welche Fassung gilt, ist offen.
 - Tempo und Akku auf echten Telefonen sowie Safari sind nicht gemessen.
 - Die Apps für Android und Mac sind mit den neuen Shadern und `murmel.png` noch nicht gebaut.
 

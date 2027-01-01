@@ -28,7 +28,7 @@ me.polygons.foreach_set('use_smooth', [True] * len(f)); s.collection.objects.lin
 aus, t0 = [], time.time()
 for bild, z in enumerate(H):
     # Das Licht steht zuerst tief und steigt mit der Kugel: lange Schatten am Anfang
-    l.rotation_euler = Vector((-.62, .78, .5 + .45 * min(1, bild / 20))).to_track_quat('Z', 'Y').to_euler()
+    l.rotation_euler = Vector((-.62, .78, .5 + .45 * min(1, bild / 40))).to_track_quat('Z', 'Y').to_euler()
     me.vertices.foreach_set('co', np.stack([x, y, z], -1).astype('float32').ravel()); me.update()
     s.render.filepath = os.path.join(AUS, 'licht.exr'); bpy.ops.render.render(write_still=True)
     b = bpy.data.images.load(s.render.filepath); p = np.array(b.pixels[:], 'float32').reshape(P, P, 4)[::-1, :, 0]; bpy.data.images.remove(b); aus.append(p / np.median(p[:28, :28]))

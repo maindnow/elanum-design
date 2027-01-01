@@ -43,12 +43,12 @@ vec3 kreise(vec2 q){
 }
 
 // Höhe der Falten, Nähe zur Linie, Laufweg des Lichts
-vec3 form(vec2 q){ return length(q) < 1.04 ? texture2D(u_form, .5 * clamp(vec2(.50068 + q.x * .47973, .50132 - q.y * .47973), .002, .998)).rgb : vec3(0.); }
+vec3 form(vec2 q){ return length(q) < 1.04 ? texture2D(u_form, vec2(.5, 1. / 3.) * clamp(vec2(.50068 + q.x * .47973, .50132 - q.y * .47973), .002, .998)).rgb : vec3(0.); }
 
-// Ablauf «Aus dem Sand», in Blender und rutsch.py gerechnet: 32 Bilder, 1,6 Radien weit.
+// Ablauf «Aus dem Sand», in Blender und rutsch.py gerechnet: 64 Bilder, 1,6 Radien weit.
 // r: Licht auf dem Sand, g: Dicke der Schicht, b: wie viel rutscht
-vec3 ablaufbild(vec2 q, float k){ vec2 c = clamp(vec2(q.x, -q.y) / 3.2 + .5, .006, .994); return texture2D(u_form, vec2((mod(k, 8.) + c.x) / 8., .5 + (floor(k / 8.) + c.y) / 8.)).rgb; }
-vec3 ablauf(vec2 q){ float k = clamp(32. * u_auf - 1., 0., 30.999); return mix(ablaufbild(q, floor(k)), ablaufbild(q, floor(k) + 1.), fract(k)); }
+vec3 ablaufbild(vec2 q, float k){ vec2 c = clamp(vec2(q.x, -q.y) / 3.2 + .5, .006, .994); return texture2D(u_form, vec2((mod(k, 8.) + c.x) / 8., (4. + floor(k / 8.) + c.y) / 12.)).rgb; }
+vec3 ablauf(vec2 q){ float k = clamp(64. * u_auf - 1., 0., 62.999); return mix(ablaufbild(q, floor(k)), ablaufbild(q, floor(k) + 1.), fract(k)); }
 
 // Rauschen entlang des Winkels, ohne Naht links, wo der Winkel von PI auf -PI springt
 float rund(float a, float k, vec2 o){ return mix(gn(vec2(a * k, 0.) + o), gn(vec2((a - TAU) * k, 0.) + o), st(2.6, 3.1416, a)); }

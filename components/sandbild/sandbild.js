@@ -1,13 +1,14 @@
 /* ============================================================
    ELANUM Sandbild
-   Bewegter Sand und das Zeichen als Kugel, aus dem Hintergrund für
-   Handy und Mac (wallpaper/). Braucht kern.js davor.
+   Eine Kugel aus Sand steigt auf, der Sand rieselt ab und gibt das
+   Zeichen frei. Material und Licht aus dem Design System, der Ablauf
+   aus dem Hintergrund für Handy und Mac (wallpaper/). Braucht kern.js davor.
 
    Markup: <div class="sandbild" data-sandbild="flaeche"></div>
      data-sandbild  flaeche · Sand mit Zeichen, füllt seinen Platz
                     sand    · nur Sand, füllt seinen Platz
                     zeichen · frei stehend, quadratisch, weicher Rand
-     data-aufbau    sand (6,5 s, steigt aus dem Sand) · kreise (4,2 s) ·
+     data-aufbau    sand (4,2 s, steigt aus dem Sand) · kreise (4,2 s) ·
                     licht (4,2 s, Lichtspur) · aus
      data-muster    farbsand · wellen
      data-ton       hell · tinte · auto (folgt dem System)
@@ -18,7 +19,7 @@
      data-wischen   an · das Zeichen folgt dem Finger und gleitet zurück
 
    Sparsam: startet erst, wenn es zu sehen ist, hält ausserhalb des
-   Bilds an, zeichnet höchstens 30 Bilder je Sekunde und senkt die
+   Bilds an, zeichnet höchstens 60 Bilder je Sekunde und senkt die
    Auflösung, wenn das Gerät nicht nachkommt. In Ruhe rechnet nichts.
    Reduzierte Bewegung und Pause (body[data-motion=off], elanum:motion)
    zeigen das fertige Bild. Tab beendet den Aufbau.
@@ -35,7 +36,7 @@
   var FLACH = url('../../assets/ELANUM-Master-Spektrum-Harmonic.svg');
   var AUFBAU = { kreise: 0, sand: 1, licht: 2 };
   var NACHLAUF = 4, AUSKLANG = 4;        /* Sekunden Bewegung nach dem Aufbau, dann Sekunden bis zur Ruhe */
-  var PUNKTE = 1.8e6;                    /* höchstens so viele Bildpunkte */
+  var PUNKTE = 1.6e6;                    /* höchstens so viele Bildpunkte */
   var reduced = matchMedia('(prefers-reduced-motion: reduce)'), dunkel = matchMedia('(prefers-color-scheme: dark)');
   var mounted = [], pause = false;
   function motionOn() { return !pause && !reduced.matches && document.body.dataset.motion !== 'off'; }
@@ -46,7 +47,7 @@
     var w = {}, START = { sandbild: 'flaeche', aufbau: 'sand', muster: 'farbsand', ton: 'hell', lauf: 'ruht', staerke: 50, groesse: 100, platz: '', wischen: 'aus' };
     for (var k in START) w[k] = opts[k] !== undefined ? opts[k] : root.dataset[k] || START[k];
     var canvas = null, sand = null, nah = false, sichtbar = false, gespielt = false, gemeldet = false, tot = false, fehler = false;
-    var takt = 0, vorher = 0, ruhe = 0, schaerfe = 1, langsam = 0, dauer = 0, gezaehlt = 0, finger = null;
+    var takt = 0, vorher = 0, ruhe = 0, schaerfe = 1, langsam = 0, dauer = 0, gezaehlt = 0, davor = 0, scharf = 1, fest = false, finger = null;
     var ersatz = root.querySelector('.sandbild__ersatz');
 
     function attribute() {
@@ -65,7 +66,7 @@
       return {
         ohne: w.sandbild === 'sand', style: w.muster === 'wellen' ? 0 : 1, aufart: AUFBAU[w.aufbau] === undefined ? 1 : AUFBAU[w.aufbau],
         ton: root.dataset.ton === 'tinte' ? 1 : 0, intensity: w.staerke / 100, size: w.groesse / 100 * (frei ? 1.1 : 1),
-        x: p[0] / 100, y: p[1] / 100, fps: 30, dpr: Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(PUNKTE / flaeche)) * schaerfe
+        x: p[0] / 100, y: p[1] / 100, fps: 60, dauer: 4.2, dpr: Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(PUNKTE / flaeche)) * schaerfe
       };
     }
     function aufbauend() { return w.sandbild !== 'sand' && w.aufbau !== 'aus'; }
@@ -74,9 +75,18 @@
       takt = 0; if (!sand || !sichtbar || !motionOn()) return;
       var dt = (jetzt - vorher) / 1000; vorher = jetzt;
       if (dt < .5) {
-        gezaehlt++; dauer += dt; if (dt > .055) langsam++;
-        /* Jeder Wechsel der Auflösung ist kurz zu sehen, darum möglichst nur einer, gleich im richtigen Mass */
-        if (gezaehlt >= 30) { if (langsam > 12 && schaerfe > .45) { schaerfe = Math.max(.42, schaerfe * Math.min(.75, Math.sqrt(.036 * gezaehlt / dauer))); sand.set(werte()); } gezaehlt = langsam = dauer = 0; }
+        gezaehlt++; dauer += dt; if (dt > .024) langsam++;
+        /* Alle 30 Bilder prüfen. Kommt das Gerät nicht nach, sinkt die Auflösung in möglichst einem Schritt.
+           Hilft das nichts, gibt das Gerät den Takt vor (Stromsparmodus): Dann bleibt das Bild scharf. */
+        if (gezaehlt >= 30) {
+          var mittel = dauer / gezaehlt;
+          if (langsam > 12 && !fest) {
+            if (davor && mittel > .85 * davor) { schaerfe = scharf; fest = true; }
+            else if (schaerfe > .45) { davor = mittel; scharf = schaerfe; schaerfe = Math.max(.42, schaerfe * Math.min(.8, Math.sqrt(.02 / mittel))); }
+            sand.set(werte());
+          } else davor = 0;
+          gezaehlt = langsam = dauer = 0;
+        }
       }
       if (sand.stand() >= 1) {
         melden();

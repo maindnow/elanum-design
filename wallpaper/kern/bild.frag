@@ -15,6 +15,7 @@ float st(float a, float b, float x){ float y = clamp((x - a) / (b - a), 0., 1.);
 vec3 wahl(vec3 hell, vec3 tinte){ return u_ton < .5 ? hell : tinte; }
 // Mitte und Radius des Zeichens im Bild, erste Bildzeile bei v = 0
 vec2 ort(vec2 q){ return vec2(.50068 + q.x * .47973, .50132 - q.y * .47973); }
+// NUR KINO
 // Farbwechsel der Murmel: Jede Stelle wandert auf der Palette des Logos, von Blau über Violett und Pink nach Orange
 // und zurück. Grün kommt nicht vor. Bei weg = 0 bleibt die Farbe genau, wie sie ist.
 vec3 in_hsv(vec3 c){
@@ -27,13 +28,15 @@ vec3 wandern(vec3 c, float weg){
   return aus_hsv(vec3(fract(a + .26 * (cos(3.14159 * u) - cos(3.14159 * (u + weg)))), h.y, h.z));
 }
 
+// ENDE NUR KINO
+
 // u_form: oben links Höhe, Linien und Laufweg, oben rechts der Körper, unten der Ablauf (packen.py)
-vec2 blatt(vec2 q){ return .5 * clamp(ort(q), .002, .998); }
+vec2 blatt(vec2 q){ return vec2(.5, 1. / 3.) * clamp(ort(q), .002, .998); }
 float hoehe(vec2 q){ return texture2D(u_form, blatt(q)).r; }
 vec3 stein(vec2 q){ return texture2D(u_form, blatt(q) + vec2(.5, 0.)).rgb; }
 // r: Licht auf dem Sand, g: Dicke der Schicht, b: wie viel gerade rutscht
-vec3 ablaufbild(vec2 q, float k){ vec2 c = clamp(vec2(q.x, -q.y) / 3.2 + .5, .006, .994); return texture2D(u_form, vec2((mod(k, 8.) + c.x) / 8., .5 + (floor(k / 8.) + c.y) / 8.)).rgb; }
-vec3 ablauf(vec2 q){ float k = clamp(32. * u_auf - 1., 0., 30.999); return mix(ablaufbild(q, floor(k)), ablaufbild(q, floor(k) + 1.), fract(k)); }
+vec3 ablaufbild(vec2 q, float k){ vec2 c = clamp(vec2(q.x, -q.y) / 3.2 + .5, .006, .994); return texture2D(u_form, vec2((mod(k, 8.) + c.x) / 8., (4. + floor(k / 8.) + c.y) / 12.)).rgb; }
+vec3 ablauf(vec2 q){ float k = clamp(64. * u_auf - 1., 0., 62.999); return mix(ablaufbild(q, floor(k)), ablaufbild(q, floor(k) + 1.), fract(k)); }
 
 // Der Weg des Sands nach unten. Die Kugel hat oben einen Scheitel, von dort laufen Bahnen wie Längengrade hinunter
 // und am unteren Rand gerade weiter über den Boden. x: Winkel der Bahn, 0 ist unten. y: Weg seit dem Scheitel.
@@ -48,6 +51,7 @@ vec2 gefaelle(vec2 q){
 }
 // Rauschen quer zu den Bahnen, ohne Naht oben, wo der Winkel von PI auf -PI springt
 float rinnen(float a, float k, float y){ return mix(gn(vec2(a * k, y)), gn(vec2((a - TAU) * k, y)), st(2.6, 3.1416, a)); }
+// NUR KINO
 // Rieselnder Sand: Jedes Korn bleibt auf seiner Bahn, wird unterwegs schneller und ist kurz verwischt wie im Film.
 // Gleiche Wegstücke in der Zeit, darum bewegen sich die Zellen mit dem Korn und nichts springt. x: Korn, y: Zufall je Korn
 vec2 riesel(vec2 g, float breit, float takt, float menge){
@@ -73,6 +77,8 @@ float frei_zum_licht(vec2 q, float h, vec3 l){
   return 1. - st(-.03, .26, zu);
 }
 
+// ENDE NUR KINO
+
 // Farbige Körner, die auf Bahnen um das Zeichen wandern. Jede Bahn ist ein Korn breit und hat ihr eigenes Tempo.
 // x: Zufall je Korn, y: Korn oder Lücke
 vec2 bahn(vec2 m, float g){
@@ -95,6 +101,7 @@ vec2 reiter(vec2 q, float r, float a, float viele, float raus, float rum, float 
   vec2 n = q / r, sch = vec2(dot(vec2(.62, -.78), vec2(-n.y, n.x)), dot(vec2(.62, -.78), n)) * gross * 1.1;
   return vec2(st(gross * 1.15, gross * .3, length(d * mass)) * licht, st(gross * 1.3, gross * .3, length(d * mass - sch))) * da;
 }
+// NUR KINO
 // Sand, wie ihn die Kugel spiegelt
 vec3 sandfarbe(vec2 q){
   float l = (texture2D(u_relief, clamp((q * u_r + u_c) / u_res, 0., 1.)).r - .5) / .9;
@@ -115,6 +122,8 @@ vec3 himmel(vec3 R){
   vec3 luft = wahl(vec3(.92, .88, .86), vec3(.20, .36, .42)) * (.35 + .5 * max(R.y, 0.));
   return luft + vec3(1., .985, .95) * (1.35 * fenster + .5 * kante);
 }
+
+// ENDE NUR KINO
 
 // Körner, die der Wind trägt. lauf: Zellen in 600 Sekunden, ganzzahlig.
 float flug(vec2 v, float lauf, float menge){

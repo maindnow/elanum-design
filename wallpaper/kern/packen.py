@@ -1,10 +1,10 @@
 """Setzt form.png zusammen: Linien aus form.py, Körper aus koerper.py, Ablauf aus rutsch.py, Licht aus blender_licht.py.
 
-form.png, 1024 x 1024, reine Werte:
+form.png, 1024 x 1536, reine Werte:
   oben links   512²: Höhe, Nähe zur Linie, Laufweg des Lichts
   oben rechts  512²: Körper. Rot, Grün: Richtung der Fläche in x und y. Blau: wie viel Himmel sie sieht
-  unten   32 x 128²: Ablauf. Rot: Licht auf dem Sand, .5 ist eben. Grün: Dicke der Schicht. Blau: wie viel rutscht
-Dazu die Bilder fürs Web in assets/sandbild/: form.webp (oben, verlustfrei), ablauf.webp (unten), zeichen.webp (aus murmel.png).
+  unten   64 x 128²: Ablauf. Rot: Licht auf dem Sand, .5 ist eben. Grün: Dicke der Schicht. Blau: wie viel rutscht
+Dazu die Bilder fürs Web in assets/sandbild/: form.webp (oben, verlustfrei), ablauf.webp (unten), zeichen.webp (aus logo.png, flach).
 Aufruf:  python3 packen.py ABLAGE, danach bauen.mjs und tools/sandbild-bauen.mjs
 """
 import os, sys
@@ -26,16 +26,16 @@ klein = lambda b: np.asarray(Image.fromarray(b.astype('float32')).resize((ZELLE,
 W = float(a['weit']); g = ((np.arange(ZELLE) + .5) / ZELLE * 2 - 1) * W; X, Y = np.meshgrid(g, -g)
 rand = 1 - glatt(W - .35, W - .03, np.maximum(abs(X), abs(Y)))
 mass = np.percentile([b.max() for b in a['rutscht']], 60) * .5
-unten = np.zeros((512, 1024, 3))
-for k in range(32):
-    h = klein(weich(l['licht'][k].astype(float), 1)); h = .5 + np.clip(np.where(h > 1, (h - 1) / 1.3, (h - 1) / 2), -.5, .5) * rand * (1 - glatt(27, 31, k))
+unten = np.zeros((1024, 1024, 3))
+for k in range(64):
+    h = klein(weich(l['licht'][k].astype(float), 1)); h = .5 + np.clip(np.where(h > 1, (h - 1) / 1.3, (h - 1) / 2), -.5, .5) * rand * (1 - glatt(54, 62, k))
     j, i = divmod(k, 8)
     unten[j * ZELLE:(j + 1) * ZELLE, i * ZELLE:(i + 1) * ZELLE] = np.stack([h, np.clip(klein(a['schicht'][k]) / .25, 0, 1) ** .5, np.clip(klein(a['rutscht'][k]) / mass, 0, 1) ** .5], -1)
-voll = np.zeros((1024, 1024, 3), 'uint8'); voll[:512, :512] = form
+voll = np.zeros((1536, 1024, 3), 'uint8'); voll[:512, :512] = form
 voll[:512, 512:] = (np.clip(stein, 0, 1) * 255 + rng.random(stein.shape)).astype('uint8'); voll[512:] = (np.clip(unten, 0, 1) * 255 + .5).astype('uint8')
 bild = Image.fromarray(voll); bild.save(os.path.join(HIER, 'form.png'), optimize=True)
 WEB = os.path.join(HIER, '..', '..', 'assets', 'sandbild')
 bild.crop((0, 0, 1024, 512)).save(os.path.join(WEB, 'form.webp'), lossless=True, method=6, quality=100)
-bild.crop((0, 512, 1024, 1024)).save(os.path.join(WEB, 'ablauf.webp'), quality=90, method=6)
-Image.open(os.path.join(HIER, 'murmel.png')).save(os.path.join(WEB, 'zeichen.webp'), quality=90, method=6)
+bild.crop((0, 512, 1024, 1536)).save(os.path.join(WEB, 'ablauf.webp'), quality=90, method=6)
+Image.open(os.path.join(HIER, 'logo.png')).save(os.path.join(WEB, 'zeichen.webp'), quality=90, method=6)
 print('geschrieben: form.png und drei Bilder fürs Web')

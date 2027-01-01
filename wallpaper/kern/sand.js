@@ -4,7 +4,8 @@ window.ElanumSandBauen = function (canvas, QUELLE) {
   'use strict';
   var gl = canvas.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'low-power', preserveDrawingBuffer: !!QUELLE.halten });
   if (!gl) return null;
-  var w = { style: 1, aufart: 1, ton: 0, intensity: .5, fps: 30, paused: false, ruhig: false, dpr: 0, size: 1, x: .5, y: .42, tempo: 1, ohne: false };
+  var w = { style: 1, aufart: 1, ton: 0, intensity: .5, fps: 30, paused: false, ruhig: false, dpr: 0, size: 1, x: .5, y: .42, tempo: 1, ohne: false, dauer: 0 };
+  // dauer: Sekunden für «Aus dem Sand», mit mehr Schwung am Anfang. 0: gleichmässig, wie in DAUER.
   // tempo: 1 volle Bewegung, 0 steht still. ohne: nur Sand, das Zeichen liegt links oben ausserhalb des Bilds.
   // Wischen: Versatz des Zeichens in CSS-Pixeln, sein Tempo und sein Ziel. Dieselben Werte stehen in Wischen.kt.
   var zug = { x: 0, y: 0, vx: 0, vy: 0, zx: 0, zy: 0, fest: false };
@@ -42,21 +43,24 @@ window.ElanumSandBauen = function (canvas, QUELLE) {
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
     tex.push(textur(gl.LINEAR));
     if (ablauf) {
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1024, 1024, 0, gl.RGB, gl.UNSIGNED_BYTE, null);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1024, 1536, 0, gl.RGB, gl.UNSIGNED_BYTE, null);
       gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGB, gl.UNSIGNED_BYTE, form); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 512, gl.RGB, gl.UNSIGNED_BYTE, ablauf);
     } else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, form);
     fbo = gl.createFramebuffer(); fw = fh = 0; da = true;
   }
+  // Die Kugel kommt rasch hoch, der Sand hat danach Zeit zum Abrieseln
+  function stand() { return w.ruhig ? 1 : w.dauer && w.aufart === 1 ? Math.min(1, .05 + .95 * (auf + .14 * Math.sin(Math.PI * auf))) : auf; }
   function gang(i, b, h) {
+    var s = stand();
     var g = prog[i], r = (canvas.height >= canvas.width ? .27 * b : .2 * h) * w.size, teil = b / canvas.width, rand = 1.06 * r;
     // x und y gehen von Rand zu Rand, das Zeichen bleibt ganz im Bild.
     var cx = rand + (b - 2 * rand) * w.x + zug.x * px * teil, cy = h - rand - (h - 2 * rand) * w.y - zug.y * px * teil;
-    if (w.aufart === 1 && !w.ruhig && auf < .6) { var nah = 1 - auf / .6; r *= 1 - .14 * nah * nah * (3 - 2 * nah); } // die Kugel kommt näher
+    if (w.aufart === 1 && s < .6) { var nah = 1 - s / .6; r *= 1 - .14 * nah * nah * (3 - 2 * nah); } // die Kugel kommt näher
     if (w.ohne) { cx = -1.3 * r; cy = h + .4 * r; }
     gl.useProgram(g.p); gl.viewport(0, 0, b, h);
     gl.uniform2f(g.u.u_res, b, h); gl.uniform2f(g.u.u_c, cx, cy); gl.uniform2f(g.u.u_zug, zug.x * px * teil / r, -zug.y * px * teil / r); gl.uniform1f(g.u.u_r, r);
     gl.uniform1f(g.u.u_px, px * teil); gl.uniform1f(g.u.u_t, t); gl.uniform1f(g.u.u_int, w.intensity);
-    gl.uniform1f(g.u.u_style, w.style); gl.uniform1f(g.u.u_auf, w.ruhig ? 1 : auf); gl.uniform1f(g.u.u_aufart, w.aufart); gl.uniform1f(g.u.u_ton, w.ton);
+    gl.uniform1f(g.u.u_style, w.style); gl.uniform1f(g.u.u_auf, s); gl.uniform1f(g.u.u_aufart, w.aufart); gl.uniform1f(g.u.u_ton, w.ton);
     gl.uniform1i(g.u.u_relief, 0); gl.uniform1i(g.u.u_logo, 1); gl.uniform1i(g.u.u_form, 2);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
@@ -91,7 +95,7 @@ window.ElanumSandBauen = function (canvas, QUELLE) {
     bild = 0; if (w.paused) return;
     bild = requestAnimationFrame(lauf);
     var dt = (jetzt - letzt) / 1000; if (dt < 1 / (lebt() || (w.aufart === 1 && auf < 1) ? Math.max(w.fps, 60) : w.fps) - .004) return;
-    letzt = jetzt; dt = Math.min(dt, .1); federn(dt); auf = Math.min(1, auf + dt / DAUER[w.aufart]); t = (t + dt * w.tempo * (.35 + 1.3 * w.intensity)) % 600; malen();
+    letzt = jetzt; dt = Math.min(dt, .1); federn(dt); auf = Math.min(1, auf + dt / (w.aufart === 1 && w.dauer || DAUER[w.aufart])); t = (t + dt * w.tempo * (.35 + 1.3 * w.intensity)) % 600; malen();
   }
   function weiter() { if (!w.paused && !bild && da) { letzt = performance.now(); bild = requestAnimationFrame(lauf); } }
   canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); da = false; });

@@ -13,7 +13,7 @@ from koerper import glatt, lesen, weich
 
 ABLAGE = sys.argv[1]
 WEIT, N = 1.6, 192     # Rechenfeld von -WEIT bis WEIT, N² Zellen
-BILDER = 32
+BILDER = 64
 
 # Ablauf
 dx = 2 * WEIT / N
@@ -35,7 +35,7 @@ loest = .4 + .27 * (1 - y) / 2 + .016 * grob + .004 * rau    # wann sich die Sch
 S = -grund(0)                                   # überall eben bis zur Höhe 0
 S += .004 * weich(rau, 6)
 NACHBAR = [(0, 1, 1.), (1, 0, 1.), (1, 1, 2 ** .5), (1, -1, 2 ** .5)]
-SCHRITTE, JE = BILDER * 4, 110
+SCHRITTE, JE = BILDER * 2, 110
 bilder, vorher = [], grund(0)
 for schritt in range(SCHRITTE):
     t = (schritt + 1) / SCHRITTE; B = grund(t); rutscht = np.zeros((N, N)); los = glatt(-.02, .05, t - loest)
@@ -59,9 +59,9 @@ for schritt in range(SCHRITTE):
         # In Öffnung und Kerbe rieselt der Sand durch, rundherum sinkt er langsam nach.
         frei = ~fest; S[frei] += ((0 - (BODEN + S)) * np.where(innen, .0016 * los, .0006 * glatt(.3, .6, t)))[frei]
     if t > .84: S[fest] *= 1 - glatt(.84, .97, t) * .6
-    if schritt % 4 == 3:
+    if schritt % 2 == 1:
         bilder.append((weich(B + S, 1), weich(np.where(fest, S, .5), 1), weich(rutscht, 1)))
-        if schritt % 8 == 7: print(f'{t:.2f}', 'frei:', round(float((S[fest] < .01).mean()), 2), 'Rand:', round(float((B + S)[~fest].max()), 3))
+        if schritt % 16 == 15: print(f'{t:.2f}', 'frei:', round(float((S[fest] < .01).mean()), 2), 'Rand:', round(float((B + S)[~fest].max()), 3))
 
 np.savez_compressed(os.path.join(ABLAGE, 'ablauf.npz'), hoehe=np.array([b[0] for b in bilder]), schicht=np.array([b[1] for b in bilder]), rutscht=np.array([b[2] for b in bilder]), weit=WEIT)
 print('geschrieben: ablauf.npz')

@@ -1,16 +1,19 @@
 #!/usr/bin/env node
 /* Erzeugt components/sandbild/kern.js aus den Shadern und dem Zeichenprogramm in wallpaper/kern/.
-   Web, Android und Mac zeichnen so dasselbe Bild. Nach jeder Änderung in wallpaper/kern/ aufrufen:
+   Ablauf und Sand sind auf Web, Android und Mac gleich. Material und Licht kommen im Web aus web.frag,
+   die gemeinsamen Funktionen aus bild.frag (alles ausser den Teilen zwischen NUR KINO und ENDE NUR KINO). Nach jeder Änderung in wallpaper/kern/ aufrufen:
      node tools/sandbild-bauen.mjs
    Mit --pruefen schreibt es nichts und endet mit 1, wenn kern.js veraltet ist. */
 import { readFileSync, writeFileSync } from 'node:fs';
 const wurzel = new URL('../', import.meta.url);
 const lies = (n) => readFileSync(new URL(n, wurzel), 'utf8');
 /* Shader ohne Kommentare und Einzüge. Zeilen bleiben stehen, #define braucht sie. */
-const knapp = (n) => lies('wallpaper/kern/' + n).replace(/\/\/.*$/gm, '').split('\n').map((z) => z.trim()).filter(Boolean).join('\n');
+const kern = (n) => lies('wallpaper/kern/' + n);
+const knapp = (s) => s.replace(/\/\/.*$/gm, '').split('\n').map((z) => z.trim()).filter(Boolean).join('\n');
+const gemeinsam = kern('bild.frag').split('void main(){')[0].replace(/\/\/ NUR KINO[\s\S]*?\/\/ ENDE NUR KINO/g, '');
 const text = `/* Erzeugt mit tools/sandbild-bauen.mjs aus wallpaper/kern/. Nie von Hand ändern. */
 ${lies('wallpaper/kern/sand.js').trim()}
-window.ElanumSandShader = ${JSON.stringify({ relief: knapp('relief.frag'), bild: knapp('bild.frag') })};
+window.ElanumSandShader = ${JSON.stringify({ relief: knapp(kern('relief.frag')), bild: knapp(gemeinsam + kern('web.frag')) })};
 `;
 const ziel = new URL('components/sandbild/kern.js', wurzel);
 if (process.argv.includes('--pruefen')) {

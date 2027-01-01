@@ -144,7 +144,7 @@ Ausgeliefert wird nur, was die App braucht (`files` in [package.json](package.js
 | `assets/ELANUM-*-Harmonic.svg` | ELANUM-Zeichen: Spektrum, Ink, Blueprint |
 | `assets/fonts/` | Albert Sans mit OFL-Lizenz, dazu die eingebetteten Schriften für `file://`. Yrsa bleibt bis 7.0, weil die App sie noch nennt |
 | `assets/sand/` | Körnung, Sandwellen und Sand am Knopf. `base.css` und die Bausteine laden sie relativ, der Ordner muss mitkommen |
-| `assets/sandbild/` | Drei Bilder fürs Sandbild: Zeichen, Körper und Ablauf des rutschenden Sands |
+| `assets/sandbild/` | Drei Bilder fürs Sandbild: Zeichen, Linien und Körper, Ablauf des rieselnden Sands |
 | `assets/boot.js`, `assets/motion.js`, `assets/vendor/gsap/` | Bewegung, GSAP mit Lizenzhinweis |
 | `assets/button.js` | Der Knopf sinkt ein, dazu die Zustände «läuft» und «bestätigt» |
 | `assets/segmented.js` | Reiter mit mehr als vier Zielen: hält in `.segmented--wischbar` den aktiven Reiter im Blick |
@@ -322,12 +322,12 @@ Ohne Skript steht das Bild. Bei reduzierter Bewegung, in der Pause (`body[data-m
 
 **Sandbild** · `components/sandbild/` · `window.ElanumSandbild`
 
-Die Animationen aus dem Hintergrund für Handy und Mac (`wallpaper/`) für Website und App: bewegter Sand, das Zeichen als Murmel, deren Farbe mit dem Licht wechselt. Der Sand läuft nur auf der Startseite und auf Ankommen dauernd (`data-lauf="dauernd"`), sonst kommt er zur Ruhe (Chris, 01.01.2027). Zuerst `kern.js` laden, dann `sandbild.js`.
+Die Animationen aus dem Hintergrund für Handy und Mac (`wallpaper/`) für Website und App: Eine Kugel aus Sand steigt auf, der Sand rieselt ab und gibt das flache Zeichen frei. Material und Licht kommen aus dem Design System. Der Sand läuft nur auf der Startseite und auf Ankommen dauernd (`data-lauf="dauernd"`), sonst kommt er zur Ruhe (Chris, 01.01.2027). Zuerst `kern.js` laden, dann `sandbild.js`.
 
 | Attribut | Werte, der erste ist der Start |
 | --- | --- |
 | `data-sandbild` | `flaeche` (Sand mit Zeichen), `sand` (nur Sand), `zeichen` (frei stehend, weicher Rand) |
-| `data-aufbau` | `sand` (6,5 s), `kreise`, `licht` (je 4,2 s), `aus` |
+| `data-aufbau` | `sand`, `kreise`, `licht` (je 4,2 s), `aus` |
 | `data-muster` | `farbsand`, `wellen` |
 | `data-ton` | `hell`, `tinte`, `auto` |
 | `data-lauf` | `ruht` (Sand kommt nach dem Aufbau in 8 s zur Ruhe), `dauernd` |
