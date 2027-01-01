@@ -1,0 +1,215 @@
+// ELANUM Hintergrund, Durchgang 2: Farbe, Körnung, fliegende Körner und das Zeichen.
+precision highp float;
+uniform sampler2D u_relief, u_logo, u_form;
+uniform vec2 u_res, u_c, u_zug; // u_zug: wie weit das Zeichen gerade weggezogen ist, in Radien
+uniform float u_r, u_px, u_t, u_int, u_style, u_ton, u_auf, u_aufart;
+
+const float TAU = 6.2831853;
+float h1(vec2 v){ vec3 q = fract(vec3(v.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+vec2 h2(vec2 v){ vec3 q = fract(v.xyx * vec3(.1031, .1030, .0973)); q += dot(q, q.yzx + 33.33); return fract((q.xx + q.yz) * q.zy) * 2. - 1.; }
+float gn(vec2 v){
+  vec2 i = floor(v), g = fract(v), s = g * g * (3. - 2. * g), e = vec2(1, 0);
+  return 1.5 * mix(mix(dot(h2(i), g), dot(h2(i + e), g - e), s.x), mix(dot(h2(i + e.yx), g - e.yx), dot(h2(i + 1.), g - 1.), s.x), s.y);
+}
+float st(float a, float b, float x){ float y = clamp((x - a) / (b - a), 0., 1.); return y * y * (3. - 2. * y); }
+vec3 wahl(vec3 hell, vec3 tinte){ return u_ton < .5 ? hell : tinte; }
+// Mitte und Radius des Zeichens im Bild, erste Bildzeile bei v = 0
+vec2 ort(vec2 q){ return vec2(.50068 + q.x * .47973, .50132 - q.y * .47973); }
+vec3 farbton(vec3 c, float a){ vec3 k = vec3(.57735); return c * cos(a) + cross(k, c) * sin(a) + k * dot(k, c) * (1. - cos(a)); }
+
+float hoehe(vec2 q){ return texture2D(u_form, ort(q)).r; }
+vec2 gefaelle(vec2 q){ const float e = .016; return vec2(hoehe(q + vec2(e, 0.)) - hoehe(q - vec2(e, 0.)), hoehe(q + vec2(0., e)) - hoehe(q - vec2(0., e))) / (2. * e); }
+
+// Ein Lichtkegel von links oben. Sein Ziel wandert der Spirale nach um die Kugel, einmal in 20 Sekunden.
+// Er trifft nur das Zeichen, der Sand bleibt matt.
+// Die Lampe steht fest. Wandert das Zeichen beim Wischen, fällt das Licht anders ein.
+#define LAMPE (vec3(-1.7, 2.1, 2.3) - vec3(u_zug, 0.))
+float kegel(vec3 ort3){
+  float w = -TAU * u_t * 30. / 600. + 2.2; vec2 z = .6 * vec2(cos(w), sin(w));
+  vec3 ziel = normalize(vec3(z, sqrt(1. - dot(z, z))) - LAMPE), weg = ort3 - LAMPE;
+  return st(.9868, .9962, dot(normalize(weg), ziel)) * 11.5 / dot(weg, weg);
+}
+// Falten, die dem Licht im Weg stehen, werfen Schatten.
+float frei_zum_licht(vec2 q, float h, vec3 l){
+  float zu = 0., lang = max(length(l.xy), .05); vec2 d = l.xy / lang;
+  for (int i = 1; i < 6; i++) { float w = .04 * float(i); zu = max(zu, hoehe(q + d * w) - h - w * (.5 + 1.1 * l.z / lang)); }
+  return 1. - st(-.03, .26, zu);
+}
+
+// Farbige Körner, die auf Bahnen um das Zeichen wandern. Jede Bahn ist ein Korn breit und hat ihr eigenes Tempo.
+// x: Zufall je Korn, y: Korn oder Lücke
+vec2 bahn(vec2 m, float g){
+  float k = floor(length(m) / g), zahl = floor(TAU * (k + .5));
+  float tempo = floor(3. + 2.5 * h1(vec2(k, 4.7)) + 90. * g / u_r * 14. / (1. + k * g / u_r));
+  float w = fract(atan(m.y, m.x) / TAU + tempo * u_t / 600. + h1(vec2(k, 9.3))) * zahl, z = floor(w);
+  return vec2(h1(vec2(z, k)), st(.62, .3, length(vec2(fract(w) - .5, fract(length(m) / g) - .5))));
+}
+// Grössere Körner reiten mit den Wellen nach aussen, drehen sich und blitzen dabei auf.
+// x: Korn, y: sein kleiner Schatten. rum ist ein Vielfaches von viele, sonst springen die Körner nach 600 Sekunden.
+vec2 reiter(vec2 q, float r, float a, float viele, float raus, float rum, float menge){
+  float je = viele / TAU; vec2 v = vec2(a / TAU * viele + rum * u_t / 600., log(r) * je - raus * u_t / 600.);
+  vec2 z = floor(v), d = fract(v) - .5; vec2 id = vec2(mod(z.x, viele), mod(z.y, raus));
+  float w = h1(id + 5.3), s = h1(id + 41.9), dreh = TAU * (s + floor(60. + 90. * h1(id + 17.)) * u_t / 600.);
+  d -= .28 * vec2(sin(TAU * w + floor(20. + 20. * s) * TAU * u_t / 600.), cos(TAU * s + floor(16. + 20. * w) * TAU * u_t / 600.));
+  float mass = TAU / viele * r * u_r, gross = max(1., u_px * (.62 + .75 * s * s)); // Abstand in Bildpunkten
+  float da = step(1. - menge, w), licht = .45 + .55 * pow(.5 + .5 * cos(dreh), 4.);
+  // Bahnen laufen in Richtung des Winkels (x) und nach aussen (y), der Schatten liegt rechts unten
+  vec2 n = q / r, sch = vec2(dot(vec2(.62, -.78), vec2(-n.y, n.x)), dot(vec2(.62, -.78), n)) * gross * 1.1;
+  return vec2(st(gross, gross * .45, length(d * mass)) * licht, st(gross * 1.3, gross * .3, length(d * mass - sch))) * da;
+}
+// Sand, wie ihn die Kugel spiegelt
+vec3 sandfarbe(vec2 q){
+  float l = (texture2D(u_relief, clamp((q * u_r + u_c) / u_res, 0., 1.)).r - .5) / .9;
+  vec3 m = wahl(vec3(.975, .92, .82), vec3(.11, .25, .27));
+  return l > 0. ? mix(m, wahl(vec3(1., .988, .953), vec3(.45, .62, .64)), min(1., l * 2.2)) : mix(m, wahl(vec3(.62, .47, .29), vec3(.012, .07, .09)), min(1., -l * 1.5));
+}
+// Himmel über der Kugel: ein grosses weiches Fenster links oben, ein schmales rechts unten.
+// Beide wandern langsam, darum leben die Spiegelungen.
+vec3 himmel(vec3 R){
+  float w = TAU * u_t / 600.;
+  vec2 f = R.xy / (.35 + max(R.z, 0.)) - vec2(-.62 + .16 * sin(8. * w), .74 + .12 * cos(6. * w)) + .45 * u_zug;
+  vec2 g = vec2(.78 * f.x + .62 * f.y, -.62 * f.x + .78 * f.y);
+  float fenster = st(.50, .36, abs(g.x)) * st(.34, .22, abs(g.y));
+  vec2 k = R.xy / (.35 + max(R.z, 0.)) - vec2(.95 + .1 * cos(10. * w), -.85);
+  float kante = st(.16, .0, abs(.72 * k.x - .69 * k.y)) * st(1.1, .3, abs(.69 * k.x + .72 * k.y));
+  vec3 luft = wahl(vec3(.92, .88, .86), vec3(.20, .36, .42)) * (.35 + .5 * max(R.y, 0.));
+  return luft + vec3(1., .985, .95) * (1.5 * fenster + .55 * kante);
+}
+
+// Körner, die der Wind trägt. lauf: Zellen in 600 Sekunden, ganzzahlig.
+float flug(vec2 v, float lauf, float menge){
+  v.x -= u_t * lauf / 600.;
+  vec2 z = floor(v), d = fract(v) - .5; z.x = mod(z.x, lauf);
+  float w = h1(z + 3.7); d.y += (h1(z + 9.1) - .5) * .6;
+  return step(1. - menge, w) * exp(-d.x * d.x * 9. - d.y * d.y * 42.);
+}
+
+void main(){
+  vec2 P = gl_FragCoord.xy, q = (P - u_c) / u_r;
+  q += u_zug * st(1.15, 5., length(q)); // weiter aussen bleibt der Sand liegen
+  float r = length(q);
+  vec2 korn = floor(P / max(1., u_px * .5));
+  float n = h1(korn), n2 = h1(korn + 71.3);
+
+  // Grund: Licht von links oben
+  float lage = clamp(dot(P / u_res - .5, vec2(.62, -.78)) + .5, 0., 1.);
+  vec3 oben = wahl(vec3(1., .969, .902), vec3(.141, .282, .306));
+  vec3 mitte = wahl(vec3(.961, .906, .804), vec3(.086, .212, .231));
+  vec3 unten = wahl(vec3(.929, .867, .733), vec3(.043, .141, .169));
+  vec3 licht = wahl(vec3(1., .988, .953), vec3(.45, .62, .64));
+  vec3 tief = wahl(vec3(.62, .47, .29), vec3(.012, .07, .09));
+  vec3 o = lage < .5 ? mix(oben, mitte, lage * 2.) : mix(mitte, unten, lage * 2. - 1.);
+  o *= 1. + (n - .5) * (u_ton < .5 ? .05 : .16);
+
+  vec4 rel = texture2D(u_relief, P / u_res);
+  float L = (rel.r - .5) / .9 + (n - .5) * .03;
+
+  // Farbiger Sand in der Farbe, die das Zeichen an dieser Seite trägt
+  vec4 b = texture2D(u_logo, ort(q / max(r, .01) * .8), 6.);
+  vec3 bunt = b.rgb / max(b.a, .05) * (.9 + .22 * n2) * (u_ton < .5 ? 1. : 1.25);
+  float winkel = atan(q.y, q.x);
+  if (rel.g > .01) {
+    vec2 w = bahn(q * u_r, max(1.3, u_px * .85));
+    o = mix(o, mix(bunt, o, .15), st(w.x * .8, w.x * .8 + .3, rel.g) * w.y * .95);
+  }
+
+  // Hang: hell zum Licht, warm und halb im Schatten auf der anderen Seite
+  float k = .82 + .36 * n2, hi = max(L, 0.), sh = max(-L, 0.);
+  hi = (u_ton < .5 ? .86 : .42) * (1. - exp(-3.6 * k * hi * hi / (hi + .03)));
+  sh = (u_ton < .5 ? .46 : .74) * (1. - exp(-3.4 * k * sh * sh / (sh + .05)));
+  o = mix(o, licht, hi); o = mix(o, tief, sh);
+
+  // Grössere farbige Körner wandern mit den Wellen, in den Rillen am meisten.
+  if (r > .97) {
+    float viel = mix(.04, .17, u_int) * (u_style < .5 ? 1.2 : .9) * (.5 + 2.2 * rel.g + .8 * st(.05, -.25, L)) * st(5.5, 1.6, r);
+    vec2 g = reiter(q, r, winkel, 84., 190., 336., viel) + reiter(q, r, winkel, 132., 260., 660., viel * .8);
+    float seit = st(1., 1.05, r) * st(.55, .95, u_auf);
+    o = mix(o, tief, min(1., g.y) * .28 * seit); o = mix(o, bunt, min(1., g.x) * seit);
+  }
+
+  // Körner im Wind
+  float menge = mix(.01, .1, u_int) * .7;
+  vec2 f = vec2(.913 * q.x - .407 * q.y, .913 * q.y + .407 * q.x);
+  f.y *= 1. - .8 / max(r * r, 1.);
+  float s = (flug(f * vec2(7., 42.) + vec2(0., .7 * sin(f.x * 1.3)), 1500., menge) + .8 * flug(f * vec2(10., 64.) + 17., 2700., menge)) * st(-.25, .5, gn(f * vec2(.5, .9) - vec2(0., 7.)));
+  o = mix(o, n2 < .45 ? tief : licht, s * (u_ton < .5 ? .5 : .4));
+
+  // Aus dem Sand ist das Zeichen von Anfang an eine Kugel, sonst wölbt es sich, sobald die Farbe da ist.
+  bool sandig = u_aufart > .5 && u_aufart < 1.5;
+  float rund = sandig ? 1. : st(.56, .96, u_auf), liegt = sandig ? st(.6, .97, u_auf) : rund;
+  // Weicher Kontakt auf der Schattenseite, damit die Kugel im Sand liegt.
+  if (liegt > 0.) {
+    float s0 = dot(q, vec2(.62, -.78)) / max(r, .01); vec2 lo = q - vec2(-.203, -.0428);
+    o = mix(o, tief, liegt * (.5 * exp(-max(r - 1., 0.) * 11.) * (.45 + .55 * s0) + .1 * exp(-max(r - 1., 0.) * 30.)) * step(.98, r));
+    o = mix(o, tief, liegt * .5 * st(.3, .0, length(lo) - .05) * step(r, .6) * (.55 + .45 * dot(lo, vec2(-.62, .78)) / .27));
+  }
+
+  // Das Zeichen. Seine Form bleibt, nur Licht und Farbe wandern.
+  if (r < 1.2) {
+    float a = atan(q.y, q.x), da = 1., glut = 0., schatten = 0.;
+    vec2 p = q;
+    if (u_auf < 1.) {
+      if (u_aufart < .5) {
+        // Aus Kreisen: Die Farbe fliesst aus den Rillen in die Form, bis sie voll ist.
+        float fuell = rel.b - 1.03 + 1.3 * st(.44, .88, u_auf) + (n - .5) * .1;
+        da = st(0., .14, fuell); glut = .7 * st(.3, .0, fuell) * st(.9, .7, u_auf);
+      } else if (u_aufart < 1.5) {
+        // Aus dem Sand: Die Kugel steigt langsam durch die Decke, an der Linie rieselt der Sand ab.
+        float e1 = 1. - st(.1, .94, u_auf), linie = sqrt(max(0., 1. - e1 * e1));
+        float strom = .6 * gn(vec2(a * 6., r * 3. - u_auf * 12.)) + .4 * gn(vec2(a * 17., r * 5. - u_auf * 22.) + 3.);
+        float frei = (linie * 1.06 - r) / .2 + .5 * (hoehe(q) - .45) * st(1., .8, linie) + .45 * strom * st(1., .9, linie);
+        vec2 z2 = floor(P / max(1., u_px));
+        float koernig = .45 * n + .35 * h1(z2 + 13.) + .2 * h1(floor(z2 / 2.) + 29.);
+        da = st(-.05, .12, frei - 1.5 * koernig * koernig * st(1., .9, linie)) * st(.1, .16, u_auf);
+        schatten = .4 * st(.9, .0, frei) * st(1., .9, linie);
+      } else {
+        // Lichtspur: Das Licht folgt den Linien des Zeichens, lässt die Rücken aufleuchten und zieht die Farbe nach.
+        vec3 m = texture2D(u_form, ort(q)).rgb; m.b += (n - .5) * .014;
+        float weit = (1. - m.g) * .25, kopf = st(0., .62, u_auf) * 1.1, hinter = kopf - m.b;
+        float dick = max(.009, 1.2 * u_px / u_r), nach = st(0., .015, hinter), anfang = st(.0, .05, m.b);
+        float linie = st(dick * 1.6, dick * .5, weit) * nach * st(.92, .7, u_auf);
+        float schein = exp(-weit * weit * 260.) * exp(-max(hinter, 0.) * 9.) * nach * anfang * st(1.04, .99, r) * st(.9, .6, u_auf);
+        float ruecken = m.r * m.g * exp(-(hinter - .07) * (hinter - .07) * 204.) * nach * anfang * st(.9, .6, u_auf);
+        vec4 x = texture2D(u_logo, ort(q * min(1., .95 / max(r, .01))), 3.);
+        vec3 farbe = x.rgb / max(x.a, .05);
+        o = mix(o, farbe, clamp(.75 * schein + .6 * ruecken, 0., .9));
+        o = mix(o, mix(farbe, vec3(1., .985, .95), .8 * exp(-max(hinter, 0.) * 26.)), linie);
+        da = st(.0, .5, m.g - 1.05 + 1.6 * st(m.b * .1 + .32, m.b * .1 + .74, u_auf) + (n - .5) * .1);
+        glut = .9 * ruecken + .35 * schein;
+      }
+    }
+    vec4 b = texture2D(u_logo, ort(p));
+    b *= st(1.02, 1.008, length(p));
+    if (b.a > .003 && da > 0.) {
+      vec3 c = b.rgb / b.a; float hell = dot(c, vec3(.3, .6, .1));
+      // Licht läuft dauernd der Spirale nach durch die Falten
+      float sp = a / TAU + 1.15 * log(max(length(p), .2));
+      float l2 = .5 + .5 * cos(TAU * (2. * sp - .6 * r + u_t * 47. / 600.));
+      float kraft = mix(.6, 1.15, u_int) * st(.7, 1., u_auf);
+      c = farbton(c, .15 * kraft * (l2 - .5) * 2. * st(.0, .5, 1. - hell * .6));
+      vec3 satt = c, flach = c;
+      vec2 hang = gefaelle(p); float h = hoehe(p), z = sqrt(max(.02, 1. - r * r)), tal = st(.0, .45, h);
+      // Die Falten sind in die Oberfläche der Kugel geschnitten.
+      vec3 N = normalize(vec3(p * .96 - hang * .13 * st(1., .9, r), z));
+      // Ruhiges Grundlicht von links oben
+      vec3 l = normalize(vec3(-.62, .78, .62));
+      float offen = frei_zum_licht(p, h, l), hellt = (.72 + .46 * max(dot(N, l), 0.) * mix(.6, 1., offen)) * mix(.74, 1., tal);
+      c = pow(clamp(c, 0., 1.), vec3(mix(1.35, .94, st(.7, 1.15, hellt)))) * mix(.86, 1.03, st(.7, 1.15, hellt)); // dunkler heisst satter, die Farbe bleibt
+      // Spiegelung: oben der Himmel, am Rand der Sand mit seinen wandernden Wellen
+      vec3 R = vec3(2. * N.z * N.xy, 2. * N.z * N.z - 1.), oben2 = himmel(R);
+      vec3 spiegel = mix(sandfarbe(p + R.xy * min(z / max(-R.z, .04), 4.)), oben2, st(-.12, .1, R.z));
+      float fres = .07 + .72 * (1. - N.z) * (1. - N.z) * (1. - N.z);
+      c = mix(c, 1. - (1. - c) * (1. - .75 * spiegel * (.35 + .65 * c)), clamp(fres * 1.5 * mix(.4, 1., tal), 0., 1.));
+      c += .15 * max(oben2 - .8, 0.) * mix(.3, 1., tal);
+      // Der Lichtkegel: Abstand, Winkel und Schatten sind für jeden Punkt der Kugel gerechnet.
+      vec3 ort3 = vec3(p, z + .13 * (h - .5)), zl = normalize(LAMPE - ort3), H = normalize(zl + vec3(0., 0., 1.));
+      float k2 = kegel(ort3) * mix(.55, 1.1, u_int), nl = max(dot(N, zl), 0.), frei2 = frei_zum_licht(p, h, zl), nh = max(dot(N, H), 0.);
+      vec3 warm = vec3(1., .96, .88);
+      c += k2 * frei2 * warm * (satt * .5 * nl + .09 * nl + .5 * pow(nh, 110.) + .16 * pow(nh, 18.));
+      c = mix(flach, 1. - exp(-c * 1.0) * (1. - clamp(c, 0., 1.)) / exp(-clamp(c, 0., 1.)), rund);
+      c = 1. - (1. - clamp(c, 0., 1.)) * (1. - clamp(.6 * glut, 0., .85));
+      o = mix(o, mix(clamp(c, 0., 1.), tief, schatten), b.a * da);
+    }
+  }
+  gl_FragColor = vec4(o, 1.);
+}

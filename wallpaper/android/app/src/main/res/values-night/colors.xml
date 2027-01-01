@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="grund">#16363B</color>
+    <color name="mulde">#0F2A2E</color>
+    <color name="schrift">#F5E7CD</color>
+    <color name="schrift2">#CBD9D6</color>
+    <color name="knopf">#F5E7CD</color>
+    <color name="auf_knopf">#16363B</color>
+</resources>
