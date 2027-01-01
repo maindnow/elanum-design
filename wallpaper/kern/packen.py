@@ -3,7 +3,7 @@
 form.png, 1024 x 1536, reine Werte:
   oben links   512²: Höhe, Nähe zur Linie, Laufweg des Lichts
   oben rechts  512²: Körper. Rot, Grün: Richtung der Fläche in x und y. Blau: wie viel Himmel sie sieht
-  unten   64 x 128²: Ablauf. Rot: Licht auf dem Sand, .5 ist eben. Grün: Dicke der Schicht. Blau: wie viel rutscht
+  unten   64 x 128²: Ablauf. Rot: Licht auf dem Sand, .5 ist eben. Grün: Dicke der Schicht, in Öffnung und Kerbe die Füllhöhe. Blau: wie viel rutscht
 Dazu die Bilder fürs Web in assets/sandbild/: form.webp (oben, verlustfrei), ablauf.webp (unten), zeichen.webp (aus logo.png, flach).
 Aufruf:  python3 packen.py ABLAGE, danach bauen.mjs und tools/sandbild-bauen.mjs
 """

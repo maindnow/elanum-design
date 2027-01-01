@@ -46,7 +46,7 @@ for schritt in range(SCHRITTE):
         S = np.where(los < .5, np.maximum(S, huelle - B), S)
         H = B + S + GEFAELLE * y
         # Sand auf Sand hält bis 31 Grad. Auf der glatten Fläche rutscht eine dünne Schicht fast immer.
-        halt = np.where(fest, (.07 + .5 * glatt(.0, .2, S)) * (1 - .95 * glatt(.58, .74, t)), .6) * (1 + .1 * rau)
+        halt = np.where(fest, (.07 + .5 * glatt(.0, .2, S)) * (1 - .95 * glatt(.52, .66, t)), .6) * (1 + .1 * rau)
         ab = np.zeros((N, N)); fluss = []
         for a, b, l in NACHBAR:
             o = (slice(0, N - a), slice(max(0, -b), N - max(0, b))); p = (slice(a, N), slice(max(0, b), N + min(0, b)))
@@ -57,10 +57,11 @@ for schritt in range(SCHRITTE):
             S[p] += hin * teil[o]; S[o] += her * teil[p]
         S = np.maximum(S, 0)
         # In Öffnung und Kerbe rieselt der Sand durch, rundherum sinkt er langsam nach.
-        frei = ~fest; S[frei] += ((0 - (BODEN + S)) * np.where(innen, .0016 * los, .0006 * glatt(.3, .6, t)))[frei]
+        frei = ~fest; S[frei] += ((0 - (BODEN + S)) * np.where(innen, .004 * los, .0012 * glatt(.3, .6, t)))[frei]
     if t > .84: S[fest] *= 1 - glatt(.84, .97, t) * .6
     if schritt % 2 == 1:
-        bilder.append((weich(B + S, 1), weich(np.where(fest, S, .5), 1), weich(rutscht, 1)))
+        # schicht: auf dem Körper die Dicke, in Öffnung, Kerbe und ringsum wie hoch der Sand über dem Boden steht
+        bilder.append((weich(B + S, 1), weich(np.where(fest, S, np.maximum(B + S - .02, 0)), 1), weich(rutscht, 1)))
         if schritt % 16 == 15: print(f'{t:.2f}', 'frei:', round(float((S[fest] < .01).mean()), 2), 'Rand:', round(float((B + S)[~fest].max()), 3))
 
 np.savez_compressed(os.path.join(ABLAGE, 'ablauf.npz'), hoehe=np.array([b[0] for b in bilder]), schicht=np.array([b[1] for b in bilder]), rutscht=np.array([b[2] for b in bilder]), weit=WEIT)
