@@ -4,7 +4,7 @@
 // Alle Bewegungen gehen in 600 Sekunden auf, darum beginnt u_t nahtlos neu.
 precision highp float;
 uniform sampler2D u_form;
-uniform vec2 u_res, u_c;
+uniform vec2 u_res, u_c, u_zug; // u_zug: wie weit das Zeichen gerade weggezogen ist, in Radien
 uniform float u_r, u_t, u_int, u_style, u_auf, u_aufart;
 
 const float TAU = 6.2831853, W = TAU / 600., RING = .24059; // log(1.272), Abstand der Sandwellen
@@ -98,6 +98,7 @@ vec3 sand(vec2 q){
 
 void main(){
   vec2 q = (gl_FragCoord.xy - u_c) / u_r;
+  q += u_zug * st(1.15, 5., length(q)); // weiter aussen bleibt der Sand liegen
   const float E = .016;
   vec3 a = sand(q), b = sand(q + LICHT * E);
   float L = (a.x - b.x) / E;

@@ -38,6 +38,7 @@ class Leinwand(private val assets: AssetManager) {
     private var aufbau = 0.0
     /** Bildschirm aus: der Aufbau wartet. */
     private var wartet = false
+    private val wischen = Wischen()
 
     private var anzeige: EGLDisplay = EGL14.EGL_NO_DISPLAY
     private var konfiguration: EGLConfig? = null
@@ -52,10 +53,11 @@ class Leinwand(private val assets: AssetManager) {
             // Vor dem Zeichnen neu anmelden. Etwas früher als das Soll, der Choreographer
             // wartet dann auf das passende VSync (60, 90 und 120 Hz).
             Choreographer.getInstance()
-                .postFrameCallbackDelayed(this, 1000L / zustand.bilderProSekunde - 6)
+                .postFrameCallbackDelayed(this, 1000L / bilderProSekunde() - 6)
             if (letztesBild != 0L) {
                 val dt = ((jetzt - letztesBild) / 1e9).coerceIn(0.0, 0.1)
                 zeit = (zeit + dt * (0.35 + 1.3 * zustand.intensitaet)) % 600.0
+                wischen.weiter(dt)
                 if (!wartet) aufbau = (aufbau + dt / AUFBAU_SEKUNDEN[zustand.aufart]).coerceAtMost(1.0)
             }
             letztesBild = jetzt
@@ -93,6 +95,19 @@ class Leinwand(private val assets: AssetManager) {
             }
             planen()
         }
+    }
+
+    /** Weg des Fingers seit dem Aufsetzen, in Pixeln. */
+    fun ziehen(dx: Float, dy: Float) {
+        handler.post { if (laeuft()) wischen.ziehen(dx, dy, breite, hoehe) }
+    }
+
+    fun loslassen() {
+        handler.post { wischen.loslassen() }
+    }
+
+    fun blaettern(seiten: Float) {
+        handler.post { if (laeuft()) wischen.stossen(seiten, breite) }
     }
 
     /** Spielt den Aufbau von vorn. */
@@ -158,6 +173,10 @@ class Leinwand(private val assets: AssetManager) {
         if (angenommen) fertig.await(2, TimeUnit.SECONDS)
     }
 
+    /** Beim Wischen doppelt so viele Bilder, damit das Zeichen dem Finger sauber folgt. */
+    private fun bilderProSekunde() =
+        if (wischen.lebt && zustand.bilderProSekunde >= 30) 60 else zustand.bilderProSekunde
+
     private fun laeuft() = sichtbar && fenster != null && !zustand.ruhig
 
     /** Unsichtbar oder ruhig heisst: kein einziger Rückruf mehr. */
@@ -165,7 +184,7 @@ class Leinwand(private val assets: AssetManager) {
         val choreographer = Choreographer.getInstance()
         choreographer.removeFrameCallback(takt)
         letztesBild = 0L
-        if (laeuft()) choreographer.postFrameCallback(takt)
+        if (laeuft()) choreographer.postFrameCallback(takt) else wischen.stillstehen()
     }
 
     private fun zeichnen() {
@@ -193,7 +212,8 @@ class Leinwand(private val assets: AssetManager) {
         // Ohne Animationen steht das Logo sofort fertig da.
         if (zustand.ruhig) aufbau = 1.0
         try {
-            renderer?.zeichne(breite, hoehe, px, zeit.toFloat(), aufbau.toFloat(), zustand) ?: grundfarbe()
+            renderer?.zeichne(breite, hoehe, px, zeit.toFloat(), aufbau.toFloat(), zustand, wischen.x.toFloat(), wischen.y.toFloat())
+                ?: grundfarbe()
         } catch (e: IllegalStateException) {
             kaputt = true
             renderer = null

@@ -24,6 +24,14 @@ object Einstellungen {
     const val HELLIGKEIT = "helligkeit"
     const val INTENSITAET = "intensitaet"
     const val INTENSITAET_START = 50
+    const val GROESSE = "groesse"
+    const val GROESSE_START = 100
+    const val GROESSE_MIN = 50
+    const val GROESSE_MAX = 170
+    const val LAGE_X = "lage_x"
+    const val LAGE_X_START = 50
+    const val LAGE_Y = "lage_y"
+    const val LAGE_Y_START = 42
 
     fun speicher(context: Context): SharedPreferences =
         context.getSharedPreferences("sand", Context.MODE_PRIVATE)

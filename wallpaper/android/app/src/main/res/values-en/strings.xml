@@ -15,6 +15,11 @@
     <string name="helligkeit_hell">Light</string>
     <string name="helligkeit_dunkel">Dark</string>
     <string name="intensitaet">Intensity</string>
+    <string name="groesse">Logo size</string>
+    <string name="platz_hinweis">Drag the logo into place in the preview above or use the sliders.</string>
+    <string name="lage_x">Left to right</string>
+    <string name="lage_y">Top to bottom</string>
+    <string name="zuruecksetzen">Reset position and size</string>
     <string name="prozent">%1$d%%</string>
     <string name="setzen">Set as wallpaper</string>
     <string name="setzen_fehlt">This device does not offer live wallpapers.</string>

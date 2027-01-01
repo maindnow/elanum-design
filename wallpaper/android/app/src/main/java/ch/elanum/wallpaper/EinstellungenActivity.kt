@@ -1,5 +1,6 @@
 package ch.elanum.wallpaper
 
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.WallpaperManager
 import android.content.ActivityNotFoundException
@@ -19,6 +20,7 @@ import android.graphics.drawable.StateListDrawable
 import android.os.Build
 import android.os.Bundle
 import android.view.Gravity
+import android.view.MotionEvent
 import android.view.TextureView
 import android.view.View
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
@@ -40,6 +42,17 @@ class EinstellungenActivity : Activity() {
     private val speicher by lazy { Einstellungen.speicher(this) }
     private lateinit var leinwand: Leinwand
     private lateinit var regie: Regie
+    private lateinit var reglerX: SeekBar
+    private lateinit var reglerY: SeekBar
+
+    private val alsKnopf = object : View.AccessibilityDelegate() {
+        override fun onInitializeAccessibilityNodeInfo(
+            host: View, info: android.view.accessibility.AccessibilityNodeInfo,
+        ) {
+            super.onInitializeAccessibilityNodeInfo(host, info)
+            info.className = "android.widget.Button"
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -76,7 +89,7 @@ class EinstellungenActivity : Activity() {
         auswahl(wahl, R.string.stil, Einstellungen.STIL, STIL_FARBSAND,
             listOf(R.string.stil_wellen to STIL_WELLEN, R.string.stil_farbsand to STIL_FARBSAND))
         // Jedes Antippen spielt den Aufbau in der Vorschau, auch auf der gewählten Art.
-        auswahl(wahl, R.string.aufbau, Einstellungen.AUFART, AUF_KREISE,
+        auswahl(wahl, R.string.aufbau, Einstellungen.AUFART, AUF_SAND,
             listOf(
                 R.string.aufbau_kreise to AUF_KREISE,
                 R.string.aufbau_sand to AUF_SAND,
@@ -88,7 +101,8 @@ class EinstellungenActivity : Activity() {
                 R.string.helligkeit_hell to HELL_IMMER,
                 R.string.helligkeit_dunkel to DUNKEL_IMMER,
             ))
-        regler(wahl)
+        regler(wahl, R.string.intensitaet, Einstellungen.INTENSITAET, Einstellungen.INTENSITAET_START)
+        platz(wahl)
 
         val knopf = text(getString(R.string.setzen), 17f, R.color.auf_knopf, R.font.albert_sans_600).apply {
             gravity = Gravity.CENTER
@@ -97,14 +111,7 @@ class EinstellungenActivity : Activity() {
             background = welle(form(farbe(R.color.knopf), 16))
             isClickable = true
             isFocusable = true
-            accessibilityDelegate = object : View.AccessibilityDelegate() {
-                override fun onInitializeAccessibilityNodeInfo(
-                    host: View, info: android.view.accessibility.AccessibilityNodeInfo,
-                ) {
-                    super.onInitializeAccessibilityNodeInfo(host, info)
-                    info.className = "android.widget.Button"
-                }
-            }
+            accessibilityDelegate = alsKnopf
             setOnClickListener { alsHintergrundSetzen() }
         }
 
@@ -140,6 +147,7 @@ class EinstellungenActivity : Activity() {
             vorschauHoehe = (vorschauB.toLong() * schirmH / schirmB).toInt()
         }
         val vorschau = vorschau(schirmB)
+        ziehbar(vorschau)
 
         val wurzel = LinearLayout(this).apply {
             orientation = if (quer) LinearLayout.HORIZONTAL else LinearLayout.VERTICAL
@@ -260,11 +268,14 @@ class EinstellungenActivity : Activity() {
         ziel.addView(block)
     }
 
-    private fun regler(ziel: LinearLayout) {
-        val start = speicher.getInt(Einstellungen.INTENSITAET, Einstellungen.INTENSITAET_START)
+    /** Regler in Prozent. Der Wert wird bei jeder Bewegung gespeichert. */
+    private fun regler(
+        ziel: LinearLayout, name: Int, schluessel: String, grundwert: Int, von: Int = 0, bis: Int = 100,
+    ): SeekBar {
+        val start = speicher.getInt(schluessel, grundwert).coerceIn(von, bis)
         val wert = text(getString(R.string.prozent, start), 15f, R.color.schrift2, R.font.albert_sans_500)
         val kopf = LinearLayout(this)
-        val titel = beschriftung(getString(R.string.intensitaet))
+        val titel = beschriftung(getString(name))
         kopf.addView(titel, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
         wert.setPadding(0, dp(8), 0, dp(6))
         kopf.addView(wert)
@@ -272,7 +283,8 @@ class EinstellungenActivity : Activity() {
 
         val leiste = SeekBar(this).apply {
             id = View.generateViewId()
-            max = 100
+            min = von
+            max = bis
             progress = start
             splitTrack = false
             progressDrawable = LayerDrawable(arrayOf<Drawable>(
@@ -296,7 +308,7 @@ class EinstellungenActivity : Activity() {
             setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
                 override fun onProgressChanged(s: SeekBar, p: Int, vonHand: Boolean) {
                     wert.text = getString(R.string.prozent, p)
-                    speicher.edit().putInt(Einstellungen.INTENSITAET, p).apply()
+                    speicher.edit().putInt(schluessel, p).apply()
                 }
 
                 override fun onStartTrackingTouch(s: SeekBar) = Unit
@@ -305,6 +317,62 @@ class EinstellungenActivity : Activity() {
         }
         titel.labelFor = leiste.id
         ziel.addView(leiste, LinearLayout.LayoutParams(MATCH_PARENT, dp(48)))
+        return leiste
+    }
+
+    /** Grösse und Platz des Logos, auch über die Regler bedienbar. */
+    private fun platz(ziel: LinearLayout) {
+        val groesse = regler(
+            ziel, R.string.groesse, Einstellungen.GROESSE, Einstellungen.GROESSE_START,
+            Einstellungen.GROESSE_MIN, Einstellungen.GROESSE_MAX,
+        )
+        ziel.addView(text(getString(R.string.platz_hinweis), 15f, R.color.schrift2, R.font.albert_sans_500).apply {
+            setPadding(0, dp(8), 0, 0)
+        })
+        reglerX = regler(ziel, R.string.lage_x, Einstellungen.LAGE_X, Einstellungen.LAGE_X_START)
+        reglerY = regler(ziel, R.string.lage_y, Einstellungen.LAGE_Y, Einstellungen.LAGE_Y_START)
+        val zurueck = text(getString(R.string.zuruecksetzen), 15f, R.color.schrift, R.font.albert_sans_600).apply {
+            gravity = Gravity.CENTER
+            minHeight = dp(48)
+            background = welle(form(farbe(R.color.mulde), 16))
+            isClickable = true
+            isFocusable = true
+            accessibilityDelegate = alsKnopf
+            setOnClickListener {
+                groesse.progress = Einstellungen.GROESSE_START
+                reglerX.progress = Einstellungen.LAGE_X_START
+                reglerY.progress = Einstellungen.LAGE_Y_START
+            }
+        }
+        ziel.addView(zurueck, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(8) })
+    }
+
+    /** Das Logo in der Vorschau ziehen. Die Regler laufen mit und speichern. */
+    @SuppressLint("ClickableViewAccessibility") // dasselbe geht mit den zwei Reglern
+    private fun ziehbar(vorschau: View) {
+        var vonX = 0f
+        var vonY = 0f
+        var lageX = 0f
+        var lageY = 0f
+        vorschau.setOnTouchListener { v, e ->
+            when (e.actionMasked) {
+                MotionEvent.ACTION_DOWN -> {
+                    vonX = e.x
+                    vonY = e.y
+                    lageX = reglerX.progress.toFloat()
+                    lageY = reglerY.progress.toFloat()
+                }
+                MotionEvent.ACTION_MOVE -> {
+                    val groesse = speicher.getInt(Einstellungen.GROESSE, Einstellungen.GROESSE_START) / 100f
+                    val rand = zeichenRand(v.width, v.height, groesse)
+                    val wegX = (v.width - 2 * rand).coerceAtLeast(1f)
+                    val wegY = (v.height - 2 * rand).coerceAtLeast(1f)
+                    reglerX.progress = (lageX + 100 * (e.x - vonX) / wegX).roundToInt().coerceIn(0, 100)
+                    reglerY.progress = (lageY + 100 * (e.y - vonY) / wegY).roundToInt().coerceIn(0, 100)
+                }
+            }
+            true
+        }
     }
 
     private fun alsHintergrundSetzen() {

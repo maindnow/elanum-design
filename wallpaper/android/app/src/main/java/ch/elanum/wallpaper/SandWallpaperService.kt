@@ -10,7 +10,9 @@ import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.Color
 import android.os.Build
+import android.os.SystemClock
 import android.service.wallpaper.WallpaperService
+import android.view.MotionEvent
 import android.view.SurfaceHolder
 
 /** Startbildschirm, Sperrbildschirm und Vorschau bekommen je eine eigene Engine mit eigenem Thread. */
@@ -50,6 +52,12 @@ class SandWallpaperService : WallpaperService() {
     inner class SandEngine : Engine() {
         val leinwand = Leinwand(assets)
         private var ton = -1
+
+        private var finger = MotionEvent.INVALID_POINTER_ID
+        private var startX = 0f
+        private var startY = 0f
+        private var letzteBeruehrung = 0L
+        private var seite = Float.NaN
         val regie = Regie(this@SandWallpaperService) { zustand ->
             leinwand.zustandSetzen(zustand)
             if (zustand.ton != ton) {
@@ -62,7 +70,8 @@ class SandWallpaperService : WallpaperService() {
 
         override fun onCreate(surfaceHolder: SurfaceHolder) {
             super.onCreate(surfaceHolder)
-            setTouchEventsEnabled(false)
+            // Nur mitlesen: Das Wischen gehört weiter dem Startbildschirm.
+            setTouchEventsEnabled(true)
             engines += this
             regie.start()
         }
@@ -80,7 +89,45 @@ class SandWallpaperService : WallpaperService() {
 
         override fun onVisibilityChanged(visible: Boolean) {
             if (visible) regie.melden()
+            if (!visible) fingerWeg()
             leinwand.sichtbarkeit(visible)
+        }
+
+        override fun onTouchEvent(event: MotionEvent) {
+            super.onTouchEvent(event)
+            letzteBeruehrung = SystemClock.uptimeMillis()
+            when (event.actionMasked) {
+                MotionEvent.ACTION_DOWN -> {
+                    finger = event.getPointerId(0)
+                    startX = event.x
+                    startY = event.y
+                }
+                MotionEvent.ACTION_MOVE -> {
+                    val i = event.findPointerIndex(finger)
+                    if (i >= 0) leinwand.ziehen(event.getX(i) - startX, event.getY(i) - startY)
+                }
+                MotionEvent.ACTION_POINTER_UP ->
+                    if (event.getPointerId(event.actionIndex) == finger) fingerWeg()
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> fingerWeg()
+            }
+        }
+
+        private fun fingerWeg() {
+            finger = MotionEvent.INVALID_POINTER_ID
+            leinwand.loslassen()
+        }
+
+        /** Für Startbildschirme, die keine Berührung weitergeben, aber die Seite melden. */
+        override fun onOffsetsChanged(
+            xOffset: Float, yOffset: Float, xOffsetStep: Float, yOffsetStep: Float,
+            xPixelOffset: Int, yPixelOffset: Int,
+        ) {
+            super.onOffsetsChanged(xOffset, yOffset, xOffsetStep, yOffsetStep, xPixelOffset, yPixelOffset)
+            val neu = if (xOffsetStep > 0f) xOffset / xOffsetStep else xOffset
+            val weg = neu - seite
+            seite = neu
+            val beruehrt = SystemClock.uptimeMillis() - letzteBeruehrung < 1500
+            if (!weg.isNaN() && weg != 0f && !beruehrt && isVisible) leinwand.blaettern(weg.coerceIn(-1f, 1f))
         }
 
         override fun onSurfaceDestroyed(holder: SurfaceHolder) {

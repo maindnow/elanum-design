@@ -4,7 +4,9 @@ window.ElanumSandBauen = function (canvas, QUELLE) {
   'use strict';
   var gl = canvas.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'low-power', preserveDrawingBuffer: !!QUELLE.halten });
   if (!gl) return null;
-  var w = { style: 1, aufart: 0, ton: 0, intensity: .5, fps: 30, paused: false, ruhig: false, dpr: 0 };
+  var w = { style: 1, aufart: 1, ton: 0, intensity: .5, fps: 30, paused: false, ruhig: false, dpr: 0, size: 1, x: .5, y: .42 };
+  // Wischen: Versatz des Zeichens in CSS-Pixeln, sein Tempo und sein Ziel. Dieselben Werte stehen in Wischen.kt.
+  var zug = { x: 0, y: 0, vx: 0, vy: 0, zx: 0, zy: 0, fest: false };
   var DAUER = [4.2, 9, 4.2], auf = 0, t = QUELLE.t || 0, letzt = 0, bild = 0, da = false, prog, tex, fbo, fw = 0, fh = 0, px = 1;
   function shader(art, text) {
     var s = gl.createShader(art); gl.shaderSource(s, text); gl.compileShader(s);
@@ -16,7 +18,7 @@ window.ElanumSandBauen = function (canvas, QUELLE) {
     gl.attachShader(p, shader(gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
     gl.attachShader(p, shader(gl.FRAGMENT_SHADER, frag));
     gl.bindAttribLocation(p, 0, 'a'); gl.linkProgram(p);
-    ['u_relief', 'u_logo', 'u_form', 'u_res', 'u_c', 'u_r', 'u_px', 'u_t', 'u_int', 'u_style', 'u_ton', 'u_auf', 'u_aufart'].forEach(function (n) { u[n] = gl.getUniformLocation(p, n); });
+    ['u_relief', 'u_logo', 'u_form', 'u_res', 'u_c', 'u_zug', 'u_r', 'u_px', 'u_t', 'u_int', 'u_style', 'u_ton', 'u_auf', 'u_aufart'].forEach(function (n) { u[n] = gl.getUniformLocation(p, n); });
     return { p: p, u: u };
   }
   function textur(filter) {
@@ -40,9 +42,11 @@ window.ElanumSandBauen = function (canvas, QUELLE) {
     fbo = gl.createFramebuffer(); fw = fh = 0; da = true;
   }
   function gang(i, b, h) {
-    var g = prog[i], hoch = h > b, r = hoch ? .27 * b : .2 * h, teil = b / canvas.width;
+    var g = prog[i], r = (h >= b ? .27 * b : .2 * h) * w.size, teil = b / canvas.width, rand = 1.06 * r;
+    // x und y gehen von Rand zu Rand, das Zeichen bleibt ganz im Bild.
+    var cx = rand + (b - 2 * rand) * w.x + zug.x * px * teil, cy = h - rand - (h - 2 * rand) * w.y - zug.y * px * teil;
     gl.useProgram(g.p); gl.viewport(0, 0, b, h);
-    gl.uniform2f(g.u.u_res, b, h); gl.uniform2f(g.u.u_c, b / 2, h * (1 - (hoch ? .44 : .46))); gl.uniform1f(g.u.u_r, r);
+    gl.uniform2f(g.u.u_res, b, h); gl.uniform2f(g.u.u_c, cx, cy); gl.uniform2f(g.u.u_zug, zug.x * px * teil / r, -zug.y * px * teil / r); gl.uniform1f(g.u.u_r, r);
     gl.uniform1f(g.u.u_px, px * teil); gl.uniform1f(g.u.u_t, t); gl.uniform1f(g.u.u_int, w.intensity);
     gl.uniform1f(g.u.u_style, w.style); gl.uniform1f(g.u.u_auf, w.ruhig ? 1 : auf); gl.uniform1f(g.u.u_aufart, w.aufart); gl.uniform1f(g.u.u_ton, w.ton);
     gl.uniform1i(g.u.u_relief, 0); gl.uniform1i(g.u.u_logo, 1); gl.uniform1i(g.u.u_form, 2);
@@ -65,11 +69,21 @@ window.ElanumSandBauen = function (canvas, QUELLE) {
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.bindTexture(gl.TEXTURE_2D, tex[0]);
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tex[1]); gang(1, b, h);
   }
+  function lebt() { return zug.fest || Math.abs(zug.x) + Math.abs(zug.y) > .3 || Math.abs(zug.vx) + Math.abs(zug.vy) > 3; }
+  // Feder: Unter dem Finger folgt das Zeichen rasch, danach gleitet es an seinen Platz zurück.
+  function federn(dt) {
+    var o = zug.fest ? 20 : 6.5, d = zug.fest ? 1 : .86, n = Math.ceil(dt * 120), s = dt / n;
+    if (!lebt()) { zug.x = zug.y = zug.vx = zug.vy = 0; return; }
+    while (n--) {
+      zug.vx += (o * o * (zug.zx - zug.x) - 2 * d * o * zug.vx) * s; zug.x += zug.vx * s;
+      zug.vy += (o * o * (zug.zy - zug.y) - 2 * d * o * zug.vy) * s; zug.y += zug.vy * s;
+    }
+  }
   function lauf(jetzt) {
     bild = 0; if (w.paused) return;
     bild = requestAnimationFrame(lauf);
-    var dt = (jetzt - letzt) / 1000; if (dt < 1 / w.fps - .004) return;
-    letzt = jetzt; dt = Math.min(dt, .1); auf = Math.min(1, auf + dt / DAUER[w.aufart]); t = (t + dt * (.35 + 1.3 * w.intensity)) % 600; malen();
+    var dt = (jetzt - letzt) / 1000; if (dt < 1 / (lebt() ? Math.max(w.fps, 60) : w.fps) - .004) return;
+    letzt = jetzt; dt = Math.min(dt, .1); federn(dt); auf = Math.min(1, auf + dt / DAUER[w.aufart]); t = (t + dt * (.35 + 1.3 * w.intensity)) % 600; malen();
   }
   function weiter() { if (!w.paused && !bild && da) { letzt = performance.now(); bild = requestAnimationFrame(lauf); } }
   canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); da = false; });
@@ -79,6 +93,12 @@ window.ElanumSandBauen = function (canvas, QUELLE) {
     set: function (neu) { for (var k in neu) if (k in w) w[k] = neu[k]; if (w.ruhig) auf = 1; if (w.paused && bild) { cancelAnimationFrame(bild); bild = 0; } malen(); weiter(); },
     /* Spielt den Aufbau des Zeichens ab. Danach läuft die stetige Bewegung weiter. */
     aufbau: function () { auf = 0; malen(); weiter(); },
+    /* Weg des Fingers seit dem Aufsetzen, in CSS-Pixeln. Ohne Werte: losgelassen. */
+    wischen: function (dx, dy) {
+      var weit = .3 * canvas.clientWidth, hoch = .1 * canvas.clientHeight;
+      zug.fest = dx !== undefined && !w.ruhig; zug.zx = zug.fest ? weit * Math.tanh(.55 * dx / weit) : 0; zug.zy = zug.fest ? hoch * Math.tanh(.3 * dy / hoch) : 0;
+    },
+    zug: function (x, y) { zug.x = x; zug.y = y; malen(); },
     zeit: function (s, a) { t = s; auf = a === undefined ? 1 : a; malen(); },
     bereit: new Promise(function (ok, nein) { var n = 2; logo.onload = form.onload = function () { if (--n) return; try { start(); malen(); weiter(); ok(api); } catch (e) { nein(e); } }; logo.onerror = form.onerror = nein; })
   };

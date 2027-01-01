@@ -28,23 +28,30 @@ enum Schluessel {
     static let aufart = "aufart"         // 0 Aus Kreisen, 1 Aus dem Sand, 2 Lichtspur
     static let helligkeit = "helligkeit" // 0 Automatisch, 1 Hell, 2 Dunkel
     static let intensitaet = "intensitaet" // 0 bis 100
+    static let groesse = "groesse"       // 50 bis 170 Prozent
+    static let lageX = "lageX"           // 0 links bis 100 rechts
+    static let lageY = "lageY"           // 0 oben bis 100 unten
     static let angehalten = "angehalten"
 }
 
 /// Was an window.ElanumSand.set() geht.
 struct Zustand {
     var stil = 1
-    var aufart = 0
+    var aufart = 1
     var ton = 0
     var intensitaet = 50
+    var groesse = 100
+    var lageX = 50
+    var lageY = 42
     var fps = 30
     var pausiert = false
     var ruhig = false // Standbild mit fertigem Logo
 
     /// Mit «aufbau» spielt die Seite danach den Logo-Aufbau von vorn.
     func javaScript(aufbau: Bool) -> String {
-        let staerke = String(format: "%.2f", Double(intensitaet) / 100)
-        let werte = "{style:\(stil),aufart:\(aufart),ton:\(ton),intensity:\(staerke),fps:\(fps),paused:\(pausiert),ruhig:\(ruhig)}"
+        func teil(_ prozent: Int) -> String { String(format: "%.2f", Double(prozent) / 100) }
+        let lage = "size:\(teil(groesse)),x:\(teil(lageX)),y:\(teil(lageY))"
+        let werte = "{style:\(stil),aufart:\(aufart),ton:\(ton),intensity:\(teil(intensitaet)),\(lage),fps:\(fps),paused:\(pausiert),ruhig:\(ruhig)}"
         let dazu = aufbau ? ", window.ElanumSand.aufbau()" : ""
         return "window.ElanumSand ? (window.ElanumSand.set(\(werte))\(dazu), true) : false"
     }
@@ -155,8 +162,16 @@ final class Programm: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var helligkeitPunkte: [NSMenuItem] = []
     private var pausePunkt = NSMenuItem()
     private var anmeldePunkt = NSMenuItem()
-    private let intensitaetText = NSTextField(labelWithString: "")
-    private let regler = NSSlider()
+
+    /// Die Regler im Menü. Der tag eines NSSlider ist die Stelle in dieser Liste.
+    private let reglerListe: [(titel: String, schluessel: String, von: Int, bis: Int)] = [
+        ("Intensität", Schluessel.intensitaet, 0, 100),
+        ("Grösse des Logos", Schluessel.groesse, 50, 170),
+        ("Logo links bis rechts", Schluessel.lageX, 0, 100),
+        ("Logo oben bis unten", Schluessel.lageY, 0, 100)
+    ]
+    private var reglerTexte: [NSTextField] = []
+    private var reglerLeisten: [NSSlider] = []
 
     private var bildschirmSchlaeft = false
     private var rechnerSchlaeft = false
@@ -171,9 +186,12 @@ final class Programm: NSObject, NSApplicationDelegate, NSMenuDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         werte.register(defaults: [
             Schluessel.sand: 1,
-            Schluessel.aufart: 0,
+            Schluessel.aufart: 1,
             Schluessel.helligkeit: 0,
             Schluessel.intensitaet: 50,
+            Schluessel.groesse: 100,
+            Schluessel.lageX: 50,
+            Schluessel.lageY: 42,
             Schluessel.angehalten: false
         ])
         menueBauen()
@@ -201,9 +219,9 @@ final class Programm: NSObject, NSApplicationDelegate, NSMenuDelegate {
         letzterAufbau = Date() // neu geladene Seiten spielen den Aufbau selbst
     }
 
-    /// Gespeicherter Wert, auf 0 bis «bis» begrenzt.
-    private func wert(_ schluessel: String, bis: Int) -> Int {
-        min(bis, max(0, werte.integer(forKey: schluessel)))
+    /// Gespeicherter Wert, auf «von» bis «bis» begrenzt.
+    private func wert(_ schluessel: String, von: Int = 0, bis: Int) -> Int {
+        min(bis, max(von, werte.integer(forKey: schluessel)))
     }
 
     /// «Anhalten» oder «Bewegung reduzieren»: dann steht das fertige Logo still.
@@ -217,6 +235,9 @@ final class Programm: NSObject, NSApplicationDelegate, NSMenuDelegate {
         z.stil = wert(Schluessel.sand, bis: 1)
         z.aufart = wert(Schluessel.aufart, bis: 2)
         z.intensitaet = wert(Schluessel.intensitaet, bis: 100)
+        z.groesse = wert(Schluessel.groesse, von: 50, bis: 170)
+        z.lageX = wert(Schluessel.lageX, bis: 100)
+        z.lageY = wert(Schluessel.lageY, bis: 100)
         switch wert(Schluessel.helligkeit, bis: 2) {
         case 1: z.ton = 0
         case 2: z.ton = 1
@@ -240,6 +261,17 @@ final class Programm: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         if aufbau { letzterAufbau = Date() }
         appNap(verhindern: bewegt)
+    }
+
+    /// Solange sich etwas bewegt, darf macOS die App nicht drosseln. Der Ruhezustand bleibt erlaubt.
+    private func appNap(verhindern: Bool) {
+        if verhindern, wachhalter == nil {
+            wachhalter = ProcessInfo.processInfo.beginActivity(
+                options: .userInitiatedAllowingIdleSystemSleep, reason: "Bewegter Hintergrund")
+        } else if !verhindern, let laufend = wachhalter {
+            ProcessInfo.processInfo.endActivity(laufend)
+            wachhalter = nil
+        }
     }
 
     // MARK: Logo-Aufbau
@@ -359,7 +391,8 @@ final class Programm: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menue.addItem(abspielPunkt)
 
         menue.addItem(.separator())
-        menue.addItem(reglerPunkt())
+        for stelle in reglerListe.indices { menue.addItem(reglerPunkt(stelle)) }
+        menue.addItem(punkt("Platz und Grösse zurücksetzen", #selector(platzZuruecksetzen)))
         menue.addItem(.separator())
 
         pausePunkt = punkt("Anhalten", #selector(pauseUmschalten))
@@ -393,22 +426,36 @@ final class Programm: NSObject, NSApplicationDelegate, NSMenuDelegate {
         return punkte
     }
 
-    private func reglerPunkt() -> NSMenuItem {
-        let flaeche = NSView(frame: NSRect(x: 0, y: 0, width: 220, height: 50))
-        intensitaetText.frame = NSRect(x: 14, y: 28, width: 192, height: 18)
-        intensitaetText.font = .menuFont(ofSize: 0)
-        regler.frame = NSRect(x: 14, y: 4, width: 192, height: 22)
-        regler.minValue = 0
-        regler.maxValue = 100
-        regler.isContinuous = true
-        regler.target = self
-        regler.action = #selector(intensitaetZiehen)
-        regler.setAccessibilityLabel("Intensität")
-        flaeche.addSubview(intensitaetText)
-        flaeche.addSubview(regler)
+    private func reglerPunkt(_ stelle: Int) -> NSMenuItem {
+        let angabe = reglerListe[stelle]
+        let flaeche = NSView(frame: NSRect(x: 0, y: 0, width: 240, height: 50))
+        let text = NSTextField(labelWithString: "")
+        text.frame = NSRect(x: 14, y: 28, width: 212, height: 18)
+        text.font = .menuFont(ofSize: 0)
+        let leiste = NSSlider()
+        leiste.frame = NSRect(x: 14, y: 4, width: 212, height: 22)
+        leiste.minValue = Double(angabe.von)
+        leiste.maxValue = Double(angabe.bis)
+        leiste.isContinuous = true
+        leiste.tag = stelle
+        leiste.target = self
+        leiste.action = #selector(reglerZiehen(_:))
+        leiste.setAccessibilityLabel(angabe.titel)
+        flaeche.addSubview(text)
+        flaeche.addSubview(leiste)
+        reglerTexte.append(text)
+        reglerLeisten.append(leiste)
         let p = NSMenuItem()
         p.view = flaeche
         return p
+    }
+
+    private func reglerZeigen() {
+        for (stelle, angabe) in reglerListe.enumerated() {
+            let zahl = wert(angabe.schluessel, von: angabe.von, bis: angabe.bis)
+            reglerLeisten[stelle].integerValue = zahl
+            reglerTexte[stelle].stringValue = "\(angabe.titel): \(zahl) %"
+        }
     }
 
     func menuNeedsUpdate(_ menu: NSMenu) {
@@ -416,9 +463,7 @@ final class Programm: NSObject, NSApplicationDelegate, NSMenuDelegate {
         haken(aufartPunkte, wert(Schluessel.aufart, bis: 2))
         haken(helligkeitPunkte, wert(Schluessel.helligkeit, bis: 2))
         abspielPunkt.isEnabled = !ruhig
-        let staerke = wert(Schluessel.intensitaet, bis: 100)
-        regler.integerValue = staerke
-        intensitaetText.stringValue = "Intensität: \(staerke)"
+        reglerZeigen()
         pausePunkt.title = werte.bool(forKey: Schluessel.angehalten) ? "Fortsetzen" : "Anhalten"
         switch SMAppService.mainApp.status {
         case .enabled: anmeldePunkt.state = .on
@@ -451,10 +496,18 @@ final class Programm: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
     @objc private func helligkeitWaehlen(_ p: NSMenuItem) { merken(p.tag, Schluessel.helligkeit) }
 
-    @objc private func intensitaetZiehen() {
-        let staerke = Int(regler.doubleValue.rounded())
-        intensitaetText.stringValue = "Intensität: \(staerke)"
-        merken(staerke, Schluessel.intensitaet)
+    @objc private func reglerZiehen(_ leiste: NSSlider) {
+        let angabe = reglerListe[leiste.tag]
+        let zahl = Int(leiste.doubleValue.rounded())
+        reglerTexte[leiste.tag].stringValue = "\(angabe.titel): \(zahl) %"
+        merken(zahl, angabe.schluessel)
+    }
+
+    @objc private func platzZuruecksetzen() {
+        for schluessel in [Schluessel.groesse, Schluessel.lageX, Schluessel.lageY] {
+            werte.removeObject(forKey: schluessel)
+        }
+        anwenden()
     }
 
     @objc private func pauseUmschalten() {

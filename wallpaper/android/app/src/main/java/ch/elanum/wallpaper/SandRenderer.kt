@@ -49,7 +49,7 @@ class SandRenderer(assets: AssetManager) {
         reliefPuffer = id[0]
     }
 
-    fun zeichne(breite: Int, hoehe: Int, px: Float, zeit: Float, auf: Float, z: Zustand) {
+    fun zeichne(breite: Int, hoehe: Int, px: Float, zeit: Float, auf: Float, z: Zustand, zugX: Float, zugY: Float) {
         val halbB = (breite + 1) / 2
         val halbH = (hoehe + 1) / 2
         if (halbB != reliefBreite || halbH != reliefHoehe) reliefAnlegen(halbB, halbH)
@@ -65,28 +65,30 @@ class SandRenderer(assets: AssetManager) {
         GLES20.glActiveTexture(GLES20.GL_TEXTURE0)
         GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, 0)
         GLES20.glBindFramebuffer(GLES20.GL_FRAMEBUFFER, reliefPuffer)
-        durchgang(relief, halbB, halbH, breite, hoehe, px, zeit, auf, z)
+        durchgang(relief, halbB, halbH, breite, hoehe, px, zeit, auf, z, zugX, zugY)
 
         GLES20.glBindFramebuffer(GLES20.GL_FRAMEBUFFER, 0)
         GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, reliefTextur)
-        durchgang(bild, breite, hoehe, breite, hoehe, px, zeit, auf, z)
+        durchgang(bild, breite, hoehe, breite, hoehe, px, zeit, auf, z, zugX, zugY)
     }
 
     /** Lage und Grösse werden am Schirm bestimmt und auf das Ziel des Durchgangs umgerechnet. */
     private fun durchgang(
         p: Programm, zielB: Int, zielH: Int, breite: Int, hoehe: Int, px: Float, zeit: Float, auf: Float,
-        z: Zustand,
+        z: Zustand, zugX: Float, zugY: Float,
     ) {
-        val hochformat = hoehe >= breite
-        val radius = if (hochformat) 0.27f * breite else 0.20f * hoehe
-        val mitteVonOben = if (hochformat) 0.44f else 0.46f
+        val radius = zeichenRadius(breite, hoehe, z.groesse)
+        val rand = zeichenRand(breite, hoehe, z.groesse)
+        val mitteX = rand + (breite - 2 * rand) * z.lageX + zugX
+        val mitteVonOben = rand + (hoehe - 2 * rand) * z.lageY + zugY
         val sx = zielB.toFloat() / breite
         val sy = zielH.toFloat() / hoehe
 
         GLES20.glViewport(0, 0, zielB, zielH)
         GLES20.glUseProgram(p.id)
         GLES20.glUniform2f(p.res, zielB.toFloat(), zielH.toFloat())
-        GLES20.glUniform2f(p.mitte, 0.5f * breite * sx, (1f - mitteVonOben) * hoehe * sy)
+        GLES20.glUniform2f(p.mitte, mitteX * sx, (hoehe - mitteVonOben) * sy)
+        GLES20.glUniform2f(p.zug, zugX / radius, -zugY / radius)
         GLES20.glUniform1f(p.radius, radius * sx)
         GLES20.glUniform1f(p.px, px * sx)
         GLES20.glUniform1f(p.zeit, zeit)
@@ -151,6 +153,7 @@ class SandRenderer(assets: AssetManager) {
         val id: Int = GLES20.glCreateProgram()
         val res: Int
         val mitte: Int
+        val zug: Int
         val radius: Int
         val px: Int
         val zeit: Int
@@ -173,6 +176,7 @@ class SandRenderer(assets: AssetManager) {
             check(ok[0] != 0) { "Shader verbinden: ${GLES20.glGetProgramInfoLog(id)}" }
             res = ort("u_res")
             mitte = ort("u_c")
+            zug = ort("u_zug")
             radius = ort("u_r")
             px = ort("u_px")
             zeit = ort("u_t")

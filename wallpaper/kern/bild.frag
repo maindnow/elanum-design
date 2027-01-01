@@ -1,7 +1,7 @@
 // ELANUM Hintergrund, Durchgang 2: Farbe, Körnung, fliegende Körner und das Zeichen.
 precision highp float;
 uniform sampler2D u_relief, u_logo, u_form;
-uniform vec2 u_res, u_c;
+uniform vec2 u_res, u_c, u_zug; // u_zug: wie weit das Zeichen gerade weggezogen ist, in Radien
 uniform float u_r, u_px, u_t, u_int, u_style, u_ton, u_auf, u_aufart;
 
 const float TAU = 6.2831853;
@@ -22,7 +22,8 @@ vec2 gefaelle(vec2 q){ const float e = .016; return vec2(hoehe(q + vec2(e, 0.)) 
 
 // Ein Lichtkegel von links oben. Sein Ziel wandert der Spirale nach um die Kugel, einmal in 20 Sekunden.
 // Er trifft nur das Zeichen, der Sand bleibt matt.
-const vec3 LAMPE = vec3(-1.7, 2.1, 2.3);
+// Die Lampe steht fest. Wandert das Zeichen beim Wischen, fällt das Licht anders ein.
+#define LAMPE (vec3(-1.7, 2.1, 2.3) - vec3(u_zug, 0.))
 float kegel(vec3 ort3){
   float w = -TAU * u_t * 30. / 600. + 2.2; vec2 z = .6 * vec2(cos(w), sin(w));
   vec3 ziel = normalize(vec3(z, sqrt(1. - dot(z, z))) - LAMPE), weg = ort3 - LAMPE;
@@ -66,7 +67,7 @@ vec3 sandfarbe(vec2 q){
 // Beide wandern langsam, darum leben die Spiegelungen.
 vec3 himmel(vec3 R){
   float w = TAU * u_t / 600.;
-  vec2 f = R.xy / (.35 + max(R.z, 0.)) - vec2(-.62 + .16 * sin(8. * w), .74 + .12 * cos(6. * w));
+  vec2 f = R.xy / (.35 + max(R.z, 0.)) - vec2(-.62 + .16 * sin(8. * w), .74 + .12 * cos(6. * w)) + .45 * u_zug;
   vec2 g = vec2(.78 * f.x + .62 * f.y, -.62 * f.x + .78 * f.y);
   float fenster = st(.50, .36, abs(g.x)) * st(.34, .22, abs(g.y));
   vec2 k = R.xy / (.35 + max(R.z, 0.)) - vec2(.95 + .1 * cos(10. * w), -.85);
@@ -85,6 +86,7 @@ float flug(vec2 v, float lauf, float menge){
 
 void main(){
   vec2 P = gl_FragCoord.xy, q = (P - u_c) / u_r;
+  q += u_zug * st(1.15, 5., length(q)); // weiter aussen bleibt der Sand liegen
   float r = length(q);
   vec2 korn = floor(P / max(1., u_px * .5));
   float n = h1(korn), n2 = h1(korn + 71.3);
@@ -107,7 +109,7 @@ void main(){
   vec3 bunt = b.rgb / max(b.a, .05) * (.9 + .22 * n2) * (u_ton < .5 ? 1. : 1.25);
   float winkel = atan(q.y, q.x);
   if (rel.g > .01) {
-    vec2 w = bahn(P - u_c, max(1.3, u_px * .85));
+    vec2 w = bahn(q * u_r, max(1.3, u_px * .85));
     o = mix(o, mix(bunt, o, .15), st(w.x * .8, w.x * .8 + .3, rel.g) * w.y * .95);
   }
 

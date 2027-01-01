@@ -16,6 +16,11 @@
     <string name="helligkeit_hell">Hell</string>
     <string name="helligkeit_dunkel">Dunkel</string>
     <string name="intensitaet">Intensität</string>
+    <string name="groesse">Grösse des Logos</string>
+    <string name="platz_hinweis">Zieh das Logo oben in der Vorschau an seinen Platz oder nimm die Regler.</string>
+    <string name="lage_x">Links bis rechts</string>
+    <string name="lage_y">Oben bis unten</string>
+    <string name="zuruecksetzen">Platz und Grösse zurücksetzen</string>
     <string name="prozent">%1$d %%</string>
     <string name="setzen">Als Hintergrund setzen</string>
     <string name="setzen_fehlt">Dieses Gerät bietet keine Live-Hintergründe an.</string>

@@ -54,10 +54,14 @@ class Regie(private val context: Context, private val empfang: (Zustand) -> Unit
         empfang(
             Zustand(
                 stil = speicher.getInt(Einstellungen.STIL, STIL_FARBSAND).coerceIn(STIL_WELLEN, STIL_FARBSAND),
-                aufart = speicher.getInt(Einstellungen.AUFART, AUF_KREISE).coerceIn(AUF_KREISE, AUF_LICHTSPUR),
+                aufart = speicher.getInt(Einstellungen.AUFART, AUF_SAND).coerceIn(AUF_KREISE, AUF_LICHTSPUR),
                 ton = ton,
                 intensitaet = speicher.getInt(Einstellungen.INTENSITAET, Einstellungen.INTENSITAET_START)
                     .coerceIn(0, 100) / 100f,
+                groesse = speicher.getInt(Einstellungen.GROESSE, Einstellungen.GROESSE_START)
+                    .coerceIn(Einstellungen.GROESSE_MIN, Einstellungen.GROESSE_MAX) / 100f,
+                lageX = speicher.getInt(Einstellungen.LAGE_X, Einstellungen.LAGE_X_START).coerceIn(0, 100) / 100f,
+                lageY = speicher.getInt(Einstellungen.LAGE_Y, Einstellungen.LAGE_Y_START).coerceIn(0, 100) / 100f,
                 bilderProSekunde = if (sparen) 15 else 30,
                 ruhig = skala == 0f,
             ),
