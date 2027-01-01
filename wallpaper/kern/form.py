@@ -1,9 +1,9 @@
-"""Schreibt form.png: Höhe, Linien und Laufweg des Zeichens für die Shader.
+"""Schreibt Linien und Laufweg des Zeichens in form.png, für die Lichtspur.
 
 Die Linien kommen aus der gültigen Kreiskonstruktion (tools/build_logo_circles.py).
-Rot: Höhe der Falten. Grün: Nähe zur nächsten Linie, 1 auf der Linie, 0 ab Abstand WEIT.
+Grün: Nähe zur nächsten Linie, 1 auf der Linie, 0 ab Abstand WEIT.
 Blau: wann das Licht diese Stelle der Linie erreicht, 0 bis 1.
-Braucht numpy und Pillow. Nach einer Änderung bauen.mjs ausführen.
+Rot, die Höhe, kommt aus packen.py. Braucht numpy und Pillow. Danach packen.py ausführen.
 """
 import math, os, sys
 
@@ -52,35 +52,12 @@ def naechster(pfad):
     return d, i
 
 
-abstand, lauf, treffer = np.full(len(Q), 9.), np.zeros(len(Q)), []
+abstand, lauf = np.full(len(Q), 9.), np.zeros(len(Q))
 for pfad, a, b in WEGE:
-    d, i = naechster(pfad.astype('float32')); treffer.append((d, i, pfad))
+    d, i = naechster(pfad.astype('float32'))
     lauf = np.where(d < abstand, a + (b - a) * i / (len(pfad) - 1), lauf); abstand = np.minimum(d, abstand)
 
-
-def stufe(t, hoch, weit_hoch, weit_tief, enden):
-    """Eine Falte: auf der einen Seite der Linie ein Rücken, auf der anderen ein Tal."""
-    d, i, pfad = t; w = i / (len(pfad) - 1); tang = np.gradient(pfad, axis=0)[i]; m = Q - pfad[i]
-    seite = np.sign(tang[:, 0] * m[:, 1] - tang[:, 1] * m[:, 0]) * hoch
-    voll = np.clip(w / enden[0], 0, 1) * (np.clip((1 - w) / enden[1], 0, 1) if enden[1] else 1)
-    return np.where(seite > 0, .46 * np.exp(-(d / weit_hoch) ** 2), -.5 * np.exp(-(d / weit_tief) ** 1.5)) * voll
-
-
-glatt = lambda a, b, x: (lambda y: y * y * (3 - 2 * y))(np.clip((x - a) / (b - a), 0, 1))
-r = np.hypot(*Q.T); loch = np.hypot(Q[:, 0] - H[0], Q[:, 1] - H[1]) - r0
-rand = np.minimum(1 - r, loch)
-hoehe = .55 * np.sqrt(np.clip(1 - (1 - np.clip(rand / .3, 0, 1)) ** 2, 0, 1))
-falte = np.concatenate([L1, NU[1:]]); treffer[0] = (*naechster(falte.astype('float32')), falte)  # der Rücken läuft in die Kerbe weiter
-hoehe += stufe(treffer[0], 1, .24, .17, (.25, 0)) + stufe(treffer[5], -1, .2, .2, (.2, .35)) + .45 * stufe(treffer[6], -1, .18, .2, (.35, .6))
-# Nur die offene Kerbe rundet die Kante ab, am Knoten läuft die Fläche durch.
-auslauf = lambda w: .06 * np.clip(1 - w / .45, 0, 1)
-kerbe = np.minimum(treffer[1][0] + auslauf(treffer[1][1] / (len(NU) - 1)), treffer[3][0] + auslauf(1 - treffer[3][1] / (len(NL) - 1)))
-hoehe *= glatt(0, .05, np.minimum(rand, kerbe)) * (rand > 0)
-alpha = np.asarray(Image.open(os.path.join(HIER, 'logo.png')).convert('RGBA').resize((N, N), Image.LANCZOS))[..., 3].reshape(-1) / 255
-hoehe = np.clip(hoehe, 0, 1).reshape(N, N)
-for achse in (0, 1) * 50:  # weiche Kanten, Sand hat keine Stufen
-    hoehe = (np.roll(hoehe, 1, achse) + 2 * hoehe + np.roll(hoehe, -1, achse)) / 4
-hoehe = hoehe.reshape(-1) * alpha
-bild = np.stack([hoehe, 1 - np.clip(abstand / WEIT, 0, 1), lauf], -1).reshape(N, N, 3)
-bild[..., 0] += (np.random.default_rng(7).random((N, N)) - .5) / 255 * (bild[..., 0] > .02)  # gegen Stufen in der Spiegelung
-Image.fromarray((np.clip(bild, 0, 1) * 255 + .5).astype('uint8')).save(os.path.join(HIER, 'form.png'), optimize=True)
+bild = np.stack([np.zeros(len(Q)), 1 - np.clip(abstand / WEIT, 0, 1), lauf], -1).reshape(N, N, 3)
+# Nur das Viertel oben links, der Rest von form.png kommt aus packen.py.
+ziel = os.path.join(HIER, 'form.png'); ganz = Image.open(ziel).convert('RGB') if os.path.exists(ziel) else Image.new('RGB', (1024, 1024))
+ganz.paste(Image.fromarray((np.clip(bild, 0, 1) * 255 + .5).astype('uint8')), (0, 0)); ganz.save(ziel, optimize=True)

@@ -488,7 +488,7 @@
       var ganz = ganzeZeit();
       rad('zeit', ganz ? STERNE : ['numerology'], ganz ? 'Resonanzrad: 3 Elemente stehen, 6 Elemente füllst du mit Fragen zu dir' : 'Resonanzrad: 1 Element steht aus deinem Geburtsdatum, 2 Elemente werden mit deiner Geburtszeit genau, 6 Elemente füllst du mit Fragen zu dir');
     };
-    rad('leer', [], 'Resonanzrad: noch leer, es beginnt mit deinem Geburtsdatum');
+    if (window.ElanumSandbild) window.ElanumSandbild.mountAll();
     rad('spaeter', STERNE, 'Resonanzrad: 6 Elemente sind noch offen');
     rad('willkommen', STERNE, 'Resonanzrad: 3 von 9 Elementen gefüllt');
     zeichneZeit();

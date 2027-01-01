@@ -12,7 +12,7 @@ Herkunft: «Warmer Sand ist das Gefühl, wo dabei entstehen soll. Strand, Geborg
 So wirkt ELANUM: weich, warm, verbindend, geborgen. So wirkt ELANUM nie: scharf, hart, grell, kitschig.
 
 ## Zeichen
-- Die Form des Zeichens bleibt unverändert. Es dreht sich nie und bekommt keinen Schatten. Darüber wandert dauernd ein weicher Glanz (Chris, 27.12.2026). Eine Ausnahme: Im Hintergrund für Handy und Mac (`wallpaper/`) darf es eine Kugel mit Schatten und Spiegelung sein (Chris, 01.01.2027). Umriss und Linien bleiben auch dort gleich, überall sonst bleibt das Zeichen flach.
+- Die Form des Zeichens bleibt unverändert. Es dreht sich nie und bekommt keinen Schatten. Darüber wandert dauernd ein weicher Glanz (Chris, 27.12.2026). Zwei Ausnahmen: Im Hintergrund für Handy und Mac (`wallpaper/`) darf es eine Murmel mit Schatten und Spiegelung sein, deren Farbe mit dem Licht wechselt (Chris, 01.01.2027). Die Linien bleiben auch dort gleich, am Umriss ist nur die obere Ecke der Kerbe leicht gerundet. Im Sandbild für Website und App (`components/sandbild/`) ist es leicht gewölbt und wirft einen weichen Schatten auf den Sand, seine Farben bleiben fest (Chris, 01.01.2027). Überall sonst bleibt das Zeichen flach.
 - Es steht auf Sand, auf Licht oder auf Tinte, immer in Farbe.
 - Rundum bleibt mindestens die Breite seiner Öffnung frei.
 - Der Name steht rechts daneben: ELANUM, Albert Sans 500, Versalien, Laufweite 0.14 em. Das Zeichen ist doppelt so hoch wie die Schrift gross ist.
@@ -113,7 +113,7 @@ Albert Sans trägt alles. Mindestens 13 Pixel.
 | 1,3 s | Ein Knopf sinkt in den Sand, wird leicht bedeckt und kommt wieder hoch |
 | 0,2 s | Die Auswahl wechselt |
 
-Kurve: cubic-bezier(.2, .7, .2, 1). Danach liegt alles still, auch die Wellen. Drei Ausnahmen: Der Glanz im Zeichen wandert, der Beziehungsraum atmet (Chris, 27.12.2026). Im Hintergrund für Handy und Mac (`wallpaper/`) bewegt sich der Sand dauernd, einzelne farbige Körner blitzen auf (Chris, 01.01.2027). In App und Website bleibt der Sand ruhig. Bei ausgeschalteter Bewegung steht sofort der Endzustand.
+Kurve: cubic-bezier(.2, .7, .2, 1). Danach liegt alles still, auch die Wellen. Drei Ausnahmen: Der Glanz im Zeichen wandert, der Beziehungsraum atmet (Chris, 27.12.2026). Im Hintergrund für Handy und Mac (`wallpaper/`) bewegt sich der Sand dauernd, einzelne farbige Körner blitzen auf (Chris, 01.01.2027). In Website und App bewegt er sich dauernd nur im Sandbild auf der Startseite und auf Ankommen. Anderswo kommt das Sandbild nach dem Aufbau zur Ruhe, sonst liegt der Sand still (Chris, 01.01.2027). Bei ausgeschalteter Bewegung steht sofort der Endzustand.
 
 ## Bilder
 Keine Fotos von Menschen. Wenn Menschen vorkommen, dann gezeichnet oder als Kreis mit Namen. Zwei Menschen liegen in einer gemeinsamen Linie in Logofarbe.
@@ -134,7 +134,7 @@ Schreibweise: echte Umlaute, ss, Datum TT.MM.JJJJ, kein Gedankenstrich.
 4. Etwas höher legen als einen Knopf
 5. Sandwellen hinter Text legen oder Sand um Text und Zeichen ausschneiden
 6. Mehr als ein Wort je Überschrift färben oder Schrift unter 28 Pixel in Logofarbe setzen
-7. Sand dauernd bewegen, ausser im Hintergrund für Handy und Mac
+7. Sand dauernd bewegen, ausser im Hintergrund für Handy und Mac, auf der Startseite und auf Ankommen
 8. Das Zeichen drehen, verformen oder nachzeichnen
 9. Eine Bereichsfarbe einem Menschen geben
 10. Fotos von Menschen verwenden

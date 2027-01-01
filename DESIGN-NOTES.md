@@ -1,4 +1,6 @@
-# ELANUM Gestaltungsatlas 6.2
+# ELANUM Gestaltungsatlas 6.3
+
+6.3 bringt das Sandbild: die Animationen aus dem Hintergrund für Handy und Mac, für Website und App. Einzelheiten unten, „Sandbild (6.3)“.
 
 6.2 bringt den Fächer. Jeder Mensch hat ein Bild aus acht Eigenschaften, das an jedem Ort gleich aussieht. Auftrag von Chris Beyeler, 30.12.2026: «Bau alles ins elanum-design ein.» Einzelheiten unten, „Fächer (6.2)“.
 
@@ -23,6 +25,38 @@
 4.6 benennt die drei Phasen neu. Sie heissen jetzt Kosmen: Resonanzkosmos, Datingkosmos, Erlebniskosmos. Gestaltung und Werte bleiben wie in 4.5.
 
 4.5 beruhigt den Atlas: weniger Schriftwechsel, mehr Raum, mehr Kontrast. Die Farben folgen jetzt den drei Bereichen des Resonanzrads. Das Rad, das Umfeld, der Beziehungsraum und der Weg sind echte Bausteine mit eigenen Seiten. Die neun Teile des Resonanzrads heissen Elemente. Die Bewegung erklärt, wie etwas funktioniert, statt nur einzublenden. Eine Quelle für alle Werte ist `tokens.css`.
+
+## Sandbild (6.3)
+
+Entscheide von Chris Beyeler, 01.01.2027:
+
+- **Einsatz:** Der Sand läuft auf der Startseite und auf Ankommen dauernd. Anderswo kommt er 8 Sekunden nach dem Aufbau zur Ruhe.
+- **Startwert:** Aufbau «Aus dem Sand».
+- **Formen:** Fläche, nur Sand und Zeichen, alle im Paket.
+- **Kugel:** in Website und App nur als Sand im Sandbild. Das Zeichen ist dort leicht gewölbt, in Kopf, Menü und Druck bleibt es flach.
+- **3D-Körper:** «Versuche, daraus wirklich ein 3D-Objekt zu machen, das effektiv den Sand richtig heruntergleiten lässt.» Gerechnet mit Blender, auf seinen Wunsch.
+- **Form und Material:** «Form passt, nimm Murmel.» Dazu aus der Besprechung am 3D-Modell: Öffnung und Kerbe gehen ganz durch, scharfe und weiche Kanten kombiniert, die Oberfläche glatt wie eine Murmel. Die Farbe wechselt mit Blick und Lichteinfall und geht immer von derselben Farbe aus.
+
+**Web und Kino:** Der Ablauf ist überall derselbe, das Aussehen nicht. Chris, 01.01.2027: «Ich will, dass die Idee vom Kino 1:1 in einer Webversion dargestellt wird … nicht als 3D Rendering oder Video, sondern mit den bestehenden Designelementen.» Und dazu: «Schneller und flüssiger, aber noch genauso episch.»
+
+- **Website und App** (`web.frag`): Die Sandkugel ist ein Hang in den Farben `--hang-licht` und `--hang-schatten` auf `--canvas` mit Körnung. Kugel und Zeichen sind gewölbt und werfen einen Schatten nach rechts unten, über dem Zeichen kreist der Lichtlauf in 24 Sekunden. Chris, 01.01.2027: «Der Anfang aus dem Sand sollte schneller … dreidimensioneller aussehen … Der Sand im Hintergrund darf auch schon früher auftreten und die Wellen … ein bisschen 3D-realistischer … aber nicht zu viel.» Die Wellen laufen darum ab Beginn los. Die Körner nehmen beim Abrieseln die Farben des Zeichens mit. Dauer 3,6 Sekunden, nach rund 0,4 Sekunden reisst die Kugel am Scheitel auf, noch während sie steigt (Chris, 01.01.2027: «schon oben der erste Sand runterrieseln und die Farbe hervorkommen»), 60 Bilder pro Sekunde.
+- **Öffnung und Kerbe** (Chris, 01.01.2027: «… als wäre es Teil von der Kugel und nicht durchlässig. Ich möchte, dass … das 3D-Objekt … genutzt wird»): Der Sand sinkt dort als Trichter ein und rieselt durch. Dahinter liegt der Boden mit dem Schatten des Körpers. Er ist innen und aussen gleich gerechnet und läuft darum ohne Kante aus der Kerbe. `form.png` trägt dafür an diesen Stellen die Füllhöhe statt der Schichtdicke.
+- **Handy und Mac** (`bild.frag`): Murmel, tiefes Seitenlicht und schwere Schatten. Dauer 6,5 Sekunden.
+
+**Körper:** eine glatte Kugel, in die das Zeichen geschliffen ist (`koerper.py`). Scharf sind Spirale, Schweif und die untere Spitze der Kerbe. Weich sind alle Ausläufe und die obere Lippe der Kerbe, ihre Ecke ist leicht gerundet. Die Schnitte sind bis zu 30 % des Radius tief. Die Linien kommen aus der Kreiskonstruktion, Öffnung und Kerbe aus dem Logo.
+
+**Farbe:** `murmel.png` trägt die Farben des Zeichens ohne gemalte Schatten und Glanzlichter, Licht und Schatten rechnet der Shader. Beim Farbwechsel wandert jede Stelle auf der Palette des Logos: Blau, Violett, Pink, Orange und zurück.
+
+**Sand:** Chris, 01.01.2027: «In meinen Augen müsste aus dem Sand eine Art Kugel geformt kommen … nach unten ablaufen … das müsste herausrieseln … episch und cineastisch.» Eine geschlossene Kugel aus Sand drückt sich aus dem Boden. Dann reisst ihre Schicht oben auf, und der Sand läuft im Bild nach unten, über die Kugel, durch Schnitte, Öffnung und Kerbe und über den unteren Rand. `rutsch.py` rechnet das in 128 Schritten auf 192 × 192 Zellen, mit einem Gefälle nach unten. Blender Cycles rechnet Licht und Schatten für 64 Bilder, die Sonne steht zuerst tief und steigt mit. Der Shader blendet zwischen den Bildern und zeichnet die rieselnden Körner. Am Telefon läuft keine Simulation, nur das Abspielen.
+
+**Ruhe im Bild:** Chris, 01.01.2027: «flackert noch zu viel.» Liegende Körner liegen fest und rutschen genau einmal weg. Rieselnde Körner bleiben auf ihrer Bahn, haben das Licht ihrer Umgebung und bewegen sich je Bild weniger weit, als sie lang sind. Dafür läuft der Aufbau mit 60 Bildern pro Sekunde. Danach sind es im Web weiter 60, auf Handy und Mac 30. Die farbigen Körner rundherum laufen langsam und Nachbarn fast gleich schnell. Kommt ein Gerät nicht nach, sinkt die Auflösung möglichst in einem einzigen Schritt.
+
+**Nebenwirkung:** Android und Mac zeigen die Kinofassung nach dem nächsten Bau.
+
+### Offen nach 6.3
+
+- Tempo und Akku auf echten Telefonen sowie Safari sind nicht gemessen.
+- Die Apps für Android und Mac sind mit den neuen Shadern und `murmel.png` noch nicht gebaut.
 
 ## Fächer (6.2)
 

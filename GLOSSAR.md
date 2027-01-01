@@ -1,4 +1,4 @@
-# ELANUM Glossar 5.0
+# ELANUM Glossar 6.3
 
 <!-- Automatisch erzeugt aus assets/glossar.js mit `node tools/glossar-md.js`. Nicht von Hand bearbeiten. -->
 
@@ -16,6 +16,7 @@ Diese Begriffe sind verbindlich. Sie gelten in Produkt, Texten, Gestaltung und C
 | **Blueprint** | Darstellung des ELANUM-Zeichens mit allen Konstruktionskreisen, Mittelpunkten und Berührpunkten. | `assets/ELANUM-Konstruktion-Harmonic.svg` |
 | **Zeichenaufbau** | Bewegung des ELANUM-Zeichens, einmal: Aussenkreis und Öffnung zeichnen sich als feine Linie im Markenspektrum, dann füllt sich das Zeichen sanft mit Farbe. Knapp 3 s, danach steht das Zeichen. | `data-zeichen="aufbau"` |
 | **Lichtlauf** | Bewegung des ELANUM-Zeichens, sanft und dauernd: Ein weicher Glanz wandert im Kreis durch das Zeichen, 24 s pro Umlauf. | `data-zeichen="lichtlauf"` |
+| **Sandbild** | Bewegter Sand mit dem ELANUM-Zeichen. Das Zeichen steigt aus dem Sand auf. | `components/sandbild` |
 | **Resonanz** | Es schwingt zu dir, zu deinem Partner oder deinem Umfeld. |  |
 
 ## Kosmen

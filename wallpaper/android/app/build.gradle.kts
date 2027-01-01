@@ -71,7 +71,7 @@ abstract class KernTask : DefaultTask() {
     fun bauen() {
         val dateien = quellen.files.associateBy { it.name }
         val assets = assetsZiel.get().asFile.resolve("kern").apply { deleteRecursively(); mkdirs() }
-        for (name in listOf("relief.frag", "bild.frag", "logo.png", "form.png")) {
+        for (name in listOf("relief.frag", "bild.frag", "logo.png", "murmel.png", "form.png")) {
             val datei = dateien[name]?.takeIf { it.isFile } ?: throw GradleException("kern/$name fehlt")
             datei.copyTo(assets.resolve(name), overwrite = true)
         }
@@ -124,7 +124,7 @@ abstract class KernTask : DefaultTask() {
 androidComponents {
     onVariants { variante ->
         val kern = tasks.register<KernTask>("kern${variante.name.replaceFirstChar { it.uppercase() }}") {
-            for (name in listOf("relief.frag", "bild.frag", "logo.png", "form.png")) quellen.from(rootProject.file("../kern/$name"))
+            for (name in listOf("relief.frag", "bild.frag", "logo.png", "murmel.png", "form.png")) quellen.from(rootProject.file("../kern/$name"))
         }
         variante.sources.assets?.addGeneratedSourceDirectory(kern, KernTask::assetsZiel)
         variante.sources.res?.addGeneratedSourceDirectory(kern, KernTask::resZiel)

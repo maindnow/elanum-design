@@ -43,7 +43,27 @@ vec3 kreise(vec2 q){
 }
 
 // Höhe der Falten, Nähe zur Linie, Laufweg des Lichts
-vec3 form(vec2 q){ return length(q) < 1.04 ? texture2D(u_form, vec2(.50068 + q.x * .47973, .50132 - q.y * .47973)).rgb : vec3(0.); }
+vec3 form(vec2 q){ return length(q) < 1.04 ? texture2D(u_form, vec2(.5, 1. / 3.) * clamp(vec2(.50068 + q.x * .47973, .50132 - q.y * .47973), .002, .998)).rgb : vec3(0.); }
+
+// Ablauf «Aus dem Sand», in Blender und rutsch.py gerechnet: 64 Bilder, 1,6 Radien weit.
+// r: Licht auf dem Sand, g: Dicke der Schicht, b: wie viel rutscht
+vec3 ablaufbild(vec2 q, float k){ vec2 c = clamp(vec2(q.x, -q.y) / 3.2 + .5, .006, .994); return texture2D(u_form, vec2((mod(k, 8.) + c.x) / 8., (4. + floor(k / 8.) + c.y) / 12.)).rgb; }
+vec3 ablauf(vec2 q){ float k = clamp(64. * u_auf - 1., 0., 62.999); return mix(ablaufbild(q, floor(k)), ablaufbild(q, floor(k) + 1.), fract(k)); }
+
+// Rauschen entlang des Winkels, ohne Naht links, wo der Winkel von PI auf -PI springt
+float rund(float a, float k, vec2 o){ return mix(gn(vec2(a * k, 0.) + o), gn(vec2((a - TAU) * k, 0.) + o), st(2.6, 3.1416, a)); }
+
+// Der Weg des Sands nach unten. Die Kugel hat oben einen Scheitel, von dort laufen Bahnen wie Längengrade hinunter
+// und am unteren Rand gerade weiter über den Boden. x: Winkel der Bahn, 0 ist unten. y: Weg seit dem Scheitel.
+vec2 gefaelle(vec2 q){
+  float unter = 0., rr = dot(q, q);
+  if (rr > .998) {
+    float x = clamp(q.x, -.96, .96), y = sqrt(1. - x * x);
+    if (q.y < 0. && abs(q.x) < .96) { unter = -q.y - y; q = vec2(x, -y); } else { float r = sqrt(rr); unter = r - 1.; q /= r; }
+  }
+  vec3 p = vec3(q, sqrt(max(0., 1. - dot(q, q))));
+  return vec2(atan(p.x, .6 * p.z - .8 * p.y), acos(clamp(.6 * p.y + .8 * p.z, -1., 1.)) + unter);
+}
 
 // x: Höhe, y: farbiger Sand, z: Nähe zur nächsten Rille
 vec3 sand(vec2 q){
@@ -52,14 +72,19 @@ vec3 sand(vec2 q){
   float duene = .16 * gn(q * .55 + wind(7., 0.)) + .05 * gn(q * 1.5 + wind(11., 2.));
   float h = 0., f = 0., a = atan(q.y, q.x);
   // Beim Aufbau schiebt das Zeichen die Wellen vor sich her, von innen nach aussen.
-  float ring = u_aufart > .5 && u_aufart < 1.5 ? st(.5, 1.12, u_auf) : st(.3, 1.08, u_auf), lauf = .9 + 9. * pow(ring, 1.6), da = st(lauf, lauf - 1.1, r);
+#ifdef WEB
+  // In Website und App laufen die Wellen schon los, während die Kugel aufsteigt
+  float ring = u_aufart > .5 && u_aufart < 1.5 ? st(-.15, .6, u_auf) : st(.3, 1.08, u_auf), lauf = .9 + 9. * pow(ring, 1.6), da = st(lauf, lauf - 1.1, r);
+#else
+  float ring = u_aufart > .5 && u_aufart < 1.5 ? st(.6, 1.12, u_auf) : st(.3, 1.08, u_auf), lauf = .9 + 9. * pow(ring, 1.6), da = st(lauf, lauf - 1.1, r);
+#endif
   if (u_style < .5) {
     // Wellen: Ringe laufen vom Zeichen nach aussen, je 1,272-mal weiter.
     float rr = r * (1. + .085 * st(1., 2.4, r) * gn(q * .8 + wind(9., 1.)) + .05 * gn(n * 1.5 + wind(5., 4.)));
     float k = kamm(log(rr) / RING - u_t * 78. / 600.);
     h = .05 * pow(r, .8) * k * (.62 + .6 * gn(q * .42 + wind(8., 3.))) * mix(1., .5, st(1.6, 5., r));
     // In einzelnen Rillen scheint farbiger Sand hervor, wie auf der Website.
-    f = .62 * st(.3, .02, k) * st(.08, .42, gn(vec2(a * 1.3, log(r) * 2.2) + wind(6., 2.))) * st(5., 2., r);
+    f = .62 * st(.3, .02, k) * st(.08, .42, rund(a, 1.3, vec2(0., log(r) * 2.2) + wind(6., 2.))) * st(5., 2., r);
   } else {
     // Farbsand: eine Spirale im Sand. In ihren Rillen liegt ein Hauch der Farbe des Zeichens.
     float rr = r * (1. + .06 * gn(q * .75 + wind(9., 2.)) * st(1., 2., r));
@@ -74,17 +99,9 @@ vec3 sand(vec2 q){
     vec3 k = kreise(q); float zu = st(.74, .52, u_auf); // am Schluss schliesst sich der Sand
     huegel = k.x * zu; f = max(f, .95 * k.y * zu); rand = k.z;
   } else if (u_auf < 1. && u_aufart < 1.5) {
-    // Die Kugel steigt langsam durch die Sanddecke. linie: Radius, auf dem sie gerade den Sand durchstösst.
-    float mr = length(q), e = 1. - st(.1, .94, u_auf), linie = sqrt(max(0., 1. - e * e));
-    float rau = .05 * gn(q * 2.3 + 4.) + .012 * gn(q * 7. + 11.) + .004 * gn(q * 23. + 3.);
-    // Davor hebt sich der Sand zu einer flachen Kuppe, rund um die Linie staut er sich.
-    float vor = st(.0, .2, u_auf) * st(.6, .2, u_auf);
-    huegel = .13 * vor * st(1.25, .05, mr) * (1. + 2. * rau);
-    float x = (mr - linie - .13 - rau) / (.13 + .08 * linie);
-    huegel += .085 * st(.1, .3, u_auf) * st(1., .86, u_auf) * exp(-x * x);
-    // Der Sand rieselt in feinen Zungen nach aussen ab.
-    float zunge = gn(vec2(a * 9., mr * 3.2 - u_auf * 9.)) + .6 * gn(vec2(a * 21., mr * 6. - u_auf * 19.) + 5.);
-    huegel += .006 * zunge * st(linie, linie + .1, mr) * st(linie + .75, linie + .2, mr) * st(.12, .3, u_auf) * st(1., .8, u_auf);
+    // Der Hang kommt fertig gerechnet aus ablauf(), hier nur das Geriesel, wo gerade Sand rutscht.
+    vec2 g = gefaelle(q); float weg = 2. * sqrt(g.y + .05), rutscht = ablauf(q).b * st(.1, .45, g.y);
+    huegel = .004 * rutscht * (rund(g.x, 9., vec2(0., weg * 2.2 - u_auf * 11.)) + .6 * rund(g.x, 24., vec2(5., 5. + weg * 3. - u_auf * 18.)));
   } else if (u_auf < 1.) {
     // Lichtspur: Wo das Licht durch ist, steht die Falte als Relief im Sand.
     vec3 m = form(q); float lauf2 = st(0., .62, u_auf) * 1.1;
@@ -92,7 +109,7 @@ vec3 sand(vec2 q){
     huegel = (.17 * m.x * st(1.02, .95, length(q)) * durch - .014 * exp(-x * x) * st(m.z, m.z + .02, lauf2)) * st(.98, .7, u_auf);
   }
   // Die Kugel liegt halb im Sand, rundherum ein schmaler Kragen.
-  { float x = (length(q) - 1.07) / .075; huegel += .022 * exp(-x * x) * st(.6, .95, u_auf) * (1. + .5 * gn(n * 3. + 8.)); }
+  { float x = (length(q) - 1.07) / .075; huegel += .022 * exp(-x * x) * st(u_aufart > .5 && u_aufart < 1.5 ? .84 : .6, .99, u_auf) * (1. + .5 * gn(n * 3. + 8.)); }
   return vec3((h + duene * .55) * mix(.35, 1.25, u_int) + huegel, f, rand);
 }
 
@@ -102,5 +119,6 @@ void main(){
   const float E = .016;
   vec3 a = sand(q), b = sand(q + LICHT * E);
   float L = (a.x - b.x) / E;
+  if (u_auf < 1. && u_aufart > .5 && u_aufart < 1.5) { float l = (ablauf(q).r - .5) * st(1.7, 1.15, length(q)); L += st(.0, .04, u_auf) * (l > 0. ? .95 : 1.3) * l; }
   gl_FragColor = vec4(clamp(.5 + .9 * L, 0., 1.), clamp(a.y * mix(.5, 1.25, u_int), 0., 1.), a.z, 1.);
 }

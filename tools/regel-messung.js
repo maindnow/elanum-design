@@ -43,7 +43,7 @@ const SCHRIFT = Number(process.env.SCHRIFT) || 100;
 const SCREENS = ['heute', 'ich', 'astrologie', 'so-bist-du', 'umfeld', 'zwei', 'weg', 'entdecken', 'chats', 'profil', 'aktivitaeten', 'ankommen', 'folgt', 'index'].map(s => ['App · ' + s, 'components/app/' + s + '.html']);
 /* Dieselbe Seite mit anderem Inhalt: eine Gruppe, die Arbeit, ein Kind und der Stand nach dem Match. */
 const FAECHER = [['Gruppe', 'umfeld.html#freundschaft'], ['Arbeit', 'zwei.html?wer=Dan'], ['Kind', 'zwei.html?wer=Mia'], ['Match', 'zwei.html?wer=Noah']].map(([name, seite]) => ['Fächer · ' + name, 'components/app/' + seite]);
-const BAUSTEINE = ['resonanzrad', 'faecher', 'umfeld', 'beziehungsraum', 'weg', 'zeichen', 'fliesstext'].map(k => ['Baustein · ' + k, 'components/' + k + '/index.html']);
+const BAUSTEINE = ['resonanzrad', 'faecher', 'umfeld', 'beziehungsraum', 'weg', 'zeichen', 'sandbild', 'fliesstext'].map(k => ['Baustein · ' + k, 'components/' + k + '/index.html']);
 const SEITE = new RegExp(process.env.SEITE || '.');
 const SEITEN = [...SCREENS, ...FAECHER, ...BAUSTEINE, ['Atlas', 'index.html']].filter(([titel]) => SEITE.test(titel));
 const BREITEN = [[320, 640], [360, 780], [390, 844], [834, 1112], [1024, 768], [1280, 800], [1440, 900]];

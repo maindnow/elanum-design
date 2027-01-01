@@ -1,6 +1,6 @@
 {
   "name": "@elanum/design",
-  "version": "6.2.0",
+  "version": "6.3.0",
   "private": true,
   "description": "ELANUM Gestaltungsatlas: Tokens, Basis, Bausteine und Assets der App ELANUM",
   "repository": {
@@ -22,6 +22,9 @@
     "components/umfeld/umfeld.js",
     "components/zeichen/zeichen.css",
     "components/zeichen/zeichen.js",
+    "components/sandbild/sandbild.css",
+    "components/sandbild/kern.js",
+    "components/sandbild/sandbild.js",
     "components/app/app.css",
     "components/app/app.js",
     "components/fliesstext/fliesstext.css",
@@ -29,6 +32,7 @@
     "assets/ELANUM-*-Harmonic.svg",
     "assets/fonts/",
     "assets/sand/",
+    "assets/sandbild/",
     "assets/boot.js",
     "assets/button.js",
     "assets/segmented.js",

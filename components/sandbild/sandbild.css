@@ -1,0 +1,22 @@
+/* ============================================================
+   ELANUM Sandbild
+   Bewegter Sand mit dem Zeichen als Kugel, gezeichnet mit WebGL.
+   Drei Formen: flaeche (füllt ihren Platz, mit Zeichen), sand (füllt
+   ihren Platz, ohne Zeichen), zeichen (frei stehend, weicher Rand).
+   Ohne Skript oder WebGL stehen Sandton und flaches Zeichen.
+   ============================================================ */
+.sandbild{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(140deg,var(--sand-hell),var(--sand));color:var(--ink)}
+.sandbild[data-ton=tinte]{background:linear-gradient(140deg,var(--ink-soft),var(--ink));color:var(--sand-hell)}
+.sandbild__leinwand{position:absolute;inset:0;z-index:-1;display:block;width:100%;height:100%;opacity:0;transition:opacity var(--motion-reveal) var(--ease-out)}
+.sandbild.is-bereit .sandbild__leinwand{opacity:1}
+/* Das flache Zeichen an derselben Stelle, bis die Leinwand bereit ist */
+.sandbild__ersatz{position:absolute;z-index:-1;left:50%;top:42%;width:min(56%,44vh);height:auto;aspect-ratio:1;transform:translate(-50%,-50%);transition:opacity var(--motion-reveal) var(--ease-out)}
+.sandbild.is-bereit .sandbild__ersatz,.sandbild.is-wartend .sandbild__ersatz{opacity:0}
+.sandbild.is-fort .sandbild__leinwand{opacity:0}
+.sandbild.is-fort .sandbild__ersatz{opacity:1}
+/* Frei stehend: Der Sand läuft am Rand in den Grund der Seite aus */
+.sandbild[data-sandbild=zeichen]{aspect-ratio:1;background:none;overflow:visible}
+.sandbild[data-sandbild=zeichen] .sandbild__ersatz{top:50%;width:62%}
+.sandbild[data-sandbild=zeichen] .sandbild__leinwand{-webkit-mask:radial-gradient(closest-side,currentColor 66%,transparent);mask:radial-gradient(closest-side,currentColor 66%,transparent)}
+.sandbild[data-wischen=an]{touch-action:pan-y;cursor:grab}
+@media(prefers-reduced-motion:reduce){.sandbild :is(.sandbild__leinwand,.sandbild__ersatz){transition:none}}

@@ -1,0 +1,14 @@
+/* ELANUM Sandbild · Seite. Eine Bühne, darunter die Wahl und das passende Markup. */
+.probe{display:grid;gap:24px}
+.probe__buehne{display:grid;place-items:center;min-height:clamp(420px,64vh,680px)}
+.probe__buehne .sandbild{width:100%;height:100%;border-radius:var(--radius-surface)}
+.probe__buehne .sandbild[data-sandbild=zeichen]{width:min(100%,560px);height:auto}
+.probe__wahl{display:flex;flex-wrap:wrap;gap:20px 32px}
+.probe__gruppe{border:0;margin:0;padding:0;min-width:0;max-width:100%}
+.probe__gruppe legend{padding:0;margin-bottom:8px;font:var(--type-label)}
+.probe__fuss{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.probe__titel{margin-top:48px;font:var(--type-heading)}
+.probe__code{margin-top:12px;padding:20px;border-radius:var(--radius-button);background:var(--mulde);box-shadow:var(--pressed);white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--mono-font)}
+.motion-toggle{display:flex;align-items:center;gap:12px;min-height:var(--target);padding:0 12px;border:0;border-radius:var(--radius-control);background:transparent;font:var(--type-label)}
+.motion-toggle::before{content:"";width:12px;height:12px;border:var(--trace) solid currentColor;border-radius:50%}
+.motion-toggle[aria-pressed=true]::before{background:currentColor}

@@ -1,6 +1,6 @@
 'use strict';
 /* ============================================================
-   ELANUM Gestaltungsatlas 6.2 · Bedienlogik
+   ELANUM Gestaltungsatlas 6.3 · Bedienlogik
    Elemente (Beziehungsraum, Resonanzrad, Fächer, Umfeld, Zeichen, App-Rahmen, Fliesstext) liegen
    unter components/ und werden hier nur eingebunden. Bewegung steuert
    assets/motion.js; dieses Skript meldet Pause und Layoutwechsel.
@@ -128,6 +128,7 @@ updateSignature();
 
 /* Das Zeichen in Bewegung: Zeichenaufbau und Lichtlauf (components/zeichen). Die Form steht. */
 window.ElanumZeichen.mountAll();
+window.ElanumSandbild.mountAll();
 $$('[data-zeichen-nochmals]').forEach(button => button.addEventListener('click', () => {
   $$('[data-zeichen=aufbau]', button.closest('.bewegung')).forEach(node => node._zeichen.play());
 }));

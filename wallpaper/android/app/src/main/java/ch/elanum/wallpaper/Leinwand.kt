@@ -173,9 +173,9 @@ class Leinwand(private val assets: AssetManager) {
         if (angenommen) fertig.await(2, TimeUnit.SECONDS)
     }
 
-    /** Beim Wischen doppelt so viele Bilder, damit das Zeichen dem Finger sauber folgt. */
+    /** Beim Wischen und beim Aufbau aus dem Sand doppelt so viele Bilder: Zeichen und Körner laufen dann ruhig. */
     private fun bilderProSekunde() =
-        if (wischen.lebt && zustand.bilderProSekunde >= 30) 60 else zustand.bilderProSekunde
+        if ((wischen.lebt || (zustand.aufart == 1 && aufbau < 1.0)) && zustand.bilderProSekunde >= 30) 60 else zustand.bilderProSekunde
 
     private fun laeuft() = sichtbar && fenster != null && !zustand.ruhig
 
@@ -287,8 +287,8 @@ class Leinwand(private val assets: AssetManager) {
     private companion object {
         const val NAME = "ElanumSand"
 
-        /** Dauer je Aufbauart, gleich wie DAUER in kern/sand.js. Die Kugel steigt langsam. */
-        val AUFBAU_SEKUNDEN = doubleArrayOf(4.2, 9.0, 4.2)
+        /** Dauer je Aufbauart, gleich wie DAUER in kern/sand.js. «Aus dem Sand» braucht am längsten. */
+        val AUFBAU_SEKUNDEN = doubleArrayOf(4.2, 6.5, 4.2)
     }
 }
 
