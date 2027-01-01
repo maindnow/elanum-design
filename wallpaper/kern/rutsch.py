@@ -1,7 +1,7 @@
 """Rechnet, wie eine Kugel aus Sand aufsteigt und der Sand von ihr abläuft, und schreibt ablauf.npz in die Ablage.
 
 Der Körper aus koerper.py drückt sich aus dem Boden und nimmt eine geschlossene Schicht Sand mit: eine Kugel aus Sand.
-Dann löst sich die Schicht, oben zuerst. Die Szene hat ein Gefälle, darum läuft der Sand im Bild nach unten:
+Noch beim Aufsteigen löst sich die Schicht, am Scheitel zuerst. Die Szene hat ein Gefälle, darum läuft der Sand im Bild nach unten:
 über die Kugel, in die Schnitte, durch Öffnung und Kerbe und über den unteren Rand auf den Boden.
 
 Aufruf nach koerper.py:  python3 rutsch.py ABLAGE   (rund 40 Sekunden, braucht numpy und Pillow)
@@ -31,7 +31,8 @@ heben = lambda t: -1.12 + 1.12 * glatt(.03, .46, t)   # Lage im Sand, t von 0 bi
 kugel = np.where(r < .86, np.sqrt(np.clip(1 - r * r, 0, 1)), .51 - 1.7 * (r - .86)); innen = r < .99
 grund = lambda t: np.where(fest, Z + heben(t), BODEN)
 grob = weich(rau, 12); grob /= grob.std()
-loest = .4 + .27 * (1 - y) / 2 + .016 * grob + .004 * rau    # wann sich die Schicht löst, oben zuerst
+scheitel = np.hypot(x, y - .5)
+loest = .15 + .39 * scheitel + .016 * grob + .004 * rau    # wann sich die Schicht löst: am Scheitel schon beim Aufsteigen, unten zuletzt
 S = -grund(0)                                   # überall eben bis zur Höhe 0
 S += .004 * weich(rau, 6)
 NACHBAR = [(0, 1, 1.), (1, 0, 1.), (1, 1, 2 ** .5), (1, -1, 2 ** .5)]
@@ -41,6 +42,8 @@ for schritt in range(SCHRITTE):
     t = (schritt + 1) / SCHRITTE; B = grund(t); rutscht = np.zeros((N, N)); los = glatt(-.02, .05, t - loest)
     S = np.where(los < .5, np.maximum(S - (B - vorher), 0), S); vorher = B   # der Körper verdrängt den Sand, er trägt ihn nicht
     huelle = np.maximum(kugel + heben(t) + .06 + .003 * grob + .002 * rau, -9)   # auch über Öffnung und Kerbe geschlossen
+    # Am Scheitel ist es flach. Dort rieselt der Sand zuerst weg, sobald die Kugel aus dem Boden schaut
+    S = np.where(fest & (B > -.01), S * (1 - .4 * los * glatt(.42, .1, scheitel)), S)
     for _ in range(JE):
         # Solange die Schicht hält, schiebt der Körper immer neuen Sand hoch
         S = np.where(los < .5, np.maximum(S, huelle - B), S)

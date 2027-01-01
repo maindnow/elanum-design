@@ -219,7 +219,7 @@ void main(){
         // Die Rinnen reichen verschieden weit hinunter
         float zunge = st(.08, .6, g.y) * (rinnen(g.x, 5., g.y * .7 + 3.) + .7 * rinnen(g.x, 15., g.y * 1.3 + 40.));
         float dick = f.g * st(.97, .84, u_auf);
-        da = st(.0, .16, .55 * fest + .5 * zunge + .3 - 2.25 * dick) * st(.39, .44, u_auf);
+        da = st(.0, .16, .55 * fest + .5 * zunge + .3 - 2.25 * dick) * st(.17, .22, u_auf);
         schatten = .42 * st(.02, .3, dick) * da;
       } else {
         // Lichtspur: Das Licht folgt den Linien des Zeichens, lässt die Rücken aufleuchten und zieht die Farbe nach.

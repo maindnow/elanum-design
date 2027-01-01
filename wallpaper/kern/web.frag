@@ -7,10 +7,11 @@ const vec3 SONNE = vec3(-.48, .6, .64);      // und im Raum
 // Sekunden seit dem Start, aus dem Stand zurückgerechnet (stand() in sand.js). So fallen die Körner gleichmässig.
 float uhr(){ return 3.6 * (1. - pow(max(0., (1. - u_auf) / .92), 1. / 1.8)); }
 
-// Öffnung und Kerbe gehen ganz durch. Vom Boden dahinter geht ein Strahl zur Sonne, der Körper steht ihm im Weg.
+// Schatten des Körpers auf dem Boden, in Öffnung und Kerbe genauso wie daneben: Ein Strahl geht vom Boden zur Sonne,
+// der Körper steht ihm im Weg. Darum läuft der Schatten aus der Kerbe ohne Kante nach aussen weiter.
 float verdeckt(vec2 q, float n){ // n verteilt die Schritte auf die Körner, so gibt es keine Stufen
   float zu = 0.;
-  for (int i = 1; i < 9; i++) { float w = .055 * (float(i) + n - .5); zu = max(zu, st(-.06, .22, .42 * hoehe(q + HER * w) + .3 - 1.25 * w) * st(.03, .12, hoehe(q + HER * w))); }
+  for (int i = 1; i < 13; i++) { float w = .042 * (float(i) + .8 * (n - .5)); zu = max(zu, st(-.1, .3, .42 * hoehe(q + HER * w) + .3 - 1.25 * w) * st(.03, .15 + .9 * w, hoehe(q + HER * w))); }
   return zu;
 }
 
@@ -49,12 +50,12 @@ void main(){
     float feld = u_r / max(1., 1.1 * u_px), fest = .6 * h1(floor(q * feld) + 513.) + .4 * h1(floor(q * feld * .45) + 229.);
     float zunge = st(.08, .6, g.y) * (rinnen(g.x, 5., g.y * .7 + 3.) + .7 * rinnen(g.x, 15., g.y * 1.3 + 40.)) * st(.72, .55, u_auf);
     dick = f.g * st(.93, .78, u_auf); float x = .55 * fest + .5 * zunge + .3 - 2.25 * dick;
-    frei = st(.0, .16, x) * st(.39, .44, u_auf);
+    frei = st(.0, .16, x) * st(.17, .22, u_auf);
     // An der Kante liegt noch etwas Sand auf der Farbe
     glut = st(.4, .05, x) * frei;
   }
   float loch = step(r, 1.) * (1. - z.a) * (baut ? frei : sandig ? 1. : st(.55, .95, u_auf)); // hier sieht man durch
-  float sinkt = baut ? step(r, 1.) * (1. - z.a) * st(.33, .39, u_auf) : 0.; // dort sackt der Sand als Trichter ein, das Licht dafür kommt aus Blender
+  float sinkt = baut ? step(r, 1.) * (1. - z.a) * st(.26, .32, u_auf) : 0.; // dort sackt der Sand als Trichter ein, das Licht dafür kommt aus Blender
   // Ihr Rand ist Sand: leicht unregelmässig, körnig, und am Fuss häuft sich der abgerieselte Sand
   float saum = baut ? (.045 * gn(q / gross * 5. + 3.) + .02 * gn(q / gross * 17.) + .05 * (n - .5)) * st(.9, .6, u_auf) : 0.;
   // Farbiger Sand in den Rillen der Sandwellen, er kommt mit den Farben des Zeichens
@@ -70,7 +71,7 @@ void main(){
     // Wölbung: hell zur Sonne, dunkel abgewandt, unten hellt der Sand ringsum wieder auf
     float hell = dot(N, SONNE), kugel = hell > .6 ? (hell - .6) * .7 : (hell - .6) * (.5 + .34 * st(.3, -.5, hell));
     kugel += .12 * st(.7, 1., rr) * st(.2, -.5, hell);
-    L = L * mix(.8, .55, da) * (1. + .5 * sinkt) * (1. - loch) + da * st(1.05, .93, rr) * kugel;
+    L = L * mix(.8, .55, da) * (1. + .5 * sinkt) * (1. - loch * st(1., .85, r)) + da * st(1.05, .93, rr) * kugel;
     // Hang nach aussen, wie --hoehe-sanft: links oben Licht, rechts unten Halbschatten
     float aus = st(.9, 1.02, rr) * exp(-max(rr - 1., 0.) * 5.) * st(.05, .3, u_auf) * st(1., .8, u_auf);
     L += .3 * aus * max(0., dot(q / max(r, .01), HER));
@@ -85,8 +86,10 @@ void main(){
     vec2 s = q / gross; float weg = -dot(s, HER), quer = dot(s, vec2(.78, .62)), v = .52 * hoch;
     float fern = length(vec2((weg - v) / (1. + .3 * hoch), quer)), dunkel = st(1.16 + .1 * hoch, .74, fern) * hoch;
     dunkel *= st(baut ? mix(.985, .93, st(.9, .6, u_auf)) : .985, baut ? mix(1.01, 1.07, st(.9, .6, u_auf)) : 1.01, length(s) + saum) * (.55 + .45 * st(1.7, 1., length(s)));
-    dunkel *= .62 * (1. - loch);
-    if (loch > .01) dunkel += loch * (.14 + .54 * verdeckt(q, n));
+    dunkel *= .62;
+    // Liegt das Zeichen frei, gilt überall der gerechnete Schatten
+    float echt = max(loch, st(.96, .985, r) * (baut ? st(.42, .62, u_auf) : sandig ? 1. : st(.55, .95, u_auf))) * st(1.75, 1.5, r);
+    if (echt > .01 && z.a * frei < .99) dunkel = mix(dunkel, .5 * verdeckt(q, n) + .16 * loch * st(1., .7, r), echt);
     o = mix(o, schatten * wahl(vec3(.82, .76, .72), vec3(.5)), dunkel);
   }
 
@@ -145,7 +148,7 @@ void main(){
     float ruhe = mix(1., st(.2, 1., g.y), step(r, 1.));
     vec2 fein = koerner(g, 1.5, 21., strom * 1.15 * ruhe), grob = koerner(g, 2.3, 15., strom * .72 * ruhe);
     vec4 hier = texture2D(u_logo, ort(q * min(1., .93 / max(r, .01))), 4.); vec3 farbe = mix(tief, max(hier.rgb / max(hier.a, .05), vec3(.2, .16, .3)), st(.3, .8, hier.a) * st(.24, .34, length(q - vec2(-.203, -.0428))));
-    float mit = st(.42, .56, u_auf); // sobald das Zeichen durchkommt, nimmt der Sand Farbe mit
+    float mit = st(.18, .3, u_auf); // sobald das Zeichen durchkommt, nimmt der Sand Farbe mit
     vec3 kf = fein.y < .4 ? mix(tief, schatten, .45) : licht, kg = grob.y < .38 ? farbe : grob.y < .62 ? tief : licht;
     if (grob.y < .38) kg = mix(tief, kg, mit);
     float auf = st(.9, 1.05, r) + frei * st(1.03, .99, r); // auf der Sandkugel leiser als im freien Fall und auf der Farbe

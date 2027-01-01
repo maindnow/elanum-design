@@ -11,7 +11,7 @@ import os, sys
 sys.dont_write_bytecode = True
 import numpy as np
 from PIL import Image
-from koerper import HIER, glatt, weich
+from koerper import HIER, glatt, lesen, weich
 
 ABLAGE, ZELLE = sys.argv[1], 128
 rng = np.random.default_rng(1)
@@ -21,16 +21,19 @@ stein = np.stack([.5 + .5 * n[..., 0], .5 + .5 * n[..., 1], a['himmel']], -1)
 form = np.asarray(Image.open(os.path.join(HIER, 'form.png')).convert('RGB').crop((0, 0, 512, 512))).copy()
 hoehe = (1 - (1 - np.clip(a['z'] / .6, 0, 1)) ** 2) ** .5 * (.95 - 2.2 * a['schnitt']) * a['da']
 form[..., 0] = np.clip(weich(hoehe, 4) * 255 + rng.random(hoehe.shape), 0, 255)
-a, l = (np.load(os.path.join(ABLAGE, k)) for k in ('ablauf.npz', 'licht.npz'))
+a_koerper = a; a, l = (np.load(os.path.join(ABLAGE, k)) for k in ('ablauf.npz', 'licht.npz'))
 klein = lambda b: np.asarray(Image.fromarray(b.astype('float32')).resize((ZELLE, ZELLE), Image.BILINEAR))
 W = float(a['weit']); g = ((np.arange(ZELLE) + .5) / ZELLE * 2 - 1) * W; X, Y = np.meshgrid(g, -g)
 rand = 1 - glatt(W - .35, W - .03, np.maximum(abs(X), abs(Y)))
 mass = np.percentile([b.max() for b in a['rutscht']], 60) * .5
+offen = 1 - lesen(a_koerper['da'], np.clip(X, -1, 1), np.clip(Y, -1, 1)) * (np.hypot(X, Y) < 1)
 unten = np.zeros((1024, 1024, 3))
 for k in range(64):
     h = klein(weich(l['licht'][k].astype(float), 1)); h = .5 + np.clip(np.where(h > 1, (h - 1) / 1.3, (h - 1) / 2), -.5, .5) * rand * (1 - glatt(54, 62, k))
+    # Solange der Körper im Boden steckt, gelten Öffnung, Kerbe und Umgebung als voll: keine harte Kante unter dem Sand
+    s = np.maximum(klein(a['schicht'][k]), .3 * offen * (1 - glatt(18, 24, k)))
     j, i = divmod(k, 8)
-    unten[j * ZELLE:(j + 1) * ZELLE, i * ZELLE:(i + 1) * ZELLE] = np.stack([h, np.clip(klein(a['schicht'][k]) / .25, 0, 1) ** .5, np.clip(klein(a['rutscht'][k]) / mass, 0, 1) ** .5], -1)
+    unten[j * ZELLE:(j + 1) * ZELLE, i * ZELLE:(i + 1) * ZELLE] = np.stack([h, np.clip(s / .25, 0, 1) ** .5, np.clip(klein(a['rutscht'][k]) / mass, 0, 1) ** .5], -1)
 voll = np.zeros((1536, 1024, 3), 'uint8'); voll[:512, :512] = form
 voll[:512, 512:] = (np.clip(stein, 0, 1) * 255 + rng.random(stein.shape)).astype('uint8'); voll[512:] = (np.clip(unten, 0, 1) * 255 + .5).astype('uint8')
 bild = Image.fromarray(voll); bild.save(os.path.join(HIER, 'form.png'), optimize=True)
