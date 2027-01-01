@@ -1,15 +1,15 @@
 """Rechnet, wie der Sand vom aufsteigenden Zeichen rutscht, und schreibt ablauf.npz in die Ablage.
 
-Das Zeichen ist ein Körper: eine Kugel, in die die Falten geschnitten sind, mit durchgehender Öffnung
-und offener Kerbe. Er hebt sich aus dem Sand. Sand bleibt liegen, bis der Hang steiler ist als sein
-Schüttwinkel, dann rutscht er zum tieferen Nachbarn: in die Falten, durch die Öffnung, aus der Kerbe.
+Das Zeichen ist der Körper aus koerper.py: eine glatte Kugel mit Spirale, Schweif, Öffnung und Kerbe.
+Er hebt sich aus dem Sand. Sand bleibt liegen, bis der Hang steiler ist als sein
+Schüttwinkel, dann rutscht er zum tieferen Nachbarn: in die Schnitte, durch die Öffnung, aus der Kerbe.
 
-Aufruf nach form.py:  python3 rutsch.py ABLAGE   (rund 40 Sekunden, braucht numpy und Pillow)
+Aufruf nach koerper.py:  python3 rutsch.py ABLAGE   (rund 40 Sekunden, braucht numpy und Pillow)
 """
 import os, sys
 sys.dont_write_bytecode = True
 import numpy as np
-from koerper import glatt, heben, koerper, lage, weich
+from koerper import glatt, heben, lesen, weich
 
 ABLAGE = sys.argv[1]
 WEIT, N = 1.6, 192     # Rechenfeld von -WEIT bis WEIT, N² Zellen
@@ -20,8 +20,9 @@ dx = 2 * WEIT / N
 v, u = np.mgrid[0:N, 0:N]
 x, y = ((u + .5) / N * 2 - 1) * WEIT, -((v + .5) / N * 2 - 1) * WEIT
 r = np.hypot(x, y)
-fest = lage(np.clip(x, -1, 1), np.clip(y, -1, 1)) * (r < 1) > .5
-Z = koerper(x, y); BODEN = -1.3
+k = np.load(os.path.join(ABLAGE, 'koerper.npz'))
+fest = lesen(k['da'], np.clip(x, -1, 1), np.clip(y, -1, 1)) * (r < 1) > .5
+Z = lesen(k['z'], x, y); BODEN = -1.3
 rng = np.random.default_rng(3)
 rau = weich(rng.random((N, N)), 2); rau = (rau - rau.mean()) / rau.std()
 grund = lambda t: np.where(fest, Z + heben(t), BODEN)

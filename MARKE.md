@@ -12,7 +12,7 @@ Herkunft: «Warmer Sand ist das Gefühl, wo dabei entstehen soll. Strand, Geborg
 So wirkt ELANUM: weich, warm, verbindend, geborgen. So wirkt ELANUM nie: scharf, hart, grell, kitschig.
 
 ## Zeichen
-- Die Form des Zeichens bleibt unverändert. Es dreht sich nie und bekommt keinen Schatten. Darüber wandert dauernd ein weicher Glanz (Chris, 27.12.2026). Eine Ausnahme: Im Hintergrund für Handy und Mac (`wallpaper/`) und im Sandbild für Website und App (`components/sandbild/`) darf es eine Kugel mit Schatten und Spiegelung sein (Chris, 01.01.2027). Umriss und Linien bleiben auch dort gleich, überall sonst bleibt das Zeichen flach.
+- Die Form des Zeichens bleibt unverändert. Es dreht sich nie und bekommt keinen Schatten. Darüber wandert dauernd ein weicher Glanz (Chris, 27.12.2026). Eine Ausnahme: Im Hintergrund für Handy und Mac (`wallpaper/`) und im Sandbild für Website und App (`components/sandbild/`) darf es eine Murmel mit Schatten und Spiegelung sein, deren Farbe mit dem Licht wechselt (Chris, 01.01.2027). Die Linien bleiben auch dort gleich, am Umriss ist nur die obere Ecke der Kerbe leicht gerundet. Überall sonst bleibt das Zeichen flach.
 - Es steht auf Sand, auf Licht oder auf Tinte, immer in Farbe.
 - Rundum bleibt mindestens die Breite seiner Öffnung frei.
 - Der Name steht rechts daneben: ELANUM, Albert Sans 500, Versalien, Laufweite 0.14 em. Das Zeichen ist doppelt so hoch wie die Schrift gross ist.

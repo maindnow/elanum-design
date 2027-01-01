@@ -35,8 +35,11 @@ Entscheide von Chris Beyeler, 01.01.2027:
 - **Formen:** Fläche, nur Sand und Zeichen, alle im Paket.
 - **Kugel:** in Website und App nur im Sandbild. Als Marke in Kopf, Menü und Druck bleibt das Zeichen flach.
 - **3D-Körper:** «Versuche, daraus wirklich ein 3D-Objekt zu machen, das effektiv den Sand richtig heruntergleiten lässt.» Gerechnet mit Blender, auf seinen Wunsch.
+- **Form und Material:** «Form passt, nimm Murmel.» Dazu aus der Besprechung am 3D-Modell: Öffnung und Kerbe gehen ganz durch, scharfe und weiche Kanten kombiniert, die Oberfläche glatt wie eine Murmel. Die Farbe wechselt mit Blick und Lichteinfall und geht immer von derselben Farbe aus.
 
-**Körper:** eine Kugel, in die die Falten geschnitten sind, mit durchgehender Öffnung und offener Kerbe. Die Falten sind 56 % der Kugelhöhe tief. Der Umriss und die Linien kommen aus der Kreiskonstruktion.
+**Körper:** eine glatte Kugel, in die das Zeichen geschliffen ist (`koerper.py`). Scharf sind Spirale, Schweif und die untere Spitze der Kerbe. Weich sind alle Ausläufe und die obere Lippe der Kerbe, ihre Ecke ist leicht gerundet. Die Schnitte sind bis zu 30 % des Radius tief. Die Linien kommen aus der Kreiskonstruktion, Öffnung und Kerbe aus dem Logo.
+
+**Farbe:** `murmel.png` trägt die Farben des Zeichens ohne gemalte Schatten und Glanzlichter, Licht und Schatten rechnet der Shader. Beim Farbwechsel wandert jede Stelle auf der Palette des Logos: Blau, Violett, Pink, Orange und zurück.
 
 **Sand:** `rutsch.py` rechnet 128 Schritte auf 192 × 192 Zellen. Licht und Schatten rechnet Blender Cycles für 32 Bilder. Der Shader blendet zwischen den Bildern und lässt die Körner den Hang hinunterfliessen. Am Telefon läuft keine Simulation, nur das Abspielen.
 
@@ -45,7 +48,7 @@ Entscheide von Chris Beyeler, 01.01.2027:
 ### Offen nach 6.3
 
 - Tempo und Akku auf echten Telefonen sowie Safari sind nicht gemessen.
-- Die Apps für Android und Mac sind mit den neuen Shadern noch nicht gebaut.
+- Die Apps für Android und Mac sind mit den neuen Shadern und `murmel.png` noch nicht gebaut.
 
 ## Fächer (6.2)
 

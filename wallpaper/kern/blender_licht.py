@@ -1,7 +1,7 @@
 """Blender: rechnet mit Cycles, wie das Licht auf Körper und Sand fällt, für jedes Bild des Ablaufs.
 
 Liest ablauf.npz aus rutsch.py und schreibt licht.npz: je Bild die Helligkeit auf dem Sand, geteilt durch
-die Helligkeit auf ebenem Sand. So stehen auch die Schatten drin, die der Körper in Öffnung und Falten wirft.
+die Helligkeit auf ebenem Sand. So stehen auch die Schatten drin, die der Körper in Öffnung und Schnitte wirft.
 Aufruf:  b/bin/python blender_licht.py ABLAGE
 """
 import os, sys, time

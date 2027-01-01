@@ -322,7 +322,7 @@ Ohne Skript steht das Bild. Bei reduzierter Bewegung, in der Pause (`body[data-m
 
 **Sandbild** · `components/sandbild/` · `window.ElanumSandbild`
 
-Die Animationen aus dem Hintergrund für Handy und Mac (`wallpaper/`) für Website und App: bewegter Sand, das Zeichen als Kugel. Der Sand läuft nur auf der Startseite und auf Ankommen dauernd (`data-lauf="dauernd"`), sonst kommt er zur Ruhe (Chris, 01.01.2027). Zuerst `kern.js` laden, dann `sandbild.js`.
+Die Animationen aus dem Hintergrund für Handy und Mac (`wallpaper/`) für Website und App: bewegter Sand, das Zeichen als Murmel, deren Farbe mit dem Licht wechselt. Der Sand läuft nur auf der Startseite und auf Ankommen dauernd (`data-lauf="dauernd"`), sonst kommt er zur Ruhe (Chris, 01.01.2027). Zuerst `kern.js` laden, dann `sandbild.js`.
 
 | Attribut | Werte, der erste ist der Start |
 | --- | --- |

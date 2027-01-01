@@ -36,9 +36,9 @@ class SandRenderer(assets: AssetManager) {
         GLES20.glBindBuffer(GLES20.GL_ARRAY_BUFFER, dreieck)
         GLES20.glBufferData(GLES20.GL_ARRAY_BUFFER, 6 * 4, ecken, GLES20.GL_STATIC_DRAW)
 
-        // Das Logo ist ein Farbbild mit vormultipliziertem Alpha.
+        // Das Zeichen ohne gemalte Schatten, ein Farbbild mit vormultipliziertem Alpha.
         logo = textur(GLES20.GL_LINEAR_MIPMAP_LINEAR)
-        hochladen(assets, "kern/logo.png", vormultipliziert = true)
+        hochladen(assets, "kern/murmel.png", vormultipliziert = true)
         GLES20.glGenerateMipmap(GLES20.GL_TEXTURE_2D)
         // form.png trägt Daten, keine Farbe: unverändert laden, ohne Mipmaps.
         form = textur(GLES20.GL_LINEAR)
