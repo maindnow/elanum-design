@@ -41,7 +41,9 @@ Entscheide von Chris Beyeler, 01.01.2027:
 
 **Farbe:** `murmel.png` trägt die Farben des Zeichens ohne gemalte Schatten und Glanzlichter, Licht und Schatten rechnet der Shader. Beim Farbwechsel wandert jede Stelle auf der Palette des Logos: Blau, Violett, Pink, Orange und zurück.
 
-**Sand:** `rutsch.py` rechnet 128 Schritte auf 192 × 192 Zellen. Licht und Schatten rechnet Blender Cycles für 32 Bilder. Der Shader blendet zwischen den Bildern und lässt die Körner den Hang hinunterfliessen. Am Telefon läuft keine Simulation, nur das Abspielen.
+**Sand:** `rutsch.py` rechnet 128 Schritte auf 192 × 192 Zellen. Licht und Schatten rechnet Blender Cycles für 32 Bilder. Der Shader blendet zwischen den Bildern und lässt feine Rinnen den Hang hinunterziehen. Am Telefon läuft keine Simulation, nur das Abspielen.
+
+**Ruhe im Bild:** Chris, 01.01.2027: «flackert noch zu viel.» Jedes Korn liegt seither fest auf der Murmel und rutscht genau einmal weg. Die farbigen Körner rundherum sind etwas grösser, laufen langsamer und Nachbarn fast gleich schnell. Kommt ein Gerät nicht nach, sinkt die Auflösung möglichst in einem einzigen Schritt.
 
 **Nebenwirkung:** Android und Mac nutzen dieselben Shader. Beim nächsten Bau sehen sie gleich aus.
 

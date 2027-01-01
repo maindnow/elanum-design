@@ -55,22 +55,23 @@ float frei_zum_licht(vec2 q, float h, vec3 l){
 // x: Zufall je Korn, y: Korn oder Lücke
 vec2 bahn(vec2 m, float g){
   float k = floor(length(m) / g), zahl = floor(TAU * (k + .5));
-  float tempo = floor(3. + 2.5 * h1(vec2(k, 4.7)) + 90. * g / u_r * 14. / (1. + k * g / u_r));
+  // Nachbarn laufen fast gleich schnell, sonst flimmert es
+  float tempo = floor(1.5 + 2.4 / (1. + .5 * k * g / u_r) + .5 * h1(vec2(k, 4.7)));
   float w = fract(atan(m.y, m.x) / TAU + tempo * u_t / 600. + h1(vec2(k, 9.3))) * zahl, z = floor(w);
-  return vec2(h1(vec2(z, k)), st(.62, .3, length(vec2(fract(w) - .5, fract(length(m) / g) - .5))));
+  return vec2(h1(vec2(z, k)), st(.66, .16, length(vec2(fract(w) - .5, fract(length(m) / g) - .5))));
 }
 // Grössere Körner reiten mit den Wellen nach aussen, drehen sich und blitzen dabei auf.
 // x: Korn, y: sein kleiner Schatten. rum ist ein Vielfaches von viele, sonst springen die Körner nach 600 Sekunden.
 vec2 reiter(vec2 q, float r, float a, float viele, float raus, float rum, float menge){
   float je = viele / TAU; vec2 v = vec2(a / TAU * viele + rum * u_t / 600., log(r) * je - raus * u_t / 600.);
   vec2 z = floor(v), d = fract(v) - .5; vec2 id = vec2(mod(z.x, viele), mod(z.y, raus));
-  float w = h1(id + 5.3), s = h1(id + 41.9), dreh = TAU * (s + floor(60. + 90. * h1(id + 17.)) * u_t / 600.);
-  d -= .28 * vec2(sin(TAU * w + floor(20. + 20. * s) * TAU * u_t / 600.), cos(TAU * s + floor(16. + 20. * w) * TAU * u_t / 600.));
-  float mass = TAU / viele * r * u_r, gross = max(1., u_px * (.62 + .75 * s * s)); // Abstand in Bildpunkten
+  float w = h1(id + 5.3), s = h1(id + 41.9), dreh = TAU * (s + floor(20. + 30. * h1(id + 17.)) * u_t / 600.);
+  d -= .28 * vec2(sin(TAU * w + floor(8. + 8. * s) * TAU * u_t / 600.), cos(TAU * s + floor(7. + 8. * w) * TAU * u_t / 600.));
+  float mass = TAU / viele * r * u_r, gross = max(1.3, u_px * (.72 + .75 * s * s)); // Abstand in Bildpunkten
   float da = step(1. - menge, w), licht = .45 + .55 * pow(.5 + .5 * cos(dreh), 4.);
   // Bahnen laufen in Richtung des Winkels (x) und nach aussen (y), der Schatten liegt rechts unten
   vec2 n = q / r, sch = vec2(dot(vec2(.62, -.78), vec2(-n.y, n.x)), dot(vec2(.62, -.78), n)) * gross * 1.1;
-  return vec2(st(gross, gross * .45, length(d * mass)) * licht, st(gross * 1.3, gross * .3, length(d * mass - sch))) * da;
+  return vec2(st(gross * 1.15, gross * .3, length(d * mass)) * licht, st(gross * 1.3, gross * .3, length(d * mass - sch))) * da;
 }
 // Sand, wie ihn die Kugel spiegelt
 vec3 sandfarbe(vec2 q){
@@ -126,7 +127,7 @@ void main(){
   vec3 bunt = b.rgb / max(b.a, .05) * (.9 + .22 * n2) * (u_ton < .5 ? 1. : 1.25);
   float winkel = atan(q.y, q.x);
   if (rel.g > .01) {
-    vec2 w = bahn(q * u_r, max(1.3, u_px * .85));
+    vec2 w = bahn(q * u_r, max(1.9, u_px * 1.15));
     o = mix(o, mix(bunt, o, .15), st(w.x * .8, w.x * .8 + .3, rel.g) * w.y * .95);
   }
 
@@ -172,13 +173,14 @@ void main(){
         da = st(0., .14, fuell); glut = .7 * st(.3, .0, fuell) * st(.9, .7, u_auf);
       } else if (u_aufart < 1.5) {
         // Aus dem Sand: Der Körper hebt sich, der Sand rutscht durch Schnitte, Öffnung und Kerbe ab.
-        // Die Körner fliessen den Hang hinunter: zwei versetzte Bilder, die sich ablösen.
+        // Jedes Korn liegt fest auf der Murmel und rutscht genau einmal weg, sobald die Schicht dünner ist als es selbst.
+        // Darum flackert nichts. Feine Rinnen ziehen langsam den Hang hinunter und bestimmen mit, wer zuerst geht.
         vec3 f = ablauf(q); vec2 runter = 2. * stein(q).xy - 1.; runter /= max(length(runter), .25);
-        float takt = u_auf * 26., p1 = fract(takt), p2 = fract(takt + .5), feld = u_r / max(1., u_px);
-        vec2 w1 = (q - runter * p1 * .16) * feld, w2 = (q - runter * p2 * .16) * feld;
-        float k1 = .6 * h1(floor(w1) + 13.) + .4 * h1(floor(w1 / 2.) + 29.), k2 = .6 * h1(floor(w2) + 57.) + .4 * h1(floor(w2 / 2.) + 71.);
-        float korn1 = mix(k2, k1, 1. - abs(2. * p1 - 1.)), dick = f.g + .1 * f.b;
-        da = st(.03, .1, korn1 - 1.9 * dick + .1);
+        float feld = u_r / max(1., 1.2 * u_px), takt = u_auf * 4., p1 = fract(takt), p2 = fract(takt + .5);
+        float fest = .62 * h1(floor(q * feld) + 513.) + .38 * h1(floor(q * feld * .45) + 229.);
+        float rinne = mix(gn((q - runter * p2 * .07) * 26. + 57.), gn((q - runter * p1 * .07) * 26. + 13.), 1. - abs(2. * p1 - 1.));
+        float dick = (f.g + .1 * f.b) * st(.96, .8, u_auf);
+        da = st(.0, .16, fest + .22 * rinne - 1.9 * dick + .1);
         schatten = .42 * st(.02, .3, dick) * da;
       } else {
         // Lichtspur: Das Licht folgt den Linien des Zeichens, lässt die Rücken aufleuchten und zieht die Farbe nach.

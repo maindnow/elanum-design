@@ -46,7 +46,7 @@
     var w = {}, START = { sandbild: 'flaeche', aufbau: 'sand', muster: 'farbsand', ton: 'hell', lauf: 'ruht', staerke: 50, groesse: 100, platz: '', wischen: 'aus' };
     for (var k in START) w[k] = opts[k] !== undefined ? opts[k] : root.dataset[k] || START[k];
     var canvas = null, sand = null, nah = false, sichtbar = false, gespielt = false, gemeldet = false, tot = false, fehler = false;
-    var takt = 0, vorher = 0, ruhe = 0, schaerfe = 1, langsam = 0, gezaehlt = 0, finger = null;
+    var takt = 0, vorher = 0, ruhe = 0, schaerfe = 1, langsam = 0, dauer = 0, gezaehlt = 0, finger = null;
     var ersatz = root.querySelector('.sandbild__ersatz');
 
     function attribute() {
@@ -74,8 +74,9 @@
       takt = 0; if (!sand || !sichtbar || !motionOn()) return;
       var dt = (jetzt - vorher) / 1000; vorher = jetzt;
       if (dt < .5) {
-        gezaehlt++; if (dt > .055) langsam++;
-        if (gezaehlt >= 30) { if (langsam > 12 && schaerfe > .45) { schaerfe *= .75; sand.set(werte()); } gezaehlt = langsam = 0; }
+        gezaehlt++; dauer += dt; if (dt > .055) langsam++;
+        /* Jeder Wechsel der Auflösung ist kurz zu sehen, darum möglichst nur einer, gleich im richtigen Mass */
+        if (gezaehlt >= 30) { if (langsam > 12 && schaerfe > .45) { schaerfe = Math.max(.42, schaerfe * Math.min(.75, Math.sqrt(.036 * gezaehlt / dauer))); sand.set(werte()); } gezaehlt = langsam = dauer = 0; }
       }
       if (sand.stand() >= 1) {
         melden();
