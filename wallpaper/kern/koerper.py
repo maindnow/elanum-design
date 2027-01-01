@@ -36,9 +36,6 @@ def lesen(b, x, y):
     return (b[j, i] * (1 - f) + b[j, i + 1] * f) * (1 - g) + (b[j + 1, i] * (1 - f) + b[j + 1, i + 1] * f) * g
 
 
-heben = lambda t: -1.1 + 1.1 * glatt(0, .9, t)   # Lage im Sand, t von 0 bis 1
-
-
 def rechnen(ablage):
     from concurrent.futures import ThreadPoolExecutor
     from scipy import ndimage as N

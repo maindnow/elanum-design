@@ -41,14 +41,15 @@ Entscheide von Chris Beyeler, 01.01.2027:
 
 **Farbe:** `murmel.png` trägt die Farben des Zeichens ohne gemalte Schatten und Glanzlichter, Licht und Schatten rechnet der Shader. Beim Farbwechsel wandert jede Stelle auf der Palette des Logos: Blau, Violett, Pink, Orange und zurück.
 
-**Sand:** `rutsch.py` rechnet 128 Schritte auf 192 × 192 Zellen. Licht und Schatten rechnet Blender Cycles für 32 Bilder. Der Shader blendet zwischen den Bildern und lässt feine Rinnen den Hang hinunterziehen. Am Telefon läuft keine Simulation, nur das Abspielen.
+**Sand:** Chris, 01.01.2027: «In meinen Augen müsste aus dem Sand eine Art Kugel geformt kommen … nach unten ablaufen … das müsste herausrieseln … episch und cineastisch.» Der Ablauf dauert darum 6,5 statt 9 Sekunden: Eine geschlossene Kugel aus Sand drückt sich aus dem Boden. Dann reisst ihre Schicht oben auf, und der Sand läuft im Bild nach unten, über die Kugel, durch Schnitte, Öffnung und Kerbe und über den unteren Rand. `rutsch.py` rechnet das in 128 Schritten auf 192 × 192 Zellen, mit einem Gefälle nach unten. Blender Cycles rechnet Licht und Schatten für 32 Bilder, die Sonne steht zuerst tief und steigt mit. Der Shader blendet zwischen den Bildern und zeichnet die rieselnden Körner. Am Telefon läuft keine Simulation, nur das Abspielen.
 
-**Ruhe im Bild:** Chris, 01.01.2027: «flackert noch zu viel.» Jedes Korn liegt seither fest auf der Murmel und rutscht genau einmal weg. Die farbigen Körner rundherum sind etwas grösser, laufen langsamer und Nachbarn fast gleich schnell. Kommt ein Gerät nicht nach, sinkt die Auflösung möglichst in einem einzigen Schritt.
+**Ruhe im Bild:** Chris, 01.01.2027: «flackert noch zu viel.» Liegende Körner liegen fest und rutschen genau einmal weg. Rieselnde Körner bleiben auf ihrer Bahn, haben das Licht ihrer Umgebung und bewegen sich je Bild weniger weit, als sie lang sind. Dafür läuft der Aufbau mit 60 Bildern pro Sekunde, danach sind es 30. Die farbigen Körner rundherum laufen langsam und Nachbarn fast gleich schnell. Kommt ein Gerät nicht nach, sinkt die Auflösung möglichst in einem einzigen Schritt.
 
 **Nebenwirkung:** Android und Mac nutzen dieselben Shader. Beim nächsten Bau sehen sie gleich aus.
 
 ### Offen nach 6.3
 
+- Chris, 01.01.2027: «Es soll noch wie eine Webanimation aussehen und nicht wie eine 3D Animation … Mach beides als Vorschlag.» Die zweite Fassung mit flachem Zeichen und Blick von der Seite ist ein Entwurf ausserhalb dieses Repos. Welche Fassung gilt, ist offen.
 - Tempo und Akku auf echten Telefonen sowie Safari sind nicht gemessen.
 - Die Apps für Android und Mac sind mit den neuen Shadern und `murmel.png` noch nicht gebaut.
 

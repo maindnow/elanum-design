@@ -7,7 +7,7 @@
      data-sandbild  flaeche · Sand mit Zeichen, füllt seinen Platz
                     sand    · nur Sand, füllt seinen Platz
                     zeichen · frei stehend, quadratisch, weicher Rand
-     data-aufbau    sand (9 s, steigt aus dem Sand) · kreise (4,2 s) ·
+     data-aufbau    sand (6,5 s, steigt aus dem Sand) · kreise (4,2 s) ·
                     licht (4,2 s, Lichtspur) · aus
      data-muster    farbsand · wellen
      data-ton       hell · tinte · auto (folgt dem System)

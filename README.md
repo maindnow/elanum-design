@@ -327,7 +327,7 @@ Die Animationen aus dem Hintergrund für Handy und Mac (`wallpaper/`) für Websi
 | Attribut | Werte, der erste ist der Start |
 | --- | --- |
 | `data-sandbild` | `flaeche` (Sand mit Zeichen), `sand` (nur Sand), `zeichen` (frei stehend, weicher Rand) |
-| `data-aufbau` | `sand` (9 s), `kreise`, `licht` (je 4,2 s), `aus` |
+| `data-aufbau` | `sand` (6,5 s), `kreise`, `licht` (je 4,2 s), `aus` |
 | `data-muster` | `farbsand`, `wellen` |
 | `data-ton` | `hell`, `tinte`, `auto` |
 | `data-lauf` | `ruht` (Sand kommt nach dem Aufbau in 8 s zur Ruhe), `dauernd` |

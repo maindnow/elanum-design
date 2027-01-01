@@ -10,7 +10,7 @@ Alle Bewegungen gehen in 600 Sekunden auf, darum läuft das Bild ohne Sprung wei
 
 ## Logo-Aufbau
 
-Der Aufbau dauert 4,2 Sekunden, «Aus dem Sand» 9 Sekunden, und geht ohne Sprung in die stetige Bewegung über (`u_auf` läuft von 0 bis 1).
+Der Aufbau dauert 4,2 Sekunden, «Aus dem Sand» 6,5 Sekunden mit 60 Bildern pro Sekunde, und geht ohne Sprung in die stetige Bewegung über (`u_auf` läuft von 0 bis 1).
 
 - «Aus Kreisen»: Fünf der 14 Kreise der Konstruktion (`assets/ELANUM-Konstruktion-Harmonic.svg`) ziehen sich als Rillen in den Sand, dann füllt Farbe die Form. Ändert sich die Konstruktion, die Werte in `kern/relief.frag` nachführen.
 - «Aus dem Sand» (Start): Das Logo steigt als 3D-Körper durch den Sand. Der Sand rutscht in die Schnitte, läuft durch die Öffnung und aus der Kerbe ab.

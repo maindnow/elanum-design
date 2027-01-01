@@ -4,7 +4,7 @@ uniform sampler2D u_relief, u_logo, u_form;
 uniform vec2 u_res, u_c, u_zug; // u_zug: wie weit das Zeichen gerade weggezogen ist, in Radien
 uniform float u_r, u_px, u_t, u_int, u_style, u_ton, u_auf, u_aufart;
 
-const float TAU = 6.2831853;
+const float TAU = 6.2831853, DAUER = 6.5; // Sekunden «Aus dem Sand», wie in sand.js
 float h1(vec2 v){ vec3 q = fract(vec3(v.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
 vec2 h2(vec2 v){ vec3 q = fract(v.xyx * vec3(.1031, .1030, .0973)); q += dot(q, q.yzx + 33.33); return fract((q.xx + q.yz) * q.zy) * 2. - 1.; }
 float gn(vec2 v){
@@ -33,7 +33,29 @@ float hoehe(vec2 q){ return texture2D(u_form, blatt(q)).r; }
 vec3 stein(vec2 q){ return texture2D(u_form, blatt(q) + vec2(.5, 0.)).rgb; }
 // r: Licht auf dem Sand, g: Dicke der Schicht, b: wie viel gerade rutscht
 vec3 ablaufbild(vec2 q, float k){ vec2 c = clamp(vec2(q.x, -q.y) / 3.2 + .5, .006, .994); return texture2D(u_form, vec2((mod(k, 8.) + c.x) / 8., .5 + (floor(k / 8.) + c.y) / 8.)).rgb; }
-vec3 ablauf(vec2 q){ float k = clamp(32. * (1. - pow(1. - min(1., u_auf / .97), 1.6)) - 1., 0., 30.999); return mix(ablaufbild(q, floor(k)), ablaufbild(q, floor(k) + 1.), fract(k)); }
+vec3 ablauf(vec2 q){ float k = clamp(32. * u_auf - 1., 0., 30.999); return mix(ablaufbild(q, floor(k)), ablaufbild(q, floor(k) + 1.), fract(k)); }
+
+// Der Weg des Sands nach unten. Die Kugel hat oben einen Scheitel, von dort laufen Bahnen wie Längengrade hinunter
+// und am unteren Rand gerade weiter über den Boden. x: Winkel der Bahn, 0 ist unten. y: Weg seit dem Scheitel.
+vec2 gefaelle(vec2 q){
+  float unter = 0., rr = dot(q, q);
+  if (rr > .998) {
+    float x = clamp(q.x, -.96, .96), y = sqrt(1. - x * x);
+    if (q.y < 0. && abs(q.x) < .96) { unter = -q.y - y; q = vec2(x, -y); } else { float r = sqrt(rr); unter = r - 1.; q /= r; }
+  }
+  vec3 p = vec3(q, sqrt(max(0., 1. - dot(q, q))));
+  return vec2(atan(p.x, .6 * p.z - .8 * p.y), acos(clamp(.6 * p.y + .8 * p.z, -1., 1.)) + unter);
+}
+// Rauschen quer zu den Bahnen, ohne Naht oben, wo der Winkel von PI auf -PI springt
+float rinnen(float a, float k, float y){ return mix(gn(vec2(a * k, y)), gn(vec2((a - TAU) * k, y)), st(2.6, 3.1416, a)); }
+// Rieselnder Sand: Jedes Korn bleibt auf seiner Bahn, wird unterwegs schneller und ist kurz verwischt wie im Film.
+// Gleiche Wegstücke in der Zeit, darum bewegen sich die Zellen mit dem Korn und nichts springt. x: Korn, y: Zufall je Korn
+vec2 riesel(vec2 g, float breit, float takt, float menge){
+  float zahl = floor(TAU * u_r / (breit * max(1., u_px))), b = (g.x / TAU + .5) * zahl, bahn = mod(floor(b), zahl);
+  float w = h1(vec2(bahn, 3.1)), v = takt * (1.15 * sqrt(g.y + .03) - .78 * DAUER * u_auf * (.85 + .3 * w)) + w * 57.;
+  float id = h1(vec2(bahn, floor(v) + 300.)), d = fract(v) - .5;
+  return vec2(st(id, id + .2, menge * 1.2) * st(.5, .1, abs(fract(b) - .5)) * st(-.46, .1, d) * st(.46, .2, d), h1(vec2(floor(v) + 300., bahn + 7.)));
+}
 
 // Ein Lichtkegel von links oben. Sein Ziel wandert der Spirale nach um die Kugel, einmal in 20 Sekunden.
 // Er trifft nur das Zeichen, der Sand bleibt matt.
@@ -162,6 +184,15 @@ void main(){
     o = mix(o, tief, liegt * .5 * st(.3, .0, length(lo) - .05) * step(r, .6) * (.55 + .45 * dot(lo, vec2(-.62, .78)) / .27));
   }
 
+  vec3 dunkler = vec3(1.);
+  // Die Kugel aus Sand: Schattenseite und Schlagschatten aus Blender, dazu die Rundung, solange sie bedeckt ist
+  if (sandig && u_auf < 1. && r < 2.6) {
+    vec3 f = ablauf(q); float kugel = st(.1, .34, u_auf) * st(.78, .56, u_auf) * st(1.22, .9, r);
+    float weg = st(.03, .42, .5 - f.r) * st(.06, .3, u_auf) * st(.96, .72, u_auf) * st(1.7, 1.1, r), ab = dot(q, vec2(-.62, .78));
+    dunkler = mix(vec3(1.), vec3(.44, .36, .29), clamp(.8 * weg + .62 * kugel * st(.25, -1., ab), 0., .92)); o *= dunkler;
+    o = mix(o, licht, .5 * kugel * st(.95, .1, length(q - vec2(-.38, .5))));
+  }
+
   // Das Zeichen. Seine Form bleibt, nur Licht und Farbe wandern.
   if (r < 1.2) {
     float da = 1., glut = 0., schatten = 0.;
@@ -172,15 +203,14 @@ void main(){
         float fuell = rel.b - 1.03 + 1.3 * st(.44, .88, u_auf) + (n - .5) * .1;
         da = st(0., .14, fuell); glut = .7 * st(.3, .0, fuell) * st(.9, .7, u_auf);
       } else if (u_aufart < 1.5) {
-        // Aus dem Sand: Der Körper hebt sich, der Sand rutscht durch Schnitte, Öffnung und Kerbe ab.
-        // Jedes Korn liegt fest auf der Murmel und rutscht genau einmal weg, sobald die Schicht dünner ist als es selbst.
-        // Darum flackert nichts. Feine Rinnen ziehen langsam den Hang hinunter und bestimmen mit, wer zuerst geht.
-        vec3 f = ablauf(q); vec2 runter = 2. * stein(q).xy - 1.; runter /= max(length(runter), .25);
-        float feld = u_r / max(1., 1.2 * u_px), takt = u_auf * 4., p1 = fract(takt), p2 = fract(takt + .5);
-        float fest = .62 * h1(floor(q * feld) + 513.) + .38 * h1(floor(q * feld * .45) + 229.);
-        float rinne = mix(gn((q - runter * p2 * .07) * 26. + 57.), gn((q - runter * p1 * .07) * 26. + 13.), 1. - abs(2. * p1 - 1.));
-        float dick = (f.g + .1 * f.b) * st(.96, .8, u_auf);
-        da = st(.0, .16, fest + .22 * rinne - 1.9 * dick + .1);
+        // Aus dem Sand: Eine Kugel aus Sand steigt auf, ihre Schicht reisst oben auf und läuft in Rinnen nach unten ab.
+        // Jedes Korn liegt fest und rutscht genau einmal weg, sobald die Schicht dünner ist als es selbst: kein Flackern.
+        vec3 f = ablauf(q); vec2 g = gefaelle(q);
+        float feld = u_r / max(1., 1.2 * u_px), fest = .6 * h1(floor(q * feld) + 513.) + .4 * h1(floor(q * feld * .45) + 229.);
+        // Die Rinnen reichen verschieden weit hinunter
+        float zunge = st(.08, .6, g.y) * (rinnen(g.x, 5., g.y * .7 + 3.) + .7 * rinnen(g.x, 15., g.y * 1.3 + 40.));
+        float dick = f.g * st(.97, .84, u_auf);
+        da = st(.0, .16, .55 * fest + .5 * zunge + .3 - 2.25 * dick) * st(.39, .44, u_auf);
         schatten = .42 * st(.02, .3, dick) * da;
       } else {
         // Lichtspur: Das Licht folgt den Linien des Zeichens, lässt die Rücken aufleuchten und zieht die Farbe nach.
@@ -225,13 +255,31 @@ void main(){
       c += .24 * max(oben2 - .8, 0.) * sicht;
       // Der Lichtkegel: Abstand, Winkel und Schatten sind für jeden Punkt der Kugel gerechnet.
       vec3 ort3 = vec3(p, z), zl = normalize(LAMPE - ort3), H = normalize(zl + vec3(0., 0., 1.));
-      float k2 = kegel(ort3) * mix(.55, 1.1, u_int), nl = max(dot(N, zl), 0.), frei2 = frei_zum_licht(p, h, zl) * mix(.3, 1., offen), nh = max(dot(N, H), 0.);
+      float k2 = kegel(ort3) * mix(.55, 1.1, u_int) * (1. + (sandig ? 1.1 * st(.55, .8, u_auf) * st(1., .84, u_auf) : 0.)), nl = max(dot(N, zl), 0.), frei2 = frei_zum_licht(p, h, zl) * mix(.3, 1., offen), nh = max(dot(N, H), 0.);
       vec3 warm = vec3(1., .96, .88);
       c += k2 * frei2 * warm * (satt * .45 * nl + .05 * nl + .6 * pow(nh, 220.) + .1 * pow(nh, 24.));
       c = mix(flach, 1. - exp(-c * 1.0) * (1. - clamp(c, 0., 1.)) / exp(-clamp(c, 0., 1.)), rund);
       c = 1. - (1. - clamp(c, 0., 1.)) * (1. - clamp(.6 * glut, 0., .85));
       o = mix(o, mix(clamp(c, 0., 1.), tief, schatten), b.a * da);
     }
+  }
+  if (sandig && u_auf < 1. && r < 2.6) {
+    // Sand läuft sichtbar über die Kugel, von ihrem Rand hinunter und verläuft sich auf dem Boden
+    vec3 f = ablauf(q); vec2 g = gefaelle(q); float raus = max(r - 1., 0.);
+    float strom = max(f.b, .75 * ablauf(q + vec2(0., .22)).b) * st(.08, .5, g.y) * (r > 1. ? st(.8, .0, raus) * st(.25, -.45, q.y) * st(1., .6, abs(q.x)) : 1.) * st(.06, .2, u_auf) * st(.98, .86, u_auf);
+    strom *= .55 + 1.1 * st(-.2, .45, rinnen(g.x, 11., g.y * .5 - u_auf * 3.));
+    vec2 fein = riesel(g, 2., 17., strom), grob = riesel(g, 3.2, 12., strom * .4);
+    vec3 dunkel = mix(tief, mitte, .55) * dunkler, hell = mix(mitte, licht, .8) * mix(dunkler, vec3(1.), .28); // im Licht ihrer Umgebung
+    o = mix(o, fein.y < .42 ? dunkel : hell, fein.x * .5);
+    o = mix(o, grob.y < .35 ? dunkel : hell, grob.x * .7);
+    // Staub steigt auf, wo viel Sand in Bewegung ist, und verzieht sich
+    vec2 m = q * 1.3 + vec2(-.5, .9) * u_auf; float staub = .5 + .6 * gn(m + 9.) + .4 * gn(m * 2.3 - u_auf * 2. + 31.);
+    o = mix(o, licht, clamp(staub, 0., 1.) * .42 * st(.1, .34, u_auf) * st(.86, .5, u_auf) * exp(-3.5 * (r - 1.15) * (r - 1.15)) * st(.9, -.6, q.y));
+  }
+  // Wie im Kino: Es wird am Rand dunkler, während die Kugel steigt, das Licht kommt mit dem Zeichen zurück.
+  if (sandig) {
+    float buehne = st(.02, .3, u_auf) * st(.92, .55, u_auf);
+    o *= mix(vec3(1.), vec3(.68, .61, .52), buehne * st(1.5, 3.2, r));
   }
   gl_FragColor = vec4(o, 1.);
 }

@@ -77,7 +77,9 @@ class SandRenderer(assets: AssetManager) {
         p: Programm, zielB: Int, zielH: Int, breite: Int, hoehe: Int, px: Float, zeit: Float, auf: Float,
         z: Zustand, zugX: Float, zugY: Float,
     ) {
-        val radius = zeichenRadius(breite, hoehe, z.groesse)
+        // «Aus dem Sand»: Die Kugel kommt näher, gleich wie in kern/sand.js
+        val fern = if (z.aufart == 1 && !z.ruhig && auf < .6f) 1f - auf / .6f else 0f
+        val radius = zeichenRadius(breite, hoehe, z.groesse) * (1f - .14f * fern * fern * (3f - 2f * fern))
         val rand = zeichenRand(breite, hoehe, z.groesse)
         val mitteX = rand + (breite - 2 * rand) * z.lageX + zugX
         val mitteVonOben = rand + (hoehe - 2 * rand) * z.lageY + zugY
