@@ -318,6 +318,35 @@ Ohne Skript steht das Bild. Bei reduzierter Bewegung, in der Pause (`body[data-m
 </script>
 ```
 
+**Sandbild** · `components/sandbild/` · `window.ElanumSandbild`
+
+Die Animationen aus dem Hintergrund für Handy und Mac (`wallpaper/`) für Website und App: bewegter Sand, das Zeichen als Kugel. Entwurf, wo es eingesetzt wird, entscheidet Chris. Zuerst `kern.js` laden, dann `sandbild.js`.
+
+| Attribut | Werte, der erste ist der Start |
+| --- | --- |
+| `data-sandbild` | `flaeche` (Sand mit Zeichen), `sand` (nur Sand), `zeichen` (frei stehend, weicher Rand) |
+| `data-aufbau` | `sand` (9 s), `kreise`, `licht` (je 4,2 s), `aus` |
+| `data-muster` | `farbsand`, `wellen` |
+| `data-ton` | `hell`, `tinte`, `auto` |
+| `data-lauf` | `ruht` (Sand kommt nach dem Aufbau in 8 s zur Ruhe), `dauernd` |
+| `data-staerke`, `data-groesse`, `data-platz` | 0 bis 100 (50), 50 bis 170 (100), zwei Prozentwerte (`50 42`) |
+| `data-wischen` | `aus`, `an` (das Zeichen folgt dem Finger) |
+
+- `mount(root, werte)` gibt `{ play(), set(werte), destroy() }` zurück, `mountAll(scope)` montiert jedes `[data-sandbild]`. In der App beim Verlassen der Seite `destroy()` aufrufen.
+- `sandbild:aufgebaut` meldet am Element, dass der Aufbau fertig ist.
+- `flaeche` und `sand` brauchen eine Höhe vom Platz, in dem sie stehen. Das Bild ist für Vorleser stumm, eine Beschriftung gehört ins Markup.
+- Es startet erst im Bild, hält ausserhalb an und zeigt bei reduzierter Bewegung und in der Pause das fertige Bild. Ohne WebGL bleiben Sandton und flaches Zeichen.
+- `kern.js` entsteht aus `wallpaper/kern/` mit `node tools/sandbild-bauen.mjs`, `--pruefen` meldet einen alten Stand.
+
+```html
+<div class="sandbild" data-sandbild="zeichen" role="img" aria-label="ELANUM"></div>
+<script src="/elanum/components/sandbild/kern.js"></script>
+<script src="/elanum/components/sandbild/sandbild.js"></script>
+<script>
+  ElanumSandbild.mountAll();
+</script>
+```
+
 **Weg und Tageslinie** · in `base.css` · ohne Skript
 
 Reines Markup mit `.track`, waagrecht als Weg mit `.track--horizontal`. Jede Station trägt `data-state="done"`, `"now"` oder `"open"`. `data-anim="track"` zeichnet die Spur beim Erreichen, mit `data-scrub` an den Scroll gekoppelt.

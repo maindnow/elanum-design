@@ -2,7 +2,7 @@
 
 Animiertes Logo auf bewegtem Sand, als Hintergrund für Android und macOS. Stand 01.01.2027: Entwurf. Chris hat entschieden: Farbsand als Start, Wellen mit farbigen Körnern, dunkel in Tinte, ein Regler von 0 bis 100, Hell und Dunkel automatisch. Der Aufbau «Aus dem Sand» spielt als Start, das Logo darf hier eine Kugel mit Schatten sein (`MARKE.md`, «Zeichen»). Der Ordner gehört nicht zum Paket `@elanum/design`.
 
-- `kern/`: die zwei Shader (`relief.frag`, `bild.frag`), das Logo, `form.png` und `sand.js` für WebGL. Nach jeder Änderung `node wallpaper/kern/bauen.mjs` ausführen, das schreibt `dist/wallpaper.html`.
+- `kern/`: die zwei Shader (`relief.frag`, `bild.frag`), das Logo, `form.png` und `sand.js` für WebGL. Nach jeder Änderung `node wallpaper/kern/bauen.mjs` ausführen, das schreibt `dist/wallpaper.html`, und `node tools/sandbild-bauen.mjs` für den Web-Baustein `components/sandbild/`.
 - `android/`: Live-Wallpaper, `ch.elanum.wallpaper`, ab Android 8. Bindet `kern/` beim Bauen ein.
 - `mac/`: App für die Menüleiste, ab macOS 13. `bash wallpaper/mac/bauen.sh` baut und startet sie auf dem Mac.
 
