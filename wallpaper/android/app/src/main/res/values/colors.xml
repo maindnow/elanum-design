@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="sand">#F5E7CD</color>
+    <color name="grund">#F5E7CD</color>
+    <color name="mulde">#EDDDBB</color>
+    <color name="schrift">#16363B</color>
+    <color name="schrift2">#3D5055</color>
+    <color name="auswahl">#D3C3F2</color>
+    <color name="auf_auswahl">#1F1A4A</color>
+    <color name="spur">#9681E2</color>
+    <color name="knopf">#18383E</color>
+    <color name="auf_knopf">#FFFFFF</color>
+</resources>

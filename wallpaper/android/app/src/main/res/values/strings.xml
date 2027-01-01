@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ELANUM Sand</string>
+    <string name="marke" translatable="false">ELANUM</string>
+    <string name="beschreibung">Das Zeichen auf bewegtem Sand.</string>
+    <string name="vorschau">Vorschau des Hintergrunds</string>
+    <string name="stil">Stil</string>
+    <string name="stil_wellen">Wellen</string>
+    <string name="stil_farbsand">Farbsand</string>
+    <string name="aufbau">Logo-Aufbau</string>
+    <string name="aufbau_kreise">Aus Kreisen</string>
+    <string name="aufbau_sand">Aus dem Sand</string>
+    <string name="aufbau_lichtspur">Lichtspur</string>
+    <string name="helligkeit">Helligkeit</string>
+    <string name="helligkeit_auto">Automatisch</string>
+    <string name="helligkeit_hell">Hell</string>
+    <string name="helligkeit_dunkel">Dunkel</string>
+    <string name="intensitaet">Intensität</string>
+    <string name="prozent">%1$d %%</string>
+    <string name="setzen">Als Hintergrund setzen</string>
+    <string name="setzen_fehlt">Dieses Gerät bietet keine Live-Hintergründe an.</string>
+</resources>

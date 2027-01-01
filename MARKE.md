@@ -113,7 +113,7 @@ Albert Sans trägt alles. Mindestens 13 Pixel.
 | 1,3 s | Ein Knopf sinkt in den Sand, wird leicht bedeckt und kommt wieder hoch |
 | 0,2 s | Die Auswahl wechselt |
 
-Kurve: cubic-bezier(.2, .7, .2, 1). Danach liegt alles still, auch die Wellen. Zwei Ausnahmen: Der Glanz im Zeichen wandert, der Beziehungsraum atmet (Chris, 27.12.2026). Bei ausgeschalteter Bewegung steht sofort der Endzustand.
+Kurve: cubic-bezier(.2, .7, .2, 1). Danach liegt alles still, auch die Wellen. Drei Ausnahmen: Der Glanz im Zeichen wandert, der Beziehungsraum atmet (Chris, 27.12.2026). Im Hintergrund für Handy und Mac (`wallpaper/`) bewegt sich der Sand dauernd, einzelne farbige Körner blitzen auf (Chris, 01.01.2027). In App und Website bleibt der Sand ruhig. Bei ausgeschalteter Bewegung steht sofort der Endzustand.
 
 ## Bilder
 Keine Fotos von Menschen. Wenn Menschen vorkommen, dann gezeichnet oder als Kreis mit Namen. Zwei Menschen liegen in einer gemeinsamen Linie in Logofarbe.
@@ -134,7 +134,7 @@ Schreibweise: echte Umlaute, ss, Datum TT.MM.JJJJ, kein Gedankenstrich.
 4. Etwas höher legen als einen Knopf
 5. Sandwellen hinter Text legen oder Sand um Text und Zeichen ausschneiden
 6. Mehr als ein Wort je Überschrift färben oder Schrift unter 28 Pixel in Logofarbe setzen
-7. Sand dauernd bewegen
+7. Sand dauernd bewegen, ausser im Hintergrund für Handy und Mac
 8. Das Zeichen drehen, verformen oder nachzeichnen
 9. Eine Bereichsfarbe einem Menschen geben
 10. Fotos von Menschen verwenden

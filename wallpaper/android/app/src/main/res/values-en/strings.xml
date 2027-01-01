@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ELANUM Sand</string>
+    <string name="beschreibung">The mark on moving sand.</string>
+    <string name="vorschau">Wallpaper preview</string>
+    <string name="stil">Style</string>
+    <string name="stil_wellen">Waves</string>
+    <string name="stil_farbsand">Coloured sand</string>
+    <string name="aufbau">Logo build-up</string>
+    <string name="aufbau_kreise">From circles</string>
+    <string name="aufbau_sand">Out of the sand</string>
+    <string name="aufbau_lichtspur">Light trail</string>
+    <string name="helligkeit">Brightness</string>
+    <string name="helligkeit_auto">Automatic</string>
+    <string name="helligkeit_hell">Light</string>
+    <string name="helligkeit_dunkel">Dark</string>
+    <string name="intensitaet">Intensity</string>
+    <string name="prozent">%1$d%%</string>
+    <string name="setzen">Set as wallpaper</string>
+    <string name="setzen_fehlt">This device does not offer live wallpapers.</string>
+</resources>
