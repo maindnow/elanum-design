@@ -20,7 +20,7 @@ Stand 30. Dezember 2026. Auf `main` steht **Atlas 6.1** (Paket `@elanum/design` 
 
 **Nachtrag 30. Dezember 2026:** Der Entwurfs-PR «Fächer» bringt **Atlas 6.2** (Paket 6.2.0, Minor). Jeder Mensch hat ein Bild aus acht Eigenschaften um das Resonanzrad, an jedem Ort gleich. Auftrag Chris Beyeler, 30.12.2026: «Bau alles ins elanum-design ein.» Neu sind der Baustein `components/faecher/`, acht Farb-Tokens und die Screens «So bist du», «Zu zweit» und «Dating-Profil». Umfeld, Ich, Entdecken und Chats folgen. Der alte Baustein Umfeld mit den vier Tönen bleibt im Paket, bis Tris zustimmt. Einzelheiten in `DESIGN-NOTES.md`, „Fächer (6.2)“, die Rechenregeln im [Konzept in PR 225 der App](https://github.com/maindnow/elanum/blob/claude/relaxed-cerf-zqm7mm/.planning/bausteine/faecher-2026-12-30/KONZEPT.md). Nach dem Merge der Tag `v6.2.0`.
 
-**Nachtrag 1. Januar 2027:** [PR #39](https://github.com/maindnow/elanum-design/pull/39) «Sandbild» bringt **Atlas 6.3** (Paket 6.3.0, Minor): die Animationen aus dem Hintergrund für Handy und Mac als Baustein `components/sandbild/`, Eine Kugel aus Sand steigt auf, der Sand rieselt ab und gibt das flache Zeichen frei. Entscheide und offene Punkte in `DESIGN-NOTES.md`, „Sandbild (6.3)“. Für die App: `kern.js` und `sandbild.js` laden, auf Ankommen `data-sandbild="zeichen" data-lauf="dauernd"`, beim Verlassen `destroy()`. Nach dem Merge der Tag `v6.3.0`.
+**Nachtrag 1. Januar 2027:** [PR #39](https://github.com/maindnow/elanum-design/pull/39) «Sandbild» bringt **Atlas 6.3** (Paket 6.3.0, Minor): die Animationen aus dem Hintergrund für Handy und Mac als Baustein `components/sandbild/`, Eine Kugel aus Sand steigt auf, der Sand rieselt ab und gibt das leicht gewölbte Zeichen frei. Entscheide und offene Punkte in `DESIGN-NOTES.md`, „Sandbild (6.3)“. Für die App: `kern.js` und `sandbild.js` laden, auf Ankommen `data-sandbild="zeichen" data-lauf="dauernd"`, beim Verlassen `destroy()`. Nach dem Merge der Tag `v6.3.0`.
 
 ## In zwei Minuten
 
@@ -175,7 +175,7 @@ Gelesen im App-Repo am 16. November 2026 (`main`, Commit `4f9662fc`). Die App ba
 | 6.0 | Warmer Sand: Hang statt Schatten in fünf Höhen, Sandwellen, violetter Sand als Auswahl, Logofarbe für ein Wort je Überschrift, Albert Sans auch in Titeln, Heute, Ich und Umfeld mit gleichem Aufbau. PR #34 gemergt, Tag `v6.0.0` gesetzt |
 | 6.1 | Brandbook im Atlas: Teile «Marke» und «System», neue Kapitel «Anwendungen» und «Regeln». Grosse Kreise am Telefon. PR #36 gemergt, Tag `v6.1.0` gesetzt |
 | 6.2 | Fächer: ein Bild je Mensch mit acht Eigenschaften, zu zweit aufeinander. Neue Screens «So bist du», «Zu zweit» und «Dating-Profil». Grössere Zeichen im Rad. Tag `v6.2.0` nach dem Merge |
-| 6.3 | Sandbild: Eine Kugel aus Sand steigt auf, der Sand rieselt ab und gibt das flache Zeichen frei. Der Hintergrund für Handy und Mac zeigt es als Murmel. Dauernd bewegt auf Startseite und Ankommen. Tag `v6.3.0` nach dem Merge. |
+| 6.3 | Sandbild: Eine Kugel aus Sand steigt auf, der Sand rieselt ab und gibt das leicht gewölbte Zeichen frei. Der Hintergrund für Handy und Mac zeigt es als Murmel. Dauernd bewegt auf Startseite und Ankommen. Tag `v6.3.0` nach dem Merge. |
 
 Das Glossar trägt die Version 5.0.
 

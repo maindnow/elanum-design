@@ -1,11 +1,16 @@
 // ELANUM Sandbild für Website und App, Durchgang 2. Gleicher Ablauf wie bild.frag, aber Material und Licht aus dem
-// Design System: weicher Hang, Körnung, farbiger Sand, flaches Zeichen und Lichtlauf.
+// Design System: weicher Hang, Körnung, farbiger Sand, Lichtlauf. Kugel und Zeichen haben Wölbung und Schlagschatten.
 // tools/sandbild-bauen.mjs setzt die gemeinsamen Funktionen aus bild.frag davor.
+
+const vec2 HER = vec2(-.62, .78);            // von dort kommt das Licht, im Bild
+const vec3 SONNE = vec3(-.48, .6, .64);      // und im Raum
+// Sekunden seit dem Start, aus dem Stand zurückgerechnet (stand() in sand.js). So fallen die Körner gleichmässig.
+float uhr(){ return 3.6 * (1. - pow(max(0., (1. - u_auf) / .92), 1. / 1.8)); }
 
 // Runde Körner statt Striche: kurz, weich, mit unterschiedlicher Grösse. Die Zelle wandert mit dem Korn.
 vec2 koerner(vec2 g, float breit, float takt, float menge){
   float zahl = floor(TAU * u_r / (breit * max(1., u_px))), b = (g.x / TAU + .5) * zahl, bahn = mod(floor(b), zahl);
-  float w = h1(vec2(bahn, 3.1)), v = takt * (1.15 * sqrt(g.y + .03) - .78 * DAUER * u_auf * (.85 + .3 * w)) + w * 57.;
+  float w = h1(vec2(bahn, 3.1)), v = takt * (1.15 * sqrt(g.y + .03) - .95 * uhr() * (.85 + .3 * w)) + w * 57.;
   float zeile = floor(v) + 300., id = h1(vec2(bahn, zeile)), gross = h1(vec2(zeile, bahn + 7.)), d = fract(v) - .5 - .3 * (h1(vec2(zeile, bahn + 3.)) - .5);
   float lang = breit * (1.3 + .9 * gross) * max(1., u_px) * takt * .575 / (u_r * sqrt(g.y + .03)); // Länge in Zellen, überall gleich viele Bildpunkte
   return vec2(st(id, id + .2, menge * 1.2) * st(.5, .1, abs(fract(b) - .5)) * st(lang, lang * .3, abs(d)), gross);
@@ -28,36 +33,55 @@ void main(){
   float L = (rel.r - .5) / .9;
   vec3 f = ablauf(q); vec2 g = gefaelle(q);
   bool baut = sandig && u_auf < 1.;
+  float gross = sandig ? mix(.35, 1., st(.05, .36, u_auf)) : 1.; // die Kugel wächst aus dem Boden
 
-  // Farbiger Sand in den Rillen der Sandwellen
+  // Ihr Rand ist Sand: leicht unregelmässig, körnig, und am Fuss häuft sich der abgerieselte Sand
+  float saum = baut ? (.045 * gn(q / gross * 5. + 3.) + .02 * gn(q / gross * 17.) + .05 * (n - .5)) * st(.9, .6, u_auf) : 0.;
+  // Farbiger Sand in den Rillen der Sandwellen, er kommt mit den Farben des Zeichens
+  if (baut) rel.g *= st(.12, .45, u_auf);
   vec4 b = texture2D(u_logo, ort(q / max(r, .01) * .8), 6.);
   vec3 bunt = b.rgb / max(b.a, .05);
   if (rel.g > .01) { vec2 w = bahn(q * u_r, max(1.9, u_px * 1.15)); o = mix(o, mix(bunt, o, .2), st(w.x * .8, w.x * .8 + .3, rel.g) * w.y * .9); }
 
   // Die Kugel ist eine Erhebung im Sand: ein weicher Hang, oben fast so hell wie der Grund
   if (baut) {
-    float da = st(.05, .3, u_auf) * st(.8, .6, u_auf), seite = dot(q, vec2(-.62, .78));
-    float gross = mix(.35, 1., st(.05, .42, u_auf)), rr = r / gross;
-    L = L * .62 + da * st(1.05, .86, rr) * .34 * sign(seite) * pow(min(1., abs(seite) / gross), 1.6);
+    float da = st(.05, .25, u_auf) * st(.85, .6, u_auf), rr = r / gross + saum;
+    vec3 N = vec3(q / gross, sqrt(max(0., 1. - rr * rr)));
+    // Wölbung: hell zur Sonne, dunkel abgewandt, unten hellt der Sand ringsum wieder auf
+    float hell = dot(N, SONNE), kugel = hell > .6 ? (hell - .6) * .7 : (hell - .6) * (.5 + .34 * st(.3, -.5, hell));
+    kugel += .12 * st(.7, 1., rr) * st(.2, -.5, hell);
+    L = L * mix(.8, .55, da) + da * st(1.05, .93, rr) * kugel;
     // Hang nach aussen, wie --hoehe-sanft: links oben Licht, rechts unten Halbschatten
     float aus = st(.9, 1.02, rr) * exp(-max(rr - 1., 0.) * 5.) * st(.05, .3, u_auf) * st(1., .8, u_auf);
-    L += .36 * aus * dot(q / max(r, .01), vec2(-.62, .78));
+    L += .3 * aus * max(0., dot(q / max(r, .01), HER));
   }
   float hi = max(L, 0.), sh = max(-L, 0.);
   o = mix(o, licht, .92 * (1. - exp(-3.4 * hi)));
   o = mix(o, schatten, .62 * (1. - exp(-2.3 * sh * sh / (sh + .06))));
 
+  // Schlagschatten nach rechts unten, am Boden satt, weiter weg weich. Liegt das Zeichen frei, ist er kürzer.
+  {
+    float hoch = sandig ? st(.04, .3, u_auf) * mix(1., .8, st(.55, 1., u_auf)) : .8 * st(.55, .95, u_auf);
+    vec2 s = q / gross; float weg = -dot(s, HER), quer = dot(s, vec2(.78, .62)), v = .52 * hoch;
+    float fern = length(vec2((weg - v) / (1. + .3 * hoch), quer)), dunkel = st(1.16 + .1 * hoch, .74, fern) * hoch;
+    dunkel *= st(baut ? mix(.985, .93, st(.9, .6, u_auf)) : .985, baut ? mix(1.01, 1.07, st(.9, .6, u_auf)) : 1.01, length(s) + saum) * (.55 + .45 * st(1.7, 1., length(s)));
+    // Im Loch fällt der Schatten der oberen Kante auf den Sand
+    vec2 l = (q - vec2(-.203, -.0428)) / .266;
+    float loch = st(.72, 1.12, length(l + HER * .42)) * step(length(q), 1.) * (baut ? st(.55, .8, u_auf) : hoch / .8);
+    o = mix(o, schatten * wahl(vec3(.82, .76, .72), vec3(.5)), .62 * dunkel + .5 * loch * st(1.3, 1., length(l)));
+  }
+
   // Grössere farbige Körner wandern mit den Wellen
   if (r > .97) {
     float viel = mix(.04, .17, u_int) * (.4 + 2. * rel.g) * st(4.5, 1.5, r), winkel = atan(q.y, q.x);
     vec2 k = reiter(q, r, winkel, 84., 190., 336., viel) + reiter(q, r, winkel, 132., 260., 660., viel * .8);
-    o = mix(o, bunt, min(1., k.x) * st(1., 1.05, r) * st(.6, .95, u_auf));
+    o = mix(o, bunt, min(1., k.x) * st(1., 1.05, r) * (sandig ? st(.25, .55, u_auf) : st(.6, .95, u_auf)));
   }
 
-  // Das Zeichen: flach, im Spektrum der Marke, mit der Körnung des farbigen Sands
+  // Das Zeichen: gewölbt, im Spektrum der Marke, mit der Körnung des farbigen Sands
   float frei = 1.;
   if (r < 1.03) {
-    float glut = 0.;
+    float glut = 0., kante = 0.;
     if (baut) {
       float feld = u_r / max(1., 1.1 * u_px), fest = .6 * h1(floor(q * feld) + 513.) + .4 * h1(floor(q * feld * .45) + 229.);
       float zunge = st(.08, .6, g.y) * (rinnen(g.x, 5., g.y * .7 + 3.) + .7 * rinnen(g.x, 15., g.y * 1.3 + 40.));
@@ -65,6 +89,8 @@ void main(){
       frei = st(.0, .16, x) * st(.39, .44, u_auf);
       // An der Kante liegt noch etwas Sand auf der Farbe
       glut = st(.4, .05, x) * frei;
+      // und wirft einen Schatten auf sie
+      kante = clamp(2.6 * (ablauf(q + HER * .055).g * st(.97, .84, u_auf) - dick) + .1, 0., 1.) * st(1., .85, u_auf);
     } else if (u_auf < 1. && u_aufart < .5) {
       // Aus Kreisen: Die Farbe fliesst aus den Rillen in die Form
       frei = st(0., .14, rel.b - 1.03 + 1.3 * st(.44, .88, u_auf) + (n - .5) * .1);
@@ -82,9 +108,17 @@ void main(){
     if (z.a > .003) {
       vec3 c = z.rgb / z.a;
       c *= 1. + (n - .5) * .07;
+      // Wölbung aus dem gerechneten Körper: Seitenlicht, Tiefe in den Schnitten, ein weicher Glanz wie auf einer Perle
+      vec3 k = stein(q); vec3 N = vec3(k.rg * 2. - 1., 0.); N.z = sqrt(max(.02, 1. - dot(N.xy, N.xy)));
+      float hell = dot(N, SONNE), rund = mix(.45, 1.1, st(-.5, .75, hell)) * mix(.75, 1., k.b);
+      vec3 satt = c * mix(vec3(dot(c, vec3(.3, .5, .2))), c, 1.2) * vec3(.86, .8, .88); // Schatten bleibt farbig, ohne Grau
+      c = mix(max(satt, 0.), c, clamp(rund, 0., 1.)) + c * max(0., rund - 1.);
+      c *= 1. - .38 * kante;
+      float spitz = max(0., dot(N, normalize(SONNE + vec3(0., 0., 1.))));
+      c = 1. - (1. - c) * (1. - (.3 * pow(spitz, 14.) + .28 * pow(spitz, 90.)) * licht);
       // Lichtlauf: ein weicher Glanz kreist in 24 Sekunden um die Mitte
       float w = -TAU * u_t / 24. + 2.2; vec2 m = .62 * vec2(cos(w), sin(w));
-      float glanz = .34 * exp(-3.2 * dot(q - m, q - m)) + (baut ? .3 * st(.56, .76, u_auf) * st(1., .8, u_auf) * exp(-9. * pow(dot(q, vec2(-.62, .78)) - mix(1.3, -1.5, st(.58, 1., u_auf)), 2.)) : 0.);
+      float glanz = .24 * exp(-3.2 * dot(q - m, q - m)) + (baut ? .3 * st(.56, .76, u_auf) * st(1., .8, u_auf) * exp(-9. * pow(dot(q, vec2(-.62, .78)) - mix(1.3, -1.5, st(.58, 1., u_auf)), 2.)) : 0.);
       c = 1. - (1. - c) * (1. - glanz * licht);
       c = mix(c, tief, .18 * glut);
       o = mix(o, c, z.a * frei);

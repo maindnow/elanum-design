@@ -8,7 +8,7 @@
      data-sandbild  flaeche · Sand mit Zeichen, füllt seinen Platz
                     sand    · nur Sand, füllt seinen Platz
                     zeichen · frei stehend, quadratisch, weicher Rand
-     data-aufbau    sand (4,2 s, steigt aus dem Sand) · kreise (4,2 s) ·
+     data-aufbau    sand (3,6 s, steigt aus dem Sand) · kreise (4,2 s) ·
                     licht (4,2 s, Lichtspur) · aus
      data-muster    farbsand · wellen
      data-ton       hell · tinte · auto (folgt dem System)
@@ -66,7 +66,7 @@
       return {
         ohne: w.sandbild === 'sand', style: w.muster === 'wellen' ? 0 : 1, aufart: AUFBAU[w.aufbau] === undefined ? 1 : AUFBAU[w.aufbau],
         ton: root.dataset.ton === 'tinte' ? 1 : 0, intensity: w.staerke / 100, size: w.groesse / 100 * (frei ? 1.1 : 1),
-        x: p[0] / 100, y: p[1] / 100, fps: 60, dauer: 4.2, dpr: Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(PUNKTE / flaeche)) * schaerfe
+        x: p[0] / 100, y: p[1] / 100, fps: 60, dauer: 3.6, dpr: Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(PUNKTE / flaeche)) * schaerfe
       };
     }
     function aufbauend() { return w.sandbild !== 'sand' && w.aufbau !== 'aus'; }

@@ -72,7 +72,12 @@ vec3 sand(vec2 q){
   float duene = .16 * gn(q * .55 + wind(7., 0.)) + .05 * gn(q * 1.5 + wind(11., 2.));
   float h = 0., f = 0., a = atan(q.y, q.x);
   // Beim Aufbau schiebt das Zeichen die Wellen vor sich her, von innen nach aussen.
+#ifdef WEB
+  // In Website und App laufen die Wellen schon los, während die Kugel aufsteigt
+  float ring = u_aufart > .5 && u_aufart < 1.5 ? st(-.15, .6, u_auf) : st(.3, 1.08, u_auf), lauf = .9 + 9. * pow(ring, 1.6), da = st(lauf, lauf - 1.1, r);
+#else
   float ring = u_aufart > .5 && u_aufart < 1.5 ? st(.6, 1.12, u_auf) : st(.3, 1.08, u_auf), lauf = .9 + 9. * pow(ring, 1.6), da = st(lauf, lauf - 1.1, r);
+#endif
   if (u_style < .5) {
     // Wellen: Ringe laufen vom Zeichen nach aussen, je 1,272-mal weiter.
     float rr = r * (1. + .085 * st(1., 2.4, r) * gn(q * .8 + wind(9., 1.)) + .05 * gn(n * 1.5 + wind(5., 4.)));

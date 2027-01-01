@@ -48,14 +48,14 @@ window.ElanumSandBauen = function (canvas, QUELLE) {
     } else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, form);
     fbo = gl.createFramebuffer(); fw = fh = 0; da = true;
   }
-  // Die Kugel kommt rasch hoch, der Sand hat danach Zeit zum Abrieseln
-  function stand() { return w.ruhig ? 1 : w.dauer && w.aufart === 1 ? Math.min(1, .05 + .95 * (auf + .14 * Math.sin(Math.PI * auf))) : auf; }
+  // Die Kugel schiesst hoch, der Sand hat danach Zeit zum Abrieseln. web.frag rechnet mit denselben Zahlen zurück (uhr).
+  function stand() { return w.ruhig ? 1 : w.dauer && w.aufart === 1 ? 1 - .92 * Math.pow(1 - auf, 1.8) : auf; }
   function gang(i, b, h) {
     var s = stand();
     var g = prog[i], r = (canvas.height >= canvas.width ? .27 * b : .2 * h) * w.size, teil = b / canvas.width, rand = 1.06 * r;
     // x und y gehen von Rand zu Rand, das Zeichen bleibt ganz im Bild.
     var cx = rand + (b - 2 * rand) * w.x + zug.x * px * teil, cy = h - rand - (h - 2 * rand) * w.y - zug.y * px * teil;
-    if (w.aufart === 1 && s < .6) { var nah = 1 - s / .6; r *= 1 - .14 * nah * nah * (3 - 2 * nah); } // die Kugel kommt näher
+    if (w.aufart === 1 && s < .6) { var nah = 1 - s / .6; r *= 1 - (w.dauer ? .26 : .14) * nah * nah * (3 - 2 * nah); } // die Kugel kommt näher
     if (w.ohne) { cx = -1.3 * r; cy = h + .4 * r; }
     gl.useProgram(g.p); gl.viewport(0, 0, b, h);
     gl.uniform2f(g.u.u_res, b, h); gl.uniform2f(g.u.u_c, cx, cy); gl.uniform2f(g.u.u_zug, zug.x * px * teil / r, -zug.y * px * teil / r); gl.uniform1f(g.u.u_r, r);

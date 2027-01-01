@@ -33,13 +33,13 @@ Entscheide von Chris Beyeler, 01.01.2027:
 - **Einsatz:** Der Sand läuft auf der Startseite und auf Ankommen dauernd. Anderswo kommt er 8 Sekunden nach dem Aufbau zur Ruhe.
 - **Startwert:** Aufbau «Aus dem Sand».
 - **Formen:** Fläche, nur Sand und Zeichen, alle im Paket.
-- **Kugel:** in Website und App nur als Sand im Sandbild. Das Zeichen selbst ist dort flach, wie in Kopf, Menü und Druck.
+- **Kugel:** in Website und App nur als Sand im Sandbild. Das Zeichen ist dort leicht gewölbt, in Kopf, Menü und Druck bleibt es flach.
 - **3D-Körper:** «Versuche, daraus wirklich ein 3D-Objekt zu machen, das effektiv den Sand richtig heruntergleiten lässt.» Gerechnet mit Blender, auf seinen Wunsch.
 - **Form und Material:** «Form passt, nimm Murmel.» Dazu aus der Besprechung am 3D-Modell: Öffnung und Kerbe gehen ganz durch, scharfe und weiche Kanten kombiniert, die Oberfläche glatt wie eine Murmel. Die Farbe wechselt mit Blick und Lichteinfall und geht immer von derselben Farbe aus.
 
 **Web und Kino:** Der Ablauf ist überall derselbe, das Aussehen nicht. Chris, 01.01.2027: «Ich will, dass die Idee vom Kino 1:1 in einer Webversion dargestellt wird … nicht als 3D Rendering oder Video, sondern mit den bestehenden Designelementen.» Und dazu: «Schneller und flüssiger, aber noch genauso episch.»
 
-- **Website und App** (`web.frag`): Die Sandkugel ist ein Hang in den Farben `--hang-licht` und `--hang-schatten` auf `--canvas` mit Körnung. Das Zeichen ist flach, darüber kreist der Lichtlauf in 24 Sekunden. Die Körner nehmen beim Abrieseln die Farben des Zeichens mit. Dauer 4,2 Sekunden mit mehr Schwung am Anfang, 60 Bilder pro Sekunde.
+- **Website und App** (`web.frag`): Die Sandkugel ist ein Hang in den Farben `--hang-licht` und `--hang-schatten` auf `--canvas` mit Körnung. Kugel und Zeichen sind gewölbt und werfen einen Schatten nach rechts unten, über dem Zeichen kreist der Lichtlauf in 24 Sekunden. Chris, 01.01.2027: «Der Anfang aus dem Sand sollte schneller … dreidimensioneller aussehen … Der Sand im Hintergrund darf auch schon früher auftreten und die Wellen … ein bisschen 3D-realistischer … aber nicht zu viel.» Die Wellen laufen darum ab Beginn los. Die Körner nehmen beim Abrieseln die Farben des Zeichens mit. Dauer 3,6 Sekunden, nach 0,8 Sekunden reisst die Kugel auf, 60 Bilder pro Sekunde.
 - **Handy und Mac** (`bild.frag`): Murmel, tiefes Seitenlicht und schwere Schatten. Dauer 6,5 Sekunden.
 
 **Körper:** eine glatte Kugel, in die das Zeichen geschliffen ist (`koerper.py`). Scharf sind Spirale, Schweif und die untere Spitze der Kerbe. Weich sind alle Ausläufe und die obere Lippe der Kerbe, ihre Ecke ist leicht gerundet. Die Schnitte sind bis zu 30 % des Radius tief. Die Linien kommen aus der Kreiskonstruktion, Öffnung und Kerbe aus dem Logo.

@@ -13,7 +13,7 @@ const knapp = (s) => s.replace(/\/\/.*$/gm, '').split('\n').map((z) => z.trim())
 const gemeinsam = kern('bild.frag').split('void main(){')[0].replace(/\/\/ NUR KINO[\s\S]*?\/\/ ENDE NUR KINO/g, '');
 const text = `/* Erzeugt mit tools/sandbild-bauen.mjs aus wallpaper/kern/. Nie von Hand ändern. */
 ${lies('wallpaper/kern/sand.js').trim()}
-window.ElanumSandShader = ${JSON.stringify({ relief: knapp(kern('relief.frag')), bild: knapp(gemeinsam + kern('web.frag')) })};
+window.ElanumSandShader = ${JSON.stringify({ relief: '#define WEB\n' + knapp(kern('relief.frag')), bild: knapp(gemeinsam + kern('web.frag')) })};
 `;
 const ziel = new URL('components/sandbild/kern.js', wurzel);
 if (process.argv.includes('--pruefen')) {
