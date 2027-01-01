@@ -13,10 +13,16 @@ Alle Bewegungen gehen in 600 Sekunden auf, darum läuft das Bild ohne Sprung wei
 Der Aufbau dauert 4,2 Sekunden, «Aus dem Sand» 9 Sekunden, und geht ohne Sprung in die stetige Bewegung über (`u_auf` läuft von 0 bis 1).
 
 - «Aus Kreisen»: Fünf der 14 Kreise der Konstruktion (`assets/ELANUM-Konstruktion-Harmonic.svg`) ziehen sich als Rillen in den Sand, dann füllt Farbe die Form. Ändert sich die Konstruktion, die Werte in `kern/relief.frag` nachführen.
-- «Aus dem Sand» (Start): Das Logo steigt langsam als Kugel durch den Sand, der Sand rieselt an ihr ab.
+- «Aus dem Sand» (Start): Das Logo steigt als 3D-Körper durch den Sand. Der Sand rutscht in die Falten, läuft durch die Öffnung und aus der Kerbe ab.
 - «Lichtspur»: Licht folgt den Linien des Logos von der Öffnung bis zum Rand und hebt die Falten als Relief hervor.
 
-Höhen, Linien und Laufweg stehen in `kern/form.png`. `python3 wallpaper/kern/form.py` schreibt das Bild aus `tools/build_logo_circles.py` neu (braucht numpy und Pillow).
+Höhen, Linien und Laufweg stehen in `kern/form.png`. Im selben Bild liegen der Körper und der Ablauf des rutschenden Sands. Neu rechnen, in dieser Reihenfolge (`ABLAGE` ist ein leerer Ordner):
+
+1. `python3 wallpaper/kern/form.py` schreibt die Formwerte aus `tools/build_logo_circles.py` (braucht numpy und Pillow).
+2. `python3 wallpaper/kern/rutsch.py ABLAGE` rechnet den Sand: Er bleibt liegen, bis der Hang steiler ist als sein Schüttwinkel, dann rutscht er zum tieferen Nachbarn.
+3. `python wallpaper/kern/blender_licht.py ABLAGE` rechnet Licht und Schatten mit Blender Cycles (braucht `pip install bpy`).
+4. `python3 wallpaper/kern/packen.py ABLAGE` setzt `form.png` und die Bilder fürs Web zusammen.
+5. `node wallpaper/kern/bauen.mjs` und `node tools/sandbild-bauen.mjs`.
 
 Er spielt beim Start und nach dem Einschalten oder Entsperren.
 

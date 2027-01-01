@@ -12,6 +12,8 @@
 /* Das flache Zeichen an derselben Stelle, bis die Leinwand bereit ist */
 .sandbild__ersatz{position:absolute;z-index:-1;left:50%;top:42%;width:min(56%,44vh);height:auto;aspect-ratio:1;transform:translate(-50%,-50%);transition:opacity var(--motion-reveal) var(--ease-out)}
 .sandbild.is-bereit .sandbild__ersatz,.sandbild.is-wartend .sandbild__ersatz{opacity:0}
+.sandbild.is-fort .sandbild__leinwand{opacity:0}
+.sandbild.is-fort .sandbild__ersatz{opacity:1}
 /* Frei stehend: Der Sand läuft am Rand in den Grund der Seite aus */
 .sandbild[data-sandbild=zeichen]{aspect-ratio:1;background:none;overflow:visible}
 .sandbild[data-sandbild=zeichen] .sandbild__ersatz{top:50%;width:62%}

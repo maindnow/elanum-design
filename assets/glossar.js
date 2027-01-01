@@ -5,7 +5,7 @@
    Begriffe nur mit Freigabe und neuer Atlas-Version ändern.
    ============================================================ */
 window.ELANUM_GLOSSAR = {
-  version: '5.0',
+  version: '6.3',
   rule: 'Diese Begriffe sind verbindlich. Sie gelten in Produkt, Texten, Gestaltung und Code, genau in dieser Schreibweise, inklusive Gross- und Kleinschreibung und „&“. Neue Begriffe oder Änderungen nur mit Freigabe und einer neuen Atlas-Version.',
   sentence: 'Mit ELANUM findest du zu dir, zueinander und miteinander. Resonanz zeigt den Weg.',
   groups: [
@@ -16,6 +16,7 @@ window.ELANUM_GLOSSAR = {
       { term: 'Blueprint', meaning: 'Darstellung des ELANUM-Zeichens mit allen Konstruktionskreisen, Mittelpunkten und Berührpunkten.', code: 'assets/ELANUM-Konstruktion-Harmonic.svg' },
       { term: 'Zeichenaufbau', meaning: 'Bewegung des ELANUM-Zeichens, einmal: Aussenkreis und Öffnung zeichnen sich als feine Linie im Markenspektrum, dann füllt sich das Zeichen sanft mit Farbe. Knapp 3 s, danach steht das Zeichen.', code: 'data-zeichen="aufbau"' },
       { term: 'Lichtlauf', meaning: 'Bewegung des ELANUM-Zeichens, sanft und dauernd: Ein weicher Glanz wandert im Kreis durch das Zeichen, 24 s pro Umlauf.', code: 'data-zeichen="lichtlauf"' },
+      { term: 'Sandbild', meaning: 'Bewegter Sand mit dem ELANUM-Zeichen. Das Zeichen steigt aus dem Sand auf.', code: 'components/sandbild' },
       { term: 'Resonanz', meaning: 'Es schwingt zu dir, zu deinem Partner oder deinem Umfeld.' }
     ] },
     { title: 'Kosmen', intro: 'Die drei Räume von ELANUM. Der Resonanzkosmos ist der Einstieg, Datingkosmos und Erlebniskosmos stehen gleichwertig daneben.', terms: [

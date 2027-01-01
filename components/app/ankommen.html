@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="../resonanzrad/resonanzrad.css">
 <link rel="stylesheet" href="../zeichen/zeichen.css">
 <link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="../sandbild/sandbild.css">
 <link rel="stylesheet" href="screens.css">
 </head>
 <body class="app app--flow" data-screen="ankommen">
@@ -25,7 +26,7 @@
 <main class="app-main ankommen" id="main" tabindex="-1">
   <section class="schritt schritt--mitte" data-schritt="datum" aria-labelledby="t-datum">
     <div class="schritt__inhalt">
-      <div class="becken schritt__becken"><div class="becken__kreis" data-rad="leer"></div></div>
+      <div class="schritt__sandbild" data-sandbild="zeichen" data-lauf="dauernd"></div>
       <h1 class="schritt__titel" id="t-datum" tabindex="-1">Lerne dich kennen. Spüre deine <em class="wort">Resonanz</em>.</h1>
       <p class="secondary">Was dich antreibt, wie du liebst, was dich Kraft kostet.</p>
       <fieldset class="segmente" aria-describedby="h-datum">
@@ -231,6 +232,8 @@
 
 <script src="../resonanzrad/resonanzrad.js"></script>
 <script src="../zeichen/zeichen.js"></script>
+<script src="../sandbild/kern.js"></script>
+<script src="../sandbild/sandbild.js"></script>
 <script src="../../assets/button.js"></script>
 <script src="app.js"></script>
 <script src="screens.js"></script>

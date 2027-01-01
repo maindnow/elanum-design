@@ -31,7 +31,7 @@
   'use strict';
   var script = document.currentScript, hier = script ? script.src : location.href;
   var url = function (p) { return new URL(p, hier).href; };
-  var BILDER = { logo: url('../../assets/sandbild/zeichen.webp'), form: url('../../assets/sandbild/form.webp') };
+  var BILDER = { logo: url('../../assets/sandbild/zeichen.webp'), form: url('../../assets/sandbild/form.webp'), ablauf: url('../../assets/sandbild/ablauf.webp') };
   var FLACH = url('../../assets/ELANUM-Master-Spektrum-Harmonic.svg');
   var AUFBAU = { kreise: 0, sand: 1, licht: 2 };
   var NACHLAUF = 4, AUSKLANG = 4;        /* Sekunden Bewegung nach dem Aufbau, dann Sekunden bis zur Ruhe */
@@ -109,9 +109,12 @@
       if (canvas || tot || fehler) return;
       canvas = document.createElement('canvas'); canvas.className = 'sandbild__leinwand'; canvas.setAttribute('aria-hidden', 'true');
       root.prepend(canvas);
+      var c = canvas; /* Nimmt das Gerät den Grafikspeicher weg, steht so lange das flache Zeichen da. */
+      c.addEventListener('webglcontextlost', function () { if (canvas === c && !tot) root.classList.add('is-fort'); });
       try {
         sand = window.ElanumSandBauen(canvas, Object.assign({}, window.ElanumSandShader, BILDER, opts.bilder));
         if (!sand) throw new Error('kein WebGL');
+        c.addEventListener('webglcontextrestored', function () { if (canvas === c && !tot) root.classList.remove('is-fort'); });
       } catch (e) { ohne(); return; }
       var s = sand;
       s.set({ paused: true });
@@ -119,8 +122,9 @@
       s.bereit.then(function () { if (tot) return; root.classList.add('is-bereit'); root.classList.remove('is-wartend'); stellen(); }, ohne);
     }
     function ohne() { /* kein WebGL oder Bilder fehlen: Sandton und flaches Zeichen bleiben */
+      if (tot) return;
       fehler = true; if (sand) sand.ende(); sand = null; if (canvas) canvas.remove(); canvas = null;
-      root.classList.remove('is-bereit', 'is-wartend'); melden();
+      root.classList.remove('is-bereit', 'is-wartend', 'is-fort'); melden();
     }
 
     var bald = new IntersectionObserver(function (e) { if (e[e.length - 1].isIntersecting) { nah = true; bald.disconnect(); bauen(); } }, { rootMargin: '200px' });
@@ -148,7 +152,7 @@
         root.removeEventListener('pointerdown', ab); window.removeEventListener('pointermove', zieht);
         window.removeEventListener('pointerup', los); window.removeEventListener('pointercancel', los);
         if (sand) sand.ende(); sand = null; if (canvas) canvas.remove();
-        root.classList.remove('is-bereit', 'is-wartend'); delete root._sandbild;
+        root.classList.remove('is-bereit', 'is-wartend', 'is-fort'); root.dataset.ton = w.ton; delete root._sandbild;
         mounted = mounted.filter(function (m) { return m !== api; });
       },
       _stellen: function () { attribute(); if (root.classList.contains('is-bereit')) stellen(); },

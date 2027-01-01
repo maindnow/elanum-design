@@ -17,8 +17,13 @@ vec3 wahl(vec3 hell, vec3 tinte){ return u_ton < .5 ? hell : tinte; }
 vec2 ort(vec2 q){ return vec2(.50068 + q.x * .47973, .50132 - q.y * .47973); }
 vec3 farbton(vec3 c, float a){ vec3 k = vec3(.57735); return c * cos(a) + cross(k, c) * sin(a) + k * dot(k, c) * (1. - cos(a)); }
 
-float hoehe(vec2 q){ return texture2D(u_form, ort(q)).r; }
-vec2 gefaelle(vec2 q){ const float e = .016; return vec2(hoehe(q + vec2(e, 0.)) - hoehe(q - vec2(e, 0.)), hoehe(q + vec2(0., e)) - hoehe(q - vec2(0., e))) / (2. * e); }
+// u_form: oben links Höhe, Linien und Laufweg, oben rechts der Körper, unten der Ablauf (packen.py)
+vec2 blatt(vec2 q){ return .5 * clamp(ort(q), .002, .998); }
+float hoehe(vec2 q){ return texture2D(u_form, blatt(q)).r; }
+vec3 stein(vec2 q){ return texture2D(u_form, blatt(q) + vec2(.5, 0.)).rgb; }
+// r: Licht auf dem Sand, g: Dicke der Schicht, b: wie viel gerade rutscht
+vec3 ablaufbild(vec2 q, float k){ vec2 c = clamp(vec2(q.x, -q.y) / 3.2 + .5, .006, .994); return texture2D(u_form, vec2((mod(k, 8.) + c.x) / 8., .5 + (floor(k / 8.) + c.y) / 8.)).rgb; }
+vec3 ablauf(vec2 q){ float k = clamp(32. * (1. - pow(1. - min(1., u_auf / .97), 1.6)) - 1., 0., 30.999); return mix(ablaufbild(q, floor(k)), ablaufbild(q, floor(k) + 1.), fract(k)); }
 
 // Ein Lichtkegel von links oben. Sein Ziel wandert der Spirale nach um die Kugel, einmal in 20 Sekunden.
 // Er trifft nur das Zeichen, der Sand bleibt matt.
@@ -69,11 +74,11 @@ vec3 himmel(vec3 R){
   float w = TAU * u_t / 600.;
   vec2 f = R.xy / (.35 + max(R.z, 0.)) - vec2(-.62 + .16 * sin(8. * w), .74 + .12 * cos(6. * w)) + .45 * u_zug;
   vec2 g = vec2(.78 * f.x + .62 * f.y, -.62 * f.x + .78 * f.y);
-  float fenster = st(.50, .36, abs(g.x)) * st(.34, .22, abs(g.y));
+  float fenster = st(.72, .06, abs(g.x)) * st(.52, .03, abs(g.y));
   vec2 k = R.xy / (.35 + max(R.z, 0.)) - vec2(.95 + .1 * cos(10. * w), -.85);
   float kante = st(.16, .0, abs(.72 * k.x - .69 * k.y)) * st(1.1, .3, abs(.69 * k.x + .72 * k.y));
   vec3 luft = wahl(vec3(.92, .88, .86), vec3(.20, .36, .42)) * (.35 + .5 * max(R.y, 0.));
-  return luft + vec3(1., .985, .95) * (1.5 * fenster + .55 * kante);
+  return luft + vec3(1., .985, .95) * (1.35 * fenster + .5 * kante);
 }
 
 // Körner, die der Wind trägt. lauf: Zellen in 600 Sekunden, ganzzahlig.
@@ -136,7 +141,7 @@ void main(){
 
   // Aus dem Sand ist das Zeichen von Anfang an eine Kugel, sonst wölbt es sich, sobald die Farbe da ist.
   bool sandig = u_aufart > .5 && u_aufart < 1.5;
-  float rund = sandig ? 1. : st(.56, .96, u_auf), liegt = sandig ? st(.6, .97, u_auf) : rund;
+  float rund = sandig ? 1. : st(.56, .96, u_auf), liegt = sandig ? st(.82, .99, u_auf) : rund;
   // Weicher Kontakt auf der Schattenseite, damit die Kugel im Sand liegt.
   if (liegt > 0.) {
     float s0 = dot(q, vec2(.62, -.78)) / max(r, .01); vec2 lo = q - vec2(-.203, -.0428);
@@ -154,17 +159,18 @@ void main(){
         float fuell = rel.b - 1.03 + 1.3 * st(.44, .88, u_auf) + (n - .5) * .1;
         da = st(0., .14, fuell); glut = .7 * st(.3, .0, fuell) * st(.9, .7, u_auf);
       } else if (u_aufart < 1.5) {
-        // Aus dem Sand: Die Kugel steigt langsam durch die Decke, an der Linie rieselt der Sand ab.
-        float e1 = 1. - st(.1, .94, u_auf), linie = sqrt(max(0., 1. - e1 * e1));
-        float strom = .6 * gn(vec2(a * 6., r * 3. - u_auf * 12.)) + .4 * gn(vec2(a * 17., r * 5. - u_auf * 22.) + 3.);
-        float frei = (linie * 1.06 - r) / .2 + .5 * (hoehe(q) - .45) * st(1., .8, linie) + .45 * strom * st(1., .9, linie);
-        vec2 z2 = floor(P / max(1., u_px));
-        float koernig = .45 * n + .35 * h1(z2 + 13.) + .2 * h1(floor(z2 / 2.) + 29.);
-        da = st(-.05, .12, frei - 1.5 * koernig * koernig * st(1., .9, linie)) * st(.1, .16, u_auf);
-        schatten = .4 * st(.9, .0, frei) * st(1., .9, linie);
+        // Aus dem Sand: Der Körper hebt sich, der Sand rutscht durch Falten, Öffnung und Kerbe ab.
+        // Die Körner fliessen den Hang hinunter: zwei versetzte Bilder, die sich ablösen.
+        vec3 f = ablauf(q); vec2 runter = 2. * stein(q).xy - 1.; runter /= max(length(runter), .25);
+        float takt = u_auf * 26., p1 = fract(takt), p2 = fract(takt + .5), feld = u_r / max(1., u_px);
+        vec2 w1 = (q - runter * p1 * .16) * feld, w2 = (q - runter * p2 * .16) * feld;
+        float k1 = .6 * h1(floor(w1) + 13.) + .4 * h1(floor(w1 / 2.) + 29.), k2 = .6 * h1(floor(w2) + 57.) + .4 * h1(floor(w2 / 2.) + 71.);
+        float korn1 = mix(k2, k1, 1. - abs(2. * p1 - 1.)), dick = f.g + .1 * f.b;
+        da = st(.03, .1, korn1 - 1.9 * dick + .1);
+        schatten = .42 * st(.02, .3, dick) * da;
       } else {
         // Lichtspur: Das Licht folgt den Linien des Zeichens, lässt die Rücken aufleuchten und zieht die Farbe nach.
-        vec3 m = texture2D(u_form, ort(q)).rgb; m.b += (n - .5) * .014;
+        vec3 m = texture2D(u_form, blatt(q)).rgb; m.b += (n - .5) * .014;
         float weit = (1. - m.g) * .25, kopf = st(0., .62, u_auf) * 1.1, hinter = kopf - m.b;
         float dick = max(.009, 1.2 * u_px / u_r), nach = st(0., .015, hinter), anfang = st(.0, .05, m.b);
         float linie = st(dick * 1.6, dick * .5, weit) * nach * st(.92, .7, u_auf);
@@ -188,12 +194,13 @@ void main(){
       float kraft = mix(.6, 1.15, u_int) * st(.7, 1., u_auf);
       c = farbton(c, .15 * kraft * (l2 - .5) * 2. * st(.0, .5, 1. - hell * .6));
       vec3 satt = c, flach = c;
-      vec2 hang = gefaelle(p); float h = hoehe(p), z = sqrt(max(.02, 1. - r * r)), tal = st(.0, .45, h);
+      float h = hoehe(p), z = sqrt(max(.02, 1. - r * r)), tal = st(.0, .45, h);
       // Die Falten sind in die Oberfläche der Kugel geschnitten.
-      vec3 N = normalize(vec3(p * .96 - hang * .13 * st(1., .9, r), z));
+      vec3 k3 = stein(p); vec2 nk = 2. * k3.xy - 1.; z = sqrt(max(.02, 1. - dot(nk, nk)));
+      vec3 N = normalize(vec3(mix(nk, p * .96, st(.93, 1., r)), z));
       // Ruhiges Grundlicht von links oben
       vec3 l = normalize(vec3(-.62, .78, .62));
-      float offen = frei_zum_licht(p, h, l), hellt = (.72 + .46 * max(dot(N, l), 0.) * mix(.6, 1., offen)) * mix(.74, 1., tal);
+      float offen = frei_zum_licht(p, h, l), hellt = (.72 + .46 * max(dot(N, l), 0.) * mix(.6, 1., offen)) * mix(.74, 1., tal) * mix(.8, 1., k3.b);
       c = pow(clamp(c, 0., 1.), vec3(mix(1.35, .94, st(.7, 1.15, hellt)))) * mix(.86, 1.03, st(.7, 1.15, hellt)); // dunkler heisst satter, die Farbe bleibt
       // Spiegelung: oben der Himmel, am Rand der Sand mit seinen wandernden Wellen
       vec3 R = vec3(2. * N.z * N.xy, 2. * N.z * N.z - 1.), oben2 = himmel(R);

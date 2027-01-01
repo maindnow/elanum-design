@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#F5E7CD">
-<meta name="description" content="ELANUM Gestaltungsatlas 6.2. Kreis, Freiraum und Verbindung, ein interaktives Markensystem.">
+<meta name="description" content="ELANUM Gestaltungsatlas 6.3. Kreis, Freiraum und Verbindung, ein interaktives Markensystem.">
 <title>ELANUM · Gestaltungsatlas</title>
 <link rel="icon" href="assets/ELANUM-Master-Spektrum-Harmonic.svg" type="image/svg+xml">
 <script src="assets/boot.js" data-base=""></script>
@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="components/resonanzrad/resonanzrad.css">
 <link rel="stylesheet" href="components/faecher/faecher.css">
 <link rel="stylesheet" href="components/zeichen/zeichen.css">
+<link rel="stylesheet" href="components/sandbild/sandbild.css">
 <link rel="stylesheet" href="components/fliesstext/fliesstext.css">
 <link rel="stylesheet" href="components/app/vorschau.css">
 <link rel="stylesheet" href="style.css">
@@ -58,7 +59,7 @@
   </nav>
   <div class="rail-bottom">
     <button class="motion-toggle glow-edge" data-motion-toggle aria-pressed="false">Bewegung pausieren</button>
-    <p>Gestaltungsatlas&nbsp;6.2</p>
+    <p>Gestaltungsatlas&nbsp;6.3</p>
   </div>
 </aside>
 
@@ -70,7 +71,7 @@
     <p class="hero__text" data-anim="hero">Mit ELANUM findest du zu dir, zueinander und miteinander. Resonanz zeigt den Weg. Klar in der Form, offen für das, was Menschen verbindet.</p>
     <a href="#beziehung" class="text-link glow-edge" data-anim="hero">Beziehungen erleben <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v13M6.5 12.5l5.5 5.5 5.5-5.5"/></svg></a>
   </div>
-  <figure class="hero__visual"><span class="wellen" aria-hidden="true"></span><div class="zeichen" data-zeichen="aufbau"><img src="assets/ELANUM-Master-Spektrum-Harmonic.svg" alt="ELANUM-Zeichen, aus Kreisbögen im Goldenen Schnitt konstruiert" width="960" height="960"></div></figure>
+  <figure class="hero__visual"><div data-sandbild="zeichen" data-lauf="dauernd" role="img" aria-label="ELANUM-Zeichen, steigt als Kugel aus dem Sand"></div></figure>
 </section>
 
 <section class="chapter" id="haltung" aria-labelledby="haltungTitle">
@@ -362,6 +363,7 @@
       <div><dt>Titelzeilen</dt><dd>maskiert · 140 ms Versatz</dd></div>
       <div><dt>Linien</dt><dd>zeichnen sich · 1 bis 1,8 s</dd></div>
       <div><dt>Resonanzrad</dt><dd>zeichnet sich einmal beim Einstieg · 2,6 s · im Atlas beim Scrollen in vier Schritten</dd></div>
+      <div><dt>Sandbild</dt><dd>Zeichen steigt aus dem Sand · 9 s · danach 8 s bis zur Ruhe, auf Startseite und Ankommen dauernd</dd></div>
       <div><dt>Zeichen</dt><dd>Zeichenaufbau einmal, knapp 3 s · Lichtlauf 24 s pro Umlauf</dd></div>
     </dl>
   </div>
@@ -511,7 +513,7 @@
     <li>Glitzer, Funken oder Sternenstaub zeigen</li>
     <li>Erhebungen im Sand hart abkanten</li>
     <li>Etwas höher legen als einen Knopf</li>
-    <li>Sand dauernd bewegen</li>
+    <li>Sand dauernd bewegen, ausser auf der Startseite und auf Ankommen</li>
     <li>Sandwellen hinter Text legen</li>
     <li>Sand um Text oder Zeichen ausschneiden</li>
     <li>Mehr als ein Wort je Überschrift färben</li>
@@ -712,6 +714,7 @@
     <li><a class="element-card area glow-edge" data-area="ich" href="components/beziehungsraum/"><span class="element-card__mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M10 40a13 13 0 1 1 15 0M39 40a13 13 0 1 1 15 0"/><path d="M30 32c2 3 2 3 4 0"/></svg></span><span class="element-card__kosmos">Resonanzkosmos</span><span class="element-card__name">Beziehungsraum</span><span class="secondary">Zwei eigene Räume und ihre Verbindung.</span></a></li>
     <li><a class="element-card area glow-edge" data-area="sterne" href="components/weg/"><span class="element-card__mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 32h30"/><path d="M46 32h10" stroke-dasharray="3 4"/><circle cx="8" cy="32" r="3" fill="currentColor"/><circle cx="23" cy="32" r="3" fill="currentColor"/><circle cx="38" cy="32" r="5"/></svg></span><span class="element-card__kosmos">Resonanzkosmos</span><span class="element-card__name">Weg &amp; Tageslinie</span><span class="secondary">Stationen: erledigt, jetzt, offen.</span></a></li>
     <li><a class="element-card area glow-edge" data-area="sterne" href="components/zeichen/"><span class="element-card__mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M56.6 28.6A25 25 0 1 0 57 34a11 11 0 0 1-14-6 9 9 0 0 0 13.6.6"/><circle cx="26" cy="34" r="7"/><path d="M33 34c0 8-7 12-13 10M19 27c4-7 15-8 21-1"/></svg></span><span class="element-card__kosmos">Marke</span><span class="element-card__name">Zeichen in Bewegung</span><span class="secondary">Zeichenaufbau und Lichtlauf.</span></a></li>
+    <li><a class="element-card area glow-edge" data-area="sterne" href="components/sandbild/"><span class="element-card__mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="32" cy="27" r="13"/><circle cx="29" cy="28" r="4"/><path d="M6 42c9-6 16 6 26 0s17-6 26 0M10 53c8-5 14 5 22 0s14-5 22 0"/></svg></span><span class="element-card__kosmos">Marke</span><span class="element-card__name">Sandbild</span><span class="secondary">Das Zeichen steigt aus bewegtem Sand.</span></a></li>
     <li><a class="element-card area glow-edge" data-area="sterne" href="components/fliesstext/"><span class="element-card__mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M10 20h44M10 44h30"/><path d="M10 32h24" stroke-width="3.4" stroke-opacity=".45"/><circle cx="46" cy="31" r="7"/></svg></span><span class="element-card__kosmos">Alle Kosmen</span><span class="element-card__name">Fliesstext</span><span class="secondary">Aussagen mit ihrer Quelle, ruhig zu lesen.</span></a></li>
     <li class="element-cards__weit"><a class="element-card area glow-edge" data-area="bezug" href="components/app/"><span class="element-card__mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="17" y="6" width="30" height="52" rx="7"/><path d="M17 46h30"/><circle cx="25" cy="52" r="1.6" fill="currentColor"/><circle cx="32" cy="52" r="1.6"/><circle cx="39" cy="52" r="1.6"/></svg></span><span class="element-card__kosmos">Alle Kosmen</span><span class="element-card__name">App-Rahmen</span><span class="secondary">Navigation, Kopf, Sheet, Karten. Mobile zuerst.</span></a></li>
   </ul>
@@ -788,7 +791,7 @@
 
 <footer class="footer">
   <p class="footer__line" data-anim="title">Das Eigene hinterlässt eine <em class="wort">Spur</em>. Resonanz verändert sie.</p>
-  <p class="secondary">ELANUM · Gestaltungsatlas 6.2 · Dezember 2026</p>
+  <p class="secondary">ELANUM · Gestaltungsatlas 6.3 · Dezember 2026</p>
 </footer>
 
 </main>
@@ -800,6 +803,8 @@
 <script src="components/faecher/faecher.js"></script>
 <script src="components/faecher/beispiel.js"></script>
 <script src="components/zeichen/zeichen.js"></script>
+<script src="components/sandbild/kern.js"></script>
+<script src="components/sandbild/sandbild.js"></script>
 <script src="components/fliesstext/fliesstext.js"></script>
 <script src="components/app/app.js"></script>
 <script src="components/app/menschen.js"></script>

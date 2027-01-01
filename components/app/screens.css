@@ -211,6 +211,8 @@ body[data-motion=off] :is(.vp-kern__zeile,.vp-rad .v-sektor){transition:none}
 .schritt--mitte .secondary{max-width:28rem}
 .schritt__becken{--becken:clamp(9rem,100dvh - 36.5rem,18rem);--becken-luft:0;justify-self:stretch;margin-bottom:0;z-index:-1}
 .schritt--mitte{position:relative;isolation:isolate}
+/* Das Zeichen steigt aus dem Sand. Der weiche Rand darf unter Titel und Kopf auslaufen. */
+.schritt__sandbild{width:clamp(11rem,100dvh - 32rem,22rem);margin-block:-1.5rem;z-index:-1}
 .schritt__thema{font:var(--type-heading)}
 .schritt__satz{font:var(--type-title);letter-spacing:var(--tracking-title);text-wrap:balance}
 .schritt__deutung{font:var(--type-label);color:var(--ink-2)}

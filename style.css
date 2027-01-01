@@ -49,7 +49,7 @@ h3.block-title[data-anim]{margin-bottom:36px}
 .hero .text-link{margin-top:48px}
 .hero__visual{position:relative;justify-self:end;width:100%;max-width:400px;container-type:inline-size}
 /* Stille Sandwellen gehen vom Zeichen aus. Vor Titel, Text und Bildrand laufen sie weich aus. */
-.hero__visual .wellen{--wellen-r:59cqi;--wellen-maske:radial-gradient(closest-side,var(--black) 24%,transparent 34%)}
+.hero__visual .sandbild{margin:-12%}
 .hero__visual img{width:100%;height:auto;aspect-ratio:1}
 
 /* ---------- Haltung ---------- */
@@ -599,7 +599,6 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 @media(max-width:640px){
   .hero{grid-template-columns:1fr;min-height:0}
   .hero__visual{max-width:220px;justify-self:center;margin-block:var(--space-10) var(--space-4)}
-  .hero__visual .wellen{--wellen-maske:radial-gradient(closest-side,var(--black) 21%,transparent 31%)}
   .idee{grid-template-columns:1fr;min-height:0;padding-top:97vw}
   .idee__rad{--rad:104vw;top:42vw;right:auto;left:-42vw}
   .idee__rad .wellen{--wellen-maske:radial-gradient(closest-side,var(--black) 23%,transparent 29%)}

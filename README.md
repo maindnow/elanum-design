@@ -94,7 +94,7 @@ Kein Paketmanager, Build oder Backend erforderlich. Schriften und SVG-Assets lie
 | [base.css](base.css) | Gemeinsame Bausteine: Schriftstufen, Buttons, Status, Element-Chip, Stationslinie, Seitenrahmen |
 | [style.css](style.css) | Layout des Atlas |
 | [app.js](app.js) | Bedienlogik des Atlas |
-| [components/](components/) | Bausteine als eigene Seiten: `resonanzrad`, `faecher`, `umfeld`, `beziehungsraum`, `weg`, `zeichen`, `app`, `fliesstext` |
+| [components/](components/) | Bausteine als eigene Seiten: `resonanzrad`, `faecher`, `umfeld`, `beziehungsraum`, `weg`, `zeichen`, `sandbild`, `app`, `fliesstext` |
 | [components/app/](components/app/) | App-Rahmen (`app.css`, `app.js`), die Screens als Beispielseiten (`heute.html` …, `screens.css`, `screens.js`, für die Seiten mit dem Fächer `menschen.js`) und die Gerätevorschau (`vorschau.css`, `vorschau.js`) |
 | [assets/boot.js](assets/boot.js) | Versteck-Guard, Schriften unter `file://`, GSAP nach dem ersten Paint |
 | [assets/motion.js](assets/motion.js) | Alle Bewegung, deklarativ über `data-anim` |
@@ -102,6 +102,7 @@ Kein Paketmanager, Build oder Backend erforderlich. Schriften und SVG-Assets lie
 | [assets/segmented.js](assets/segmented.js) | Wischbare Segmentleiste (`.segmented--wischbar`): aktiver Reiter im Blick, weicher Rand, wo es weitergeht |
 | [assets/sand/](assets/sand/) | Vier Bilder: Körnung, Sandwellen, Sandspur am Knopf und die Decke beim Einsinken |
 | [assets/vendor/gsap/](assets/vendor/gsap/) | GSAP 3.15 lokal, mit Lizenzhinweis |
+| [tools/sandbild-bauen.mjs](tools/sandbild-bauen.mjs) | Erzeugt `components/sandbild/kern.js` aus den Shadern in `wallpaper/kern/` |
 | [tools/embed-fonts.py](tools/embed-fonts.py) | Erzeugt `assets/fonts/fonts-embedded.css` neu |
 | [tools/build_logo_circles.py](tools/build_logo_circles.py) | Erzeugt das ELANUM-Zeichen im Goldenen Schnitt (Ink, Spektrum, Blueprint) und die Konstruktion für den Zeichenaufbau in `components/zeichen/zeichen.js`, prüft Knicke; mit `--masks` die Relief-Maske. Nur Python-Standardbibliothek |
 | [tools/serve.py](tools/serve.py) | Lokaler Server auf Port 4173 ohne Browser-Cache. Nur Python-Standardbibliothek |
@@ -127,7 +128,7 @@ In der `package.json` der App:
 
 ```json
 "dependencies": {
-  "@elanum/design": "github:maindnow/elanum-design#v6.2.0"
+  "@elanum/design": "github:maindnow/elanum-design#v6.3.0"
 }
 ```
 
@@ -139,10 +140,11 @@ Ausgeliefert wird nur, was die App braucht (`files` in [package.json](package.js
 | --- | --- |
 | `tokens.css`, `base.css` | Alle Werte und die gemeinsamen Grundlagen, auch Weg und Tageslinie (`.track`) |
 | `tokens.json` | Die Werte aus `tokens.css` als Liste: Name, Wert, Gruppe, Notiz |
-| `components/<name>/<name>.css` und `.js` | Resonanzrad, Fächer, Umfeld, Beziehungsraum, Zeichen, App-Rahmen (`components/app/app.css`, `app.js`), Fliesstext |
+| `components/<name>/<name>.css` und `.js` | Resonanzrad, Fächer, Umfeld, Beziehungsraum, Zeichen, Sandbild (dazu `kern.js`), App-Rahmen (`components/app/app.css`, `app.js`), Fliesstext |
 | `assets/ELANUM-*-Harmonic.svg` | ELANUM-Zeichen: Spektrum, Ink, Blueprint |
 | `assets/fonts/` | Albert Sans mit OFL-Lizenz, dazu die eingebetteten Schriften für `file://`. Yrsa bleibt bis 7.0, weil die App sie noch nennt |
 | `assets/sand/` | Körnung, Sandwellen und Sand am Knopf. `base.css` und die Bausteine laden sie relativ, der Ordner muss mitkommen |
+| `assets/sandbild/` | Drei Bilder fürs Sandbild: Zeichen, Körper und Ablauf des rutschenden Sands |
 | `assets/boot.js`, `assets/motion.js`, `assets/vendor/gsap/` | Bewegung, GSAP mit Lizenzhinweis |
 | `assets/button.js` | Der Knopf sinkt ein, dazu die Zustände «läuft» und «bestätigt» |
 | `assets/segmented.js` | Reiter mit mehr als vier Zielen: hält in `.segmented--wischbar` den aktiven Reiter im Blick |
@@ -320,7 +322,7 @@ Ohne Skript steht das Bild. Bei reduzierter Bewegung, in der Pause (`body[data-m
 
 **Sandbild** · `components/sandbild/` · `window.ElanumSandbild`
 
-Die Animationen aus dem Hintergrund für Handy und Mac (`wallpaper/`) für Website und App: bewegter Sand, das Zeichen als Kugel. Entwurf, wo es eingesetzt wird, entscheidet Chris. Zuerst `kern.js` laden, dann `sandbild.js`.
+Die Animationen aus dem Hintergrund für Handy und Mac (`wallpaper/`) für Website und App: bewegter Sand, das Zeichen als Kugel. Der Sand läuft nur auf der Startseite und auf Ankommen dauernd (`data-lauf="dauernd"`), sonst kommt er zur Ruhe (Chris, 01.01.2027). Zuerst `kern.js` laden, dann `sandbild.js`.
 
 | Attribut | Werte, der erste ist der Start |
 | --- | --- |

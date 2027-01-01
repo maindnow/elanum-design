@@ -1,4 +1,6 @@
-# ELANUM Gestaltungsatlas 6.2
+# ELANUM Gestaltungsatlas 6.3
+
+6.3 bringt das Sandbild: die Animationen aus dem Hintergrund für Handy und Mac, für Website und App. Einzelheiten unten, „Sandbild (6.3)“.
 
 6.2 bringt den Fächer. Jeder Mensch hat ein Bild aus acht Eigenschaften, das an jedem Ort gleich aussieht. Auftrag von Chris Beyeler, 30.12.2026: «Bau alles ins elanum-design ein.» Einzelheiten unten, „Fächer (6.2)“.
 
@@ -23,6 +25,27 @@
 4.6 benennt die drei Phasen neu. Sie heissen jetzt Kosmen: Resonanzkosmos, Datingkosmos, Erlebniskosmos. Gestaltung und Werte bleiben wie in 4.5.
 
 4.5 beruhigt den Atlas: weniger Schriftwechsel, mehr Raum, mehr Kontrast. Die Farben folgen jetzt den drei Bereichen des Resonanzrads. Das Rad, das Umfeld, der Beziehungsraum und der Weg sind echte Bausteine mit eigenen Seiten. Die neun Teile des Resonanzrads heissen Elemente. Die Bewegung erklärt, wie etwas funktioniert, statt nur einzublenden. Eine Quelle für alle Werte ist `tokens.css`.
+
+## Sandbild (6.3)
+
+Entscheide von Chris Beyeler, 01.01.2027:
+
+- **Einsatz:** Der Sand läuft auf der Startseite und auf Ankommen dauernd. Anderswo kommt er 8 Sekunden nach dem Aufbau zur Ruhe.
+- **Startwert:** Aufbau «Aus dem Sand».
+- **Formen:** Fläche, nur Sand und Zeichen, alle im Paket.
+- **Kugel:** in Website und App nur im Sandbild. Als Marke in Kopf, Menü und Druck bleibt das Zeichen flach.
+- **3D-Körper:** «Versuche, daraus wirklich ein 3D-Objekt zu machen, das effektiv den Sand richtig heruntergleiten lässt.» Gerechnet mit Blender, auf seinen Wunsch.
+
+**Körper:** eine Kugel, in die die Falten geschnitten sind, mit durchgehender Öffnung und offener Kerbe. Die Falten sind 56 % der Kugelhöhe tief. Der Umriss und die Linien kommen aus der Kreiskonstruktion.
+
+**Sand:** `rutsch.py` rechnet 128 Schritte auf 192 × 192 Zellen. Licht und Schatten rechnet Blender Cycles für 32 Bilder. Der Shader blendet zwischen den Bildern und lässt die Körner den Hang hinunterfliessen. Am Telefon läuft keine Simulation, nur das Abspielen.
+
+**Nebenwirkung:** Android und Mac nutzen dieselben Shader. Beim nächsten Bau sehen sie gleich aus.
+
+### Offen nach 6.3
+
+- Tempo und Akku auf echten Telefonen sowie Safari sind nicht gemessen.
+- Die Apps für Android und Mac sind mit den neuen Shadern noch nicht gebaut.
 
 ## Fächer (6.2)
 

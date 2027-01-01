@@ -83,4 +83,6 @@ for achse in (0, 1) * 50:  # weiche Kanten, Sand hat keine Stufen
 hoehe = hoehe.reshape(-1) * alpha
 bild = np.stack([hoehe, 1 - np.clip(abstand / WEIT, 0, 1), lauf], -1).reshape(N, N, 3)
 bild[..., 0] += (np.random.default_rng(7).random((N, N)) - .5) / 255 * (bild[..., 0] > .02)  # gegen Stufen in der Spiegelung
-Image.fromarray((np.clip(bild, 0, 1) * 255 + .5).astype('uint8')).save(os.path.join(HIER, 'form.png'), optimize=True)
+# Nur das Viertel oben links, der Rest von form.png kommt aus packen.py.
+ziel = os.path.join(HIER, 'form.png'); ganz = Image.open(ziel).convert('RGB') if os.path.exists(ziel) else Image.new('RGB', (1024, 1024))
+ganz.paste(Image.fromarray((np.clip(bild, 0, 1) * 255 + .5).astype('uint8')), (0, 0)); ganz.save(ziel, optimize=True)

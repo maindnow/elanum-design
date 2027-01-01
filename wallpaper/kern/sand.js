@@ -28,7 +28,8 @@ window.ElanumSandBauen = function (canvas, QUELLE) {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     return x;
   }
-  var logo = new Image(), form = new Image();
+  // form: oben Form und Körper, unten der Ablauf. Im Web kommt der untere Teil als eigenes, kleineres Bild (ablauf).
+  var logo = new Image(), form = new Image(), ablauf = QUELLE.ablauf ? new Image() : null;
   function start() {
     prog = [programm(QUELLE.relief), programm(QUELLE.bild)];
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
@@ -39,11 +40,15 @@ window.ElanumSandBauen = function (canvas, QUELLE) {
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, logo); gl.generateMipmap(gl.TEXTURE_2D);
     // Höhen und Linien des Zeichens: reine Werte, darum ohne Farbraum
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
-    tex.push(textur(gl.LINEAR)); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, form);
+    tex.push(textur(gl.LINEAR));
+    if (ablauf) {
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1024, 1024, 0, gl.RGB, gl.UNSIGNED_BYTE, null);
+      gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGB, gl.UNSIGNED_BYTE, form); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 512, gl.RGB, gl.UNSIGNED_BYTE, ablauf);
+    } else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, form);
     fbo = gl.createFramebuffer(); fw = fh = 0; da = true;
   }
   function gang(i, b, h) {
-    var g = prog[i], r = (h >= b ? .27 * b : .2 * h) * w.size, teil = b / canvas.width, rand = 1.06 * r;
+    var g = prog[i], r = (canvas.height >= canvas.width ? .27 * b : .2 * h) * w.size, teil = b / canvas.width, rand = 1.06 * r;
     // x und y gehen von Rand zu Rand, das Zeichen bleibt ganz im Bild.
     var cx = rand + (b - 2 * rand) * w.x + zug.x * px * teil, cy = h - rand - (h - 2 * rand) * w.y - zug.y * px * teil;
     if (w.ohne) { cx = -1.3 * r; cy = h + .4 * r; }
@@ -93,7 +98,7 @@ window.ElanumSandBauen = function (canvas, QUELLE) {
   function groesse() { if (w.paused) malen(); }
   window.addEventListener('resize', groesse);
   var api = {
-    set: function (neu) { for (var k in neu) if (k in w) w[k] = neu[k]; if (w.ruhig) auf = 1; if (w.paused && bild) { cancelAnimationFrame(bild); bild = 0; } malen(); weiter(); },
+    set: function (neu) { for (var k in neu) if (k in w) w[k] = neu[k]; if (w.ruhig) { auf = 1; zug.x = zug.y = zug.vx = zug.vy = zug.zx = zug.zy = 0; zug.fest = false; } if (w.paused && bild) { cancelAnimationFrame(bild); bild = 0; } malen(); weiter(); },
     /* Spielt den Aufbau des Zeichens ab. Danach läuft die stetige Bewegung weiter. */
     aufbau: function () { auf = 0; malen(); weiter(); },
     /* Weg des Fingers seit dem Aufsetzen, in CSS-Pixeln. Ohne Werte: losgelassen. */
@@ -114,8 +119,12 @@ window.ElanumSandBauen = function (canvas, QUELLE) {
       var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext();
     },
     zeit: function (s, a) { t = s; auf = a === undefined ? 1 : a; malen(); },
-    bereit: new Promise(function (ok, nein) { var n = 2; logo.onload = form.onload = function () { if (--n) return; try { start(); malen(); weiter(); ok(api); } catch (e) { nein(e); } }; logo.onerror = form.onerror = nein; })
+    bereit: new Promise(function (ok, nein) {
+      var bilder = [logo, form].concat(ablauf || []), n = bilder.length;
+      bilder.forEach(function (b) { b.crossOrigin = 'anonymous'; b.onerror = nein; b.onload = function () { if (--n) return; try { start(); malen(); weiter(); ok(api); } catch (e) { nein(e); } }; });
+    })
   };
-  logo.crossOrigin = form.crossOrigin = 'anonymous'; logo.src = QUELLE.logo; form.src = QUELLE.form;
+  if (ablauf) ablauf.src = QUELLE.ablauf;
+  logo.src = QUELLE.logo; form.src = QUELLE.form;
   return api;
 };
